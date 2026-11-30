@@ -309,14 +309,6 @@ void RTGeneratorPhaseSpaceMultiE::GeneratePrimaries(G4Event* evt)
 {
   //--- Each event is a particle of the beam: the plan gives the beam state (and then the phase space file) of the event.
   //--- In multithreading the event ID is the global one, so the spot only depends on it.
-  static G4bool bWarnedShifter = false;
-  if( !bWarnedShifter ) {
-    bWarnedShifter = true;
-    if( !GmParameterMgr::GetInstance()->IsParameterInScript("RTVPlanSource:BeamVolumesAssociated") ) {
-      G4Exception("RTGeneratorPhaseSpaceMultiE::GeneratePrimaries","No beam volumes associated",JustWarning,
-        "No volume has been associated to the beam: the phase spaces do not include the range shifter (or any other nozzle element placed after the phase space plane), so if the plan uses it, it must be associated with /gamos/generator/RTPlan/associateBeamVolumes SOURCE_NAME VOLUME_NAME. Otherwise the dose will be wrong.");
-    }
-  }
   G4bool bOK = true;
   G4bool bChanged = false;
   RTBeamStateData bsdata = theRTSource->GetBeamStateForEvent( evt, bOK, bChanged );

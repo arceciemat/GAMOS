@@ -414,7 +414,6 @@ void RTVPlanSource::AssociatePlanVolumes( std::vector<G4String> wl )
 //------------------------------------------------------------------------
 void RTVPlanSource::AssociateBeamVolumes( std::vector<G4String> wl )
 {
-  GmParameterMgr::GetInstance()->AddParam("RTVPlanSource:BeamVolumesAssociated 1", PTdouble);
   if( wl.size() < 1 ) {
     G4Exception("RTVPlanSource::AssociateBeamVolumes",
 		"",
@@ -456,6 +455,7 @@ void RTVPlanSource::BeamOnPerBeam( std::vector<G4String> wl )
   bBeamByBeam = true;
   if( theRTBeamG4PVs.size() == 0 ) BuildRTBeam2G4Associations();
   //--- Number of events of each spot, calculated for the total number of events
+  GmNumberOfEvent::SetNumberOfEventTotal( -1 );
   RTPlanMgr::SetNEventsTotal( nEventsTotal );
   theRTPlanMgr->CalculateMetersetEvts();
   std::vector<G4int> beamIDs, firstEvents, nEvents, firstSubCPs;
@@ -483,6 +483,7 @@ void RTVPlanSource::BeamOnPerBeam( std::vector<G4String> wl )
   //--- AddParam cannot set an empty value
   GmParameterMgr::GetInstance()->AddParamOfDefinedType("GmAnalysisMgr:FileNameSuffix", std::vector<G4String>(1,suffix), PTstring);
   MergeBeamSqdoseFiles( suffix, beamIDs, nEvents );
+  GmNumberOfEvent::SetNumberOfEventTotal( nEventsTotal ); // histograms (accumulated in all the beam runs) are normalised at the end of the job to the total number of events
   RTPlanMgr::SetEventIDOffset( 0 );
   RTPlanMgr::SetNEventsTotal( -1 );
   bBeamByBeam = false;

@@ -6,10 +6,12 @@
 G4ThreadLocal G4double GmNumberOfEvent::theNEvent = -1;
 G4ThreadLocal G4double GmNumberOfEvent::theNEventFactor = 1.;
 G4ThreadLocal G4double GmNumberOfEvent::theNEventMerged = 0.;
+G4double GmNumberOfEvent::theNEventTotal = -1;
 G4double GmNumberOfEvent::theMasterNEvent = -1;
 
 G4double GmNumberOfEvent::GetNumberOfEvent()
 {
+  if( theNEventTotal > 0 && GmMTMergeMgr::IsMTMaster() ) return theNEventTotal;
   //--- Multithreading master: events counted by the worker generators (if they count them)
   if( GmMTMergeMgr::IsMTMaster() && theMasterNEvent != -1 ) {
     return theMasterNEvent;
