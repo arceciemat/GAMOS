@@ -5,6 +5,7 @@
 #include "GmGenerDistPositionDirection2DCorrelTripleGaussian.hh"
 #include "GmGenerDistPositionDirection2DCorrelGaussian.hh"
 #include "GmGenerVerbosity.hh"
+#include "GmGenerConfFileReader.hh"
 #include "GamosCore/GamosGenerator/include/GmParticleSource.hh"
 #include "GamosCore/GamosGeometry/include/GmGeometryUtils.hh"
 #include "GamosCore/GamosGeometry/include/GmTouchable.hh"
@@ -448,44 +449,10 @@ void GmGenerDistPositionDirection2DCorrelTripleGaussian::SetParamsEnergy( G4Stri
 {
   
   // try all options conf3E90 conf3E090 conf3E90.0 conf3E090.0
-  G4bool bFileOK = true;
+  //<GAMOS: read once per thread, errno reported if open fails (GmGenerConfFileReader)
   G4String energyFinal = energy;
-  if(FILE *file = fopen((theConfFileNamePrefix+energy).c_str(), "r")) {
-    fclose(file);
-    bFileOK = true;
-  } else {
-    //G4cout << " FILE NOT FOUND " << theConfFileNamePrefix+energy << " trying with " << theConfFileNamePrefix+"0"+energy << G4endl; //GDEB
-    bFileOK = false;    
-  }
-  if (!bFileOK ) {
-    if (FILE *file = fopen((theConfFileNamePrefix+"0"+energy).c_str(), "r")) {
-      fclose(file);
-      bFileOK = true;
-      energyFinal = "0"+energy; // conf3E99.9 -> conf3E099.9
-    } else {
-      //G4cout << " FILE NOT FOUND " << theConfFileNamePrefix+"0"+energy << " trying with " << theConfFileNamePrefix+energy+".0" << G4endl; //GDEB
-      bFileOK = false;
-    }
-  }
-  if (!bFileOK ) {
-    if (FILE *file = fopen((theConfFileNamePrefix+energy+".0").c_str(), "r")) {
-      fclose(file);
-      bFileOK = true;
-      energyFinal = energy+".0";  // conf3E148. -> conf3E148.0
-    } else {
-      //G4cout << " FILE NOT FOUND " << theConfFileNamePrefix+"0"+energy << " trying with " << theConfFileNamePrefix+"0"+energy+".0" << G4endl; //GDEB
-      bFileOK = false;
-    }
-  }
-  if (!bFileOK ) {
-    energyFinal = "0"+energy+".0";  // conf3E74. -> conf3E074.0
-  } 
-  GmFileIn fin = GmFileIn::GetInstance(theConfFileNamePrefix+energyFinal,true);
-  //  G4cout << " GmGenerDistPositionDirection2DCorrelTripleGaussian::SetParamsEnergy " << theConfFileNamePrefix+energy << G4endl; //GDEB
-  
-  std::vector<G4String> params;
-  fin.GetWordsInLine(params);
-  fin.Close();
+  std::vector<G4String> params = GmGenerConfFileReader::GetParams( theConfFileNamePrefix, energy );
+  //>GAMOS
   //  G4cout << " GmGenerDistPositionDirection2DCorrelTripleGaussian::SetParamsEnergy NPARAM " << params.size() << G4endl; //GDEB
 
   SetParams(params);

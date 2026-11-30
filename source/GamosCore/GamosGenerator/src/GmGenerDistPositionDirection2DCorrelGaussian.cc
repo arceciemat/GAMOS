@@ -4,6 +4,7 @@
 #include <cmath>
 #include "GmGenerDistPositionDirection2DCorrelGaussian.hh"
 #include "GmGenerVerbosity.hh"
+#include "GmGenerConfFileReader.hh"
 #include "GamosCore/GamosGenerator/include/GmParticleSource.hh"
 #include "GamosCore/GamosGeometry/include/GmGeometryUtils.hh"
 #include "GamosCore/GamosGeometry/include/GmTouchable.hh"
@@ -463,44 +464,10 @@ G4double** GmGenerDistPositionDirection2DCorrelGaussian::DecomposeMatrixCholensk
 void GmGenerDistPositionDirection2DCorrelGaussian::SetParamsEnergy( G4String energy )
 {
   // try all options conf1E90 conf1E090 conf1E90.0 conf1E090.0
-  G4bool bFileOK = true;
+  //<GAMOS: read once per thread, errno reported if open fails (GmGenerConfFileReader)
   G4String energyFinal = energy;
-  if(FILE *file = fopen((theConfFileNamePrefix+energy).c_str(), "r")) {
-    fclose(file);
-    bFileOK = true;
-  } else {
-    //G4cout << " FILE NOT FOUND " << theConfFileNamePrefix+energy << " trying with " << theConfFileNamePrefix+"0"+energy << G4endl; //GDEB
-    bFileOK = false;    
-  }
-  if (!bFileOK ) {
-    if (FILE *file = fopen((theConfFileNamePrefix+"0"+energy).c_str(), "r")) {
-      fclose(file);
-      bFileOK = true;
-      energyFinal = "0"+energy;
-    } else {
-      //G4cout << " FILE NOT FOUND " << theConfFileNamePrefix+"0"+energy << " trying with " << theConfFileNamePrefix+energy+".0" << G4endl; //GDEB
-      bFileOK = false;
-    }
-  }
-  if (!bFileOK ) {
-    if (FILE *file = fopen((theConfFileNamePrefix+energy+".0").c_str(), "r")) {
-      fclose(file);
-      bFileOK = true;
-      energyFinal = energy+".0";
-    } else {
-      //G4cout << " FILE NOT FOUND " << theConfFileNamePrefix+"0"+energy << " trying with " << theConfFileNamePrefix+"0"+energy+".0" << G4endl; //GDEB
-      bFileOK = false;
-    }
-  }
-  if (!bFileOK ) {
-    energyFinal = "0"+energy+".0";
-  } 
-  GmFileIn fin = GmFileIn::GetInstance(theConfFileNamePrefix+energyFinal,true);
-  //  G4cout << " GmGenerDistPositionDirection2DCorrelGaussian::SetParamsEnergy " << theConfFileNamePrefix+energy << G4endl; //GDEB
-  
-  std::vector<G4String> params;
-  fin.GetWordsInLine(params);
-  fin.Close();
+  std::vector<G4String> params = GmGenerConfFileReader::GetParams( theConfFileNamePrefix, energy );
+  //>GAMOS
   //  G4cout << " GmGenerDistPositionDirection2DCorrelGaussian::SetParamsEnergy NPARAM " << params.size() << G4endl; //GDEB
 
   SetParams(params);
