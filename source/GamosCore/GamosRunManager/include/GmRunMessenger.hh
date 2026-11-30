@@ -18,12 +18,15 @@ public:
   GmRunMessenger(GmRunManager* runMgr);
   ~GmRunMessenger();
   
+  void ReplaceBeamOnCommand(); // replaces the Geant4 /run/beamOn, once the Geant4 run manager has been created
   virtual void SetNewValue(G4UIcommand * command,G4String newValues);
   
 private:
   GmUIcmdWithAString* randomSetSeedsCmd;
   GmUIcmdWithAString* randomRestoreSeedsCmd;
   GmUIcmdWithAString* randomEngineCmd;
+  GmUIcmdWithAString* beamOnCmd; // replaces the Geant4 /run/beamOn
+  G4UIcommand* theG4BeamOnCmd;   // the Geant4 /run/beamOn
   GmRunManager* theRunManager;
 };
 

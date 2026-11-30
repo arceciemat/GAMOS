@@ -35,6 +35,12 @@ class RTPlanMgr
   void SetRTSource( RTVPlanSource* rts );
 
   void CalculateMetersetEvts();
+  //--- Beam by beam run (multithreading, see RTVPlanSource::BeamOnPerBeam): the plan is divided in one run per beam
+  //--- Fills, for each beam with events, its index, the ID of its first event, its number of events and its first sub control point
+  void GetBeamEventRanges( std::vector<G4int>& beamIDs, std::vector<G4int>& firstEvents, std::vector<G4int>& nEvents, std::vector<G4int>& firstSubCPs ) const;
+  //--- Total number of events of the plan (instead of the one of the run) and ID of the first event of the run
+  static void SetNEventsTotal( G4int nev ) { theNEventsTotal = nev; }
+  static void SetEventIDOffset( G4int off ) { theEventIDOffset = off; }
   RTBeamStateData GetRTBeamStateData( G4double& time, G4Event* evt, G4bool& bOK, G4int eventID = -1 ); // time is only used for printing 
   RTBeamStateData GetNextBeamStateData(G4int ie);
   void BookHistoControlPoint(G4int iib, G4int iicp);
@@ -74,6 +80,8 @@ private:
   
 private:
   static G4ThreadLocal RTPlanMgr* theInstance;
+  static G4int theNEventsTotal;    // if > 0: total number of events of the plan (beam by beam run)
+  static G4int theEventIDOffset;   // added to the event ID (beam by beam run: each run starts at event ID 0)
   RTVPlanSource* theRTSource;
 
   GmParameterMgr* theParamMgr;

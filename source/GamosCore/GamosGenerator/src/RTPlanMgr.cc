@@ -28,6 +28,9 @@ typedef std::map<G4double,pdd> mdpdd;
 G4ThreadLocal RTPlanMgr* RTPlanMgr::theInstance = 0;
 
 //----------------------------------------------------------------------
+G4int RTPlanMgr::theNEventsTotal = -1;
+G4int RTPlanMgr::theEventIDOffset = 0;
+
 RTPlanMgr* RTPlanMgr::GetInstance()
 {
   if( !theInstance ) {
@@ -237,7 +240,7 @@ void RTPlanMgr::CalculateMetersetEvts()
   
   //----- Calculate event corresponding to each subCPs, accumulating meterset
   //----- Associate to each change of meterset the corresponding sub control point
-  G4int nEventsTotal = theG4RunManager->GetNumberOfEventsToBeProcessed();
+  G4int nEventsTotal = ( theNEventsTotal > 0 ) ? theNEventsTotal : theG4RunManager->GetNumberOfEventsToBeProcessed();
   G4double EvtPerMSUnitProt = nEventsTotal / MSUsedProt;
 #ifndef GAMOS_NO_VERBOSE
   if( GenerVerb(testVerb) ) G4cout << "EvtPerMSUnitProt " << EvtPerMSUnitProt << " = " << nEventsTotal << " / " << MSUsedProt << G4endl; 
@@ -253,15 +256,38 @@ void RTPlanMgr::CalculateMetersetEvts()
 }
 
 //-----------------------------------------------------------------------
+//-------------------------------------------------------------
+void RTPlanMgr::GetBeamEventRanges( std::vector<G4int>& beamIDs, std::vector<G4int>& firstEvents, std::vector<G4int>& nEvents, std::vector<G4int>& firstSubCPs ) const
+{
+  //--- Spot ie takes the events from theMetersetEvt[ie-1] (0 for the first) to theMetersetEvt[ie]-1 (see GetRTBeamStateData)
+  beamIDs.clear(); firstEvents.clear(); nEvents.clear(); firstSubCPs.clear();
+  G4int lastBeam = -1;
+  for( size_t ie = 0; ie < theSubCPEvt.size(); ie++ ) {
+    if( theSubCPEvt[ie] == 0 ) continue; // zero meterset
+    G4int evtFirst = ( ie == 0 ) ? 0 : G4int(theMetersetEvt[ie-1]);
+    G4int evtEnd = G4int(theMetersetEvt[ie]);
+    if( evtEnd == evtFirst ) continue;   // no events (too small meterset)
+    G4int ib = theSubCPEvt[ie]->GetControlPoint()->GetBeam()->GetIndex();
+    if( ib != lastBeam ) {
+      beamIDs.push_back( ib );
+      firstEvents.push_back( evtFirst );
+      nEvents.push_back( 0 );
+      firstSubCPs.push_back( G4int(ie) );
+      lastBeam = ib;
+    }
+    nEvents.back() = evtEnd - firstEvents.back();
+  }
+}
+
 RTBeamStateData RTPlanMgr::GetRTBeamStateData( G4double& time, G4Event* evt, G4bool& bOK, G4int eventID ) // time is only used for printing 
 {
   //----- Get Position, direction angle and energy from BeamState's
   //  G4cout <<" theEvtMgr->GetConstCurrentEvent() " <<  theEvtMgr->GetConstCurrentEvent() << G4endl;//GDEB
   if( evt == 0 ) evt = theG4EventManager->GetNonconstCurrentEvent();
   if( evt ) { // first event G4EventManager is not initialized
-    theEventID = evt->GetEventID();
+    theEventID = evt->GetEventID() + theEventIDOffset;
   } else if( eventID >= 0 ) { // global event ID given by the generator (in MT each thread only gets some events: a local counter would be wrong)
-    theEventID = eventID;
+    theEventID = eventID + theEventIDOffset;
   } else {
     theEventID++;
   }

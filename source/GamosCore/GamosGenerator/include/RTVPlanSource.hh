@@ -36,6 +36,10 @@ public:
   virtual void AssociatePlanLimitingDeviceAngle( std::vector<G4String> wl );
   virtual void DefineAcceleratorVolume( std::vector<G4String> wl );
   void AssociateBeamVolumes( std::vector<G4String> wl );
+  void MergeBeamSqdoseFiles( const G4String& suffix, const std::vector<G4int>& beamIDs, const std::vector<G4int>& nEvents );
+  //--- Multithreading with volumes associated to the beam (e.g. range shifter): run the plan with one run (/run/beamOn) for each beam
+  //--- Arguments: SOURCE_NAME TOTAL_NUMBER_OF_EVENTS
+  void BeamOnPerBeam( std::vector<G4String> wl );
   
   size_t GetNoBeams() const {
     return theBeams.size();
@@ -48,6 +52,11 @@ public:
   std::map<G4String,std::vector<G4VPhysicalVolume*> > GetRTPlanG4PVsAssoc() const {
     return theRTPlanG4PVsAssoc;
   }
+  //! Interface for generators that do not use the energy/position/direction distributions (phase space generators):
+  //! it asks the plan for the beam state of the event, and if it has changed it moves the beam frame, the accelerator and the phantom
+  RTBeamStateData GetBeamStateForEvent( G4Event* evt, G4bool& bOK, G4bool& bChanged );
+  //! Transforms a position (relative to the beam axis) and direction defined in the beam frame (undeflected beam along -Z) to the world frame
+  void TransformFromBeam( const G4ThreeVector& relPos, const G4ThreeVector& relDir, G4ThreeVector& pos, G4ThreeVector& dir ) const;
   void SetMovePhantom( G4bool bmp ) {
     bMovePhantom = bmp;
   }
@@ -57,6 +66,8 @@ protected:
   virtual void SetSpotSize( GmVGenerDistPosition2D* psitionDistribution2D, const RTBeamStateData& spdata ) = 0;
   void Initialize( const G4String& partName);
   void InitializeGeometry();
+  void InitializeRun();
+  void MoveBeamVolumes( const RTBeamStateData& bsdata, const G4ThreeVector& direction, G4bool bOpenClose );
   void PlacePhantomInMaster(); // multithreading: phantom is placed once in the master thread, before the workers start
   virtual void ReadPlanData() = 0;
 
@@ -141,6 +152,17 @@ protected:
   void FillRTIonHistoControlPoint(G4int hNum, const RTBeamStateData& data);
   
   RTPlanMgr* theRTPlanMgr;
+
+  G4bool bPhantomMoved;           // MovePhantom has been done at least once
+  G4ThreeVector theLastPhantomIsocenter; // isocenter and PositionZ for which it was done
+  G4double theLastPhantomPositionZ;
+  static G4bool bBeamByBeam;      // the plan is run beam by beam (BeamOnPerBeam): beam volumes are moved by the master between runs
+  G4bool bBeamVolumesMoved;       // volumes associated to the beam have been moved at least once
+  G4double theLastBeamVolAngleY;  // gantry and pitch angles for which they were moved
+  G4double theLastBeamVolAngleZ;
+  G4ThreeVector theBeamStartPos; // beam start point, set in MoveBeam
+  G4RotationMatrix theBeamRotation; // gantry, pitch and limiting device rotations, set in MoveBeam
+  G4ThreeVector theBeamDirectionDiv; // beam direction with divergence, before gantry rotations, set in MoveBeam
 
   G4bool bRTHistoControlPoint;
   G4double theLastLimitingDeviceAngle;

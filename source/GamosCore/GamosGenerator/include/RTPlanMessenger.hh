@@ -29,6 +29,7 @@ private:
   GmUIcmdWithAString* DefineAcceleratorVolumeCmd;
   GmUIcmdWithAString* AssociatePlanLDACmd;
   GmUIcmdWithAString* AssociateBeamVolumesCmd;
+  GmUIcmdWithAString* BeamOnPerBeamCmd;
 };
 
 #endif

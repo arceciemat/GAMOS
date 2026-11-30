@@ -33,6 +33,11 @@ RTPlanMessenger::RTPlanMessenger(RTVPlanSource* myua)
   AssociateBeamVolumesCmd->SetParameterName("SOURCE_NAME RTPlanControlPoint_NAME GEOMETRY_NAME",false);
   AssociateBeamVolumesCmd->AvailableForStates(G4State_Idle,G4State_PreInit);
 
+  BeamOnPerBeamCmd = new GmUIcmdWithAString("/gamos/generator/RTPlan/beamOnPerBeam",this);
+  BeamOnPerBeamCmd->SetParameterName("SOURCE_NAME TOTAL_NUMBER_OF_EVENTS",false);
+  BeamOnPerBeamCmd->AvailableForStates(G4State_Idle);
+  BeamOnPerBeamCmd->SetToBeBroadcasted(false); // only the master thread does the runs
+
 }
 
 //------------------------------------------------------------------------
@@ -42,6 +47,7 @@ RTPlanMessenger::~RTPlanMessenger()
   if (DefineAcceleratorVolumeCmd) delete DefineAcceleratorVolumeCmd;
   if (AssociatePlanLDACmd) delete AssociatePlanLDACmd;
   if (AssociateBeamVolumesCmd) delete AssociateBeamVolumesCmd;
+  if (BeamOnPerBeamCmd) delete BeamOnPerBeamCmd;
 }
 
 
@@ -62,6 +68,8 @@ void RTPlanMessenger::SetNewValue(G4UIcommand * command,
   } else if (command == AssociateBeamVolumesCmd) {
     //    GmGenUtils::CheckNWords(newValues,3,"Command: "+ command->GetCommandPath() + "/" + command->GetCommandName() + " " + newValues + "  needs 3 arguments: name particle_name energy energy_unit"); 
     myAction->AssociateBeamVolumes(wl);
+  } else if (command == BeamOnPerBeamCmd) {
+    myAction->BeamOnPerBeam(wl);
   }
   
 }

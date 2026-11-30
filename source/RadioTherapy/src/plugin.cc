@@ -5,6 +5,7 @@
 #include "RTGeneratorPhaseSpace_EGS.hh"
 #include "RTGeneratorPSPenelope.hh"
 #include "RTGeneratorPhaseSpaceRTPlan.hh"
+#include "RTGeneratorPhaseSpaceMultiE.hh"
 #include "RTZRLimitsAutoUA.hh"
 #include "RTZRLimitsUA.hh"
 #include "RTVerbosity.hh"
@@ -33,6 +34,7 @@ PLUGINSVC_FACTORY(RTGeneratorPhaseSpace,G4VUserPrimaryGeneratorAction*())
 PLUGINSVC_FACTORY(RTGeneratorPhaseSpace_EGS,G4VUserPrimaryGeneratorAction*())
 PLUGINSVC_FACTORY(RTGeneratorPSpenelope,G4VUserPrimaryGeneratorAction*())
 PLUGINSVC_FACTORY(RTGeneratorPhaseSpaceRTPlan,G4VUserPrimaryGeneratorAction*())
+PLUGINSVC_FACTORY(RTGeneratorPhaseSpaceMultiE,G4VUserPrimaryGeneratorAction*())
 PLUGINSVC_FACTORY(RTVerbosity,GmVVerbosity*())
 PLUGINSVC_FACTORY(RTZRLimitsAutoUA,GmUserAction*())
 PLUGINSVC_FACTORY(RTZRLimitsUA,GmUserAction*())
@@ -70,6 +72,7 @@ DEFINE_GAMOS_GENERATOR(RTGeneratorPhaseSpace);
 DEFINE_GAMOS_GENERATOR(RTGeneratorPhaseSpace_EGS);
 DEFINE_GAMOS_GENERATOR(RTGeneratorPSPenelope);
 DEFINE_GAMOS_GENERATOR(RTGeneratorPhaseSpaceRTPlan);
+DEFINE_GAMOS_GENERATOR(RTGeneratorPhaseSpaceMultiE);
 DEFINE_GAMOS_VERBOSITY(RTVerbosity);
 DEFINE_GAMOS_USER_ACTION(RTZRLimitsAutoUA);
 DEFINE_GAMOS_USER_ACTION(RTZRLimitsUA);

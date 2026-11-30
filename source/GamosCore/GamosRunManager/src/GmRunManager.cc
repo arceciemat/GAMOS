@@ -96,6 +96,7 @@ GmRunManager::GmRunManager()
   InitialiseFactories();
 
   GmParameterMgr::GetInstance();
+  theGmRunMessenger = 0;
   CreateMessengers( true );
 
   if( G4bool(GmParameterMgr::GetInstance()->GetNumericValue("MagneticFieldModelManager:On",0)) ) {
@@ -159,6 +160,7 @@ void GmRunManager::CreateG4RunManager()
 #endif
   theG4RunManager->SetVerboseLevel(1);
   G4cout << " Using Random Engine: " << CLHEP::HepRandom::getTheEngine()->name() << G4endl; 
+  if( theGmRunMessenger ) theGmRunMessenger->ReplaceBeamOnCommand(); // master thread only
 
 }
 

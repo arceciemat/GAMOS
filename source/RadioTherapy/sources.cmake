@@ -17,6 +17,7 @@ gamos_add_module(RadioTherapy
     RTGeneratorPSPenelope.hh
     RTGeneratorPhaseSpace.hh
     RTIAEASharedReader.hh
+    RTGeneratorPhaseSpaceMultiE.hh
     RTGeneratorPhaseSpaceRTPlan.hh
     RTGeneratorPhaseSpace_EGS.hh
     RTMinRangeLimitsStudyUA.hh
@@ -66,6 +67,7 @@ gamos_add_module(RadioTherapy
     RTGeneratorPSPenelope.cc
     RTGeneratorPhaseSpace.cc
     RTIAEASharedReader.cc
+    RTGeneratorPhaseSpaceMultiE.cc
     RTGeneratorPhaseSpaceRTPlan.cc
     RTGeneratorPhaseSpace_EGS.cc
     RTMinRangeLimitsStudyUA.cc
