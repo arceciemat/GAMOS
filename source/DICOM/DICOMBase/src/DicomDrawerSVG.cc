@@ -485,7 +485,7 @@ void DicomDrawerSVG::DrawXY( DicomVImage* image, std::vector<DicomVLineSet*> lin
 
   std::vector<G4double> values(imNVoxX*imNVoxY);
   for( size_t iz = 0; iz < imNVoxZ; iz++ ) {
-    G4String zstr = GmGenUtils::ftoa(imMinZ+(iz+0.5)*imWidthZ);
+    G4String zstr = CoordToString(imMinZ+(iz+0.5)*imWidthZ, image->GetMinZ(), image->GetMaxZ());
     std::string hisName2 = GmGenUtils::ReplaceChar(image->GetName()+"_XY"+extraFileName+"_"+zstr,'/',':');
     G4String hisName1 = hisName2;
     if( hisName1.find("_2D") != std::string::npos ) {
@@ -581,9 +581,9 @@ void DicomDrawerSVG::DrawXZ( DicomVImage* image, std::vector<DicomVLineSet*> lin
   for( size_t iy = 0; iy < imNVoxY; iy++ ) {
     G4String ystr;
     if( bRotateXY180 ) {
-      ystr = GmGenUtils::ftoa(imMaxY-(iy+0.5)*imWidthY);
+      ystr = CoordToString(imMaxY-(iy+0.5)*imWidthY, imMinY, imMaxY);
     } else {
-      ystr = GmGenUtils::ftoa(imMinY+(iy+0.5)*imWidthY);
+      ystr = CoordToString(imMinY+(iy+0.5)*imWidthY, imMinY, imMaxY);
     }
     std::string hisName2 = GmGenUtils::ReplaceChar(image->GetName()+"_XZ"+extraFileName+"_"+ystr,'/',':');
     G4String hisName1 = hisName2;
@@ -673,8 +673,8 @@ void DicomDrawerSVG::DrawYZ( DicomVImage* image, std::vector<DicomVLineSet*> lin
   for( size_t ix = 0; ix < imNVoxX; ix++ ) {
     G4double* imgData = imgData0 + ix;
     // as in DicomDrawerROOT (where the bRotateXY180 test overrides the bReflectY one)
-    G4String xstr = bRotateXY180 ? GmGenUtils::ftoa(imMaxX-(ix+0.5)*imWidthX)
-      : GmGenUtils::ftoa(imMinX+(ix+0.5)*imWidthX);
+    G4String xstr = bRotateXY180 ? CoordToString(imMaxX-(ix+0.5)*imWidthX, imMinX, imMaxX)
+      : CoordToString(imMinX+(ix+0.5)*imWidthX, imMinX, imMaxX);
     std::string hisName2 = GmGenUtils::ReplaceChar(image->GetName()+"_YZ"+extraFileName+"_"+xstr,'/',':');
     G4String hisName1 = hisName2;
     if( hisName1.find("_2D") != std::string::npos ) {
@@ -738,12 +738,24 @@ void DicomDrawerSVG::DrawLinesXY( DicomVLineSet* lineSet, G4double minZ, G4doubl
 //-----------------------------------------------------------------------------
 void DicomDrawerSVG::DrawLinesXZ( DicomVLineSet* lineSet, G4double minY, G4double maxY )
 {
+  if( lineSet->GetOrientation() == DPOrientXY ) { // structure lines only exist in XY planes: use their cross section
+    DicomVLineSet* crossSet = BuildCrossSection( lineSet, DPOrientXZ, 0.5*(minY+maxY), 1.5 );
+    DrawLines( crossSet, minY, maxY, 0, 2, DPOrientXZ);
+    delete crossSet;
+    return;
+  }
   DrawLines( lineSet, minY, maxY, 0, 2, DPOrientXZ);
 }
 
 //-----------------------------------------------------------------------------
 void DicomDrawerSVG::DrawLinesYZ( DicomVLineSet* lineSet, G4double minX, G4double maxX )
 {
+  if( lineSet->GetOrientation() == DPOrientXY ) { // structure lines only exist in XY planes: use their cross section
+    DicomVLineSet* crossSet = BuildCrossSection( lineSet, DPOrientYZ, 0.5*(minX+maxX), 1.5 );
+    DrawLines( crossSet, minX, maxX, 1, 2, DPOrientYZ);
+    delete crossSet;
+    return;
+  }
   DrawLines( lineSet, minX, maxX, 1, 2, DPOrientYZ);
 }
 

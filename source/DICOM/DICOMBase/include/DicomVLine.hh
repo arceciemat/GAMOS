@@ -21,6 +21,12 @@ public:
   }
   void SetOrientation( DPOrientation ori );
 
+  // set orientation and plane position without detection (used for lines built as cross sections)
+  void ForceOrientation( DPOrientation ori, G4double planePos ) {
+    theOrientation = ori;
+    thePlanePosition = planePos;
+  }
+
   static G4String GetOrientationName(DPOrientation orient );
 
   std::vector<G4ThreeVector> GetPoints() const {

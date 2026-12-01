@@ -2,6 +2,7 @@
 #define DicomVDrawer__HH
 
 #include "DicomVOperator.hh"
+#include "DicomVLine.hh"
 #include <vector>
 
 class DicomVImage;
@@ -52,6 +53,11 @@ public:
   }
 
 protected:
+  // Struct lines are normally only available in XY planes: build the lines of the cross section of XY lines with the plane
+  // Y=pos (orient=DPOrientXZ) or X=pos (orient=DPOrientYZ). The caller owns the returned set
+  DicomVLineSet* BuildCrossSection( DicomVLineSet* xySet, DPOrientation orient, G4double pos, G4double defaultHalfThick );
+  // coordinate string for file names, integer part zero-padded to the digits of the largest |coordinate| (so that files sort alphabetically)
+  G4String CoordToString( G4double val, G4double minVal, G4double maxVal );
   // common to all drawers (moved from DicomDrawerROOT)
   DicomPolygonSet* VoxelsInUseClosest( DicomPolygonSet* polySet, DicomVImage* image );
   virtual G4double GetValueSurrounding(size_t ix, size_t iy, size_t iz, G4double value, DicomVImage* image, std::vector<G4double>* imgDatap );

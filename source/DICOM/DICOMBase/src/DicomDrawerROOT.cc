@@ -152,7 +152,7 @@ void DicomDrawerROOT::DrawXY( DicomVImage* image, std::vector<DicomVLineSet*> li
   size_t copyNo = 0;
   theImageFormat = DicomParameterMgr::GetInstance()->GetStringValue("imageFormat","jpg");
   for( size_t iz = 0; iz < imNVoxZ; iz++ ) {
-    G4String zstr = GmGenUtils::ftoa(imMinZ+(iz+0.5)*imWidthZ);
+    G4String zstr = CoordToString(imMinZ+(iz+0.5)*imWidthZ, image->GetMinZ(), image->GetMaxZ());
     std::string hisName2 = GmGenUtils::ReplaceChar(image->GetName()+"_XY"+extraFileName+"_"+zstr,'/',':');
     //    G4cout << " hisName2 " << hisName2 <<" = "<< image->GetName()<<"+_XY+"<<extraFileName<<"_+"<<zstr << G4endl; //GDEB
     G4String hisName1 = hisName2;
@@ -414,11 +414,11 @@ void DicomDrawerROOT::DrawXZ( DicomVImage* image, std::vector<DicomVLineSet*> li
   for( size_t iy = 0; iy < imNVoxY; iy++ ) {
     G4String ystr;
 
-    ystr = GmGenUtils::ftoa(imMinY+(iy+0.5)*imWidthY);
+    ystr = CoordToString(imMinY+(iy+0.5)*imWidthY, imMinY, imMaxY);
     if( bRotateXY180 ) {
-      ystr = GmGenUtils::ftoa(imMaxY-(iy+0.5)*imWidthY);
+      ystr = CoordToString(imMaxY-(iy+0.5)*imWidthY, imMinY, imMaxY);
     } else {
-      ystr = GmGenUtils::ftoa(imMinY+(iy+0.5)*imWidthY);
+      ystr = CoordToString(imMinY+(iy+0.5)*imWidthY, imMinY, imMaxY);
     }
     std::string hisName2 = GmGenUtils::ReplaceChar(image->GetName()+"_XZ"+extraFileName+"_"+ystr,'/',':');
     TH2F* his2 = new TH2F(hisName2.c_str(), hisName2.c_str(), imNVoxX, imMinX, imMaxX, imNVoxZ, imMinZ, imMaxZ );
@@ -605,14 +605,14 @@ void DicomDrawerROOT::DrawYZ( DicomVImage* image, std::vector<DicomVLineSet*> li
     imgData = imgData0 + ix;
     G4String xstr; 
     if( bReflectY ) {
-      xstr = GmGenUtils::ftoa(imMaxX-(ix+0.5)*imWidthX);
+      xstr = CoordToString(imMaxX-(ix+0.5)*imWidthX, imMinX, imMaxX);
     } else {
-      xstr = GmGenUtils::ftoa(imMinX+(ix+0.5)*imWidthX);
+      xstr = CoordToString(imMinX+(ix+0.5)*imWidthX, imMinX, imMaxX);
     }      
     if( bRotateXY180 ) {
-      xstr = GmGenUtils::ftoa(imMaxX-(ix+0.5)*imWidthX);
+      xstr = CoordToString(imMaxX-(ix+0.5)*imWidthX, imMinX, imMaxX);
     } else {
-      xstr = GmGenUtils::ftoa(imMinX+(ix+0.5)*imWidthX);
+      xstr = CoordToString(imMinX+(ix+0.5)*imWidthX, imMinX, imMaxX);
     }      
     std::string hisName2 = GmGenUtils::ReplaceChar(image->GetName()+"_YZ"+extraFileName+"_"+xstr,'/',':');
     TH2F* his2 = new TH2F(hisName2.c_str(), hisName2.c_str(), imNVoxY, imMinY, imMaxY, imNVoxZ, imMinZ, imMaxZ );
@@ -771,12 +771,24 @@ void DicomDrawerROOT::DrawLinesXY( DicomVLineSet* lineSet, G4double minZ, G4doub
 //-----------------------------------------------------------------------------
 void DicomDrawerROOT::DrawLinesXZ( DicomVLineSet* lineSet, G4double minY, G4double maxY )
 {
+  if( lineSet->GetOrientation() == DPOrientXY ) { // structure lines only exist in XY planes: use their cross section
+    DicomVLineSet* crossSet = BuildCrossSection( lineSet, DPOrientXZ, 0.5*(minY+maxY), 1.5 );
+    DrawLines( crossSet, minY, maxY, 0, 2, DPOrientXZ);
+    delete crossSet;
+    return;
+  }
   DrawLines( lineSet, minY, maxY, 0, 2, DPOrientXZ);
 }
 
 //-----------------------------------------------------------------------------
 void DicomDrawerROOT::DrawLinesYZ( DicomVLineSet* lineSet, G4double minX, G4double maxX )
 {
+  if( lineSet->GetOrientation() == DPOrientXY ) { // structure lines only exist in XY planes: use their cross section
+    DicomVLineSet* crossSet = BuildCrossSection( lineSet, DPOrientYZ, 0.5*(minX+maxX), 1.5 );
+    DrawLines( crossSet, minX, maxX, 1, 2, DPOrientYZ);
+    delete crossSet;
+    return;
+  }
   DrawLines( lineSet, minX, maxX, 1, 2, DPOrientYZ);
 }
 
