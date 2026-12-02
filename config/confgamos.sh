@@ -110,4 +110,4 @@ export PYTHONPATH="${GAMOSINSTALL}/analysis/pythonUtilities"
 #export GAMOS_ROOT=1   # uncomment to build GAMOS with ROOT (default: without ROOT)
 export GM_FIGURE_NTHREADS=16
 
-#export G4FORCENUMBEROFTHREADS=8
+export G4FORCENUMBEROFTHREADS=8

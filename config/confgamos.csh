@@ -104,4 +104,4 @@ setenv PYTHONPATH "${GAMOSINSTALL}/analysis/pythonUtilities"
 #setenv GAMOS_ROOT 1   # uncomment to build GAMOS with ROOT (default: without ROOT)
 setenv GM_FIGURE_NTHREADS 16
 
-#setenv G4FORCENUMBEROFTHREADS 8
+setenv G4FORCENUMBEROFTHREADS 8

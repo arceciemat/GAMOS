@@ -1,6 +1,9 @@
+import os  # one thread only (set before numpy is imported)
+for _v in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS") : os.environ.setdefault(_v,"1")
 import sys
 #https://www.tutorialspoint.com/python/python_gui_programming.htm
 import matplotlib as mpl
+mpl.use("Agg")  # no window: figures are only saved with savefig
 import matplotlib.pyplot as plt
 from matplotlib.figure import Figure
 import matplotlib.mlab as mlab
@@ -54,6 +57,7 @@ minX = sys.float_info.min
 maxX = sys.float_info.max
 nStepX = 100
 fileName = ""
+hName = ""
 fileOutName = "histXvsYs"
 bLogY = False
 
@@ -70,6 +74,10 @@ else :
             ii = ii+2
         elif sys.argv[ii] == "-fOut" :
             fileOutName = sys.argv[ii+1]
+            bParamTypeFound = True
+            ii += 2
+        elif sys.argv[ii] == "-hName" :
+            hName = sys.argv[ii+1]
             bParamTypeFound = True
             ii += 2
         elif sys.argv[ii] == "-minX" :
@@ -116,15 +124,30 @@ if len(lines) == 0 :
 if lines[0][0:5] == ":DATA" :
     bData = 1
     words = split_line_with_quotes(lines[0])
-    nColumns = len(words)-2
-    if verbose >= 2 : print("NCOLUMS",nColumns)
-    if len(words) < 3:
-        if verbose >= 0 : print("!!! ERROR: first line must contain at least three words: ':DATA' <X_axis> <Y_axis_1> (... <Y_axis_N>, it is",lines[0])
+    if len(lines) < 2 :
+        print("!!! ERROR: file has a ':DATA' line but no data lines",fileName)
         sys.exit()
-    XAxisName = words[1]
-    YAxisNames = []
-    for ii in range (2,len(words)):
-        YAxisNames.append(words[ii])
+    # number of Y columns is taken from the first data line
+    nDataWords = len(lines[1].split())
+    nColumns = nDataWords-1
+    if bError :
+        nColumns = int(nColumns/2)
+    if verbose >= 2 : print("NCOLUMS",nColumns)
+    if nColumns < 1 :
+        print("!!! ERROR: first data line must have at least two columns: X Y1 (... YN), it is",lines[1])
+        sys.exit()
+    if len(words) == 2 and nColumns == 1 :
+        # ':DATA <Y_axis>' : the only name is that of the Y axis
+        XAxisName = "X"
+        YAxisNames = [words[1]]
+    else :
+        XAxisName = words[1] if len(words) > 1 else "X"
+        YAxisNames = words[2:]
+    for ii in range(len(YAxisNames),nColumns) :
+        YAxisNames.append("YVAL"+str(ii+1))
+    if len(YAxisNames) != nColumns :
+        print("!!! ERROR: header has",len(YAxisNames),"Y names but data has",nColumns,"Y columns")
+        sys.exit()
     if verbose >= 2 : print("1NCOLUMNS",nColumns,"xAxis ",XAxisName,"yAxis ",YAxisNames)  #GDEB
 else :
     if verbose >= 1 : print("!!! WARNING: first word of file ",fileName," should be ':DATA'; first line is",lines[0])
@@ -253,7 +276,7 @@ plt.savefig(fileOutName+".jpg",dpi=fdpi)
 fhis = open(fileOutName+".csv",'w')
 for il in range(nColumns) :
     his = Histo1D
-    his.name = YAxisNames[il]
+    his.name = hName if hName != "" else YAxisNames[il]
     step = (max(XPos)-min(XPos))/(len(XPos)-1)
     his.nbin = len(XPos)
     his.xmin = minX-step/2.

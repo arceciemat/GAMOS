@@ -1,6 +1,9 @@
+import os  # one thread only (set before numpy is imported)
+for _v in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS") : os.environ.setdefault(_v,"1")
 import sys
 #https://www.tutorialspoint.com/python/python_gui_programming.htm
 import matplotlib as mpl
+mpl.use("Agg")  # no window: figures are only saved with savefig
 import matplotlib.pyplot as plt
 from matplotlib.figure import Figure
 import matplotlib.mlab as mlab

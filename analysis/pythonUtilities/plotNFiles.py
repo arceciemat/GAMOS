@@ -1,6 +1,9 @@
+import os  # one thread only (set before numpy is imported)
+for _v in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS") : os.environ.setdefault(_v,"1")
 import sys
 #https://www.tutorialspoint.com/python/python_gui_programming.htm
 import matplotlib as mpl
+mpl.use("Agg")  # no window: figures are only saved with savefig
 import matplotlib.pyplot as plt
 from matplotlib.figure import Figure
 import matplotlib.mlab as mlab
@@ -65,6 +68,7 @@ fdpi = 100
 minX = sys.float_info.min
 maxX = sys.float_info.max
 nStepX = 100
+hName = ""
 fileOutName = "histNFiles"
 theFileNames = []
 YAxisNames = []
@@ -91,6 +95,9 @@ else :
             
         elif sys.argv[ii] == "-fOut" :
             fileOutName = sys.argv[ii+1]
+            bParamTypeFound = True
+        elif sys.argv[ii] == "-hName" :
+            hName = sys.argv[ii+1]
             bParamTypeFound = True
         elif sys.argv[ii] == "-fl" :
             bParamTypeFound = True
@@ -150,8 +157,12 @@ for fileName in theFileNames :
         if nColumns == 3 :
             XAxisName = words[1]
             YAxisNames.append(words[2])
+        elif nColumns == 2 :
+            # ':DATA <Y_axis>' : the only name is that of the Y axis
+            XAxisName = "X"
+            YAxisNames.append(words[1])
         else :
-            if verbose >= 0 : print("!!! ERROR: first line must contain least three words: ':DATA' <X_axis> <Y_axis>, it is",lines[0])
+            if verbose >= 0 : print("!!! ERROR: first line must contain two or three words: ':DATA' [<X_axis>] <Y_axis>, it is",lines[0])
             sys.exit()
             
     else :
@@ -247,7 +258,7 @@ for fileName in theFileNames :
         
     fhis = open(fileOutName+".csv",'w')
     his = Histo1D
-    his.name = YAxisNames[ifn]
+    his.name = hName if hName != "" else YAxisNames[ifn]
     if len(XPos) <= 1 :
         print("!!!! VERY FEW LINES IN FILE ",fileName,":",len(XPos))
         sys.exit()

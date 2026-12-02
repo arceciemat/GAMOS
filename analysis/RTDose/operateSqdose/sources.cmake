@@ -13,6 +13,8 @@ gamos_add_executable(operateSqdose
     operateSqdose.cc
   LINK_LIBRARIES
     operateSqdose
+    DICOMBase
+    DICOMReaders
     GamosCore_GamosReadDICOM
     GamosCore_GamosUtils
 )
