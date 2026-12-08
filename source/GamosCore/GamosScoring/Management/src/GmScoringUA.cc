@@ -43,6 +43,7 @@ void GmScoringUA::EndOfRunAction(const G4Run* aRun )
 
 #include "GamosCore/GamosUtils/include/GmNumberOfEvent.hh"
 #include "GamosCore/GamosBase/Base/include/GmParameterMgr.hh"
+#include "GamosCore/GamosScoring/Management/include/GmScoringVerbosity.hh"
 
 //----------------------------------------------------------------------
 void GmScoringUA::BeginOfEventAction( const G4Event* )
@@ -52,7 +53,7 @@ void GmScoringUA::BeginOfEventAction( const G4Event* )
     static G4bool bWarned = false;
     if( !bWarned ) {
       bWarned = true;
-      G4Exception("GmScoringUA::BeginOfEventAction","",JustWarning,"SqdoseEachNEvents is not supported in multithreading mode, it will be ignored");
+      if( ScoringVerb(warningVerb) ) G4Exception("GmScoringUA::BeginOfEventAction","",JustWarning,"SqdoseEachNEvents is not supported in multithreading mode, it will be ignored");
     }
     nEvents = 0;
   }

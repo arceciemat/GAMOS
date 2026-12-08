@@ -47,7 +47,7 @@ void RTPlanParamReader::CheckIfNewParameter( const std::vector<G4String>& wl,
 		  FatalException,
 		  ("Parameter already exists: "+wl[1]).c_str());
     } else {
-      G4Exception("RTPlanParamReader::CheckParameter()",
+      if( GenerVerb(warningVerb) ) G4Exception("RTPlanParamReader::CheckParameter()",
 		  "",
 		  JustWarning,
 		  ("Parameter already exists: "+wl[1]).c_str());

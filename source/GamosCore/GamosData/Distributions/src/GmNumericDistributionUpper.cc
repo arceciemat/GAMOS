@@ -14,7 +14,9 @@ GmNumericDistributionUpper::GmNumericDistributionUpper(G4String name)
 G4double GmNumericDistributionUpper::InterpolateValue(const G4double& , const G4double& , const G4double& , const G4double& , const G4double& valUp )
 {
 #ifndef GAMOS_NO_VERB
+#ifndef GAMOS_NO_VERBOSE
   if( DistVerb(debugVerb) ) G4cout << " GmNumericDistributionUpper::InterpolateValue " << valUp << G4endl;
+#endif
 #endif
 
   return valUp;

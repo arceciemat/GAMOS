@@ -14,9 +14,11 @@ DicomVReader::DicomVReader(DRModality mod)
 {
   theReaderMgr = DicomReaderMgr::GetInstance();
   theReaderMgr->AddReader( this, mod );
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(infoVerb) ) {
     G4cout << " DicomVReader AddReader mod " << this->GetName() << " " << DicomVReader::GetModalityStr(mod) << G4endl;
   }
+#endif
   theModality = mod;
 }
 
@@ -26,9 +28,11 @@ DicomVReader::DicomVReader(DcmDataset* dset, DRModality mod)
   
   theReaderMgr = DicomReaderMgr::GetInstance();
   theReaderMgr->AddReader( this, mod );
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(infoVerb) ) {
     G4cout << "DicomVReader AddReader dset mod " << this->GetName() << " " << DicomVReader::GetModalityStr(mod) << G4endl;
   }
+#endif
   theDataset = dset;
   theModality = mod;
 }
@@ -72,7 +76,7 @@ std::vector<G4double> DicomVReader::Read1Data( DcmDataset * dset, DcmTagKey tagK
       dataV.push_back(datasi);
     } else {
       if(bExists) {
-	if( DicomVerb(debugVerb) ) {
+	if( DicomVerb(warningVerb) ) {
 	  G4cerr <<"ERROR  (" << std::showbase // show the 0x prefix
 		 << std::internal // fill between the prefix and the number
 		 << std::setfill('0') << std::hex << std::setw(4) << tagKey.getGroup() << "," << tagKey.getElement() << ") "<< std::dec << ii << std::endl; 
@@ -101,7 +105,7 @@ OFString DicomVReader::Read1DataStr( DcmDataset * dset, DcmTagKey tagKey, G4bool
     //	     << std::setfill('0') << std::hex << std::setw(4) << tagKey.getGroup() << "," << tagKey.getElement() << ") "<< std::dec << " = " << data << std::endl; 
   } else {
     if(bExists) {
-      if( DicomVerb(debugVerb) ) {
+      if( DicomVerb(warningVerb) ) {
 	G4cerr <<"ERROR  (" << std::showbase // show the 0x prefix
 	       << std::internal // fill between the prefix and the number
 	       << std::setfill('0') << std::hex << std::setw(4) << tagKey.getGroup() << "," << tagKey.getElement() << ") "<< std::dec << std::endl; 
@@ -131,7 +135,7 @@ OFString DicomVReader::Read1DataStrFromSequence( DcmDataset * dset, DcmTagKey se
 	  if( item->findAndGetOFString(tagKey, data).good() ) {
 	  } else {
 	     if(bExists) {
-	       if( DicomVerb(debugVerb) ) {
+	       if( DicomVerb(warningVerb) ) {
 		 G4cerr <<"ERROR  (" << std::showbase // show the 0x prefix
 			<< std::internal // fill between the prefix and the number
 			<< std::setfill('0') << std::hex << std::setw(4) << tagKey.getGroup() << "," << tagKey.getElement() << ") "<< std::dec << std::endl; 
@@ -146,7 +150,7 @@ OFString DicomVReader::Read1DataStrFromSequence( DcmDataset * dset, DcmTagKey se
     }
   } else {
     if(bExists) {
-      if( DicomVerb(debugVerb) ) {
+      if( DicomVerb(warningVerb) ) {
 	G4cerr <<"ERROR  (" << std::showbase // show the 0x prefix
 	       << std::internal // fill between the prefix and the number
 	       << std::setfill('0') << std::hex << std::setw(4) << seqTagKey.getGroup() << "," << seqTagKey.getElement() << ") "<< std::dec << std::endl; 

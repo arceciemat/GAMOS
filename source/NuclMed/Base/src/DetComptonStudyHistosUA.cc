@@ -213,7 +213,9 @@ void DetComptonStudyHistosUA::FillDist511RecHits( DetRecHitSetList& rh511 )
 	GmRecHit* rhit = (*iterh);
 	G4int rhitTrkID = GetTrackID( rhit );
 	//--- Get original track ID of rechit == ID with higher number of GmEDepo'
+#ifndef GAMOS_NO_VERBOSE
   if( DetVerb(debugVerb) ) 	G4cout << " DetComptonStudyHistosUA::FillDist511RecHits rec hit track ID " << rhitTrkID << " interaction ID " << (*itemit).first << G4endl;	  
+#endif
 	
 	if( (*itemit).first != rhitTrkID ) continue; // check if the interaction is of the same track ID than hit
 
@@ -350,7 +352,7 @@ void DetComptonStudyHistosUA::AnalyseRecHitInteractionAssociation( mmiterh recHi
   G4int rhitTrkID = GetTrackID( setPosRecHit );
   std::pair<mmits::iterator,mmits::iterator> itemmp = theInteractions.equal_range( rhitTrkID );
   if( itemmp.first == itemmp.second ) {
-    G4Exception("DetComptonStudyHistosUA::AnalyseRecHitInteractionAssociation",
+    if( DetVerb(warningVerb) ) G4Exception("DetComptonStudyHistosUA::AnalyseRecHitInteractionAssociation",
 		"Gamma that correspond to the current rec hit set does not exist",
 		JustWarning,
 		"It is likely that you are accumulating hits from different events and the current rec hits set was formed from gammas of previous step. The DetComptonStudy histograms are not meant for the case of accumulating events");

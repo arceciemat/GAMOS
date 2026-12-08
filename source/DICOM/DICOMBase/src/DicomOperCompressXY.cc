@@ -15,7 +15,9 @@ DicomOperCompressXY::DicomOperCompressXY( G4int iCompres, G4int iOrder, G4String
 //void DicomOperCompressXY::BuildMaterials( DicomVImage* image )
 void DicomOperCompressXY::Operate( DicomVImage* image )
 {
-  if( DicomVerb(warningVerb) ) G4cout << " DicomOperCompressXY::Operate " << theCompression << G4endl; 
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(debugVerb) ) G4cout << " DicomOperCompressXY::Operate " << theCompression << G4endl; 
+#endif
   if( theCompression == 1 ) return;
   
   std::vector<G4double>* imageData = image->GetData();

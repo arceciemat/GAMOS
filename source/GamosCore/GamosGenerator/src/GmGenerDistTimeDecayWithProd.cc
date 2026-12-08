@@ -53,7 +53,7 @@ G4double GmGenerDistTimeDecayWithProd::GenerateTime( const GmParticleSource* sou
 #endif
   if( currentActivity < 1.e-20 ) {
     G4String ErrMsg = "source= " + source->GetName();
-    G4Exception("GmGenerDistTimeDecayWithProd::GenerateTime",
+    if( GenerVerb(warningVerb) ) G4Exception("GmGenerDistTimeDecayWithProd::GenerateTime",
 		"Too low activity, life time ended",
 		JustWarning,
 		ErrMsg);

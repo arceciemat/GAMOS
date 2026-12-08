@@ -87,15 +87,19 @@ G4bool DicomVImageStr::ReadDataFromTextFile( std::ifstream& fin, G4bool bReadHea
 {
   if( bReadHeader ) {
     fin >> theNoVoxelsX >> theNoVoxelsY >> theNoVoxelsZ;
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout << "DicomVImageStr " << GetName() << " " << GetModalityStr() << " nVoxel X/Y/Z " << theNoVoxelsX << " " << theNoVoxelsY << " " << theNoVoxelsZ << G4endl;
+#endif
     theData = new std::vector<G4double>(theNoVoxelsX*theNoVoxelsY*theNoVoxelsZ);
     fin >> theMinX >> theMaxX;
     fin >> theMinY >> theMaxY;
     fin >> theMinZ >> theMaxZ;
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout << "DicomVImageStr " << GetName() << " " << GetModalityStr()
 				      << " min/max X " << theMinX << " " << theMaxX 
 				      << " min/max X " << theMinY << " " << theMaxY 
 				      << " min/max X " << theMinZ << " " << theMaxZ << G4endl;
+#endif
   }
   G4double voxelDimX = (theMaxX-theMinX)/theNoVoxelsX;
   G4double voxelDimY = (theMaxY-theMinY)/theNoVoxelsY;
@@ -118,7 +122,9 @@ G4bool DicomVImageStr::ReadDataFromTextFile( std::ifstream& fin, G4bool bReadHea
     double posY = theMinY+(iy+0.5)*voxelDimY;
     double posZ = theMinZ+(iz+0.5)*voxelDimZ;
     G4ThreeVector pos(posX,posY,posZ);
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(testVerb) && ii%1 == 0 ) G4cout << GetName() << " : " << ii << " " << ix << " " << iy << " " << iz << " = " << dataStr << G4endl; 
+#endif
   }
 
   thePrecision = 1.e-4*std::min(std::min(GetVoxelDimX(),GetVoxelDimY()),GetVoxelDimZ());
@@ -134,7 +140,9 @@ G4bool DicomVImageStr::ReadDataFromTextFile( std::ifstream& fin, G4bool bReadHea
 //-----------------------------------------------------------------------------
 void DicomVImageStr::DumpDataToTextFile(std::ostream& fout, G4bool )
 {  
-  if( DicomVerb(warningVerb) ) G4cout << GetName() << " DicomVImageStr::DumpDataToTextFile N " <<theDataStr->size() <<  G4endl;
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(debugVerb) ) G4cout << GetName() << " DicomVImageStr::DumpDataToTextFile N " <<theDataStr->size() <<  G4endl;
+#endif
   size_t copyNo = 0;
   for( size_t iz = 0; iz < theNoVoxelsZ; iz++ ) {
     for( size_t iy = 0; iy < theNoVoxelsY; iy++ ) {

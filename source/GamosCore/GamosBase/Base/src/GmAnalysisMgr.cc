@@ -178,7 +178,7 @@ void GmAnalysisMgr::AddFileFormat( G4String ff )
 {
 #ifndef GAMOS_ROOT
   if( ff == "root" || ff == "ROOT" ) {
-    G4Exception("GmAnalysisMgr::AddFileFormat",
+    if( BaseVerb(warningVerb) ) G4Exception("GmAnalysisMgr::AddFileFormat",
 		"",
 		JustWarning,
 		G4String("Histo type is not supported, as GAMOS is compiled without GAMOS_ROOT: " + ff).c_str());

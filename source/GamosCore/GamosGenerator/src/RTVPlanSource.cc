@@ -131,7 +131,7 @@ void RTVPlanSource::InitializeDistributions()
   if( !thePositionDistribution ) {
     SetDistributionPosition(new GmGenerDistPositionDisc);
     static_cast<GmGenerDistPositionDisc*>(thePositionDistribution)->SetRadius(1.);
-    G4Exception("RTVPlanSource::RTVPlanSource",
+    if( GenerVerb(warningVerb) ) G4Exception("RTVPlanSource::RTVPlanSource",
 		"",
 		JustWarning,
 		G4String(GetName() + " No position distribution defined, using GmGenerDistPositionDisc with radius=ScanSpotSize/2.").c_str());    
@@ -139,7 +139,7 @@ void RTVPlanSource::InitializeDistributions()
   }
   thePositionDistribution2D = static_cast<GmVGenerDistPosition2D*>(thePositionDistribution);
   if( !thePositionDistribution2D ) {
-    G4Exception("RTVPlanSource::GenerateVertex",
+    if( GenerVerb(warningVerb) ) G4Exception("RTVPlanSource::GenerateVertex",
 		  "",
 		  JustWarning,
 		  ("Position distribution must be a 2D one (Disc, DiscGaussian, Square, Rectangle) while it is of type " + thePositionDistribution->GetName()).c_str() );
@@ -151,7 +151,7 @@ void RTVPlanSource::InitializeDistributions()
     paramsD.push_back("0.");
     paramsD.push_back("-1.");
     theDirectionDistribution->SetParams( paramsD );
-    G4Exception("RTVPlanSource::RTVPlanSource",
+    if( GenerVerb(warningVerb) ) G4Exception("RTVPlanSource::RTVPlanSource",
 		"",
 		JustWarning,
 		G4String(GetName() + " No direction distribution defined, using GmGenerDistDirectionConst with direction (0,0,-1)").c_str());    
@@ -171,7 +171,7 @@ void RTVPlanSource::InitializeDistributions()
   // bZeroAtIsocentre = G4bool(theParamMgr->GetNumericValue(theName+":ZeroAtIsocentre",(bIsocenterAtZero==0)));
   
 #ifndef GAMOS_NO_VERBOSE
-  if( GenerVerb(infoVerb) ) G4cout << " bIsocenterAtZero " << bIsocenterAtZero << G4endl; 
+  if( GenerVerb(debugVerb) ) G4cout << " bIsocenterAtZero " << bIsocenterAtZero << G4endl; 
 #endif
   
   CheckDistributionsExist();
@@ -364,18 +364,18 @@ G4PrimaryVertex* RTVPlanSource::GenerateVertex( G4double time )
   */
 
 #ifndef GAMOS_NO_VERBOSE
-  if( GenerVerb(infoVerb) ) G4cout << "RTVPlanSource::GenerateVertex pos " << thePosition << G4endl;
+  if( GenerVerb(debugVerb) ) G4cout << "RTVPlanSource::GenerateVertex pos " << thePosition << G4endl;
 #endif
   
   G4PrimaryVertex* vtx = new G4PrimaryVertex( thePosition, time );
   
 #ifndef GAMOS_NO_VERBOSE
-  if( GenerVerb(infoVerb) ) G4cout << "RTVPlanSource::GenerateVertex ener " << theEnergy << G4endl;
+  if( GenerVerb(debugVerb) ) G4cout << "RTVPlanSource::GenerateVertex ener " << theEnergy << G4endl;
 #endif
   
   G4ThreeVector mom = theDirection * std::sqrt(theEnergy*theEnergy + 2.*theParticleDef->GetPDGMass()*theEnergy);
 #ifndef GAMOS_NO_VERBOSE
-  if( GenerVerb(infoVerb) ) G4cout << " RTVPlanSource::GenerateVertex mom " << mom << " theEnergy " << theEnergy << G4endl;
+  if( GenerVerb(debugVerb) ) G4cout << " RTVPlanSource::GenerateVertex mom " << mom << " theEnergy " << theEnergy << G4endl;
 #endif
   G4PrimaryParticle* particle = new G4PrimaryParticle( theParticleDef, mom.x(), mom.y(), mom.z() );
 
@@ -596,7 +596,7 @@ void RTVPlanSource::BuildRTPlan2G4Associations()
 	std::map<G4String,G4String>::const_iterator itepg = theRTPlanVoluAssoc.find(rtVName);
 	G4String g4VName = "";
 	if( itepg == theRTPlanVoluAssoc.end() ) {
-	  G4Exception("RTVPlanSource::BuildRTPlan2G4Associations",
+	  if( GenerVerb(warningVerb) ) G4Exception("RTVPlanSource::BuildRTPlan2G4Associations",
 		      "",
 		      JustWarning,
 		      ("No association of RT volume " + rtVName + " through an associatePlanVolumes user command, this volume will not be moved").c_str());
@@ -604,8 +604,8 @@ void RTVPlanSource::BuildRTPlan2G4Associations()
 	} else {
 	  g4VName = (*itepg).second;
 	}
-#ifdef GAMOS_NO_VERBOSE
-	if( GenerVerb(infoVerb) ) G4cout << " theGeomUtils->GetPhysicalVolumes(g4VName " << g4VName << G4endl; 
+#ifndef GAMOS_NO_VERBOSE
+	if( GenerVerb(debugVerb) ) G4cout << " theGeomUtils->GetPhysicalVolumes(g4VName " << g4VName << G4endl; 
 #endif
 	std::vector<G4VPhysicalVolume*> PVs = theGeomUtils->GetPhysicalVolumes(g4VName+"*", 1);
 	G4double nLeafJaws = theBeams[iib]->GetParam("BLD_"+rtVName+"_NumberOfLeafJawPairs",1) * 2;
@@ -692,7 +692,7 @@ void RTVPlanSource::BuildRTPlan2G4Associations()
   G4bool bIonPlan = ( theBeams.size() != 0 && dynamic_cast<RTIonPlanBeam*>(theBeams[0]) != 0 );
   if( bIonPlan ) { // LimitingDeviceAngle does not exist in RTIonPlan: ignore it
     if( theLDAVolu != "" ) {
-      G4Exception("RTVPlanSource::BuildRTPlan2G4Associations","",JustWarning,
+      if( GenerVerb(warningVerb) ) G4Exception("RTVPlanSource::BuildRTPlan2G4Associations","",JustWarning,
 		  "associatePlanLimitingDeviceAngle is ignored for RTIonPlan");
     }
     theLDAG4PV = 0;
@@ -706,7 +706,7 @@ void RTVPlanSource::BuildRTPlan2G4Associations()
     }
     theLDAG4PV = PVs[0];
   } else {
-    G4Exception("RTVPlanSource::AssociatePlanVolumes",
+    if( GenerVerb(warningVerb) ) G4Exception("RTVPlanSource::AssociatePlanVolumes",
 		"",
 		JustWarning,
 		"No volume associated to LimitingDeviceAngle, use /gamos/generator/RTPlan/associatePlanLimitingDeviceAngle [SOURCE_NAME] <VOLUME_NAME> ");
@@ -792,7 +792,9 @@ void RTVPlanSource::MoveAccelerator(const RTBeamStateData& bsdata )
     std::map<G4String,GmVModule*>::const_iterator itemod = theRTPlanGmModuleAssoc.find(rtVol2G4Name);
     GmVModule* gmModule = (*itemod).second;
     G4String g4PVName = gmModule->GetName();
+#ifndef GAMOS_NO_VERBOSE
     if( GenerVerb(debugVerb) ) G4cout << " gmModule->GetName() " << g4PVName << G4endl;
+#endif
      
     G4double nLeafJaws = bsdata.Beam->GetParam("BLD_"+rtVol2G4Name+"_NumberOfLeafJawPairs",1) * 2;
     if( dynamic_cast<GmModuleJaws*>(gmModule) ) {
@@ -1136,14 +1138,12 @@ void RTVPlanSource::MovePhantom(const RTBeamStateData& bsdata )
 {
   std::vector<G4VPhysicalVolume*> PVs = theGeomUtils->GetPhysicalVolumes("phantomContainer",0); // you may use RTPlan with other geometry not phantoms, and then "phantom" cannot be moved
   if( PVs.size() == 0 ) {
-#ifndef GAMOS_NO_VERBOSE
     if( GenerVerb(warningVerb) ) {
         G4Exception("RTVPlanSource::MovePhantom",
 		    "",
 		    JustWarning,
 		    "No physical volume found with name  phantomContainer, phantom will not be moved");
     }
-#endif
     return;
   }
   
@@ -1576,7 +1576,7 @@ void RTVPlanSource::CheckParamInAllControlPoints(G4String rtVName)
 	  lastPos[ipos] = CP->GetParam(rtVName+posName,1);
 	} else {
 	  if( iicp != 0 ) {
-	    G4Exception("RTVPlanSource::CheckParamInAllControlPoints",
+	    if( GenerVerb(warningVerb) ) G4Exception("RTVPlanSource::CheckParamInAllControlPoints",
 			"",
 			JustWarning,
 			("Parameter  "+rtVName+posName+"  does not exist in Beam: "

@@ -26,7 +26,9 @@ GmRecHit* Det1stHitByDistanceToOther::Get1stRecHit( const DetRecHitSet& set1, co
       G4double dist = ((*ites1)->GetPosition()-set2.GetPosition()).mag();
       //	G4cout << " check ites2 dist " << dist << G4endl;
       if(dist < minDist ){
+#ifndef GAMOS_NO_VERBOSE
 	if( DetVerb(debugVerb) ) G4cout << " Det1stHitByXYPos::GetRecHitComptonCone minDist " << minDist << " new min dist " << dist << (*ites1)->GetPosition() << G4endl;
+#endif
 	minDist = dist;
 	selectItes = ites1;
       }

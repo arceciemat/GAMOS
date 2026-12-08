@@ -32,9 +32,13 @@ DicomPolygonSet::DicomPolygonSet(DicomPolygonSet* polySet, DicomVImage* image, D
 //-----------------------------------------------------------------------------
 void DicomPolygonSet::FindVoxelsInXY( DicomVImageStr* imageStr )
 {
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(infoVerb) ) G4cout << imageStr << " " << theName << " DicomPolygonSet::FindVoxelsInXY in image " << imageStr->GetName() << " " << DicomVImage::GetModalityStr(imageStr->GetModality()) << G4endl; 
+#endif
   for( size_t ii = 0; ii < theLineLists.size(); ii++ ) {
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout << GetName() << "@@ DicomPolygonSet::FindVoxelsInXY " << theLineLists[ii]->GetName() << G4endl; 
+#endif
     (static_cast<DicomPolygonList*>(theLineLists[ii]))->FindVoxelsInXY(imageStr);
   }
 

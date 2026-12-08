@@ -32,7 +32,9 @@ std::map<G4double, G4String> DicomReaderCT::theMaterialDensities;
 //-----------------------------------------------------------------------------
 DicomReaderCT::DicomReaderCT(DcmDataset* dset) : DicomVReaderImage(dset, DRM_CT)
 {
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << this <<"DicomReaderCT::DicomReaderCT(DcmDataset " << dset << G4endl; 
+#endif
   theMateIDImage = 0;
   theMateDensImage = 0;
   
@@ -47,7 +49,9 @@ DicomReaderCT::DicomReaderCT(G4String fName ) : DicomVReaderImage(DRM_CT)
   theMateIDImage = 0;
   theMateDensImage = 0;
 
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << "DicomReaderCT::DicomReaderCT fileName " << fName << G4endl; 
+#endif
   DcmFileFormat dfile;
   if( ! (dfile.loadFile(fName.c_str())).good() ) {
     G4Exception("DicomReaderCT::ReadFile",
@@ -98,7 +102,9 @@ void DicomReaderCT::DICOMCreateImages()
     for( size_t ir = 0; ir < theNoVoxelsY; ir += theCompression ) {
       for( size_t ic = 0; ic < theNoVoxelsX; ic += theCompression ) {
 	//	size_t copyNoC = ic+ir*theNoVoxelsXC+iz*theNoVoxelsXYC;
+#ifndef GAMOS_NO_VERBOSE
 	if( DicomVerb(testVerb) )  G4cout << "iz " << iz << " ir " << ir << " ic " << ic << G4endl;
+#endif
 	meanHU = 0.;
 	int isumrMax = min(ir+theCompression,theNoVoxelsY);
 	int isumcMax = min(ic+theCompression,theNoVoxelsX);
@@ -106,7 +112,9 @@ void DicomReaderCT::DICOMCreateImages()
 	  for( int isumc = ic; isumc < isumcMax; isumc ++ ) {
 	    copyNo = isumc+isumr*theNoVoxelsX+iz*nVoxelXY;
 	    meanHU += imageHUData->at(copyNo);
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(testVerb) )  G4cout << " COPYNO= " << copyNo << " HU " << imageHUData->at(copyNo) << " meanHU " << meanHU << G4endl; 
+#endif
 	    //      G4cout << isumr << " " << isumc << " GET mean " << meanHU << G4endl;
 	  }
 	}
@@ -114,7 +122,9 @@ void DicomReaderCT::DICOMCreateImages()
 	G4double meanDens = Hounsfield2density(std::round(meanHU));
 	imageMateDensData->at(copyNoC) = meanDens;	
 	size_t mateID = GetMaterialIndex(meanDens);
+#ifndef GAMOS_NO_VERBOSE
 	if( DicomVerb(testVerb) ) G4cout << copyNo << " " << iz << ":" << ir << ":" << ic << " FINAL meanHU " << meanHU << " " << meanDens << " mateID " << mateID << G4endl; 
+#endif
 	imageMateIDData->at(copyNoC++) = mateID;	
       }	
     }
@@ -165,7 +175,9 @@ void DicomReaderCT::AddMaterialDensity( std::vector<G4String> wl )
 void DicomReaderCT::AddCT2Density( std::vector<G4String> wl)
 {
   theCT2Density[GmGenUtils::GetInt(wl[1])] = GmGenUtils::GetValue(wl[2]);
-  if( DicomVerb(warningVerb) ) G4cout << " AddCT2density " << theCT2Density.size() << " : " << GmGenUtils::GetInt(wl[1]) << " = " << GmGenUtils::GetValue(wl[2]) <<G4endl;
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(debugVerb) ) G4cout << " AddCT2density " << theCT2Density.size() << " : " << GmGenUtils::GetInt(wl[1]) << " = " << GmGenUtils::GetValue(wl[2]) <<G4endl;
+#endif
 
 }
  
@@ -204,13 +216,19 @@ G4double DicomReaderCT::Hounsfield2density(G4int Hval)
   std::map<G4int,G4double>::const_iterator itePrev = ite; itePrev--;
   
   deltaCT = (*ite).first - (*itePrev).first;
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(testVerb) ) G4cout << " CT2D deltaCT " << deltaCT << " " <<  (*ite).first<< " - " << (*itePrev).first << G4endl;
+#endif
   deltaDensity = (*ite).second - (*itePrev).second;
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(testVerb) ) G4cout << " CT2D deltaDensity " <<deltaDensity  << " " <<  (*ite).second<< " - " << (*itePrev).second << G4endl;
+#endif
   
   // interpolating linearly
   density = (*ite).second - (((*ite).first-Hval)*deltaDensity/deltaCT );
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(testVerb) ) G4cout << " density= " << density << " = " << (*ite).second << " - (( " << (*ite).first << " - " << Hval << " )* " << deltaDensity << " / " << deltaCT << G4endl;
+#endif
 
   if(density < 0.) {
     G4Exception("DicomReaderCT::Hounsfield2Density",
@@ -219,7 +237,9 @@ G4double DicomReaderCT::Hounsfield2density(G4int Hval)
 		G4String("@@@ Error negative density = " + std::to_string(density) + " from HV = " + std::to_string(G4int(Hval))).c_str());
   }
 
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(testVerb) ) G4cout << " Hval2density " << Hval << " -> " << density << G4endl;
+#endif
   
   return density;
   
@@ -272,12 +292,16 @@ void DicomReaderCT::RecalculateMateIDFromMateDens()
   std::vector<G4double>* imageMateIDData = theMateIDImage->GetData();
   std::vector<G4double>* imageMateDensData = theMateDensImage->GetData();
 
-  if( DicomVerb(infoVerb) ) G4cout << this << " DicomReaderCT::RecalculateMateIDFromMateDens " << G4endl; 
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(debugVerb) ) G4cout << this << " DicomReaderCT::RecalculateMateIDFromMateDens " << G4endl; 
+#endif
   size_t copyNo = 0;
   for( size_t iz = 0; iz < nVoxelZ; iz ++ ) {
     for( size_t ir = 0; ir < nVoxelY; ir ++ ) {
       for( size_t ic = 0; ic < nVoxelX; ic ++ ) {
+#ifndef GAMOS_NO_VERBOSE
 	if( DicomVerb(testVerb) )  G4cout << "iz " << iz << " ir " << ir << " ic " << ic << G4endl; 
+#endif
 	G4double meanDens = imageMateDensData->at(copyNo);
 	//      G4cout << ir << " " << ic << " FINAL mean " << meanDens << G4endl;
 	size_t mateID = GetMaterialIndex(meanDens);

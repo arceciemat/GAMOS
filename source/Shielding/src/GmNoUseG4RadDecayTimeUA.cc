@@ -9,6 +9,9 @@
 #include "GamosCore/GamosAnalysis/include/GmCheckOriginalGamma.hh"
 
 #include "G4Track.hh"
+#include "G4DynamicParticle.hh"
+#include "G4EventManager.hh"
+#include "G4StackManager.hh"
 #include "G4EventManager.hh"
 #include "G4ParticleDefinition.hh"
 #include "G4RadioactiveDecay.hh"
@@ -18,6 +21,8 @@ GmNoUseG4RadDecayTimeUA::GmNoUseG4RadDecayTimeUA()
 {
 
   theDecayChainSet = new SHRadDecayChainSet;
+  bStackingPostponed = false;
+  theMaxPrimaryTime = 0.;
 #ifndef WIN32
   GmCheckOriginalGamma::SetCheckParentID(false);
 #else
@@ -31,6 +36,7 @@ void GmNoUseG4RadDecayTimeUA::BeginOfRunAction( const G4Run* )
 {
   theMinimumActivity = GmParameterMgr::GetInstance()->GetNumericValue(theName+":MinimumActivity",1.E-30);
   theMaxPrimaryTime = 0.;
+  DeletePostponedTracks();
   theMaxTracksTime = GmParameterMgr::GetInstance()->GetNumericValue(theName+":MaximumTracksTime",1.e-8*CLHEP::second);
 }
 
@@ -303,10 +309,14 @@ void GmNoUseG4RadDecayTimeUA::EndOfEventAction(const G4Event*)
 //---------------------------------------------------------------------------
 G4ClassificationOfNewTrack GmNoUseG4RadDecayTimeUA::ClassifyNewTrack(const G4Track* aTrack )
 {
+  if( bStackingPostponed ) return fUrgent; // track released by BeginOfEventAction
+
   if( aTrack->GetParentID() == 0 ) {
     theMaxPrimaryTime = std::max(theMaxPrimaryTime, aTrack->GetGlobalTime() );
   }
+#ifndef GAMOS_NO_VERBOSE
   if( SHVerb( debugVerb ) ) G4cout << " GmNoUseG4RadDecayTimeUA::ClassifyNewTrack " << aTrack->GetDefinition()->GetParticleName() << " " << aTrack->GetGlobalTime() << " " << aTrack->GetKineticEnergy() << G4endl;
+#endif
 
   //postpone secondary tracks with big time 
   if( aTrack->GetGlobalTime() > theMaxPrimaryTime + theMaxTracksTime ) {
@@ -314,7 +324,9 @@ G4ClassificationOfNewTrack GmNoUseG4RadDecayTimeUA::ClassifyNewTrack(const G4Tra
     if( SHVerb( debugVerb ) ) G4cout << " GmNoUseG4RadDecayTimeUA::ClassifyNewTrack  track " << aTrack->GetTrackID() << " " << aTrack->GetDefinition()->GetParticleName() << " postponed " << aTrack->GetGlobalTime() << " > " << theMaxPrimaryTime + theMaxTracksTime 
 				   << " pos " << aTrack->GetPosition() << G4endl; 
 #endif
-    return fPostpone;
+    //--- Keep a copy in the own queue and kill the original (see the comment in the .hh)
+    thePostponedTracks.insert( std::make_pair( aTrack->GetGlobalTime(), CopyTrack( aTrack ) ) );
+    return fKill;
   }
 
 #ifndef GAMOS_NO_VERBOSE
@@ -325,3 +337,65 @@ G4ClassificationOfNewTrack GmNoUseG4RadDecayTimeUA::ClassifyNewTrack(const G4Tra
   
 }
 
+//---------------------------------------------------------------------------
+void GmNoUseG4RadDecayTimeUA::BeginOfEventAction(const G4Event*)
+{
+  //--- As G4StackManager::PrepareNewEvent did with the postponed tracks: the tracks whose time is not too big
+  //    for the time of the last primary are stacked, with parent ID -1 and negative track ID
+  if( thePostponedTracks.empty() ) return;
+  G4StackManager* stackMgr = G4EventManager::GetEventManager()->GetStackManager();
+  G4double maxTime = theMaxPrimaryTime + theMaxTracksTime;
+  G4int nPassed = 0;
+  bStackingPostponed = true;
+  std::multimap<G4double,G4Track*>::iterator ite = thePostponedTracks.begin();
+  while( ite != thePostponedTracks.end() && (*ite).first <= maxTime ) {
+    G4Track* track = (*ite).second;
+    track->SetParentID( -1 );
+    track->SetTrackID( -(++nPassed) );
+    stackMgr->PushOneTrack( track );
+    ++ite;
+  }
+  bStackingPostponed = false;
+  thePostponedTracks.erase( thePostponedTracks.begin(), ite );
+}
+
+//---------------------------------------------------------------------------
+G4Track* GmNoUseG4RadDecayTimeUA::CopyTrack( const G4Track* aTrack ) const
+{
+  const G4DynamicParticle* dp = aTrack->GetDynamicParticle();
+  G4DynamicParticle* newDP = new G4DynamicParticle( dp->GetDefinition(), dp->GetMomentumDirection(), dp->GetKineticEnergy() );
+  newDP->SetPolarization( dp->GetPolarization() );
+  newDP->SetProperTime( dp->GetProperTime() );
+
+  G4Track* newTrack = new G4Track( newDP, aTrack->GetGlobalTime(), aTrack->GetPosition() );
+  newTrack->SetLocalTime( aTrack->GetLocalTime() );
+  newTrack->SetProperTime( aTrack->GetProperTime() );
+  newTrack->SetWeight( aTrack->GetWeight() );
+  newTrack->SetTouchableHandle( aTrack->GetTouchableHandle() );
+  newTrack->SetOriginTouchableHandle( aTrack->GetOriginTouchableHandle() );
+  newTrack->SetVertexPosition( aTrack->GetVertexPosition() );
+  newTrack->SetVertexMomentumDirection( aTrack->GetVertexMomentumDirection() );
+  newTrack->SetVertexKineticEnergy( aTrack->GetVertexKineticEnergy() );
+  newTrack->SetLogicalVolumeAtVertex( aTrack->GetLogicalVolumeAtVertex() );
+  newTrack->SetCreatorProcess( aTrack->GetCreatorProcess() );
+  newTrack->SetCreatorModelID( aTrack->GetCreatorModelID() );
+  newTrack->SetParentID( aTrack->GetParentID() );
+  newTrack->SetTrackID( aTrack->GetTrackID() );
+  return newTrack;
+}
+
+//---------------------------------------------------------------------------
+void GmNoUseG4RadDecayTimeUA::DeletePostponedTracks()
+{
+  std::multimap<G4double,G4Track*>::iterator ite;
+  for( ite = thePostponedTracks.begin(); ite != thePostponedTracks.end(); ite++ ) {
+    delete (*ite).second;
+  }
+  thePostponedTracks.clear();
+}
+
+//---------------------------------------------------------------------------
+GmNoUseG4RadDecayTimeUA::~GmNoUseG4RadDecayTimeUA()
+{
+  DeletePostponedTracks();
+}

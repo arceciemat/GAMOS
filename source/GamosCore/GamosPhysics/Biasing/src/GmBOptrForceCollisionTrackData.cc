@@ -1,5 +1,6 @@
 #include "GmBOptrForceCollisionTrackData.hh"
 #include "GmBOptrForceCollision.hh"
+#include "GamosCore/GamosPhysics/Biasing/include/GmBiasingVerbosity.hh"
 
 GmBOptrForceCollisionTrackData::GmBOptrForceCollisionTrackData( const GmBOptrForceCollision* optr )
 : G4VAuxiliaryTrackInformation(),
@@ -16,7 +17,7 @@ GmBOptrForceCollisionTrackData::~GmBOptrForceCollisionTrackData()
       ed << "Track deleted while under GmBOptrForceCollision biasing scheme of operator `";
       if ( fForceCollisionOperator == nullptr ) ed << "(none)"; else ed << fForceCollisionOperator->GetName();
       ed <<"'. Will result in inconsistencies.";
-      G4Exception(" GmBOptrForceCollisionTrackData::~GmBOptrForceCollisionTrackData()",
+      if( BiasingVerb(warningVerb) ) G4Exception(" GmBOptrForceCollisionTrackData::~GmBOptrForceCollisionTrackData()",
 		  "BIAS.GEN.19",
 		  JustWarning,
 		  ed);

@@ -39,6 +39,7 @@
 #include "G4Material.hh"
 #include "G4PhantomParameterisation.hh"
 #include "G4PVParameterised.hh"
+#include "GamosCore/GamosGeometry/include/GmGeomVerbosity.hh"
 
 //-----------------------------------------------------------------------
 GmDICOMIntersectVolume::GmDICOMIntersectVolume()
@@ -388,7 +389,7 @@ std::vector<G4LogicalVolume*> GmDICOMIntersectVolume::GetLogicalVolumes( const G
       G4Exception("GmDICOMIntersectVolume::GetLogicalVolumes:",
 		  "Wrong argument",FatalErrorInArgument,("no logical volume found with name " + name).c_str());
     } else {
-      G4Exception("GmDICOMIntersectVolume::GetLogicalVolumes:",
+      if( GeomVerb(warningVerb) ) G4Exception("GmDICOMIntersectVolume::GetLogicalVolumes:",
 		  "Warning",JustWarning,("no  logical volume found with name " + name).c_str());
     }
   }

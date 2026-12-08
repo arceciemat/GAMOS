@@ -42,18 +42,22 @@ bool DicomVObjectWithParams::ParamExists( G4String str )
 void DicomVObjectWithParams::SetParam( G4String str, Float64 flt )
 {
   theParams[str] = flt;
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     G4cout << "DicomVObjectWithParams::SetParam " << str << " = " << flt << G4endl;
   }
+#endif
 }
 
 //-----------------------------------------------------------------------------
 void DicomVObjectWithParams::SetParamStr( G4String str,  OFString fst )
 {
   theParamStrs[str] = fst;
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     G4cout << "DicomVObjectWithParams::SetParamStr " << str << " = " << fst << G4endl;
   }
+#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -91,7 +95,7 @@ void DicomVObjectWithParams::Print( std::ostream& out, G4String name )
 void DicomVObjectWithParams::DicomObjectException(std::string className, std::string paramName)
 {
 
-  G4Exception("DicomObjectException parameter not found in file ",
+  if( DicomVerb(warningVerb) ) G4Exception("DicomObjectException parameter not found in file ",
 	      "",
 	      JustWarning,
 	      (className + " does not have mandatory parameter " + paramName).c_str());

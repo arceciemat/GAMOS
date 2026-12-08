@@ -77,7 +77,7 @@ void GmPSLET_ESpect::InitialiseE2LET()
       for( item = theNameSPFiles.begin(); item != theNameSPFiles.end(); item++ ){
 	G4cerr << " CONV " << (*item).first << " -> " << (*item).second << G4endl;
       }
-      G4Exception("GmPSLET_ESpect::InitializeE2LET",
+      if( ScoringVerb(warningVerb) ) G4Exception("GmPSLET_ESpect::InitializeE2LET",
 		  "",
 		  JustWarning,
 		  ("Stopping power data not found for material " + mateName + "; LET will be set to 0 in this material").c_str());
@@ -108,7 +108,7 @@ G4bool GmPSLET_ESpect::ProcessHits(G4Step* aStep,G4TouchableHistory*)
   if( !AcceptByFilter( aStep ) ) return false;
 
   if( aStep->GetTrack()->GetDefinition() != G4Proton::Proton() ) {
-    G4Exception("GmPSLET_ESpect::processHits",
+    if( ScoringVerb(warningVerb) ) G4Exception("GmPSLET_ESpect::processHits",
 		"",
 		JustWarning,
 		("LET can only be calculated for protons, while particle is " +  aStep->GetTrack()->GetDefinition()->GetParticleName() + " , please set the appropiate filter for your scorer " + GetName()).c_str());

@@ -120,7 +120,7 @@ void GmStringDataFilter::SetParameters( std::vector<G4String>& params)
   //G4cout << "GmStringDataFilter::SetParameters set DATA " << data->GetName() << G4endl; //GDEB
   if( static_cast<GmVDataString*>(data) == 0 ) {
       //  if( theData[0]->GetCType() != "char" ) {
-    G4Exception("GmStringDataFilter::SetParameters",
+    if( DataVerb(warningVerb) ) G4Exception("GmStringDataFilter::SetParameters",
 		"Data is not of string type",
 		JustWarning,
 		G4String("Data is " + params[0] + " Maybe you want to use GmStringDataFilter?").c_str());

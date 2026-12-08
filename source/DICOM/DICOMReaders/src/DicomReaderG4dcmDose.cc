@@ -23,7 +23,9 @@ DicomReaderG4dcmDose::DicomReaderG4dcmDose(G4String fName, G4String name) : Dico
 //-----------------------------------------------------------------------------
 void DicomReaderG4dcmDose::ReadHeaderAndPixels(G4bool bReadPixelData)
 {
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << " DicomReaderG4dcmDose::ReadHeaderAndPixels theFileName " << theFileName << G4endl; 
+#endif
   theFileName = GmGenUtils::FileInPath( theFileName );
   if( theFileName.substr(0,2) == "./" ) theFileName = theFileName.substr(2,theFileName.length());
   std::vector<G4String> wl;
@@ -32,7 +34,7 @@ void DicomReaderG4dcmDose::ReadHeaderAndPixels(G4bool bReadPixelData)
   *fin >> thePatientPosition;
   //  G4cout << "DicomReaderG4dcmDose::ReadHeaderAndPixels thePatientPosition " << thePatientPosition << G4endl; //GDEB
   if( GmGenUtils::IsNumber( thePatientPosition ) ) {
-    G4Exception("DicomReaderG4dcmDose::ReadHeaderAndPixels",
+    if( DicomVerb(warningVerb) ) G4Exception("DicomReaderG4dcmDose::ReadHeaderAndPixels",
 		"Wrong argument",
 		//		FatalErrorInArgument,
 		JustWarning,
@@ -44,7 +46,9 @@ void DicomReaderG4dcmDose::ReadHeaderAndPixels(G4bool bReadPixelData)
 
   if( !bReadPixelData ) return;
   theDicomImage->ReadDataFromTextFile( *fin, true );
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(testVerb) ) G4cout << " DicomReaderG4dcmDose::ReadHeaderAndPixels theDicomImage  NDATA " << theDicomImage->GetNoVoxels() << G4endl; 
+#endif
 
 }
 

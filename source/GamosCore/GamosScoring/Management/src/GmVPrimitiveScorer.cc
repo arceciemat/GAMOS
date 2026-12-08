@@ -694,14 +694,18 @@ void GmVPrimitiveScorer::NormalizeSpectrum( G4bool bInverse )
     G4double normFactor = nev*theUnit;
     for( mid::iterator item = sumVIdx->begin(); item != sumVIdx->end(); item++ ) {
       G4int ibin = item->first;
+#ifndef GAMOS_NO_VERBOSE
       if( ScoringVerb(debugVerb) ) G4cout << GetName() << " " << index << " " << ibin << " NormalizeSpectrum SUM_bef " <<  sumVIdx->at(ibin) << " V2 " << sumV2Idx->at(ibin) << G4endl;
+#endif
       if ( bInverse ) {
 	normFactor = 1./normFactor;
       }
       G4double sumX = (item->second) / normFactor;
       (*sumVIdx)[ibin] = sumX;
       (*sumV2Idx)[ibin] = sumV2Idx->at(ibin) / (normFactor*normFactor);
+#ifndef GAMOS_NO_VERBOSE
       if( ScoringVerb(debugVerb) ) G4cout << GetName() << " " << index << " " << ibin << " NormalizeSpectrum SUMV_aft " << sumVIdx->at(ibin) << " V2 " << sumV2Idx->at(ibin) << " " << normFactor << G4endl;
+#endif
 #ifndef GAMOS_NO_VERBOSE
       if( ScoringVerb(debugVerb) ) G4cout << GetName() << " " << index << " " << ibin << " NormalizeSpectrum " << (item->second) << " " << sumX*normFactor << " / " << normFactor << " nev " << nev << " unit " << theUnit << G4endl;
       if( ScoringVerb(debugVerb) ) G4cout << GetName() << " " << index << " " << ibin << " NormalizeSpectrum SUMV2_aft " << sumV2Idx->at(ibin) << G4endl;
@@ -797,7 +801,7 @@ void GmVPrimitiveScorer::CheckSpectrumDims()
   if( ! bSpectrumBinLog10 ) {
     if( theSpectrumNBins != G4int((theSpectrumMaximum-theSpectrumMinimum)/theSpectrumBinWidth+1e-4) ) {
       G4cout << " SPECTRUM NBins= " << theSpectrumNBins << " Min= " << theSpectrumMinimum << " Max= " << theSpectrumMaximum << " BinWidth= " << theSpectrumBinWidth << " CHECK " <<  theSpectrumNBins << " != " << G4int((theSpectrumMaximum-theSpectrumMinimum)/theSpectrumBinWidth+1e-4) << G4endl; 
-      G4Exception("GmVPrimitiveScorer::CheckSpectrumDims",
+      if( ScoringVerb(warningVerb) ) G4Exception("GmVPrimitiveScorer::CheckSpectrumDims",
 		  "",
 		  JustWarning,
 		  (G4String("Spectrum dimensions are not right, changing theSpectrumMaximum").c_str()));
@@ -806,7 +810,7 @@ void GmVPrimitiveScorer::CheckSpectrumDims()
   } else {
     if( theSpectrumNBins != G4int((log10(theSpectrumMaximum)-log10(theSpectrumMinimum))/theSpectrumBinWidth+1e-4) ) {
       G4cout << " SPECTRUM NBins= " << theSpectrumNBins << " Min= " << theSpectrumMinimum << " Max= " << theSpectrumMaximum << " BinWidth= " << theSpectrumBinWidth << " CHECK " << theSpectrumNBins << " != " << G4int((log10(theSpectrumMaximum)-log10(theSpectrumMinimum))/theSpectrumBinWidth+1e-4) << G4endl; 
-      G4Exception("GmVPrimitiveScorer::CheckSpectrumDims",
+      if( ScoringVerb(warningVerb) ) G4Exception("GmVPrimitiveScorer::CheckSpectrumDims",
 		  "",
 		  JustWarning,
 		  (G4String("Spectrum dimensions are not right, changing theSpectrumMaximum").c_str()));

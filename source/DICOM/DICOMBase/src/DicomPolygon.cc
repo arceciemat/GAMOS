@@ -33,7 +33,7 @@ DicomPolygon::DicomPolygon( std::vector<G4ThreeVector> points, std::vector<G4Thr
   : DicomVLine(name, ori)
 {
   if( points.size() != dirs.size() ) {
-    if( DicomVerb(infoVerb) ) {
+    if( DicomVerb(warningVerb) ) {
       G4Exception("DicomPolygon::DicomPolygon",
 		  "",
 		  JustWarning,
@@ -57,8 +57,7 @@ void DicomPolygon::SetPoints( std::vector<G4ThreeVector> points )
   std::vector<G4ThreeVector>::iterator ite = points.begin();
   std::vector<G4ThreeVector>::reverse_iterator rite = points.rbegin();
   if( *ite != *rite) {
-#ifndef GAMOS_NO_VERBOSE
-    if( DicomVerb(infoVerb) ) {
+    if( DicomVerb(warningVerb) ) {
       G4Exception("DicomPolygon::SetPoints",
 		  "",
 		  JustWarning,
@@ -67,7 +66,6 @@ void DicomPolygon::SetPoints( std::vector<G4ThreeVector> points )
 	    G4cerr << ii << " POINT " << points[ii] << G4endl; //GDEB
 	    } */
     }
-#endif
     thePoints.push_back(*ite);
     //    theDirections.push_back(G4ThreeVector());
   }
@@ -153,7 +151,7 @@ void DicomPolygon::FindVoxelsInXY( DicomVImageStr* imageStr, G4double extraZ )
     maxYc = std::max(maxYc,thePoints[ll].y());
   }
   if( minXc < imMinX || maxXc > imMaxX || minYc < imMinY || maxYc > imMaxY ){
-    if( DicomVerb(infoVerb) ) {
+    if( DicomVerb(warningVerb) ) {
       G4cerr << " minXc= " << minXc << " < " << imMinX
 	     << " maxXc= " << maxXc << " > " << imMaxX
 	     << " minYc= " << minYc << " < " << imMinY
@@ -295,8 +293,8 @@ void DicomPolygon::FindVoxelsInXY( DicomVImageStr* imageStr, G4double extraZ )
 #ifndef GAMOS_NO_VERBOSE
 	  if( DicomVerb(debugVerb) ){
 	    G4cout << ix+iy*imNoVoxelsX+iPolygonZ*imNoVoxelsXY << " FINAL Struct ID WITH PREVIOUS ID's IN VOXEL " << ix << " " << iy << " : " << roiStr << G4endl;
-#endif
 	  }
+#endif
 	}
 	imageStr->SetDataStr(ix+iy*imNoVoxelsX+iPolygonZ*imNoVoxelsXY, theIDStr);
 
@@ -464,7 +462,7 @@ G4int DicomPolygon::GetPolygonZIndex( DicomVImage* image, G4double extraZ )
 	G4Exception(" DicomPolygon::GetPolygonZIndex",
 		    "",
 		    JustWarning,
-		    "aaPolygon Z is smaller than image minimum Z, probably due to precision. It will be set to image minimim Z");
+		    "Polygon Z is smaller than image minimum Z, probably due to precision. It will be set to image minimim Z");
       }
     } else {
       if( DicomVerb(warningVerb) ) {
@@ -486,23 +484,19 @@ G4int DicomPolygon::GetPolygonZIndex( DicomVImage* image, G4double extraZ )
 #endif
     if( polyZ - imMaxZ < image->GetPrecision() ) {
       iPolygonZ = imNoVoxelsZ-1;
-#ifndef GAMOS_NO_VERBOSE
-      if( DicomVerb(infoVerb) ) {
+      if( DicomVerb(warningVerb) ) {
 	G4Exception(" DicomPolygon::GetPolygonZIndex",
 		    "",
 		    JustWarning,
 		    "Polygon Z is bigger than image maximum Z, probably due to precision. It will be set to image maximim Z");
       }
-#endif
     } else {
-#ifndef GAMOS_NO_VERBOSE
-      if( DicomVerb(infoVerb) ) { 
+      if( DicomVerb(warningVerb) ) { 
 	G4Exception(" DicomPolygon::GetPolygonZIndex",
 		    "",
 		    JustWarning,
 		    "Polygon Z is bigger than image maximum Z, it will not be used");
       }
-#endif
     }
   }
 

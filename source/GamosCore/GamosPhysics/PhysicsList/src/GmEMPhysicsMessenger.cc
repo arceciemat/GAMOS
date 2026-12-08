@@ -2,6 +2,7 @@
 #include "GmEMPhysics.hh"
 #include "G4UIdirectory.hh"
 #include "GamosCore/GamosBase/Base/include/GmUIcmdWithAString.hh"
+#include "GamosCore/GamosPhysics/PhysicsList/include/GmPhysicsVerbosity.hh"
 
 // ----------------------------------------------------------------------------
 GmEMPhysicsMessenger::GmEMPhysicsMessenger(GmEMPhysics * physList)
@@ -38,7 +39,7 @@ void GmEMPhysicsMessenger::SetNewValue(G4UIcommand* command,G4String newValue)
       G4Exception("GmEMPhysicsMessenger::SetNewValue","ERROR in /gamos/GmPhysics/replacePhysics command, process model set",FatalErrorInArgument,newValue);
     }
   }else if (command == theGmPhysicsListCmdOld){
-    G4Exception("GmEMPhysicsMessenger::SetNewValue",
+    if( PhysicsVerb(warningVerb) ) G4Exception("GmEMPhysicsMessenger::SetNewValue",
 		"WARNING",
 		JustWarning,
 		"You are using a deprecated command /gamos/GmPhysics/addPhysics , please use /gamos/GmPhysics/replacePhysics");

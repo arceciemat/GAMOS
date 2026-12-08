@@ -68,10 +68,14 @@ void GmGeneratorMultiIsotopes::BuildIsotopeList( G4String fname )
   // check if file exists
   GmGenerIsotopeData isotd;
   GmFileIn fin = GmFileIn::GetInstance(fname,true);
+#ifndef GAMOS_NO_VERBOSE
   if( GenerVerb(testVerb) )  G4cout << " READING FILE " << fname << G4endl;
+#endif
   for( ;; ){
     if( !fin.GetWordsInLine(wl) ) break;
+#ifndef GAMOS_NO_VERBOSE
     if( GenerVerb(testVerb) ) G4cout << " BuildIsotopeList " << wl[1] << " " << wl.size() << G4endl; 
+#endif
     if( wl.size() != 3 || wl[0] != "ISOT" ) {
       G4cerr << "READING ";  for(size_t ii=0;ii<wl.size();ii++ ) G4cerr << wl[ii] << " "; G4cerr << G4endl;
       G4Exception("GmGeneratorMultiIsotopes::BuildIsotopeList",
@@ -94,7 +98,9 @@ void GmGeneratorMultiIsotopes::BuildIsotopeList( G4String fname )
 	excit = GmGenUtils::GetValue(isotNameNoExcit.substr(ipar+1,ipar2-ipar-1));
 	isotNameNoExcit = isotNameNoExcit.substr(0,ipar);
       }
+#ifndef GAMOS_NO_VERBOSE
       if( GenerVerb(testVerb) ) G4cout <<" ISOTNAME " << isotName << " -> " << isotNameNoExcit << G4endl; 
+#endif
       for( size_t ic = 0; ic < isotNameNoExcit.length(); ic++ ) {
 	//      G4cout << ic << " ISINTEGER  " << isotName[ic] << " : " << GmGenUtils::IsInteger(isotName[ic]) << G4endl; //GDEB
 	if( GmGenUtils::IsInteger(isotNameNoExcit[ic]) ) {
@@ -106,7 +112,9 @@ void GmGeneratorMultiIsotopes::BuildIsotopeList( G4String fname )
 	//      G4cout << ic << " ISOTA " << isotA << " ELEMNAME " << elemName << G4endl; //GDEB
       }
       G4int isotZ = elemNameToZ[elemName];
+#ifndef GAMOS_NO_VERBOSE
       if( GenerVerb(testVerb) ) G4cout << " ISOTA " << isotA << " ISOTZ " << isotZ << G4endl;
+#endif
       G4String radDecName = radDir+"/z"+GmGenUtils::itoa(isotZ)+".a"+GmGenUtils::itoa(isotA);
       std::ifstream fint(radDecName);
       if( fint.is_open() ) {
@@ -123,7 +131,9 @@ void GmGeneratorMultiIsotopes::BuildIsotopeList( G4String fname )
 	  }
 	}
 	isotd.lifeTime = halfLife/log(2.)*CLHEP::second;
+#ifndef GAMOS_NO_VERBOSE
 	if( GenerVerb(testVerb) ) G4cout << " LIFETIME " << isotd.lifeTime << " HALFLIFE " << halfLife << G4endl;
+#endif
       } else {  // There is an excited state decaying inmediately with a gamma emission, but base state is not radioactive
 	isotd.lifeTime = 0.; // 1.e-99;
       }
@@ -133,7 +143,9 @@ void GmGeneratorMultiIsotopes::BuildIsotopeList( G4String fname )
     if( GenerVerb(debugVerb) ) G4cout << " GmGeneratorMultiIsotopes::BuildIsotopeList " << isotd.name << " lifeTime= " << isotd.lifeTime << " prodPerTime " << isotd.prodPerTime << G4endl; 
 #endif
     theIsotopeDatae[isotName] = isotd;
+#ifndef GAMOS_NO_VERBOSE
     if( GenerVerb(testVerb) ) G4cout << " ADDED theIsotopeDatae " << isotName << " " << isotd.name << G4endl;
+#endif
 
   }
 
@@ -181,14 +193,20 @@ void GmGeneratorMultiIsotopes::BuildIsotopeSources( G4String fnamesfl )
 	  GmMultiIsotopesSource* source = new GmMultiIsotopesSource("GmMultiIsotopesSource_"+isotName);
 	  G4bool bSourceOK = true;
 	  source->SetRecycleFile(bRecycle);
+#ifndef GAMOS_NO_VERBOSE
 	  if( GenerVerb(testVerb) ) G4cout << " BuildIsotopeSources CREATE theMISources " << "GmMultiIsotopesSource_"+isotName << G4endl;
+#endif
 	  source->SetIsotopeData(itei->second);
 
 	  if( !bOnlyDecay ) {
+#ifndef GAMOS_NO_VERBOSE
 	    if( GenerVerb(testVerb) ) G4cout << " CALL BuildGenerTimeDecayProd " << source << G4endl;
+#endif
 	    source->BuildGenerTimeDecayProd(thePreviousProductionTime);
 	  } else {
+#ifndef GAMOS_NO_VERBOSE
 	    if( GenerVerb(testVerb) ) G4cout << " CALL BuildGenerTimeDecay " << source << G4endl;
+#endif
 	    bSourceOK = source->BuildGenerTimeDecay(thePreviousProductionTime, thePreviousDecayTime);
 	  }
 	  GmFileIn fin = GmFileIn::GetInstance(fName,true);

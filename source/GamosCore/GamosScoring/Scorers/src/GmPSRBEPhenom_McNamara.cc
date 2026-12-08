@@ -21,7 +21,9 @@ G4double GmPSRBEPhenom_McNamara::GetRBEMin( G4double LETd, G4double alphaBetaX )
 {
 
   G4double rbeMin = 1.1012 - 0.0039*sqrt(alphaBetaX)*LETd;
+#ifndef GAMOS_NO_VERBOSE
   if( ScoringVerb(debugVerb) ) G4cout << " GmPSRBEPhenom_McNamara::GetRBEMin " << rbeMin << G4endl; 
+#endif
   return rbeMin;
 }
 
@@ -29,7 +31,9 @@ G4double GmPSRBEPhenom_McNamara::GetRBEMin( G4double LETd, G4double alphaBetaX )
 G4double GmPSRBEPhenom_McNamara::GetRBEMax( G4double LETd, G4double alphaBetaX )
 {
   G4double rbeMax = 0.99604 + 0.35605 * LETd/alphaBetaX;
+#ifndef GAMOS_NO_VERBOSE
   if( ScoringVerb(debugVerb) ) G4cout << " GmPSRBEPhenom_McNamara::GetRBEMax " << rbeMax << G4endl; 
+#endif
   return rbeMax;
 }
 

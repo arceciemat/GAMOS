@@ -27,7 +27,9 @@ void DicomOperSoften::Operate( DicomVImage* image, G4double factor, G4int nAroun
   theMaxValue = maxValue; // maxValue (if bigger -> maxValue)
   theMinSpareValue = minSpareValue; 
   theMaxSpareValue = maxSpareValue; // if minSpareValue < value < maxSpareValue do not check it
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(infoVerb) ) G4cout << "DicomOperSoften::Operate " << theFactor << " " << theNAround << " " << image->GetName() << G4endl; 
+#endif
  
   //----- Extract the old image data
   G4int imNoVoxX = image->GetNoVoxelsX();
@@ -66,24 +68,34 @@ void DicomOperSoften::Operate( DicomVImage* image, G4double factor, G4int nAroun
 	  }
 	}
 	dataAround /= ((imaxXn-iminXn)*(imaxYn-iminYn)*(imaxZn-iminZn));
+#ifndef GAMOS_NO_VERBOSE
 	if( DicomVerb(testVerb) ) G4cout << copyNo << " DicomOperSoften " << ix<<":"<<iy<<":"<<iz << " DATA " << data << " >? " << dataAround << "*" << theFactor << G4endl;
+#endif
 	if( data > dataAround*theFactor ) {
 	  maxBig = std::max(maxBig,data);
+#ifndef GAMOS_NO_VERBOSE
 	  if( DicomVerb(infoVerb) ) G4cout << copyNo << "DicomOperSoften " << ix<<":"<<iy<<":"<<iz << " DATA BIG " << data << " >? " << dataAround << "*" << theFactor << G4endl;
+#endif
 	  newData->at(copyNo) = dataAround;
 	} else {
 	  newData->at(copyNo) = data;
 	}
 	if( newData->at(copyNo) > theMaxValue ) {
+#ifndef GAMOS_NO_VERBOSE
 	  if( DicomVerb(infoVerb) ) G4cout << copyNo << "DicomOperSoften " << ix<<":"<<iy<<":"<<iz << " DATA BIGGER MAX " <<  newData->at(copyNo) << " >? " << theMaxValue << G4endl;
+#endif
 	  newData->at(copyNo) = theMaxValue;
 	} 
+#ifndef GAMOS_NO_VERBOSE
 	if( DicomVerb(testVerb) ) G4cout << "DicomOperSoften " << ix<<":"<<iy<<":"<<iz << " DATA NOW " <<  newData->at(copyNo) << G4endl;
+#endif
 
       }
     }
   }
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(infoVerb) ) G4cout << "DicomOperSoften DATA MAX BIG " << maxBig << G4endl;
+#endif
 
   //----- Change image
   image->SetData(newData);

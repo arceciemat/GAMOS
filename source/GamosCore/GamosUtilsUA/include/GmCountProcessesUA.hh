@@ -17,6 +17,8 @@
 
 #include <string>
 #include <map>
+#include <unordered_map>
+#include <tuple>
 #include "G4ParticleDefinition.hh"
 
 typedef std::multimap< G4String, G4String > mss;
@@ -29,6 +31,7 @@ typedef std::map<long int, msi* > mlmsi;
 class G4RRun;
 class G4Track;
 class G4Step;
+class G4VProcess;
 
 class GmCountProcessesUA : public GmUserRunAction, 
 			   public GmUserTrackingAction, 
@@ -59,6 +62,20 @@ class GmCountProcessesUA : public GmUserRunAction,
   mlmpssi theCreatorProcessCount;
 
   mlmsi theParticleCount;
+
+  //--- Cache of the process counters, to avoid building strings and searching maps at each step
+  //    Key: classifier index, particle definition, process, secondaries were produced (for Ioni/Brem)
+  typedef std::tuple<long int,const G4ParticleDefinition*,const G4VProcess*,bool> StepCountKey;
+  struct StepCountKeyHash {
+    size_t operator()(const StepCountKey& k) const {
+      size_t h = std::hash<long int>()(std::get<0>(k));
+      h = h*1000003u ^ std::hash<const void*>()(std::get<1>(k));
+      h = h*1000003u ^ std::hash<const void*>()(std::get<2>(k));
+      return h*2u + (std::get<3>(k) ? 1u : 0u);
+    }
+  };
+  std::unordered_map<StepCountKey,int*,StepCountKeyHash> theStepCountCache; // pointers into theProcessCount (std::map nodes are stable); cleared when theProcessCount is cleared
+  std::unordered_map<const G4VProcess*,bool> theProcessIsIoniBrem;
 
   G4String theNameSuffix;
   G4bool bCreatorModel;

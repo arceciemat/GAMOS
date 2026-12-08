@@ -38,7 +38,7 @@ void GmRegionCutsMgr::AddRegionData( const std::vector<G4String>& rd )
 {
 
   if( rd.size() > 1 && FindRegionData( rd[0] ).size() != 0 ){
-    G4Exception("GmRegionCutsMgr::AddRegionData","Error in argument",JustWarning,G4String("Region already exists: " + rd[0]).c_str() );
+    if( GeomVerb(warningVerb) ) G4Exception("GmRegionCutsMgr::AddRegionData","Error in argument",JustWarning,G4String("Region already exists: " + rd[0]).c_str() );
     return;
   }
   theRegionDatae.push_back( new GmRegionData( rd ) );

@@ -4,7 +4,9 @@
 //-----------------------------------------------------------------------------
 DicomROI::DicomROI(int ROINumber, OFString ROIName) : theNumber(ROINumber+1), theName(ROIName)
 {
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << " CREATED  DicomROI "  << theNumber << " : " << theName << G4endl;
+#endif
 }
 
 //-----------------------------------------------------------------------------

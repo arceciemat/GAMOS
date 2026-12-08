@@ -71,7 +71,9 @@ RTPlanControlPoint::RTPlanControlPoint( const G4String& fileName, RTPlanBeam* be
 RTBeamStateData RTPlanControlPoint::GetBeamStateData(RTBeamStateData bsData)
 {
 
+#ifndef GAMOS_NO_VERBOSE
   if( GenerVerb(debugVerb) ) G4cout << theBeam->GetIndex() << " : " << GetIndex() << " RTPlanControlPoint::GetBeamStateData " << G4endl;
+#endif
   
   // By default (GantryAngle Y) accelerator head local coordinates X,Y are X,Y in global coordinates : IEC 61217 
   bsData.PositionX = 0.;

@@ -186,7 +186,7 @@ void GmGeneratorScanVisUA::BeginOfRunAction(const G4Run* )
   theMarkerStyle = G4int(parmgr->GetNumericValue("GmGeneratorScanVis:MarkerStyle", 1));
   theMarkerSize = parmgr->GetNumericValue("GmGeneratorScanVis:MarkerSize", 0.25);
   if( theMarkerSize < 0.25 ) {
-    G4Exception("GmGeneratorScanVisUA::EndOfEventAction",
+    if( GenerVerb(warningVerb) ) G4Exception("GmGeneratorScanVisUA::EndOfEventAction",
 		"",
 		JustWarning,
 		"Too small marker size, it will be reset to 0.25. You may increase the NPixels to increase precision");
@@ -287,7 +287,7 @@ void GmGeneratorScanVisUA::EndOfEventAction(const G4Event* event)
 #endif
 
   if( thePoints.size() == 0 ) {
-    G4Exception("GmGeneratorScanVisUA",
+    if( GenerVerb(warningVerb) ) G4Exception("GmGeneratorScanVisUA",
 		"GSV001",
 		JustWarning,
 		"No intersection point found, please check your dimensions");

@@ -1,4 +1,5 @@
 #include "GmTrackInfo.hh"
+#include "GamosCore/GamosBase/Base/include/GmBaseVerbosity.hh"
 
 // --------------------------------------------------------------
 GmTrackInfo::  GmTrackInfo( const G4String& type ) 
@@ -87,7 +88,7 @@ G4int GmTrackInfo::GetIntValue( const G4String& key, G4bool bMustExist )
 		  FatalErrorInArgument,
 		  G4String("Looking for: " + key).c_str());
     } else {
-      G4Exception("GmTrackInfo::GetInterValue",
+      if( BaseVerb(warningVerb) ) G4Exception("GmTrackInfo::GetInterValue",
 		  "String not found",
 		  JustWarning,
 		  G4String("Looking for: " + key).c_str());
@@ -110,7 +111,7 @@ G4double GmTrackInfo::GetDoubleValue( const G4String& key, G4bool bMustExist )
 		FatalErrorInArgument,
 		G4String("Looking for: " + key).c_str());
     } else {
-      G4Exception("GmTrackInfo::GetDoubleValue",
+      if( BaseVerb(warningVerb) ) G4Exception("GmTrackInfo::GetDoubleValue",
 		"String not found",
 		JustWarning,
 		G4String("Looking for: " + key).c_str());
@@ -132,7 +133,7 @@ G4String GmTrackInfo::GetStringValue( const G4String& key, G4bool bMustExist )
 		  FatalErrorInArgument,
 		  G4String("Looking for: " + key).c_str());
     } else {
-      G4Exception("GmTrackInfo::GetStringValue",
+      if( BaseVerb(warningVerb) ) G4Exception("GmTrackInfo::GetStringValue",
 		  "String not found",
 		  JustWarning,
 		  G4String("Looking for: " + key).c_str());
@@ -155,7 +156,7 @@ G4ThreeVector GmTrackInfo::GetThreeVectorValue( const G4String& key, G4bool bMus
 		  FatalErrorInArgument,
 		  G4String("Looking for: " + key).c_str());
     } else {
-        G4Exception("GmTrackInfo::GetThreeVectorValue",
+        if( BaseVerb(warningVerb) ) G4Exception("GmTrackInfo::GetThreeVectorValue",
 		  "ThreeVector not found",
 		  JustWarning,
 		  G4String("Looking for: " + key).c_str());

@@ -4,6 +4,7 @@
 #include "GamosCore/GamosUtils/include/GmGenUtils.hh"
 #include "GamosCore/GamosUtils/include/GmFileIn.hh"
 #include "CLHEP/Random/RandFlat.h"
+#include "GamosCore/GamosUtilsUA/include/GmUtilsUAVerbosity.hh"
 
 //---------------------------------------------------------------------------
 GmRandomKillByParticleUA::GmRandomKillByParticleUA()
@@ -54,7 +55,7 @@ G4ClassificationOfNewTrack GmRandomKillByParticleUA::ClassifyNewTrack(const G4Tr
   G4String particle = aTrack->GetDefinition()->GetParticleName();
   std::map<G4String,G4double>::const_iterator ite = theParticleProb.find(particle);
   if( ite == theParticleProb.end() ) {
-    G4Exception("GmRandomKillByParticleUA::RClassifyNewTrack",
+    if( UtilsUAVerb(warningVerb) ) G4Exception("GmRandomKillByParticleUA::RClassifyNewTrack",
 		"",
 		JustWarning,
 		("Particle " + particle + " does not exists in file " + theFileName + " , it will not be killed").c_str());

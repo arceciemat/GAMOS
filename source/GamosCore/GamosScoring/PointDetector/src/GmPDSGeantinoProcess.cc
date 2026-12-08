@@ -102,7 +102,7 @@ G4VParticleChange* GmPDSGeantinoProcess::PostStepDoIt( const G4Track& aTrack, co
     std::map<G4double,Flux2Dose>::iterator ite = theCurrentHelper->theFlux2Dose.upper_bound( aTrack.GetVertexKineticEnergy());
     if( ite == theCurrentHelper->theFlux2Dose.end() ) {
       ite--;
-      G4Exception("GmPDSGeantinoProcess::PostStepDoIt",
+      if( ScoringVerb(warningVerb) ) G4Exception("GmPDSGeantinoProcess::PostStepDoIt",
 		  "energy out of bounds",
 		  JustWarning,
 		  G4String("Energy="+GmGenUtils::ftoa(aTrack.GetVertexKineticEnergy()) + " bigger than biggest energy in Flux2Dose coefficients" + GmGenUtils::ftoa((*ite).first) ).c_str());
@@ -140,7 +140,7 @@ G4VParticleChange* GmPDSGeantinoProcess::PostStepDoIt( const G4Track& aTrack, co
 	   << " CURRENT POINT " << aTrack.GetPosition() << G4endl 
 	   << " CURRENT DIR " << aTrack.GetMomentumDirection() << G4endl; 
 
-    G4Exception("GmPDSGeantinoProcess::PostStepDoIt  track reaches OutOfWorld, direction is then wrong",
+    if( ScoringVerb(warningVerb) ) G4Exception("GmPDSGeantinoProcess::PostStepDoIt  track reaches OutOfWorld, direction is then wrong",
 		"",
 		JustWarning,
 		G4String("EVT " + GmGenUtils::itoa(G4EventManager::GetEventManager()->GetConstCurrentEvent()->GetEventID()) + "TRACK " + GmGenUtils::itoa(aTrack.GetTrackID())).c_str());

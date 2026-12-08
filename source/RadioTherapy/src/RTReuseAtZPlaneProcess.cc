@@ -168,13 +168,13 @@ G4double RTReuseAtZPlaneProcess::GetMeanFreePath(const G4Track& aTrack,
   G4VUserTrackInformation* trkInfo = aTrack.GetUserInformation();
 
   if( trkInfo ) {
-    if( RTVerb(debugVerb) ){
-      G4double distZ = theZPlane - aTrack.GetPosition().z();
-      G4double cosTrk = aTrack.GetMomentumDirection().z();
 #ifndef GAMOS_NO_VERBOSE
-      if( RTVerb(debugVerb) ) G4cout << "RTReuseAtZPlaneProcess::GetMeanFreePath =  track already reused, do not reuse " << " distZ " << distZ << " cosTrk " << cosTrk << " dir " << aTrack.GetMomentumDirection() << G4endl;
-#endif
+    if( RTVerb(debugVerb) ){
+      G4double distZt = theZPlane - aTrack.GetPosition().z();
+      G4double cosTrkt = aTrack.GetMomentumDirection().z();
+      G4cout << "RTReuseAtZPlaneProcess::GetMeanFreePath =  track already reused, do not reuse " << " distZ " << distZt << " cosTrk " << cosTrkt << " dir " << aTrack.GetMomentumDirection() << G4endl;
     }
+#endif
     //    RTReuseAtZPlaneTrackInfo* trkInfoS = (RTReuseAtZPlaneTrackInfo*)trkInfo;
     //    if( trkInfoS->IsReuse() ) return DBL_MAX;
     RTReuseAtZPlaneTrackInfo* trkInfoS = static_cast<RTReuseAtZPlaneTrackInfo*>(trkInfo);

@@ -19,6 +19,7 @@ void GmParameterMgr::RecordUsage( const G4String& parstr )
 #include "GmParameterMessenger.hh"
 
 #include "GamosCore/GamosUtils/include/GmGenUtils.hh"
+#include "GamosCore/GamosBase/Base/include/GmBaseVerbosity.hh"
 
 //----------------------------------------------------------------------
 GmParameterMgr* GmParameterMgr::theInstance = 0;
@@ -242,7 +243,7 @@ std::vector<G4double> GmParameterMgr::GetVNumericValue( const G4String& parstr, 
 	for( size_t ii = 0; ii < vals.size(); ii++ ) {
 	  valvd.push_back( GmGenUtils::GetValue(vals[ii]) );
 	}
-	G4Exception("GmParameterMgr::GetVNumericValue",
+	if( BaseVerb(warningVerb) ) G4Exception("GmParameterMgr::GetVNumericValue",
 		    "",
 		    JustWarning,
 		    ("is classified as GetVStringValue "+parstr).c_str());

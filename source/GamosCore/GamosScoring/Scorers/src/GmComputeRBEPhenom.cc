@@ -18,7 +18,9 @@ GmComputeRBEPhenom::GmComputeRBEPhenom(G4String name)
 		FatalException,
 		("It is mandatory to set the parameter "+name+":AlphaBetaX").c_str());    
   }
+#ifndef GAMOS_NO_VERBOSE
   if( ScoringVerb(debugVerb) ) G4cout << " GmComputeRBEPhenom::GmComputeRBEPhenom AlphaBetaX " << theAlphaBetaX << G4endl;
+#endif
 }
 
 GmComputeRBEPhenom::~GmComputeRBEPhenom()
@@ -35,10 +37,12 @@ G4double GmComputeRBEPhenom::GetRBE(G4Step* aStep )
 
   G4double rbe = 1./dose*(sqrt(sqr(theAlphaBetaX)+4*dose*theAlphaBetaX*rbeMax+4*sqr(dose*rbeMin))-theAlphaBetaX);
 
+#ifndef GAMOS_NO_VERBOSE
   if( ScoringVerb(debugVerb) ) G4cout << " GmComputeRBEPhenom::GetRBE posZ " << aStep->GetPostStepPoint()->GetPosition().z() << " energy " << 
 				   (aStep->GetPreStepPoint()->GetKineticEnergy()+aStep->GetPostStepPoint()->GetKineticEnergy())/2.
 				       << " dedx " << dedx << " dose " << dose
 				       << " rbeMin " << rbeMin << " rbeMax " << rbeMax << " rbe= " << rbe << G4endl;
+#endif
 
   return rbe;
   

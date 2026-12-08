@@ -27,9 +27,11 @@ DicomVReaderImage::DicomVReaderImage(DRModality mod) : DicomVReader(mod)
   theDicomMgr = DicomMgr::GetInstance();
   theReaderMgr = DicomReaderMgr::GetInstance();
   theReaderMgr->AddImageReader( this, mod );
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     G4cout << " DicomVReaderImage AddImageReader " << this->GetName() << " " << DicomVReader::GetModalityStr(mod) << G4endl;
   }
+#endif
   theModality = mod;
   theCompression = 1;
   theUIDInfo = 0;
@@ -42,9 +44,11 @@ DicomVReaderImage::DicomVReaderImage(DcmDataset* dset, DRModality mod) : DicomVR
   theDicomMgr = DicomMgr::GetInstance();
   theReaderMgr = DicomReaderMgr::GetInstance();
   theReaderMgr->AddImageReader( this, mod );
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     G4cout << " DicomVReaderImage AddImageReader " << this->GetName() << " " << DicomVReader::GetModalityStr(mod) << G4endl;
   }
+#endif
   theDataset = dset;
   theModality = mod;
   theCompression = 1;
@@ -81,7 +85,9 @@ void DicomVReaderImage::InitialiseTo0()
 void DicomVReaderImage::ReadHeaderAndPixels(G4bool bReadPixelData)
 {
   thePatientPosition = G4String(Read1DataStr(theDataset, DCM_PatientPosition).c_str());
-  if( DicomVerb(infoVerb) ) G4cout << " DicomVReaderImage::ReadHeaderAndPixels thePatientPosition " <<  thePatientPosition << G4endl; 
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(debugVerb) ) G4cout << " DicomVReaderImage::ReadHeaderAndPixels thePatientPosition " <<  thePatientPosition << G4endl; 
+#endif
   //  if( thePatientPosition != "" ) theCodeMeaning = G4String(Read1DataStr(theDataset, DCM_CodeMeaning).c_str());
 
   std::vector<double> dImagePositionPatient = Read1Data(theDataset, DCM_ImagePositionPatient,3); // center of first voxel read
@@ -134,7 +140,7 @@ void DicomVReaderImage::ReadHeaderAndPixels(G4bool bReadPixelData)
     theOrientationColumns = G4ThreeVector(0,1,0);
   } else {
     if( dImageOrientationPatient.size() == 0 ) {
-      G4Exception("DicomVReaderImage::ReadHeaderAndPixels",
+      if( DicomVerb(warningVerb) ) G4Exception("DicomVReaderImage::ReadHeaderAndPixels",
 		  "",
 		  JustWarning,
 		  "No ImageOrientationPatient TAG in DICOM file");
@@ -199,7 +205,7 @@ void DicomVReaderImage::ReadHeaderAndPixels(G4bool bReadPixelData)
     if( theOrientationRows != G4ThreeVector(1,0,0)
 	|| theOrientationColumns != G4ThreeVector(0,1,0) ) {
       G4cerr << " OrientationRows " << theOrientationRows << " OrientationColumns " << theOrientationColumns << G4endl;
-      G4Exception("DicomVReaderImage::ReadHeaderAndPixels",
+      if( DicomVerb(warningVerb) ) G4Exception("DicomVReaderImage::ReadHeaderAndPixels",
 		  "DFCT0002",
 		  JustWarning,
 		  "OrientationRows must be (1,0,0) and OrientationColumns (0,1,0), please contact GAMOS authors");
@@ -208,7 +214,7 @@ void DicomVReaderImage::ReadHeaderAndPixels(G4bool bReadPixelData)
     if( theOrientationRows != G4ThreeVector(-1,0,0)
 	|| theOrientationColumns != G4ThreeVector(0,-1,0) ) {
       G4cerr << " OrientationRows " << theOrientationRows << " OrientationColumns " << theOrientationColumns << G4endl;
-      G4Exception("DicomVReaderImage::ReadHeaderAndPixels",
+      if( DicomVerb(warningVerb) ) G4Exception("DicomVReaderImage::ReadHeaderAndPixels",
 		  "DFCT0002",
 		  JustWarning,
 		  "OrientationRows must be (-1,0,0) and OrientationColumns (0,-1,0), please contact GAMOS authors");
@@ -235,7 +241,7 @@ void DicomVReaderImage::ReadHeaderAndPixels(G4bool bReadPixelData)
     OFCondition status = theDataset->findAndGetSequence(DCM_PerFrameFunctionalGroupsSequence, perFrameSeq);
     unsigned long numPerFrameItems = perFrameSeq->card();
     numberOfFrames = numPerFrameItems;
-    G4Exception("DicomVImageReader::ReadData",
+    if( DicomVerb(warningVerb) ) G4Exception("DicomVImageReader::ReadData",
 		"",
 		JustWarning,
 		("No DCM_NumberOfFrames tag found, setting it to number of PerFrameFunctionalGroupsSequence: "+GmGenUtils::itoa(numberOfFrames)).c_str());
@@ -251,12 +257,14 @@ void DicomVReaderImage::ReadHeaderAndPixels(G4bool bReadPixelData)
 
   std::vector<double> dSliceThickness = Read1Data(theDataset, DCM_SliceThickness, 1);
   std::vector<double> dPixelSpacing = Read1Data(theDataset, DCM_PixelSpacing, 2);
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << " dPixelSpacing " << dPixelSpacing[0] << " " << dPixelSpacing[1] << G4endl;
+#endif
   
   if( dSliceThickness.size() == 0 ) {    
     // set dSliceThickness from GridFrameOffsetVector (for RTDose)
     if( gridFrameOffsets.size() < 2 ) {
-       G4Exception("DicomVReaderImage::ReadHeaderAndPixels",
+       if( DicomVerb(warningVerb) ) G4Exception("DicomVReaderImage::ReadHeaderAndPixels",
 		   "",
 		   JustWarning, //FatalException,
 		   "Error reading slice number, and GridFrameOffsetVector has also no information. Forcing thickness to be 1 (temporarily, as this info is not saved in testCT.g4dcm)");
@@ -333,7 +341,7 @@ void DicomVReaderImage::ReadHeaderAndPixels(G4bool bReadPixelData)
 	    dPixelSpacing.push_back(pixelSpacingRow);
 	    dPixelSpacing.push_back(pixelSpacingCol);
 	  } else  {
-	    G4Exception("ReadPixelData",
+	    if( DicomVerb(warningVerb) ) G4Exception("ReadPixelData",
 			"",
 			JustWarning,
 			"Error retrieving Pixel Spacing");
@@ -350,7 +358,7 @@ void DicomVReaderImage::ReadHeaderAndPixels(G4bool bReadPixelData)
   if( theModality == DRM_NM ) {
     if( theDataset->findAndGetFloat64(DCM_SpacingBetweenSlices,data,0).good() ) {
       if( fabs(data+dSliceThickness[0]) < 1.e-4 ) { // DicomVImage::DP_PRECISION
-	G4Exception("ReadPixelData",
+	if( DicomVerb(warningVerb) ) G4Exception("ReadPixelData",
 		    "",
 		    JustWarning,
 		    ("SpacingBetweenSlices changes the sign of SliceThickness: " + GmGenUtils::ftoa(data)).c_str());
@@ -435,18 +443,30 @@ void DicomVReaderImage::ReadHeaderAndPixels(G4bool bReadPixelData)
   theVoxelDimY = dPixelSpacing[1];
   theVoxelDimZ = dSliceThickness[0];
   
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << " DicomVReaderImage::ReadHeaderAndPixels:  theNoVoxels " << theNoVoxelsX << " " << theNoVoxelsY << " " << theNoVoxelsZ << G4endl;
+#endif
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << " DicomVReaderImage::ReadHeaderAndPixels:  theMin " << theMinX << " " << theMinY << " " << theMinZ << G4endl;
+#endif
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << " DicomVReaderImage::ReadHeaderAndPixels:  theMax " << theMaxX << " " << theMaxY << " " << theMaxZ << G4endl;
+#endif
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << " DicomVReaderImage::ReadHeaderAndPixels:  theVoxelDim " << theVoxelDimX << " " << theVoxelDimY << " " << theVoxelDimZ << G4endl;
+#endif
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << this <<  " DicomVReaderImage::ReadHeaderAndPixels:  MinMaxZ " << theMinZ << " " << theMaxZ << G4endl;
+#endif
   //  G4cout << " SmallestImagePixelValue = " << Read1Data(theDataset, DCM_SmallestImagePixelValue, 1)[0];
   //    G4cout << " LargestImagePixelValue = " << Read1Data(theDataset, DCM_LargestImagePixelValue, 1)[0];
   
   //  std::vector<double> d = Read1Data(theDataset, DCM_, 1);
   
   theBitAllocated = Read1Data(theDataset, DCM_BitsAllocated, 1)[0];
-  if( DicomVerb(infoVerb) ) G4cout << " BIT ALLOCATED " << theBitAllocated << G4endl; 
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(debugVerb) ) G4cout << " BIT ALLOCATED " << theBitAllocated << G4endl; 
+#endif
 
   std::vector<double> vDoseGridScaling = Read1Data(theDataset, DCM_DoseGridScaling, 1);
   if( vDoseGridScaling.size() == 1 ) {
@@ -483,7 +503,9 @@ void DicomVReaderImage::ReadPixelData()
   std::vector<double> pixelRep = Read1Data(theDataset, DCM_PixelRepresentation, 1);
   // G4cout << " pixelRep. " << pixelRep.size() << G4endl; //GDEB
   if( pixelRep.size() == 1 ) bPixelRepresentationSigned = G4bool(pixelRep[0]);
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << " pixelRep. " << pixelRep[0] << " = " << bPixelRepresentationSigned << G4endl; 
+#endif
   
   theVoxelData = new std::vector<G4double>;
   //  READING THE PIXELS :
@@ -538,13 +560,17 @@ void DicomVReaderImage::ReadPixelData()
 	(*current)->pixSeq->p
     */
     
-    if( DicomVerb(infoVerb) ) G4cout << " DicomVReaderImage::ReadPixelData:  result == EC_Normal Reading compressed data " << std::endl;
+#ifndef GAMOS_NO_VERBOSE
+    if( DicomVerb(debugVerb) ) G4cout << " DicomVReaderImage::ReadPixelData:  result == EC_Normal Reading compressed data " << std::endl;
+#endif
     DcmPixelItem* pixitem = NULL;
     // Access first frame (skipping offset table)
     for( int ii = 1; ii < 2; ii++ ) {
       OFCondition cond =  dseq->getItem(pixitem, ii);
       if( !cond.good()) break;
+#ifndef GAMOS_NO_VERBOSE
       if( DicomVerb(debugVerb) ) G4cout << ii << " PIX LENGTH " << pixitem->getLength() << G4endl;
+#endif
     }
     if (pixitem == NULL) {
      	G4Exception("ReadPixelData",
@@ -562,7 +588,9 @@ void DicomVReaderImage::ReadPixelData()
 		    "PixelData empty");
     }
 
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout << " DicomVReaderImage::ReadPixelData:  number of pixels " << pixLength << G4endl;
+#endif
     // Finally, get the compressed data for this pixel item
     result = pixitem->getUint8Array(pixData);
     /*    //       for( int ic = 0; ic < theNoVoxelsX; ic++ ) {
@@ -593,7 +621,7 @@ void DicomVReaderImage::ReadPixelData()
       theNoVoxels = theNoVoxelsXY*theNoVoxelsZ;
       theVoxelData = new std::vector<double>(theNoVoxelsX*theNoVoxelsY*theNoVoxelsZ);
       if( theNoVoxelsXY*noVoxelsZHeader != pixLength ) {
-	G4Exception("ReadPixelData",
+	if( DicomVerb(warningVerb) ) G4Exception("ReadPixelData",
 		    "getUint16Array pixData, ",
 		    JustWarning,
 		    ("PixelData length="+GmGenUtils::itoa(pixLength)+" is not equal to NoVoxels= "+GmGenUtils::itoa(theNoVoxels)).c_str());
@@ -631,9 +659,11 @@ void DicomVReaderImage::ReadPixelData()
 	      newCopyNo = ic+ir*theNoVoxelsX+(theNoVoxelsZ-1-iz)*theNoVoxelsXY;
 	    }
 	    theVoxelData->at(newCopyNo) = val;
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(testVerb) ) {
 	      if( val1U != 0 )  G4cout << GetName() << " DicomVReaderImage::Pixel " << ic << " : " << ir << " : " << iz << " copyNo " << newCopyNo << " = " << val << " = " << pixData[ic+ir*theNoVoxelsX+iz*theNoVoxelsXY] << "="  << " * " <<theRescaleSlope << " * " << theDoseGridScaling << " + " << theRescaleIntercept << G4endl;    
 	    }	  
+#endif
           }
         }
       }
@@ -642,7 +672,7 @@ void DicomVReaderImage::ReadPixelData()
       theNoVoxels = theNoVoxelsXY*theNoVoxelsZ;
       theVoxelData = new std::vector<double>(theNoVoxelsX*theNoVoxelsY*theNoVoxelsZ);
       if( theNoVoxelsXY*noVoxelsZHeader != pixLength/2 ) {
-	G4Exception("ReadPixelData",
+	if( DicomVerb(warningVerb) ) G4Exception("ReadPixelData",
 		    "getUint16Array pixData, ",
 		    JustWarning,
 		    ("PixelData length="+GmGenUtils::itoa(pixLength)+" is not equal to NoVoxels*2= "+GmGenUtils::itoa(theNoVoxels)).c_str());
@@ -694,9 +724,11 @@ void DicomVReaderImage::ReadPixelData()
 			  ("Only DICOM PatientPosition's implemented HFS, FFS, HFP and FFP, while it is"+G4String(thePatientPosition)+"\n Please contact GAMOS authors").c_str());
 	    }
 	    theVoxelData->at(newCopyNo) = val;
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(testVerb) ) {
 	      if( val != 0 )  G4cout << GetName() << " DicomVReaderImage::Pixel " << ic << " : " << ir << " : " << iz << " copyNo " << newCopyNo << " = " << val << "  " << pixData[ic+ir*theNoVoxelsX+iz*theNoVoxelsXY] << " * " <<theRescaleSlope << " * " << theDoseGridScaling << " + " << theRescaleIntercept << G4endl; 
 	    }
+#endif
 	    //	    if( iz == theNoVoxelsZ-1 && val != 0 )  G4cout << GetName() << " DicomVReaderImage::Pixel " << ic << " : " << ir << " : " << iz << " copyNo " << newCopyNo << " = " << val << "  " << pixData[ic+ir*theNoVoxelsX+iz*theNoVoxelsXY] << " * " <<theRescaleSlope << " * " << theDoseGridScaling << " + " << theRescaleIntercept << G4endl; //GDEB
 
           }
@@ -707,7 +739,7 @@ void DicomVReaderImage::ReadPixelData()
       theNoVoxels = theNoVoxelsXY*theNoVoxelsZ;
       theVoxelData = new std::vector<double>(theNoVoxelsX*theNoVoxelsY*theNoVoxelsZ);
       if( theNoVoxelsXY*noVoxelsZHeader != pixLength/4 ) {
-	G4Exception("ReadPixelData",
+	if( DicomVerb(warningVerb) ) G4Exception("ReadPixelData",
 		    "getUint16Array pixData, ",
 		    JustWarning,
 		    ("PixelData length="+GmGenUtils::itoa(pixLength)+" is not equal to NoVoxels*4= "+GmGenUtils::itoa(theNoVoxels)).c_str());
@@ -757,9 +789,11 @@ void DicomVReaderImage::ReadPixelData()
 			  ("Only DICOM PatientPosition's implemented HFS, FFS, HFP and FFP, while it is"+G4String(thePatientPosition)+"\n Please contact GAMOS authors").c_str());
 	    }
 	    theVoxelData->at(newCopyNo) = val;
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(testVerb) ) {
 	      //	      if( val1U != 0 )  G4cout << GetName() << " DicomVReaderImage::Pixel " << ic << " : " << ir << " : " << iz << " copyNo " << newCopyNo << " = " << val << " = " << pixData[ic+ir*theNoVoxelsX+iz*theNoVoxelsXY] << "="  << " * " <<theRescaleSlope << " * " << theDoseGridScaling << " + " << theRescaleIntercept << G4endl; //GDEB           
 	    }	  
+#endif
 	  }
 	}
       }
@@ -769,7 +803,9 @@ void DicomVReaderImage::ReadPixelData()
   //----- If number of slices in pixel data is different than the one deduced from header (e.g. PET file with one slice and NumberOfSlices of the whole series), Z limits must be recalculated
   if( theNoVoxelsZ != noVoxelsZHeader ) {
     theMaxZ = theMinZ + theNoVoxelsZ*theVoxelDimZ;
-    if( DicomVerb(infoVerb) ) G4cout << GetName() << " DicomVReaderImage::ReadPixelData number of slices changed from " << noVoxelsZHeader << " to " << theNoVoxelsZ << " , Z limits are " << theMinZ << " " << theMaxZ << G4endl;
+#ifndef GAMOS_NO_VERBOSE
+    if( DicomVerb(debugVerb) ) G4cout << GetName() << " DicomVReaderImage::ReadPixelData number of slices changed from " << noVoxelsZHeader << " to " << theNoVoxelsZ << " , Z limits are " << theMinZ << " " << theMaxZ << G4endl;
+#endif
   }
 
   G4cout << GetName() << "  DicomVReaderImage::ReadPixelData READ  " << theVoxelData->size() << G4endl;
@@ -819,10 +855,12 @@ DicomVReaderImage DicomVReaderImage::operator+( const DicomVReaderImage& rhs )
     }
     */
     //----- Add data from second slice header
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) {
       G4cout << " SetMinZ " << theMinZ << " " << rhs.GetMinZ() << G4endl; 
       G4cout << " SetMaxZ " << theMaxZ << " " << rhs.GetMaxZ() << G4endl; 
     }
+#endif
     SetMinZ( min( theMinZ, rhs.GetMinZ() ) );
     SetMaxZ( max( theMaxZ, rhs.GetMaxZ() ) );
     //    G4cout << " DicomVReaderImage operator+ nZprev " << GetNoVoxelsZ() << " " << theNoVoxelsZ << " + " << rhs.GetNoVoxelsZ() << G4endl; //GDEB
@@ -954,7 +992,7 @@ void DicomVReaderImage::CheckIsEquivalent(const DicomVReaderImage *rhs, G4bool b
 	     << "  Zmin= " << theMinZ << " & " << rhs->GetMinZ()
 	     << "  Zmax= " << theMaxZ << " & " << rhs->GetMaxZ()
 	     << G4endl;
-      G4Exception("DicomVReaderImage::operator+","",
+      if( DicomVerb(warningVerb) ) G4Exception("DicomVReaderImage::operator+","",
 		  JustWarning,"");
     }
   }
@@ -991,14 +1029,18 @@ DicomVImage* DicomVReaderImage::CreateImage(G4String name, DIModality modality, 
   if( bImageFromData ) {
     theDicomImage = image;
     theDicomImage->SetData( theVoxelData );
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout<< theDicomImage << " DicomVReaderImage SetData " << theVoxelData << " " << theVoxelData->size() << G4endl;
+#endif
   } else {
     std::vector<G4double>* imageData = new std::vector<G4double>(theNoVoxelsX/theCompression*theNoVoxelsY/theCompression*theNoVoxelsZ);
     image->SetData(imageData);
   }
   image->SetPrecision( image->GetPrecision()*min(min(GetVoxelDimX(),GetVoxelDimY()),GetVoxelDimZ()) );
   //  G4cout << " DicomVReaderImage::CreateImage PRECISION " << image->GetPrecision() << " " << GetVoxelDimX() << " " << GetVoxelDimY() << " " << GetVoxelDimZ() << G4endl; //GDEB
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << this << " DicomVReaderImage::CreateImage " << GetName() << " " << GetNoVoxelsX() << " " << GetNoVoxelsY() << " " << GetNoVoxelsZ() << " " << image->GetData()->size() << G4endl; 
+#endif
   return image;
 }
 
@@ -1047,7 +1089,7 @@ void DicomVReaderImage::ResizeImage() // for DicomReaderNM, DicomReaderRTDose
   }
   
 #ifndef GAMOS_NO_VERBOSE
-  if( DicomVerb(infoVerb) ) G4cout << " DicomOperResize FOUND " << operResize << std::endl; 
+  if( DicomVerb(debugVerb) ) G4cout << " DicomOperResize FOUND " << operResize << std::endl; 
 #endif
   if( operResize ) {
     operResize->Operate(theDicomImage);

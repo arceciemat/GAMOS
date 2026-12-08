@@ -6,6 +6,7 @@
 #include "GamosCore/GamosUtils/include/GmGenUtils.hh"
 #include "GamosCore/GamosUtils/include/GmG4Utils.hh"
 #include "GamosCore/GamosBase/Base/include/GmGetParticleMgr.hh"
+#include "GamosCore/GamosAnalysis/include/GmAnalysisVerbosity.hh"
 
 //---------------------------------------------------------------
 GmEventClassifierByGammaInteraction::GmEventClassifierByGammaInteraction()
@@ -92,10 +93,10 @@ int64_t GmEventClassifierByGammaInteraction::Classify1Interaction( const G4Strin
   }else if( processName == "Transportation" ){ 
 
   }else {
-    if( processName != "Rayl" ) G4Exception( "GmEventClassifierByGammaInteraction::Classify1Interaction",
+    if( processName != "Rayl" ) { if( AnaVerb(warningVerb) ) G4Exception( "GmEventClassifierByGammaInteraction::Classify1Interaction",
 					     "Warning",
 					     JustWarning,
-					     G4String(" Process not found" + processName).c_str() );
+					     G4String(" Process not found" + processName).c_str() ); }
   }
    
   return type;

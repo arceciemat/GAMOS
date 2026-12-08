@@ -273,7 +273,7 @@ G4double GmPDSInteractionAngleManager::GetHistoValue(const G4String& procname, c
         val /= theBinStep;
         //-    val = ( binCEN1 * ( ener - (*ite1).first ) + binCEN2 * ( (*ite2).first - ener ) ) 
         if (val < 0) {
-            G4Exception("GmPDSInteractionAngleManager::GetHistoValue",
+            if( ScoringVerb(warningVerb) ) G4Exception("GmPDSInteractionAngleManager::GetHistoValue",
                 "",
                 JustWarning,
                 "NEGATIVE ANGLE PROBABILITY, SHOULD NOT HAPPEN, PROBABLY ANGLE HISTOGRAMS DO NOT HAVE ENOUGH ENTRIES.Try changing parameter /gamos/setParam GmPDS:InteractionAngleManager:MinimumNumberOfEntries VAL (default is 1000)");
@@ -308,8 +308,7 @@ std::map<G4double,G4String>::iterator GmPDSInteractionAngleManager::GetEnergyRan
   if( ite != energies->end() ) {
     ite--;
   } else {
-#ifndef GAMOS_NO_VERBOSE
-    if( ScoringVerb(infoVerb) ) {
+    if( ScoringVerb(warningVerb) ) {
       G4cerr << "LOOKING FOR ENERGY: " << pow(10.,ener) << " log " << ener << G4endl;
       for( ite = energies->begin(); ite != energies->end(); ite++ ){
 	G4cerr << " ENER: " << pow(10.,(*ite).first) << " log " << (*ite).first << G4endl;
@@ -319,7 +318,6 @@ std::map<G4double,G4String>::iterator GmPDSInteractionAngleManager::GetEnergyRan
 		  JustWarning,
 		  ("Energy is bigger than maximum energy" + GmGenUtils::ftoa( (*(energies->rbegin())).first) ).c_str()); // do not move ite here, it is decremented below
     }
-#endif
     ite--;
   } 
   

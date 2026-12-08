@@ -25,7 +25,9 @@ G4bool GmG4PSTrackLength::ProcessHits(G4Step* aStep,G4TouchableHistory*)
   if( !AcceptByFilter( aStep ) ) return false;
   
   G4double trklength  = aStep->GetStepLength();
+#ifndef GAMOS_NO_VERBOSE
   if( ScoringVerb(debugVerb) ) G4cout << " GmG4PSTrackLength::ProcessHits trklength " <<trklength << " " <<multiplyKinE << " " << divideByVelocity << G4endl;
+#endif
   if ( trklength == 0. ) return FALSE;
   
   if( !IsRegularScoring(aStep) ) {

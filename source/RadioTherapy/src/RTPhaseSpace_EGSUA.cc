@@ -260,7 +260,7 @@ void RTPhaseSpace_EGSUA::StoreTrackRecord( const G4Step* aStep, G4double zstop)
     KineticEnergyMeV = preE+(E-preE)*(zstop-preR.z())/(R.z()-preR.z())+CLHEP::electron_mass_c2;
     break;
   default:
-    G4Exception("RTPhaseSpace_EGSUA::StoreTrackRecord:",
+    if( RTVerb(warningVerb) ) G4Exception("RTPhaseSpace_EGSUA::StoreTrackRecord:",
 		" particle code not supported ",
 		JustWarning,
 		G4String("particle: "+GmGenUtils::itoa(pdgCode)).c_str() );

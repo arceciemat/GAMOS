@@ -90,7 +90,7 @@ void RTGeneratorPhaseSpaceRTPlan::Init()
   std::vector<G4double> inidisp = parmgr->GetVNumericValue("RTGeneratorPhaseSpaceRTPlan:InitialDisplacement", std::vector<G4double>());
   if( inidisp.size() == 0 ){
   } else if( inidisp.size() == 3 ){
-    G4Exception("RTGeneratorPhaseSpaceRTPlan",
+    if( RTVerb(warningVerb) ) G4Exception("RTGeneratorPhaseSpaceRTPlan",
 		"Error in /gamos/setParam RTGeneratorPhaseSpaceRTPlan:InitialDisplacement",
 		JustWarning,
 		"is not used");
@@ -214,7 +214,7 @@ void RTGeneratorPhaseSpaceRTPlan::Init()
 
   if( theNEventsInFile <= theNEventsSkip ){
     //    G4Exception("RTGeneratorPhaseSpaceRTPlan:","Asking to skip more events that the number of events in file ",FatalErrorInArgument,G4String("NEventsInFile= " + GmGenUtils::itoa(theNEventsInFile) + " <= NEventsSkip= " + GmGenUtils::itoa(theNEventsSkip)).c_str());
-    G4Exception("RTGeneratorPhaseSpaceRTPlan:",
+    if( RTVerb(warningVerb) ) G4Exception("RTGeneratorPhaseSpaceRTPlan:",
 		"Asking to skip more events that the number of events in file ",
 		JustWarning,
 		G4String("NEventsInFile= " + GmGenUtils::ftoa(theNEventsInFile) + " <= NEventsSkip= " + GmGenUtils::ftoa(theNEventsSkip)).c_str());
@@ -306,7 +306,7 @@ void RTGeneratorPhaseSpaceRTPlan::GeneratePrimaries(G4Event* evt)
       theExtraInfoMgr->FillExtraInfo( p_iaea_read );
       if( readResult == RTIAEASharedReader::RTIAEA_EXHAUSTED ) {
 	G4RunManager::GetRunManager()->AbortRun();
-	G4Exception("RTGeneratorPhaseSpaceRTPlan::GeneratePrimaries",
+	if( RTVerb(warningVerb) ) G4Exception("RTGeneratorPhaseSpaceRTPlan::GeneratePrimaries",
 		    "Too many events demanded",
 		    JustWarning,
 		    G4String("FAILED reading event  " + GmGenUtils::itoa(evt->GetEventID())).c_str() );

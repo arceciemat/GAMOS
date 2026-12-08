@@ -127,10 +127,12 @@ G4double GmVPSRBEPhenom::GetRBE(G4Step* aStep )
   G4double weight = aStep->GetPreStepPoint()->GetWeight(); 
   rbe *= weight;
   
+#ifndef GAMOS_NO_VERBOSE
   if( ScoringVerb(debugVerb) ) G4cout << " GmVPSRBEPhenom::GetRBE posZ " << aStep->GetPostStepPoint()->GetPosition().z() << " energy " << 
 				   (aStep->GetPreStepPoint()->GetKineticEnergy()+aStep->GetPostStepPoint()->GetKineticEnergy())/2.
 				       << " dedx " << dedx << " dose " << dose
 				      << " rbeMin " << rbeMin << " rbeMax " << rbeMax << " weight " << weight << " alphaBetaX " << alphaBetaX << " rbe= " << rbe << G4endl;
+#endif
 
   return rbe;
   

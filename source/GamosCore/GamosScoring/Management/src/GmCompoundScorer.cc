@@ -204,11 +204,13 @@ void GmCompoundScorer::SetParameters( const std::vector<G4String>& params )
 		"Cannot create a GmCompoundScorer without parameters (for example passing 3 scorers to /gamos/scoring/addScorerToMFD");
   }
   
-  if( ScoringVerb(infoVerb) ) {
+#ifndef GAMOS_NO_VERBOSE
+  if( ScoringVerb(debugVerb) ) {
     for( size_t ii = 0; ii < params.size(); ii++ ) {
       G4cout << ii << " GmCompoundScorer:SetParameters PARAM " << params[ii] << G4endl;
     }
   }
+#endif
 
   if( params.size() != 1 ){
     G4String parastr;
@@ -321,7 +323,7 @@ void GmCompoundScorer::SetParameters( const std::vector<G4String>& params )
       
     for( unsigned int ii2 = 0; ii2 < subExpressions.size(); ii2++ ){
 #ifndef GAMOS_NO_VERBOSE
-      if( ScoringVerb(infoVerb) ) G4cout << " GmCompoundScorer:SetParameters  AddSubExpression " << subExpressions[ii2] << " ii " << ii2 << G4endl;
+      if( ScoringVerb(debugVerb) ) G4cout << " GmCompoundScorer:SetParameters  AddSubExpression " << subExpressions[ii2] << " ii " << ii2 << G4endl;
 #endif
       AddSubExpression( subExpressions[ii2] );
     }
@@ -372,9 +374,9 @@ GmVPrimitiveScorer* GmCompoundScorer::FindOrCreateScorer(G4String scorerClass,G4
   if( iFound != 0 ) {
 #ifndef GAMOS_NO_VERBOSE
     if( ScoringVerb(debugVerb) )  G4cout << " !! GmCompoundScorer::FindOrCreateScorer SCORER NAME FOUND " << scorerName << " CHANGE IT TO " << scorerName+"_"+GmGenUtils::itoa( iFound+1 ) << G4endl;
+#endif
     scorerName += "_"+GmGenUtils::itoa( iFound+1 );
   }
-#endif
 #ifdef ROOT5
     scorer = Reflex::PluginService::Create<GmVPrimitiveScorer*>(scorerClass,scorerName);
 #else
@@ -400,7 +402,9 @@ void GmCompoundScorer::PropagateMFDToSubScorers()
     GmVPrimitiveScorer* subScorer = theSubScorers[ii];
     mfd->RegisterPrimitive(subScorer);   
     subScorer->RegisterMFD( mfd );
+#ifndef GAMOS_NO_VERBOSE
     if( ScoringVerb(debugVerb) ) G4cout << ii << " GmCompoundScorer::PropagateMFDToSubScorers " << mfd->GetName() << " FROM " << GetName() << " TO " << subScorer->GetName() << G4endl; 
+#endif
   }
 
   //--- Call subScorer SetParameters, in case it is compound itself 

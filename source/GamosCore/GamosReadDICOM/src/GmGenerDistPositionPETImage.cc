@@ -11,7 +11,7 @@
 //------------------------------------------------------------------------
 GmGenerDistPositionPETImage::GmGenerDistPositionPETImage()
 {
-  G4Exception("GmGenerDistPositionPETImage::GmGenerDistPositionPETImage",
+  if( ReadDICOMVerb(warningVerb) ) G4Exception("GmGenerDistPositionPETImage::GmGenerDistPositionPETImage",
 	      "",
 	      JustWarning,
 	      "GmGenerDistPositionPETImage is deprecated and will soon be removed from the GAMOS release, please use GmGenerDistPositionNMImage instead");
@@ -83,7 +83,7 @@ void GmGenerDistPositionPETImage::SetParams( const std::vector<G4String>& params
     //normalize direction cosines
     G4ThreeVector dir(GmGenUtils::GetValue( params[4] ), GmGenUtils::GetValue( params[5] ), GmGenUtils::GetValue( params[6] ) );
     if( fabs(dir.mag()-1.) > G4GeometryTolerance::GetInstance()->GetSurfaceTolerance() ) {
-      G4Exception("GmGenerDistPositionPETImage::SetParams",
+      if( ReadDICOMVerb(warningVerb) ) G4Exception("GmGenerDistPositionPETImage::SetParams",
 		  "Warning",
 		  JustWarning,
 		  G4String("direction cosines are normalized to one, they were " + GmGenUtils::ftoa(dir.mag())).c_str());

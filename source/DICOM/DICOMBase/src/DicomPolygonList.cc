@@ -15,7 +15,9 @@ DicomPolygonList::DicomPolygonList(G4String name, size_t num, DPOrientation ori 
 {
   bVoxelsInUseClosest = DicomParameterMgr::GetInstance()->GetNumericValue("closestPolygon",1);
   bOrderedLineListBuilt = false;
-  if( DicomVerb(infoVerb) ) G4cout << " DicomPolygonList::DicomPolygonList " << theName << " " << num << G4endl; 
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(debugVerb) ) G4cout << " DicomPolygonList::DicomPolygonList " << theName << " " << num << G4endl; 
+#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -28,7 +30,9 @@ DicomPolygonList::DicomPolygonList(DicomPolygonList* polyListOld, DicomVImage* i
   
   SetName( polyListOld->GetName() );
   SetNumber( polyListOld->GetNumber() );
-  if( DicomVerb(infoVerb) ) G4cout << " DicomPolygonList::DicomPolygonList " << theName << " " << theNumber << G4endl; 
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(debugVerb) ) G4cout << " DicomPolygonList::DicomPolygonList " << theName << " " << theNumber << G4endl; 
+#endif
   
   bVoxelsInUseClosest = DicomParameterMgr::GetInstance()->GetNumericValue("closestPolygon",1);
   if( !bVoxelsInUseClosest ) {
@@ -42,9 +46,11 @@ DicomPolygonList::DicomPolygonList(DicomPolygonList* polyListOld, DicomVImage* i
   pmmddpi polygonsInPlane;
   pmmddpi pitet;
   //  G4cout << " DicomPolygonList bVoxelsInUseClosest " << bVoxelsInUseClosest << " Old nLines " << polyListOld->GetLines().size() << " " << polyListOld->GetName() << G4endl; //GDEB
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     G4cout << "DicomPolygonList bVoxelsInUseClosest N " << posOrderedLines.size() << G4endl;
   }
+#endif
   // line_range=line+-1/2*distance_between_lines
   G4double imMinZ = image->GetMinZ();
   G4double imMaxZ = image->GetMaxZ();
@@ -53,9 +59,11 @@ DicomPolygonList::DicomPolygonList(DicomPolygonList* polyListOld, DicomVImage* i
   G4double line_range = 0;
   mmddp::const_iterator iteDOWN = posOrderedLines.begin();
   mmddp::const_iterator iteUP = posOrderedLines.end(); iteUP--;
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     G4cout << imMinZ << " " << theName << " posOrderedLines BOTTOM " << iteDOWN->first << " TOP " << iteUP->first << G4endl;
   }
+#endif
   G4bool bOnePolygonZ = false;
   pitet = posOrderedLines.equal_range((*iteDOWN).first);
   if( pitet.first->first == pitet.second->first ) bOnePolygonZ = true;
@@ -304,9 +312,11 @@ DicomPolygonList::DicomPolygonList(DicomPolygonList* polyListOld, DicomVImage* i
 mmddp DicomPolygonList::BuildPosOrderedLines()
 {
   //built list of polygons ordered by position
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     G4cout << this << " " << GetName() << " build thePosOrderedLines " << bOrderedLineListBuilt << " " << theLines.size() << G4endl;
   }
+#endif
   if( bOrderedLineListBuilt == 0) {
     for( size_t ii = 0; ii < theLines.size(); ii++ ) {
       DicomVLine* line = theLines[ii];
@@ -323,12 +333,14 @@ mmddp DicomPolygonList::BuildPosOrderedLines()
     bOrderedLineListBuilt = true;
 
   }
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     G4cout << this << " Built thePosOrderedLines " << thePosOrderedLines.size() << G4endl;
     for( mmddp::const_iterator ite = thePosOrderedLines.begin(); ite != thePosOrderedLines.end(); ite++ ) {
       G4cout << GetName() << " : " << (*ite).second->GetName() <<  " thePosOrderedLines " << (*ite).first << " " << G4endl; //GDEG
     }
   }
+#endif
 
   return thePosOrderedLines;
 }
@@ -342,15 +354,19 @@ void DicomPolygonList::FindVoxelsInXY( DicomVImageStr* imageStr )
   //  G4cout << " DicomPolygonList::FindVoxelsInXY( interpolate " <<  GetName() << " N= " << theLines.size() << G4endl; //GDEB
     
   BuildPosOrderedLines();
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     G4cout << GetName() << " DicomPolygonList::FindVoxelsInXY  thePosOrderedLines N " << thePosOrderedLines.size() << G4endl;
   }
+#endif
 
   for( mmddpi ite = thePosOrderedLines.begin(); ite != thePosOrderedLines.end(); ite++ ) {
     pmmddpi polygonsInPlane = thePosOrderedLines.equal_range((*ite).first);
-    if( DicomVerb(infoVerb) ) {
+#ifndef GAMOS_NO_VERBOSE
+    if( DicomVerb(debugVerb) ) {
       G4cout << GetName() << " DicomPolygonList::FindVoxelsInXY " << (*ite).first << " polygonsInPlane N " << std::distance(polygonsInPlane.first,polygonsInPlane.second)   << G4endl;
     }
+#endif
     FindVoxelsInXY(imageStr,polygonsInPlane);
   }
   
@@ -360,12 +376,16 @@ void DicomPolygonList::FindVoxelsInXY( DicomVImageStr* imageStr )
 //-----------------------------------------------------------------------------
 void DicomPolygonList::FindVoxelsInXY( DicomVImageStr* imageStr, pmmddpi polygonsInPlane)
 {
-  if( DicomVerb(infoVerb) ) {
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(debugVerb) ) {
     G4cout << theName << " : " << theNumber << " CALLED FindVoxelsInXY  N LINES= " << std::distance(polygonsInPlane.first,polygonsInPlane.second) << " Z= " << polygonsInPlane.first->second->GetPoints()[0].z() << G4endl;
   }
+#endif
   // DicomVerb.SetFilterLevel( testVerb ); //GDEB
   G4double planeZ = polygonsInPlane.first->second->GetPoints()[0].z();
-  if( DicomVerb(infoVerb) ) G4cout << theName << " DicomPolygonList::FindVoxelsInXY in image " << imageStr->GetName() << " " << DicomVImage::GetModalityStr(imageStr->GetModality()) << " polygon_name " << theName <<  " from " << GetName() << G4endl;
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(debugVerb) ) G4cout << theName << " DicomPolygonList::FindVoxelsInXY in image " << imageStr->GetName() << " " << DicomVImage::GetModalityStr(imageStr->GetModality()) << " polygon_name " << theName <<  " from " << GetName() << G4endl;
+#endif
   double PRECISION = G4GeometryTolerance::GetInstance()->GetSurfaceTolerance();
   
   std::set<double> distInters;
@@ -390,7 +410,9 @@ void DicomPolygonList::FindVoxelsInXY( DicomVImageStr* imageStr, pmmddpi polygon
     return;
   }
 
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << " INTERS CONTOUR WITH Z SLICE " << planeZ << " zMin " << imMinZ << " zMax " << imMinZ+imVoxelDimZ*imageStr->GetNoVoxelsZ() << " iPolygonZ " <<iPolygonZ << G4endl; 
+#endif
 
   //--- Set min/max extensions
   double minXc = DBL_MAX;
@@ -400,14 +422,14 @@ void DicomPolygonList::FindVoxelsInXY( DicomVImageStr* imageStr, pmmddpi polygon
   for( mmddpi item = polygonsInPlane.first; item != polygonsInPlane.second; item++ ) {
     DicomPolygon* polygon = item->second;
     std::vector<G4ThreeVector> thePoints = polygon->GetPoints();
-    //	  std::vector<G4ThreeVector> theDirections = pÃolygone>GetDirections();
+    //	  std::vector<G4ThreeVector> theDirections = pï¿½olygone>GetDirections();
     for( size_t ll = 0; ll < thePoints.size(); ll++ ){
       minXc = std::min(minXc,thePoints[ll].x());
       maxXc = std::max(maxXc,thePoints[ll].x());
       minYc = std::min(minYc,thePoints[ll].y());
       maxYc = std::max(maxYc,thePoints[ll].y());
     }
-    if( DicomVerb(debugVerb) ) {
+    if( DicomVerb(warningVerb) ) {
       if( minXc < imMinX || maxXc > imMaxX || minYc < imMinY || maxYc > imMaxY ){
 	G4cerr << " minXc= " << minXc << " < " << imMinX
 	       << " maxXc= " << maxXc << " > " << imMaxX
@@ -426,6 +448,7 @@ void DicomPolygonList::FindVoxelsInXY( DicomVImageStr* imageStr, pmmddpi polygon
   int idMaxX = std::min(int(imNoVoxelsX-1),int((maxXc-imMinX)/imVoxelDimX+1));
   int idMinY = std::max(0,int((minYc-imMinY)/imVoxelDimY));
   int idMaxY = std::min(int(imNoVoxelsY-1),int((maxYc-imMinY)/imVoxelDimY+1));
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     G4cout << " OK CONTOUR INSIDE X/Y OF Z SLICE "
 	   << " minXc " << minXc << " < " << imMinX
@@ -437,6 +460,7 @@ void DicomPolygonList::FindVoxelsInXY( DicomVImageStr* imageStr, pmmddpi polygon
 	   << " idMinY " << idMinY 
 	   << " idMaxY " << idMaxY << G4endl;
   }
+#endif
   //for each voxel: build 4 lines from the corner towards the center and check how many contour segments it crosses, and the minimum distance to a segment
   //  G4bool bPrint = false; //GDEB
   //  if( DicomVerb(debugVerb) ) G4cout << " LOOPING POLYGON " << theName << " from " << theLineList->GetName() << G4endl; 
@@ -468,10 +492,14 @@ void DicomPolygonList::FindVoxelsInXY( DicomVImageStr* imageStr, pmmddpi polygon
       G4double stepAngle = 153*CLHEP::deg;
       for( int iloop = 1; ; iloop++ ) {
 	distInters.clear();
+#ifndef GAMOS_NO_VERBOSE
 	if( DicomVerb(debugVerb) ) G4cout << " START LOOP " << iloop << G4endl;
+#endif
 	double v0x = cos(iniAngle+iloop*stepAngle);
 	double v0y = sin(iniAngle+iloop*stepAngle);
+#ifndef GAMOS_NO_VERBOSE
 	if( DicomVerb(debugVerb) ) G4cout << ix << " " << iy << "@@@@@ CHECKING VOXEL AT (" << c0x << "," << c0y << ")" << " DIR= (" << v0x << "," << v0y << ") " << G4endl;
+#endif
 
 	//--- Loop to polygons
 	for( mmddpi item = polygonsInPlane.first; item != polygonsInPlane.second; item++ ) {
@@ -507,20 +535,34 @@ void DicomPolygonList::FindVoxelsInXY( DicomVImageStr* imageStr, pmmddpi polygon
 	    if( fabs(fac1) > PRECISION ) { // if not parallel lines
 	      lambdaq = -fac2/fac1;
 	    } else {
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(testVerb) ) G4cout << " PARALLEL LINES  LAMBDAP " << lambdap << " LAMBDAQ " << lambdaq << " facs " << fac1 << " " << fac2 << " " << fac3 << " d0 " << d0x << " " << d0y << " v0 " << v0x << " " << v0y << " pc0 " << pc0x << " " << pc0y << G4endl; 
+#endif
 	    }
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(testVerb) ) G4cout << ll << " " << thePoints[ll] << " " << theDirections[ll] << " INTERS LAMBDAQ " << lambdaq << " facs " << fac1 << " " << fac2 << " " << fac3 << G4endl; 
+#endif
 	    //--- Intersection is = c0+lambdap*v0 and = thePoints[ll]+lambdaq*theDirections[ll]
 	    if( lambdaq < PRECISION || lambdaq-1. >= PRECISION ) continue; // BAD: intersection further than segment length
 	    if( lambdap > PRECISION ) { 
 	      distInters.insert(lambdap);
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(testVerb) ) G4cout << " !! GOOD INTERS " << lambdaq << "  (" << thePoints[ll].x()+lambdaq*d0x << "," << thePoints[ll].y()+lambdaq*d0y << ")  =  (" << c0x+lambdap*v0x << "," << c0y+lambdap*v0y << ") " << " N " << distInters.size() << G4endl;		      
+#endif
 	    } else {
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(testVerb) ) G4cout << " !! BAD INTERS: OPPOSITE DIRECTION " << lambdap << G4endl;		      
+#endif
 	    }
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(testVerb) ) G4cout << " INTERS LAMBDAQ " << lambdaq << " P " << lambdap << G4endl;
+#endif
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(testVerb) ) G4cout << " INTERS POINT FROM CENTRE= " << ll << "  (" << thePoints[ll].x()+lambdaq*d0x-c0x << "," << thePoints[ll].y()+lambdaq*d0y-c0y << ")  =  (" << c0x+lambdap*v0x-(thePoints[ll].x()+lambdaq*d0x) << "," << c0y+lambdap*v0y-(thePoints[ll].y()+lambdaq*d0y) << ") " << G4endl; 
+#endif
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << " INTERS POINT FROM CENTRE= " << ll << " (" << thePoints[ll].x()+lambdaq*d0x << "," <<  thePoints[ll].y()+lambdaq*d0y << ")  =  (" << c0x+lambdap*v0x << "," << c0y+lambdap*v0y << ") " << G4endl;
+#endif
 	  } // end thePoints loop
 	  
 	} // end polygon loop
@@ -530,19 +572,27 @@ void DicomPolygonList::FindVoxelsInXY( DicomVImageStr* imageStr, pmmddpi polygon
 	} else {
 	  loopResult--;
 	}
+#ifndef GAMOS_NO_VERBOSE
 	if( DicomVerb(debugVerb) ) G4cout << iloop << " LOOP RESULT " << (distInters.size() % 2) << " -> " << loopResult << G4endl; 
+#endif
 	if( iloop == NLoopInitial
 	    || (iloop>NLoopInitial &&(iloop-NLoopInitial)%NLoopPlus == 0)
 	    || iloop == NLoopMax
 	    || iloop == NLoopMax + 1 ) {
+#ifndef GAMOS_NO_VERBOSE
 	  if( DicomVerb(debugVerb) ) G4cout << " CHECK LOOP RESULT " << loopResult << " || " << iloop << " == " << NLoopMax+1 << G4endl; 
+#endif
 	  if( loopResult != 0 || iloop == NLoopMax + 1 ) break;
+#ifndef GAMOS_NO_VERBOSE
 	  if( DicomVerb(debugVerb) ) G4cout << "!! CONTRADICTORY RESULT AFTER LOOP " << " (" << imMinX + imVoxelDimX*(ix+0.5) << "," << imMinY + imVoxelDimY*(iy+0.5) << "," << planeZ << ")" << loopResult << " || " << iloop << " == " << NLoopMax+1 << G4endl; 
+#endif
 	}
       } //ENDED the NLOOPS 
       if( loopResult > 0 )  {
 	G4String roiStr = imageStr->GetDataStr(ix+iy*imNoVoxelsX+iPolygonZ*imNoVoxelsXY);
+#ifndef GAMOS_NO_VERBOSE
  	if( DicomVerb(debugVerb) ) G4cout << "@@@@@ CENTRE OK  for Polygon " << GetName() << " " << ix+iy*imNoVoxelsX+iPolygonZ*imNoVoxelsXY << " ixyz " << ix << " " << iy << " (" << imMinX + imVoxelDimX*(ix+0.5) << "," << imMinY + imVoxelDimY*(iy+0.5) << "," << planeZ << ")" << G4endl;
+#endif
 	// extract previous ID value
 	//	G4cout << " fStructure " << ix+iy*imNoVoxelsX+iPolygonZ*imNoVoxelsXY << " roiStrOLD : " << roiStr << G4endl; //GDEB
 	//		roival = 2 + NMAXID*3 + NMAXID*NMAXID*15;
@@ -556,9 +606,11 @@ void DicomPolygonList::FindVoxelsInXY( DicomVImageStr* imageStr, pmmddpi polygon
 	} else {
 	  roiStr = theIDStr;
 	}
+#ifndef GAMOS_NO_VERBOSE
 	if( DicomVerb(debugVerb) ){	  
 	  G4cout << imageStr << " : " <<ix+iy*imNoVoxelsX+iPolygonZ*imNoVoxelsXY << " FINAL Struct ID WITH PREVIOUS ID's IN VOXEL " << ix << " " << iy << " " << iPolygonZ << " : " << roiStr << " Z=" << planeZ << G4endl;
 	}
+#endif
 	imageStr->SetDataStr(ix+iy*imNoVoxelsX+iPolygonZ*imNoVoxelsXY, roiStr);
 
 	/*	 //	 G4cout << " posZ " << posZ << " posY " << posY << G4endl; //GDEB
@@ -608,12 +660,14 @@ G4int DicomPolygonList::GetPolygonZIndex( DicomVImage* image, G4double planeZ )
   G4double polyZ = planeZ;
   G4int iPolygonZ = ( polyZ - imMinZ ) / imVoxelDimZ;
   //  G4cout << " DicomPolygonList::GetPolygonZIndex " <<iPolygonZ << " = ( " << polyZ << " - " << imMinZ << " ) / " <<imVoxelDimZ << G4endl;//GDEB
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     if( iPolygonZ < 0 ) {
       G4cerr << " iPolygonZ= " << iPolygonZ
 	     << " Polygon Z= " << planeZ << " Image min Z= " << imMinZ << " diff " << planeZ-imMinZ << G4endl;
     }
   }
+#endif
   //-- check if it is a precision problem
   if( iPolygonZ < 0 ) {
     if( - polyZ + imMinZ < -image->GetPrecision() ) {
@@ -625,7 +679,7 @@ G4int DicomPolygonList::GetPolygonZIndex( DicomVImage* image, G4double planeZ )
 		    "Polygon Z is smaller than image minimum Z, probably due to precision. It will be set to image minimim Z");
       }
     } else {
-      if( DicomVerb(debugVerb) ) {
+      if( DicomVerb(warningVerb) ) {
 	G4Exception(" DicomPolygon::GetPolygonZIndex",
 		    "",
 		    JustWarning,
@@ -636,10 +690,12 @@ G4int DicomPolygonList::GetPolygonZIndex( DicomVImage* image, G4double planeZ )
 
   if( iPolygonZ >= G4int(imNoVoxelsZ) ) {
     G4double imMaxZ = imMinZ+imVoxelDimZ*image->GetNoVoxelsZ();
-    if( DicomVerb(infoVerb) ) {
+#ifndef GAMOS_NO_VERBOSE
+    if( DicomVerb(debugVerb) ) {
       G4cerr << " iPolygonZ= " << iPolygonZ 
 	     << "Polygon Z= " << planeZ << " Image max Z= " << imMaxZ << " diff " << polyZ-imMaxZ << G4endl;
     }
+#endif
     if( polyZ - imMaxZ < image->GetPrecision() ) {
       iPolygonZ = imNoVoxelsZ-1;
       /*t      G4Exception(" DicomPolygon::GetPolygonZIndex",

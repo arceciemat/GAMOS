@@ -244,15 +244,19 @@ G4bool DicomVImage::ReadDataFromTextFile( std::ifstream& fin, G4bool bReadHeader
 {
   if( bReadHeader ) {
     fin >> theNoVoxelsX >> theNoVoxelsY >> theNoVoxelsZ;
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout << "DicomVImage " << GetName() << " " << GetModalityStr() << " nVoxel X/Y/Z " << theNoVoxelsX << " " << theNoVoxelsY << " " << theNoVoxelsZ << G4endl;
+#endif
     theData = new std::vector<G4double>(theNoVoxelsX*theNoVoxelsY*theNoVoxelsZ);
     fin >> theMinX >> theMaxX;
     fin >> theMinY >> theMaxY;
     fin >> theMinZ >> theMaxZ;
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout << "DicomVImage " << GetName() << " " << GetModalityStr()
 				      << " min/max X " << theMinX << " " << theMaxX 
 				      << " min/max X " << theMinY << " " << theMaxY 
 				      << " min/max X " << theMinZ << " " << theMaxZ << G4endl;
+#endif
   }
   G4double voxelDimX = (theMaxX-theMinX)/theNoVoxelsX;
   G4double voxelDimY = (theMaxY-theMinY)/theNoVoxelsY;
@@ -276,14 +280,18 @@ G4bool DicomVImage::ReadDataFromTextFile( std::ifstream& fin, G4bool bReadHeader
     double posY = theMinY+(iy+0.5)*voxelDimY;
     double posZ = theMinZ+(iz+0.5)*voxelDimZ;
     G4ThreeVector pos(posX,posY,posZ);
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout << GetName() << " " << ii << " " << iz << " " << ix << " " << iy << " : " << pos << " DATA= " <<data << G4endl; 
+#endif
     //    G4ThreeVector posPrint(-50.,-192.242,-880.);
     //    G4ThreeVector posPrint(-50.1255,-192.242,-879.8);
     //    if( (pos-posPrint).mag() < 0.5 ) G4cout << " PRINT VOXEL " << GetName() << " " << (pos-posPrint).mag() << " " << pos << " : " << data << G4endl;  //GDEB
     //    if( DicomVerb(debugVerb) && ii%1000 == 0 ) G4cout << GetName() << " " << ii << " " << iz << " " << ix << " " << iy << " : " << data << G4endl;  //GDEB
     //    if( posZ < -867 && posZ > -871 && posY < -100 && posY > -140 )
     //      G4cout << pos << " DATA " << ii << " = " << data << G4endl; //GDEB
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(testVerb) && ii%1 == 0 ) G4cout << GetName() << " : " << ii << " " << ix << " " << iy << " " << iz << " = " << data << G4endl; 
+#endif
   }
 
   thePrecision = 1.e-4*std::min(std::min(GetVoxelDimX(),GetVoxelDimY()),GetVoxelDimZ());
@@ -309,7 +317,9 @@ void DicomVImage::PrintHeader(std::ostream& out )
 //-----------------------------------------------------------------------------
 void DicomVImage::DumpHeaderToTextFile(std::ostream& fout)
 {
-  if( DicomVerb(warningVerb) ) G4cout << GetName() << " DumpHeaderToTextFile " << G4endl;
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(debugVerb) ) G4cout << GetName() << " DumpHeaderToTextFile " << G4endl;
+#endif
 
   fout << theNoVoxelsX << " " << theNoVoxelsY << " " << theNoVoxelsZ << std::endl;
   fout << theMinX << " " << theMaxX << std::endl;
@@ -322,7 +332,9 @@ void DicomVImage::DumpHeaderToTextFile(std::ostream& fout)
 //-----------------------------------------------------------------------------
 void DicomVImage::DumpDataToTextFile(std::ostream& fout, G4bool bFloat)
 {
-  if( DicomVerb(warningVerb) ) G4cout << GetName() << " DumpDataToTextFile " << G4endl;
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(debugVerb) ) G4cout << GetName() << " DumpDataToTextFile " << G4endl;
+#endif
   size_t copyNo = 0;
   for( size_t iz = 0; iz < theNoVoxelsZ; iz++ ) {
     size_t copyNoXY = 0;
@@ -351,13 +363,15 @@ void DicomVImage::DumpDataToTextFile(std::ostream& fout, G4bool bFloat)
 //-----------------------------------------------------------------------------
 void DicomVImage::DumpToSqdoseFile(FILE* fout, DicomVImage* doseSqImage )
 {
-  if( DicomVerb(warningVerb) ) G4cout << GetName() << " DumpToSqdoseFile " << G4endl;
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(debugVerb) ) G4cout << GetName() << " DumpToSqdoseFile " << G4endl;
+#endif
 
   //--- Check image types
   if( GetModality() != DIM_RTDose ) {
     G4Exception("DicomVImage::DumpToSqdoseFile"
 		,"",
-		JustWarning,
+		FatalException,
 		("First Image should be of modality DIM_RTDose, not " + GetModalityStr()).c_str());
   }
 
@@ -388,7 +402,9 @@ void DicomVImage::DumpToSqdoseFile(FILE* fout, DicomVImage* doseSqImage )
   if(fwrite(&theNoVoxelsZ,
 	    sizeof(size_t),1,fout)!=1)
     printf("\n Error writing nVoxelZ. \n");
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << " HEADER NEvent " << theNoEvent << " Nvoxels " << theNoVoxelsX << " " << theNoVoxelsY<< " " << theNoVoxelsZ << G4endl;
+#endif
 
   float* vlimx = new float[theNoVoxelsX+1];
   for( size_t ii = 0; ii < theNoVoxelsX+1; ii++ ){
@@ -763,6 +779,7 @@ G4double DicomVImage::GetMaxValue()
   for( size_t ii = 0; ii < nvox; ii++ ) {
     G4double data = theData->at(ii);    
     if( data > maxV ) {
+#ifndef GAMOS_NO_VERBOSE
       if( DicomVerb(debugVerb) ) {
 	size_t ix = ii%theNoVoxelsX;
 	size_t iy = ii/theNoVoxelsX%theNoVoxelsY;
@@ -770,6 +787,7 @@ G4double DicomVImage::GetMaxValue()
 	G4ThreeVector ptMax(theMinX+(ix+0.5)*GetVoxelDimX(),theMinY+(iy+0.5)*GetVoxelDimY(),theMinZ+(iz+0.5)*GetVoxelDimZ());
 	G4cout << GetName() << " DicomVImage::GetMaxValue() " << maxV << " at " << ptMax << " " << ix<<":"<<iy<<":"<<iz << G4endl;
       }
+#endif
       maxV = data;
     }
   }
@@ -911,19 +929,27 @@ void DicomVImage::BuildIsodLinesXY(std::vector<G4double> isodoseValues)
 	  G4double data1x = theData->at((ix+1) + iy*theNoVoxelsX + iz*nVoxXY);
 	  G4double data1y = theData->at(ix + (iy+1)*theNoVoxelsX + iz*nVoxXY);
 	  G4double data1x1y = theData->at((ix+1) + (iy+1)*theNoVoxelsX + iz*nVoxXY);
+#ifndef GAMOS_NO_VERBOSE
 	  if( DicomVerb(testVerb) ) G4cout << "DicomVImage::BuildIsodLinesXY " << ix << " : " << iy << " :" << iz << " CHECKING crossing WITH " << isodVal << " DATA " << data << " RIGHT " << data1x << " ABOVE " << data1y << " RIGHT_ABOVE " << data1x1y << std::endl;
+#endif
+#ifndef GAMOS_NO_VERBOSE
 	  if( DicomVerb(testVerb) ) G4cout << "DicomVImage::BuildIsodLinesXY " << ix << " : " << iy << " :" << iz << " CHECKING TRIANGLES IN SQUARE " << cx  << " " << cx1x << " " << cy << " " << cy1y << std::endl;
+#endif
 
 	  // SUPERIOR TRIANGLE (HERE - ABOVE - RIGHT_ABOVE)
 	  // CHECK ISODOSE IS BETWEEN VOXEL ABOVE AND RIGHT ABOVE VALUES
 	  if ((data1y >= isodVal && data1x1y < isodVal)
 	      || (data1y <= isodVal && data1x1y > isodVal)) {
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXY crossed ABOVE - RIGHT_ABOVE " << data1y << " " << isodVal << " " << data1x1y << std::endl;
+#endif
 	    // CHECK WHICH OF THE OTHER TWO LINES OF THE TRIANGLE IS CROSSED
 	    // CHECK DIAGONAL LINE
 	    if ((data>=isodVal && data1x1y<isodVal)
 		|| (data<isodVal && data1x1y>isodVal)) {
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXY crossed HERE - RIGHT_ABOVE " << data << " " << isodVal << " " << data1x1y << std::endl;
+#endif
 	      // OK: CALCULATE THE TWO POINTS
 	      // PT HORIZONTAL
 	      pp=(cx1x-cx)/(data1x1y-data1y);
@@ -941,11 +967,15 @@ void DicomVImage::BuildIsodLinesXY(std::vector<G4double> isodoseValues)
 		       
 	      size_t id1 = nVoxXY2*0 + idxy+theNoVoxelsX;
 	      size_t id2 = nVoxXY2*2 + idxy;
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXY "<< ix << ":" << iy << " " << idxy << " INSERTING POINTS IN LINES HOR_ABOVE & DIAGONAL " << G4ThreeVector(x1,y1,pointZ) << " " << G4ThreeVector(x2,y2,pointZ) << " ID " << id1 << " : " << id2 << G4endl;
+#endif
 	      pointPairsIsod.push_back(ppidv(pidv(id1,G4ThreeVector(x1,y1,pointZ)),pidv(id2,G4ThreeVector(x2,y2,pointZ))));
 	      // IF NOT IN DIAGONAL IT MUST BE IN VERTICAL 
 	    } else {
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXY crossed HERE - RIGHT " << data << " " << isodVal << " " << data1x << std::endl;
+#endif
 	      // PT VERTICAL
 	      pp=(cy1y-cy)/(data1y-data);
 	      x1=cx;
@@ -957,7 +987,9 @@ void DicomVImage::BuildIsodLinesXY(std::vector<G4double> isodoseValues)
 	      
 	      size_t id1 = nVoxXY2*1 + idxy;
 	      size_t id2 = nVoxXY2*0 + idxy+theNoVoxelsX;
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXY "<< ix << ":" << iy << " " << idxy << " INSERTING POINTS IN LINES VER_LEFT & HOR_ABOVE " << G4ThreeVector(x1,y1,pointZ) << " " << G4ThreeVector(x2,y2,pointZ) << " ID " << id1 << " : " << id2 << G4endl;
+#endif
 	      pointPairsIsod.push_back(ppidv(pidv(id1,G4ThreeVector(x1,y1,pointZ)),pidv(id2,G4ThreeVector(x2,y2,pointZ))));
 	    }
 	    
@@ -965,7 +997,9 @@ void DicomVImage::BuildIsodLinesXY(std::vector<G4double> isodoseValues)
 	    // CHECK VERTICAL
 	  } else if((data>=isodVal && data1y<isodVal)
 		    || (data<isodVal && data1y>isodVal)) {
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXY crossed HERE - ABOVE " << data << " " << isodVal << " " << data1y << std::endl;
+#endif
 	    // CROSSING MUST BE IN DIAGONAL (AS IT WAS NOT THE HORIZONTAL)
                     
 	    // PT VERTICAL
@@ -973,7 +1007,9 @@ void DicomVImage::BuildIsodLinesXY(std::vector<G4double> isodoseValues)
 	    y1=cy+pp*(isodVal-data);
 	    x1=cx;
 	    
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXY crossed HERE - RIGHT ABOVE " << data << " " << isodVal << " " << data1x1y << std::endl;
+#endif
 	    // PT DIAGONAL
 	    LL=sqrt( std::pow(cx-cx1x,2)+std::pow(cy-cy1y,2)+std::pow(data-data1x1y,2));
 	    vx=(cx-cx1x)/LL;
@@ -986,7 +1022,9 @@ void DicomVImage::BuildIsodLinesXY(std::vector<G4double> isodoseValues)
 	    //	    G4cout << " diago=" << LL << " vx " << vx << " vy " << vy << " vz " << vz << " ss " << ss << " " << isodVal << " - " << data1x1y << G4endl; //GDEB
 	    size_t id1 = nVoxXY2*1 + idxy;
 	    size_t id2 = nVoxXY2*2 + idxy;
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXY "<< ix << ":" << iy << " " << idxy << " INSERTING POINTS IN LINES VER_LEFT & DIAGONAL " << G4ThreeVector(x1,y1,pointZ) << " " << G4ThreeVector(x2,y2,pointZ) << " ID " << id1 << " : " << id2 << G4endl;
+#endif
 	    pointPairsIsod.push_back(ppidv(pidv(id1,G4ThreeVector(x1,y1,pointZ)),pidv(id2,G4ThreeVector(x2,y2,pointZ))));
 	  }
 
@@ -994,12 +1032,16 @@ void DicomVImage::BuildIsodLinesXY(std::vector<G4double> isodoseValues)
 	  // CHECK ISODOSE IS BETWEEN VOXEL RIGHT AND VOXEL RIGHT ABOVE VALUES
 	  if( (data1x>=isodVal && data1x1y<isodVal)
 	      || (data1x<isodVal && data1x1y>isodVal)) {
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXY crossed RIGHT - RIGHT_ABOVE " << data1x << " " << isodVal << " " << data1x1y << std::endl;
+#endif
 	    // CHECK WHICH OF THE OTHER TWO LINES OF THE TRIANGLE IS CROSSED  
 	    // CHECK DIAGONAL
 	    if((data>=isodVal && data1x1y<isodVal)
 	       || (data<isodVal && data1x1y>isodVal)){
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXY crossed HERE - RIGHT_ABOVE " << data << " " << isodVal << " " << data1x1y << std::endl;
+#endif
 
 	      // OK: CALCULATE THE TWO POINTS   	      
 	      // PT VERTICAL
@@ -1018,11 +1060,15 @@ void DicomVImage::BuildIsodLinesXY(std::vector<G4double> isodoseValues)
     
 	      size_t id1 = nVoxXY2*1 + idxy+1;
 	      size_t id2 = nVoxXY2*2 + idxy;
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXY "<< ix << ":" << iy << " " << idxy << " INSERTING POINTS IN LINES VER_RIGHT & DIAGONAL " << G4ThreeVector(x1,y1,pointZ) << " " << G4ThreeVector(x2,y2,pointZ) << " ID " << id1 << " : " << id2 << G4endl;
+#endif
 	      pointPairsIsod.push_back(ppidv(pidv(id1,G4ThreeVector(x1,y1,pointZ)),pidv(id2,G4ThreeVector(x2,y2,pointZ))));
 	      // IF NOT IN DIAGONAL IT MUST BE IN HORIZONTAL      
 	    } else {
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXY crossed HERE - RIGHT " << data << " " << isodVal << " " << data1x << std::endl;
+#endif
 	      // OK: CALCULATE THE TWO POINTS   	      
 	      // PT VERTICAL
 	      pp=(cy1y-cy)/(data1x1y-data1x);
@@ -1036,13 +1082,17 @@ void DicomVImage::BuildIsodLinesXY(std::vector<G4double> isodoseValues)
 	      
 	      size_t id1 = nVoxXY2*1 + idxy+1;
 	      size_t id2 = nVoxXY2*0 + idxy;
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXY "<< ix << ":" << iy << " " << idxy << " INSERTING POINTS IN LINES VER_RIGHT & HOR_BELOW " << G4ThreeVector(x1,y1,pointZ) << " " << G4ThreeVector(x2,y2,pointZ) << " ID " << id1 << " : " << id2 << G4endl;
+#endif
 	      pointPairsIsod.push_back(ppidv(pidv(id1,G4ThreeVector(x1,y1,pointZ)),pidv(id2,G4ThreeVector(x2,y2,pointZ))));
 	    }
 	    // CHECK HORIZONTAL
 	  } else if((data>=isodVal && data1x<isodVal)
 		    || (data<isodVal && data1x>isodVal)) { // Voxel inferior
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXY crossed HERE - RIGHT " << data << " " << isodVal << " " << data1x << std::endl;
+#endif
 	    
 	    // OK: CALCULATE THE TWO POINTS   	      
 	    // PT HORIZONTAL
@@ -1050,7 +1100,9 @@ void DicomVImage::BuildIsodLinesXY(std::vector<G4double> isodoseValues)
 	    x1=cx+pp*(isodVal-data);
 	    y1=cy;
 	    	
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXY crossed HERE - RIGHT ABOVE " << data << " " << isodVal << " " << data1x1y << std::endl;
+#endif
 	    // PT DIAGONAL
 	    LL=sqrt( std::pow(cx-cx1x,2)+std::pow(cy-cy1y,2)+std::pow(data-data1x1y,2));
 	    vx=(cx-cx1x)/LL;
@@ -1062,7 +1114,9 @@ void DicomVImage::BuildIsodLinesXY(std::vector<G4double> isodoseValues)
 	    //	    G4cout << " diago=" << LL << " vx " << vx << " vy " << vy << " vz " << vz << " ss " << ss << " " << isodVal << " - " << data1x1y << G4endl; //GDEB
 	    size_t id1 = nVoxXY2*0 + idxy;
 	    size_t id2 = nVoxXY2*2 + idxy;
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXY "<< ix << ":" << iy << " " << idxy << " INSERTING POINTS IN LINES HOR_BELOW & DIAGONAL " << G4ThreeVector(x1,y1,pointZ) << " " << G4ThreeVector(x2,y2,pointZ) << " ID " << id1 << " : " << id2 << G4endl;
+#endif
 	    pointPairsIsod.push_back(ppidv(pidv(id1,G4ThreeVector(x1,y1,pointZ)),pidv(id2,G4ThreeVector(x2,y2,pointZ))));
 	  }
 	}
@@ -1072,7 +1126,9 @@ void DicomVImage::BuildIsodLinesXY(std::vector<G4double> isodoseValues)
 
     }
     
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXY ENDED ISODOSE FOR PLANE Z=" << pointZ << " N olys " << polyList->GetLines().size()  << G4endl; 
+#endif
     theIsodosesXY->AddLineList(polyList);
     //    exit(1); //GDEB
   } // next Z plane
@@ -1118,19 +1174,27 @@ void DicomVImage::BuildIsodLinesXZ(std::vector<G4double> isodoseValues)
 	  G4double data1x = theData->at((ix+1) + iy*theNoVoxelsX + iz*nVoxXY);
 	  G4double data1y = theData->at(ix + iy*theNoVoxelsX + (iz+1)*nVoxXY);
 	  G4double data1x1y = theData->at((ix+1) + iy*theNoVoxelsX + (iz+1)*nVoxXY);
+#ifndef GAMOS_NO_VERBOSE
 	  if( DicomVerb(testVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ " << ix << " : " << iy << " :" << iz << " CHECKING crossing WITH " << isodVal << " DATA " << data << " RIGHT " << data1x << " ABOVE " << data1y << " RIGHT_ABOVE " << data1x1y << std::endl;
+#endif
+#ifndef GAMOS_NO_VERBOSE
 	  if( DicomVerb(testVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ " << ix << " : " << iy << " :" << iz << " CHECKING TRIANGLES IN SQUARE " << cx  << " " << cx1x << " " << cy << " " << cy1y << std::endl;
+#endif
 
 	  // SUPERIOR TRIANGLE (HERE - ABOVE - RIGHT_ABOVE)
 	  // CHECK ISODOSE IS BETWEEN VOXEL ABOVE AND RIGHT ABOVE VALUES
 	  if ((data1y >= isodVal && data1x1y < isodVal)
 	      || (data1y <= isodVal && data1x1y > isodVal)) {
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ crossed ABOVE - RIGHT_ABOVE " << data1y << " " << isodVal << " " << data1x1y << std::endl;
+#endif
 	    // CHECK WHICH OF THE OTHER TWO LINES OF THE TRIANGLE IS CROSSED
 	    // CHECK DIAGONAL LINE
 	    if ((data>=isodVal && data1x1y<isodVal)
 		|| (data<isodVal && data1x1y>isodVal)) {
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ crossed HERE - RIGHT_ABOVE " << data << " " << isodVal << " " << data1x1y << std::endl;
+#endif
 	      // OK: CALCULATE THE TWO POINTS
 	      // PT HORIZONTAL
 	      pp=(cx1x-cx)/(data1x1y-data1y);
@@ -1148,11 +1212,15 @@ void DicomVImage::BuildIsodLinesXZ(std::vector<G4double> isodoseValues)
 		       
 	      size_t id1 = nVoxXY2*0 + idxz+theNoVoxelsX;
 	      size_t id2 = nVoxXY2*2 + idxz;
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ "<< ix << ":" << iz << " " << idxz << " INSERTING POINTS IN LINES HOR_ABOVE & DIAGONAL " << G4ThreeVector(x1,pointY,y1) << " " << G4ThreeVector(x2,pointY,y2) << " ID " << id1 << " : " << id2 << G4endl;
+#endif
 	      pointPairsIsod.push_back(ppidv(pidv(id1,G4ThreeVector(x1,pointY,y1)),pidv(id2,G4ThreeVector(x2,pointY,y2))));
 	      // IF NOT IN DIAGONAL IT MUST BE IN VERTICAL 
 	    } else {
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ crossed HERE - RIGHT " << data << " " << isodVal << " " << data1x << std::endl;
+#endif
 	      // PT VERTICAL
 	      pp=(cy1y-cy)/(data1y-data);
 	      x1=cx;
@@ -1164,7 +1232,9 @@ void DicomVImage::BuildIsodLinesXZ(std::vector<G4double> isodoseValues)
 	      
 	      size_t id1 = nVoxXY2*1 + idxz;
 	      size_t id2 = nVoxXY2*0 + idxz+theNoVoxelsX;
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ "<< ix << ":" << iz << " " << idxz << " INSERTING POINTS IN LINES VER_LEFT & HOR_ABOVE " << G4ThreeVector(x1,pointY,y1) << " " << G4ThreeVector(x2,pointY,y2) << " ID " << id1 << " : " << id2 << G4endl;
+#endif
 	      pointPairsIsod.push_back(ppidv(pidv(id1,G4ThreeVector(x1,pointY,y1)),pidv(id2,G4ThreeVector(x2,pointY,y2))));
 	    }
 	    
@@ -1172,7 +1242,9 @@ void DicomVImage::BuildIsodLinesXZ(std::vector<G4double> isodoseValues)
 	    // CHECK VERTICAL
 	  } else if((data>=isodVal && data1y<isodVal)
 		    || (data<isodVal && data1y>isodVal)) {
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ crossed HERE - ABOVE " << data << " " << isodVal << " " << data1y << std::endl;
+#endif
 	    // CROSSING MUST BE IN DIAGONAL (AS IT WAS NOT THE HORIZONTAL)
                     
 	    // PT VERTICAL
@@ -1180,7 +1252,9 @@ void DicomVImage::BuildIsodLinesXZ(std::vector<G4double> isodoseValues)
 	    y1=cy+pp*(isodVal-data);
 	    x1=cx;
 	    
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ crossed HERE - RIGHT ABOVE " << data << " " << isodVal << " " << data1x1y << std::endl;
+#endif
 	    // PT DIAGONAL
 	    LL=sqrt( std::pow(cx-cx1x,2)+std::pow(cy-cy1y,2)+std::pow(data-data1x1y,2));
 	    vx=(cx-cx1x)/LL;
@@ -1193,7 +1267,9 @@ void DicomVImage::BuildIsodLinesXZ(std::vector<G4double> isodoseValues)
 	    //	    G4cout << " diago=" << LL << " vx " << vx << " vy " << vy << " vz " << vz << " ss " << ss << " " << isodVal << " - " << data1x1y << G4endl; //GDEB
 	    size_t id1 = nVoxXY2*1 + idxz;
 	    size_t id2 = nVoxXY2*2 + idxz;
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ "<< ix << ":" << iz << " " << idxz << " INSERTING POINTS IN LINES VER_LEFT & DIAGONAL " << G4ThreeVector(x1,pointY,y1) << " " << G4ThreeVector(x2,pointY,y2) << " ID " << id1 << " : " << id2 << G4endl;
+#endif
 	    pointPairsIsod.push_back(ppidv(pidv(id1,G4ThreeVector(x1,pointY,y1)),pidv(id2,G4ThreeVector(x2,pointY,y2))));
 	  }
 
@@ -1201,12 +1277,16 @@ void DicomVImage::BuildIsodLinesXZ(std::vector<G4double> isodoseValues)
 	  // CHECK ISODOSE IS BETWEEN VOXEL RIGHT AND VOXEL RIGHT ABOVE VALUES
 	  if( (data1x>=isodVal && data1x1y<isodVal)
 	      || (data1x<isodVal && data1x1y>isodVal)) {
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ crossed RIGHT - RIGHT_ABOVE " << data1x << " " << isodVal << " " << data1x1y << std::endl;
+#endif
 	    // CHECK WHICH OF THE OTHER TWO LINES OF THE TRIANGLE IS CROSSED  
 	    // CHECK DIAGONAL
 	    if((data>=isodVal && data1x1y<isodVal)
 	       || (data<isodVal && data1x1y>isodVal)){
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ crossed HERE - RIGHT_ABOVE " << data << " " << isodVal << " " << data1x1y << std::endl;
+#endif
 
 	      // OK: CALCULATE THE TWO POINTS   	      
 	      // PT VERTICAL
@@ -1225,11 +1305,15 @@ void DicomVImage::BuildIsodLinesXZ(std::vector<G4double> isodoseValues)
     
 	      size_t id1 = nVoxXY2*1 + idxz+1;
 	      size_t id2 = nVoxXY2*2 + idxz;
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ "<< ix << ":" << iz << " " << idxz << " INSERTING POINTS IN LINES VER_RIGHT & DIAGONAL " << G4ThreeVector(x1,pointY,y1) << " " << G4ThreeVector(x2,pointY,y2) << " ID " << id1 << " : " << id2 << G4endl;
+#endif
 	      pointPairsIsod.push_back(ppidv(pidv(id1,G4ThreeVector(x1,pointY,y1)),pidv(id2,G4ThreeVector(x2,pointY,y2))));
 	      // IF NOT IN DIAGONAL IT MUST BE IN HORIZONTAL      
 	    } else {
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ crossed HERE - RIGHT " << data << " " << isodVal << " " << data1x << std::endl;
+#endif
 	      // OK: CALCULATE THE TWO POINTS   	      
 	      // PT VERTICAL
 	      pp=(cy1y-cy)/(data1x1y-data1x);
@@ -1243,13 +1327,17 @@ void DicomVImage::BuildIsodLinesXZ(std::vector<G4double> isodoseValues)
 	      
 	      size_t id1 = nVoxXY2*1 + idxz+1;
 	      size_t id2 = nVoxXY2*0 + idxz;
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ "<< ix << ":" << iz << " " << idxz << " INSERTING POINTS IN LINES VER_RIGHT & HOR_BELOW " << G4ThreeVector(x1,pointY,y1) << " " << G4ThreeVector(x2,pointY,y2) << " ID " << id1 << " : " << id2 << G4endl;
+#endif
 	      pointPairsIsod.push_back(ppidv(pidv(id1,G4ThreeVector(x1,pointY,y1)),pidv(id2,G4ThreeVector(x2,pointY,y2))));
 	    }
 	    // CHECK HORIZONTAL
 	  } else if((data>=isodVal && data1x<isodVal)
 		    || (data<isodVal && data1x>isodVal)) { // Voxel inferior
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ crossed HERE - RIGHT " << data << " " << isodVal << " " << data1x << std::endl;
+#endif
 	    
 	    // OK: CALCULATE THE TWO POINTS   	      
 	    // PT HORIZONTAL
@@ -1257,7 +1345,9 @@ void DicomVImage::BuildIsodLinesXZ(std::vector<G4double> isodoseValues)
 	    x1=cx+pp*(isodVal-data);
 	    y1=cy;
 	    	
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ crossed HERE - RIGHT ABOVE " << data << " " << isodVal << " " << data1x1y << std::endl;
+#endif
 	    // PT DIAGONAL
 	    LL=sqrt( std::pow(cx-cx1x,2)+std::pow(cy-cy1y,2)+std::pow(data-data1x1y,2));
 	    vx=(cx-cx1x)/LL;
@@ -1269,7 +1359,9 @@ void DicomVImage::BuildIsodLinesXZ(std::vector<G4double> isodoseValues)
 	    //	    G4cout << " diago=" << LL << " vx " << vx << " vy " << vy << " vz " << vz << " ss " << ss << " " << isodVal << " - " << data1x1y << G4endl; //GDEB
 	    size_t id1 = nVoxXY2*0 + idxz;
 	    size_t id2 = nVoxXY2*2 + idxz;
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ "<< ix << ":" << iz << " " << idxz << " INSERTING POINTS IN LINES HOR_BELOW & DIAGONAL " << G4ThreeVector(x1,pointY,y1) << " " << G4ThreeVector(x2,pointY,y2) << " ID " << id1 << " : " << id2 << G4endl;
+#endif
 	    pointPairsIsod.push_back(ppidv(pidv(id1,G4ThreeVector(x1,pointY,y1)),pidv(id2,G4ThreeVector(x2,pointY,y2))));
 	  }
 	}
@@ -1277,7 +1369,9 @@ void DicomVImage::BuildIsodLinesXZ(std::vector<G4double> isodoseValues)
       
       if( pointPairsIsod.size() != 0 ) DrawIsodPoints(pointPairsIsod, polyList,isodoseValues[iisod],DPOrientXZ);
     }
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ ENDED ISODOSE FOR PLANE Y=" << pointY << " N olys " << polyList->GetLines().size()  << G4endl; 
+#endif
     theIsodosesXZ->AddLineList(polyList);
     //    exit(1); //GDEB
   } // next Y plane
@@ -1324,19 +1418,27 @@ void DicomVImage::BuildIsodLinesYZ(std::vector<G4double> isodoseValues)
 	  G4double data1x = theData->at(ix + (iy+1)*theNoVoxelsX + iz*nVoxXY);
 	  G4double data1y = theData->at(ix + iy*theNoVoxelsX + (iz+1)*nVoxXY);
 	  G4double data1x1y = theData->at(ix + (iy+1)*theNoVoxelsX + (iz+1)*nVoxXY);
+#ifndef GAMOS_NO_VERBOSE
 	  if( DicomVerb(testVerb) ) G4cout << "DicomVImage::BuildIsodLinesYZ " << ix << " : " << iy << " :" << iz << " CHECKING crossing WITH " << isodVal << " DATA " << data << " RIGHT " << data1x << " ABOVE " << data1y << " RIGHT_ABOVE " << data1x1y << std::endl;
+#endif
+#ifndef GAMOS_NO_VERBOSE
 	  if( DicomVerb(testVerb) ) G4cout << "DicomVImage::BuildIsodLinesYZ " << ix << " : " << iy << " :" << iz << " CHECKING TRIANGLES IN SQUARE " << cx  << " " << cx1x << " " << cy << " " << cy1y << std::endl;
+#endif
 
 	  // SUPERIOR TRIANGLE (HERE - ABOVE - RIGHT_ABOVE)
 	  // CHECK ISODOSE IS BETWEEN VOXEL ABOVE AND RIGHT ABOVE VALUES
 	  if ((data1y >= isodVal && data1x1y < isodVal)
 	      || (data1y <= isodVal && data1x1y > isodVal)) {
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesYZ crossed ABOVE - RIGHT_ABOVE " << data1y << " " << isodVal << " " << data1x1y << std::endl;
+#endif
 	    // CHECK WHICH OF THE OTHER TWO LINES OF THE TRIANGLE IS CROSSED
 	    // CHECK DIAGONAL LINE
 	    if ((data>=isodVal && data1x1y<isodVal)
 		|| (data<isodVal && data1x1y>isodVal)) {
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesYZ crossed HERE - RIGHT_ABOVE " << data << " " << isodVal << " " << data1x1y << std::endl;
+#endif
 	      // OK: CALCULATE THE TWO POINTS
 	      // PT HORIZONTAL
 	      pp=(cx1x-cx)/(data1x1y-data1y);
@@ -1354,11 +1456,15 @@ void DicomVImage::BuildIsodLinesYZ(std::vector<G4double> isodoseValues)
 		       
 	      size_t id1 = nVoxXY2*0 + idyz+theNoVoxelsY;
 	      size_t id2 = nVoxXY2*2 + idyz;
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesYZ "<< ix << ":" << iy << " " << idyz << " INSERTING POINTS IN LINES HOR_ABOVE & DIAGONAL " << G4ThreeVector(pointX,x1,y1) << " " << G4ThreeVector(pointX,x2,y2) << " ID " << id1 << " : " << id2 << G4endl;
+#endif
 	      pointPairsIsod.push_back(ppidv(pidv(id1,G4ThreeVector(pointX,x1,y1)),pidv(id2,G4ThreeVector(pointX,x2,y2))));
 	      // IF NOT IN DIAGONAL IT MUST BE IN VERTICAL 
 	    } else {
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesYZ crossed HERE - RIGHT " << data << " " << isodVal << " " << data1x << std::endl;
+#endif
 	      // PT VERTICAL
 	      pp=(cy1y-cy)/(data1y-data);
 	      x1=cx;
@@ -1370,7 +1476,9 @@ void DicomVImage::BuildIsodLinesYZ(std::vector<G4double> isodoseValues)
 	      
 	      size_t id1 = nVoxXY2*1 + idyz;
 	      size_t id2 = nVoxXY2*0 + idyz+theNoVoxelsY;
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesYZ "<< iy << ":" << iz << " " << idyz << " INSERTING POINTS IN LINES VER_LEFT & HOR_ABOVE " << G4ThreeVector(pointX,x1,y1) << " " << G4ThreeVector(pointX,x2,y2) << " ID " << id1 << " : " << id2 << G4endl;
+#endif
 	      pointPairsIsod.push_back(ppidv(pidv(id1,G4ThreeVector(pointX,x1,y1)),pidv(id2,G4ThreeVector(pointX,x2,y2))));
 	    }
 	    
@@ -1378,7 +1486,9 @@ void DicomVImage::BuildIsodLinesYZ(std::vector<G4double> isodoseValues)
 	    // CHECK VERTICAL
 	  } else if((data>=isodVal && data1y<isodVal)
 		    || (data<isodVal && data1y>isodVal)) {
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesYZ crossed HERE - ABOVE " << data << " " << isodVal << " " << data1y << std::endl;
+#endif
 	    // CROSSING MUST BE IN DIAGONAL (AS IT WAS NOT THE HORIZONTAL)
                     
 	    // PT VERTICAL
@@ -1386,7 +1496,9 @@ void DicomVImage::BuildIsodLinesYZ(std::vector<G4double> isodoseValues)
 	    y1=cy+pp*(isodVal-data);
 	    x1=cx;
 	    
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesYZ crossed HERE - RIGHT ABOVE " << data << " " << isodVal << " " << data1x1y << std::endl;
+#endif
 	    // PT DIAGONAL
 	    LL=sqrt( std::pow(cx-cx1x,2)+std::pow(cy-cy1y,2)+std::pow(data-data1x1y,2));
 	    vx=(cx-cx1x)/LL;
@@ -1399,7 +1511,9 @@ void DicomVImage::BuildIsodLinesYZ(std::vector<G4double> isodoseValues)
 	    //	    G4cout << " diago=" << LL << " vx " << vx << " vy " << vy << " vz " << vz << " ss " << ss << " " << isodVal << " - " << data1x1y << G4endl; //GDEB
 	    size_t id1 = nVoxXY2*1 + idyz;
 	    size_t id2 = nVoxXY2*2 + idyz;
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesYZ "<< iy << ":" << iz << " " << idyz << " INSERTING POINTS IN LINES VER_LEFT & DIAGONAL " << G4ThreeVector(pointX,x1,y1) << " " << G4ThreeVector(pointX,x2,y2) << " ID " << id1 << " : " << id2 << G4endl;
+#endif
 	    pointPairsIsod.push_back(ppidv(pidv(id1,G4ThreeVector(pointX,x1,y1)),pidv(id2,G4ThreeVector(pointX,x2,y2))));
 	  }
 
@@ -1407,12 +1521,16 @@ void DicomVImage::BuildIsodLinesYZ(std::vector<G4double> isodoseValues)
 	  // CHECK ISODOSE IS BETWEEN VOXEL RIGHT AND VOXEL RIGHT ABOVE VALUES
 	  if( (data1x>=isodVal && data1x1y<isodVal)
 	      || (data1x<isodVal && data1x1y>isodVal)) {
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesYZ crossed RIGHT - RIGHT_ABOVE " << data1x << " " << isodVal << " " << data1x1y << std::endl;
+#endif
 	    // CHECK WHICH OF THE OTHER TWO LINES OF THE TRIANGLE IS CROSSED  
 	    // CHECK DIAGONAL
 	    if((data>=isodVal && data1x1y<isodVal)
 	       || (data<isodVal && data1x1y>isodVal)){
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesYZ crossed HERE - RIGHT_ABOVE " << data << " " << isodVal << " " << data1x1y << std::endl;
+#endif
 
 	      // OK: CALCULATE THE TWO POINTS   	      
 	      // PT VERTICAL
@@ -1431,11 +1549,15 @@ void DicomVImage::BuildIsodLinesYZ(std::vector<G4double> isodoseValues)
     
 	      size_t id1 = nVoxXY2*1 + idyz+1;
 	      size_t id2 = nVoxXY2*2 + idyz;
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesYZ "<< iy << ":" << iz << " " << idyz << " INSERTING POINTS IN LINES VER_RIGHT & DIAGONAL " << G4ThreeVector(pointX,x1,y1) << " " << G4ThreeVector(pointX,x2,y2) << " ID " << id1 << " : " << id2 << G4endl;
+#endif
 	      pointPairsIsod.push_back(ppidv(pidv(id1,G4ThreeVector(pointX,x1,y1)),pidv(id2,G4ThreeVector(pointX,x2,y2))));
 	      // IF NOT IN DIAGONAL IT MUST BE IN HORIZONTAL      
 	    } else {
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesYZ crossed HERE - RIGHT " << data << " " << isodVal << " " << data1x << std::endl;
+#endif
 	      // OK: CALCULATE THE TWO POINTS   	      
 	      // PT VERTICAL
 	      pp=(cy1y-cy)/(data1x1y-data1x);
@@ -1449,13 +1571,17 @@ void DicomVImage::BuildIsodLinesYZ(std::vector<G4double> isodoseValues)
 	      
 	      size_t id1 = nVoxXY2*1 + idyz+1;
 	      size_t id2 = nVoxXY2*0 + idyz;
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesYZ "<< iy << ":" << iz << " " << idyz << " INSERTING POINTS IN LINES VER_RIGHT & HOR_BELOW " << G4ThreeVector(pointX,x1,y1) << " " << G4ThreeVector(pointX,x2,y2) << " ID " << id1 << " : " << id2 << G4endl;
+#endif
 	      pointPairsIsod.push_back(ppidv(pidv(id1,G4ThreeVector(pointX,x1,y1)),pidv(id2,G4ThreeVector(pointX,x2,y2))));
 	    }
 	    // CHECK HORIZONTAL
 	  } else if((data>=isodVal && data1x<isodVal)
 		    || (data<isodVal && data1x>isodVal)) { // Voxel inferior
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLineYZ crossed HERE - RIGHT " << data << " " << isodVal << " " << data1x << std::endl;
+#endif
 	    
 	    // OK: CALCULATE THE TWO POINTS   	      
 	    // PT HORIZONTAL
@@ -1463,7 +1589,9 @@ void DicomVImage::BuildIsodLinesYZ(std::vector<G4double> isodoseValues)
 	    x1=cx+pp*(isodVal-data);
 	    y1=cy;
 	    	
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesYZ crossed HERE - RIGHT ABOVE " << data << " " << isodVal << " " << data1x1y << std::endl;
+#endif
 	    // PT DIAGONAL
 	    LL=sqrt( std::pow(cx-cx1x,2)+std::pow(cy-cy1y,2)+std::pow(data-data1x1y,2));
 	    vx=(cx-cx1x)/LL;
@@ -1475,7 +1603,9 @@ void DicomVImage::BuildIsodLinesYZ(std::vector<G4double> isodoseValues)
 	    //	    G4cout << " diago=" << LL << " vx " << vx << " vy " << vy << " vz " << vz << " ss " << ss << " " << isodVal << " - " << data1x1y << G4endl; //GDEB
 	    size_t id1 = nVoxXY2*0 + idyz;
 	    size_t id2 = nVoxXY2*2 + idyz;
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesYZ "<< iy << ":" << iz << " " << idyz << " INSERTING POINTS IN LINES HOR_BELOW & DIAGONAL " << G4ThreeVector(pointX,x1,y1) << " " << G4ThreeVector(pointX,x2,y2) << " ID " << id1 << " : " << id2 << G4endl;
+#endif
 	    pointPairsIsod.push_back(ppidv(pidv(id1,G4ThreeVector(pointX,x1,y1)),pidv(id2,G4ThreeVector(pointX,x2,y2))));
 	  }
 	}
@@ -1485,7 +1615,9 @@ void DicomVImage::BuildIsodLinesYZ(std::vector<G4double> isodoseValues)
 
     }
     
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesYZ ENDED ISODOSE FOR PLANE X=" << pointX << " N olys " << polyList->GetLines().size()  << G4endl; 
+#endif
     theIsodosesYZ->AddLineList(polyList);
     //    exit(1); //GDEB
   } // next Z plane
@@ -1496,7 +1628,9 @@ void DicomVImage::DrawIsodPoints( std::vector<ppidv> pointPairsIsod, DicomVLineL
   //--- Build polygons ordering points 
   std::vector<G4ThreeVector> pointsIsod;
   std::vector<ppidv>::iterator itepp2;
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << " NOW CLASSIFY POINTS " << isodoseValue << " " << pointPairsIsod.size() << G4endl;
+#endif
   
   while( pointPairsIsod.size() != 0) {
     //--- Loop until id2 is not found repeated: build one polygon
@@ -1505,11 +1639,15 @@ void DicomVImage::DrawIsodPoints( std::vector<ppidv> pointPairsIsod, DicomVLineL
     pointsIsod.push_back(itepp->second.second);
     size_t id1 = itepp->first.first;
     size_t id2 = itepp->second.first;
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ BUILDPOLY: first id2 " << id2 << " : " << itepp->first.first << " = " << itepp->second.second << G4endl; 
+#endif
     pointPairsIsod.erase(itepp);
     G4bool bFirstDirection = true; // check points from the starting pair in one direction or another
     for( ;; ) {
+#ifndef GAMOS_NO_VERBOSE
       if( DicomVerb(debugVerb) ) G4cout << " LOOPING POINT " << id2 << G4endl; 
+#endif
       for( itepp2 = pointPairsIsod.begin(); itepp2 != pointPairsIsod.end(); itepp2++ ) {
 	if( itepp2->first.first == id2 ) {
 	  id2 = itepp2->second.first;
@@ -1518,7 +1656,9 @@ void DicomVImage::DrawIsodPoints( std::vector<ppidv> pointPairsIsod, DicomVLineL
 	  } else {
 	    pointsIsod.insert( pointsIsod.begin(), itepp2->second.second );
 	  }
+#ifndef GAMOS_NO_VERBOSE
 	  if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ BUILDPOLY: REPEATED id2_1 " << itepp2->first.first << " : " << itepp2->second.first << " = " << itepp2->second.second << G4endl;
+#endif
 	  break;
 	}
 	if( itepp2->second.first == id2 ) {	
@@ -1528,7 +1668,9 @@ void DicomVImage::DrawIsodPoints( std::vector<ppidv> pointPairsIsod, DicomVLineL
 	  } else {
 	    pointsIsod.insert( pointsIsod.begin(), itepp2->first.second );
 	  }
+#ifndef GAMOS_NO_VERBOSE
 	  if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ BUILDPOLY: REPEATED id2_2 " << itepp2->second.first << " : " << itepp2->first.first << " = " << itepp2->first.second << G4endl;
+#endif
 	  break;
 	}
       }
@@ -1541,14 +1683,18 @@ void DicomVImage::DrawIsodPoints( std::vector<ppidv> pointPairsIsod, DicomVLineL
 	  id2 = id1;
 	  bFirstDirection = true;
 	  bFirstDirection = false;
+#ifndef GAMOS_NO_VERBOSE
 	  if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ CHANGING LOOP DIRECTION " << pointsIsod.size() << G4endl;
+#endif
 	} else {
 	  break;
 	}
       }
     }
     // create DicomPolyLine
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout << "DicomVImage::BuildIsodLinesXZ CREATED ISODOSE POLYGON " << isodoseValue << " WITH N POINTS " << pointsIsod.size() << G4endl;
+#endif
     G4String lineName = "isod"+DicomVLine::GetOrientationName(ori).substr(8,2)+"_";
     DicomVLine* polygon = new DicomVLine(pointsIsod,lineName+GmGenUtils::ftoa(isodoseValue), ori);
     pointsIsod.clear();

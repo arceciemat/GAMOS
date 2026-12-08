@@ -88,7 +88,7 @@ void GmGenerDistPositionNMImage::SetParams( const std::vector<G4String>& params 
     //normalize direction cosines
     G4ThreeVector dir(GmGenUtils::GetValue( params[4] ), GmGenUtils::GetValue( params[5] ), GmGenUtils::GetValue( params[6] ) );
     if( fabs(dir.mag()-1.) > G4GeometryTolerance::GetInstance()->GetSurfaceTolerance() ) {
-      G4Exception("GmGenerDistPositionNMImage::SetParams",
+      if( ReadDICOMVerb(warningVerb) ) G4Exception("GmGenerDistPositionNMImage::SetParams",
 		  "Warning",
 		  JustWarning,
 		  G4String("direction cosines are normalized to one, they were " + GmGenUtils::ftoa(dir.mag())).c_str());

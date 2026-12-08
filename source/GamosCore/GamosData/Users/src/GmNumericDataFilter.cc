@@ -27,7 +27,9 @@ G4bool GmNumericDataFilter::AcceptStep(const G4Step* aStep)
 #endif
   if ( val < theLowerLimit ) return FALSE;
   if ( val > theUpperLimit ) return FALSE;
+#ifndef GAMOS_NO_VERBOSE
   if( DataVerb(debugVerb) )   G4cout << GetName() << "  GmNumericDataFilter::AcceptStep  ACCEPTED " << G4endl;
+#endif
 
   if( theData[0]->IsAccumulating() ) {
     GmVDataAccumulated* dataAccum = dynamic_cast<GmVDataAccumulated*>(theData[0]);
@@ -101,7 +103,7 @@ void GmNumericDataFilter::SetParameters( std::vector<G4String>& params)
   theData.push_back( data );
   
  if( theData[0]->GetCType() == "char" ) {
-   G4Exception("GmNumericDataFilter::SetParameters",
+   if( DataVerb(warningVerb) ) G4Exception("GmNumericDataFilter::SetParameters",
 		"Data is not of numeric type",
   		JustWarning,
 		G4String("Data is " + params[0] + " Maybe you want to use GmNumericDataFilter?").c_str());

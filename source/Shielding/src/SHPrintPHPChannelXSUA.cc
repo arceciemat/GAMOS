@@ -418,7 +418,7 @@ void SHPrintPHPChannelXSUA::BeginOfEventAction(const G4Event* evt)
 	    G4ParticleHPCapture* HPcapt = (G4ParticleHPCapture*)(hadModel);
 
 	    if(hadModel == 0 ) {
-	      G4Exception("SHPrintPHPChannelXSUA::BeginOfEventAction",
+	      if( SHVerb(warningVerb) ) G4Exception("SHPrintPHPChannelXSUA::BeginOfEventAction",
 			  "Inelastic cross section not found",
 			  JustWarning,
 			  G4String("Probably energy not in DB: " + GmGenUtils::ftoa(ener) + " element " + elem->GetName()).c_str());

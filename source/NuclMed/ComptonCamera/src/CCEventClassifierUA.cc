@@ -390,7 +390,9 @@ if( fabs(seedRecHit->GetTime()-newRecHit->GetTime()) > theCoincidenceTime ){
    #endif
    firstrecHitSet.SetPosition(pos);
    firstrecHitSet.SetEnergy(energy1sthit);
+#ifndef GAMOS_NO_VERBOSE
    if( CCVerb(debugVerb) ) firstrecHitSet.Print();
+#endif
   }
 
   #ifndef GAMOS_NO_VERBOSE
@@ -419,7 +421,9 @@ if( fabs(seedRecHit->GetTime()-newRecHit->GetTime()) > theCoincidenceTime ){
     #endif
     secondrecHitSet.SetPosition(pos);
     secondrecHitSet.SetEnergy(energy1sthit);
+#ifndef GAMOS_NO_VERBOSE
      if( CCVerb(debugVerb) ) secondrecHitSet.Print();
+#endif
    }
  
    #ifndef GAMOS_NO_VERBOSE

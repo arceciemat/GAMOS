@@ -167,7 +167,9 @@ void RTPlanMgr::CalculateMetersetEvts()
 #endif
 	  G4double meterSet = subCPs[iiscp]->GetMeterset();
 	  CPAccumMS += meterSet;
+#ifndef GAMOS_NO_VERBOSE
 	  if( GenerVerb(debugVerb) ) G4cout << "CPAccumMSPrev=" << CPAccumMSPrev << " CPAccumMS=" << CPAccumMS << " theMSUnitsToSkip=" << theMSUnitsToSkip << " Skip+Run=" << MSUnitsTOTAL << G4endl; 
+#endif
 	  if( CPAccumMSPrev < theMSUnitsToSkip ) {  
 	    if( CPAccumMS < theMSUnitsToSkip ) { // MS interval before Skip
 	      meterSetFraction = 0.;
@@ -183,7 +185,9 @@ void RTPlanMgr::CalculateMetersetEvts()
 #endif
 	      } else {
 		meterSetFraction = theMSUnitsToRun; // MS interval starts before Skip & ends after Run
+#ifndef GAMOS_NO_VERBOSE
 		if( GenerVerb(debugVerb) ) G4cout << " meterSetFraction= " << meterSetFraction << " =" <<MSUnitsTOTAL<<"-"<<theMSUnitsToSkip<<"  MS starts before Skip & ends after or = Run" <<  G4endl; 
+#endif
 	      }
 	    }
 	  } else {
@@ -191,15 +195,21 @@ void RTPlanMgr::CalculateMetersetEvts()
 	      if( CPAccumMSPrev > MSUnitsTOTAL ) {  // MS interval starts after Run
 		bMSEnough = true;
 		meterSetFraction = 0.;
+#ifndef GAMOS_NO_VERBOSE
 		if( GenerVerb(debugVerb) ) G4cout << "@@@ meterSetFraction= " << meterSetFraction << "MS starts after Run " << G4endl;
+#endif
 		//		break;
 	      } else { //      if( CPAccumMSPrev < MSUnitsTOTAL  ) {
 		if( CPAccumMS < MSUnitsTOTAL  ) { 
 		  meterSetFraction = meterSet;	 // MS interval starts after Skip & ends before Run	
+#ifndef GAMOS_NO_VERBOSE
 		  if( GenerVerb(debugVerb) ) G4cout << "@@@ meterSetFraction= " << meterSetFraction << " ="<<meterSet<< " MS starts after Skip & ends before Run" << G4endl;   
+#endif
 		} else {
 		  meterSetFraction = MSUnitsTOTAL-CPAccumMSPrev; // MS interval starts after Skip & ends after Run 
+#ifndef GAMOS_NO_VERBOSE
 		  if( GenerVerb(debugVerb) ) G4cout << "@@@ meterSetFraction= " << meterSetFraction << " ="<<MSUnitsTOTAL<<"-"<<CPAccumMSPrev<<"  MS  starts after Skip & ends after Run" << G4endl;
+#endif
 		}
 	      }
 		//	    }
@@ -211,7 +221,9 @@ void RTPlanMgr::CalculateMetersetEvts()
 	  if( theTimeEnergyDataDistribution ) {
 	    energy = CPs[iicp]->GetNominalBeamEnergy();
 	    protPerMU = theTimeEnergyDataDistribution->GetNumericValueFromIndex(energy)/1.e9;
+#ifndef GAMOS_NO_VERBOSE
 	    if( GenerVerb(testVerb) ) G4cout << "protPerMU " << protPerMU << " energy=" << energy << G4endl; 
+#endif
 	  }
 	  MSUsedProt += meterSetFraction*numberOfPaintings*protPerMU;
 	  MetersetProt.push_back(MSUsedProt);
@@ -307,7 +319,7 @@ RTBeamStateData RTPlanMgr::GetRTBeamStateData( G4double& time, G4Event* evt, G4b
   {
     G4int ieSpot = G4int( std::upper_bound( theMetersetEvt.begin(), theMetersetEvt.end(), theEventID ) - theMetersetEvt.begin() );
     if( ieSpot >= G4int(theMetersetEvt.size()) ) {
-      G4Exception("RTPlanMgr::GenerateVertex",
+      if( GenerVerb(warningVerb) ) G4Exception("RTPlanMgr::GenerateVertex",
 		  "",
 		  JustWarning,
 		  "All BeamState's from all beams have been run, and still asking for more events! Run will be aborted");
@@ -355,7 +367,7 @@ RTBeamStateData RTPlanMgr::GetRTBeamStateData( G4double& time, G4Event* evt, G4b
     theCurrentMetersetEvtID--;
   }
   if( theCurrentMetersetEvtID >= G4int(theMetersetEvt.size()) ) {
-    G4Exception("RTPlanMgr::GenerateVertex",
+    if( GenerVerb(warningVerb) ) G4Exception("RTPlanMgr::GenerateVertex",
 		"",
 		JustWarning,
 		"All BeamState's from all beams have been run, and still asking for more events! Run will be aborted");
@@ -465,11 +477,13 @@ RTBeamStateData RTPlanMgr::GetRTBeamStateData( G4double& time, G4Event* evt, G4b
 #endif
     }
     if( ie == ieMax ) {
+#ifndef GAMOS_NO_VERBOSE
       if( GenerVerb(debugVerb) ) G4cout << " @ RTPlanMgr::GenerateVertex CHANGED TO NEXT SUB CONTROL POINT " << ie << " CP= " << theSubCPEvt[ie]->GetControlPoint()->GetIndex() << " Beam= " << theSubCPEvt[ie]->GetControlPoint()->GetBeam()->GetIndex() << G4endl;
+#endif
       if( bDumpAtScanSpot ) {
 	DumpHistosAndScorers(3);	   
       }
-      G4Exception("RTPlanMgr::GenerateVertex",
+      if( GenerVerb(warningVerb) ) G4Exception("RTPlanMgr::GenerateVertex",
 		  "",
 		  JustWarning,
 		  "All BeamState's from all beams have been run, and still asking for more events! Run will be aborted");
@@ -622,7 +636,9 @@ void RTPlanMgr::FillRTHistoControlPoint( G4int hNum, const RTBeamStateData& bsda
     std::map<G4String,GmVModule*>::const_iterator itemod = RTPlanGmModuleAssoc.find(rtVol2G4Name);
     GmVModule* gmModule = (*itemod).second;
     G4String g4PVName = gmModule->GetName();
+#ifndef GAMOS_NO_VERBOSE
     if( GenerVerb(debugVerb) ) G4cout << " g4PVName = gmModule->GetName() " << g4PVName << G4endl;
+#endif
     
     if( dynamic_cast<GmModuleJaws*>(gmModule) ) {
       G4String orientation = gmModule->GetParam("ORIENTATION");

@@ -134,7 +134,7 @@ G4VParticleChange* GmImportanceSamplingProcess::PostStepDoIt( const G4Track& aTr
       if( dynamic_cast<GmTrackInfo*>(g4TrkInfo) ) {
 	TIType = dynamic_cast<GmTrackInfo*>(g4TrkInfo)->GetType();
       }
-      G4Exception("GmImportanceSamplingProcess::PostStepDoIt",
+      if( PhysicsVerb(warningVerb) ) G4Exception("GmImportanceSamplingProcess::PostStepDoIt",
 		  "",
 		  JustWarning,
 		  ("Creating a GmTrackInfo for a track that has already a G4VUserTrackInformation, of type: "+ TIType).c_str());
@@ -181,7 +181,7 @@ G4VParticleChange* GmImportanceSamplingProcess::PostStepDoIt( const G4Track& aTr
 	if( dynamic_cast<GmTrackInfo*>(g4TrkInfo) ) {
 	  TIType = dynamic_cast<GmTrackInfo*>(g4TrkInfo)->GetType();
 	}
-	G4Exception("GmImportanceSamplingProcess::PostStepDoIt",
+	if( PhysicsVerb(warningVerb) ) G4Exception("GmImportanceSamplingProcess::PostStepDoIt",
 		    "",
 		    JustWarning,
 		    ("Creating a GmTrackInfo for a track that has already a G4VUserTrackInformation, of type: "+ TIType).c_str());

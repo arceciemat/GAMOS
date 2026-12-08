@@ -34,7 +34,9 @@ G4double GmPSRBEPhenom_Chen::GetRBEMax( G4double LETd, G4double alphaBetaX )
 G4double GmPSRBEPhenom_Chen::GetRBEMaxAlpha( G4double LETd, G4double alphaX )
 {
   G4double rbeMax = 0.1/alphaX + ( 1 - exp(-0.0013*LETd*LETd) )/ ( alphaX*0.045*LETd );
+#ifndef GAMOS_NO_VERBOSE
   if( ScoringVerb(debugVerb) ) G4cout << " GmPSRBEPhenom_Chen::GetRBEMax " << rbeMax << G4endl; 
+#endif
   return rbeMax;
 }
 

@@ -21,7 +21,9 @@ G4double GmPSRBEPhenom_Tilly::GetRBEMin( G4double, G4double  )
 {
 
   G4double rbeMin = 1.;
+#ifndef GAMOS_NO_VERBOSE
   if( ScoringVerb(debugVerb) ) G4cout << " GmPSRBEPhenom_Tilly::GetRBEMin " << rbeMin << G4endl; 
+#endif
   return rbeMin;
 }
 
@@ -32,7 +34,9 @@ G4double GmPSRBEPhenom_Tilly::GetRBEMax( G4double LETd, G4double alphaBetaX )
   if( alphaBetaX < 5 ) p1 = 0.309; 
   if( alphaBetaX < 5 ) p1 = 0.550964;
   G4double rbeMax = 1. + p1 * LETd/alphaBetaX;
+#ifndef GAMOS_NO_VERBOSE
   if( ScoringVerb(debugVerb) ) G4cout << " GmPSRBEPhenom_Tilly::GetRBEMax " << rbeMax << G4endl; 
+#endif
   return rbeMax;
 }
 

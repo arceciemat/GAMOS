@@ -20,6 +20,7 @@
 #else
 #include "GamosCore/GamosBase/Base/include/GmFilterFactory.hh"
 #include "GmBiasingOperatorFactory.hh"
+#include "GamosCore/GamosPhysics/Biasing/include/GmBiasingVerbosity.hh"
 #endif
 
 //----------------------------------------------------------------------
@@ -64,7 +65,7 @@ void GmBiasingMgr::CreateOperator(std::vector<G4String> params )
   G4String operName = params[0];
   std::map<G4String,GmVBiasingOperator*>::const_iterator ite = theOperators.find(operName);
   if( ite != theOperators.end() ) {
-    G4Exception("GmBiasingMgr::AddOperator",
+    if( BiasingVerb(warningVerb) ) G4Exception("GmBiasingMgr::AddOperator",
 		"BM002",
 		JustWarning,
 		G4String("Operator already exists " + operName).c_str());
@@ -217,7 +218,7 @@ void GmBiasingMgr::AddParticles2Oper(std::vector<G4String> params )
   GmVBiasingOperator* biasOperator = 0;
   std::map<G4String,GmVBiasingOperator*>::const_iterator ite = theOperators.find(operName);
   if( ite == theOperators.end() ) {
-    G4Exception("GmBiasingMgr::AssocPartProc2Oper",
+    if( BiasingVerb(warningVerb) ) G4Exception("GmBiasingMgr::AssocPartProc2Oper",
 		"BM005",
 		JustWarning,
 		G4String("Operator does not exist " + operName).c_str());
@@ -273,7 +274,7 @@ void GmBiasingMgr::AddParticleProcesses2Oper(std::vector<G4String> params )
   std::map<G4String,GmVBiasingOperator*>::const_iterator ite = theOperators.find(operName);
   //  G4bool bOperPhys = false;
   if( ite == theOperators.end() ) {
-    G4Exception("GmBiasingMgr::AssocPartProc2Oper",
+    if( BiasingVerb(warningVerb) ) G4Exception("GmBiasingMgr::AssocPartProc2Oper",
 		"BM005",
 		JustWarning,
 		G4String("Operator does not exist " + operName).c_str());

@@ -33,6 +33,7 @@ GmCountProcessesUA::~GmCountProcessesUA()
 //-----------------------------------------------------------------
 void GmCountProcessesUA::BeginOfRunAction(const G4Run* )
 {
+  theStepCountCache.clear();
   //--- Multithreading: also with a classifier the counts are merged into the master, as the classifier indices are
   //    assigned by the master classifier (GmVClassifier::AssignNewIndex) or do not depend on the thread
   int ii, siz;
@@ -65,7 +66,7 @@ void GmCountProcessesUA::BeginOfRunAction(const G4Run* )
 	}
       }
     } else {
-      G4Exception("GmCountProcessesUA::BeginOfRunAction",
+      if( UtilsUAVerb(warningVerb) ) G4Exception("GmCountProcessesUA::BeginOfRunAction",
 		  "No manager found for particle",
 		  JustWarning,
 		  G4String("Particle= " + particle->GetParticleName()).c_str());
@@ -154,22 +155,40 @@ void GmCountProcessesUA::UserSteppingAction(const G4Step* aStep )
     index = theClassifier->GetIndexFromStep(aStep);
   }
 
-  G4String processName;
-  if(aStep->GetPostStepPoint()->GetProcessDefinedStep() != NULL){
-     processName = aStep->GetPostStepPoint()->GetProcessDefinedStep()->GetProcessName();
-     if( processName.find("Ioni") != std::string::npos || 
-	 processName.find("Brem") != std::string::npos ) {
-       if( fpSteppingManager->GetfN2ndariesAtRestDoIt() + fpSteppingManager->GetfN2ndariesAlongStepDoIt() + fpSteppingManager->GetfN2ndariesPostStepDoIt() == 0){
-	 processName += "_NoSeco";
-       }
-       //       G4cout << " EIONI " << processName << G4endl;
-     }
-  } else {
-
-    processName = "User Limit";
+  const G4VProcess* proc = aStep->GetPostStepPoint()->GetProcessDefinedStep();
+  bool bNoSeco = false;
+  if( proc != 0 ) {
+    auto itib = theProcessIsIoniBrem.find(proc);
+    if( itib == theProcessIsIoniBrem.end() ) {
+      const G4String& pn = proc->GetProcessName();
+      bool bIB = ( pn.find("Ioni") != std::string::npos || pn.find("Brem") != std::string::npos );
+      itib = theProcessIsIoniBrem.insert( std::make_pair(proc,bIB) ).first;
+    }
+    if( itib->second ) {
+      bNoSeco = ( fpSteppingManager->GetfN2ndariesAtRestDoIt() + fpSteppingManager->GetfN2ndariesAlongStepDoIt() + fpSteppingManager->GetfN2ndariesPostStepDoIt() == 0 );
+    }
   }
 
-  G4String particleName = aStep->GetTrack()->GetDefinition()->GetParticleName();
+  const G4ParticleDefinition* particle = aStep->GetTrack()->GetDefinition();
+  StepCountKey key( index, particle, proc, bNoSeco );
+  auto itc = theStepCountCache.find( key );
+  if( itc != theStepCountCache.end() ) {
+    (*itc->second)++;
+#ifndef GAMOS_NO_VERBOSE
+    if( UtilsUAVerb(debugVerb) ) G4cout << " process list " << particle->GetParticleName() << " (cached) " << *itc->second << G4endl;
+#endif
+    return;
+  }
+
+  //--- First time this combination is found: build names and locate the counter
+  G4String processName;
+  if( proc != 0 ) {
+    processName = proc->GetProcessName();
+    if( bNoSeco ) processName += "_NoSeco";
+  } else {
+    processName = "User Limit";
+  }
+  G4String particleName = particle->GetParticleName();
 
   mlmpssi::iterator itecp = theProcessCount.find(index);
   mpssi* processCount = 0;
@@ -179,9 +198,11 @@ void GmCountProcessesUA::UserSteppingAction(const G4Step* aStep )
   } else {
     processCount = (*itecp).second;
   }
-  (*processCount)[pss(particleName,processName)] = (*processCount)[pss(particleName,processName)] + 1;
+  int* counter = &(*processCount)[pss(particleName,processName)];
+  theStepCountCache[key] = counter;
+  (*counter)++;
 #ifndef GAMOS_NO_VERBOSE
-  if( UtilsUAVerb(debugVerb) ) G4cout << " process list " << particleName << " " << processName << " " << (*processCount)[pss(particleName,processName)] << G4endl;
+  if( UtilsUAVerb(debugVerb) ) G4cout << " process list " << particleName << " " << processName << " " << *counter << G4endl;
 #endif
 
 }
@@ -304,6 +325,7 @@ void GmCountProcessesUA::MergeToMaster()
   if( !master ) return;
   G4AutoLock l(&GmUserAction::GetMergeMutex());
   AddCounts( master->theProcessCount, theProcessCount );
+  theStepCountCache.clear(); // AddCounts empties the counters
   AddCounts( master->theCreatorProcessCount, theCreatorProcessCount );
   for( auto ite = theParticleCount.begin(); ite != theParticleCount.end(); ite++ ) {
     if( master->theParticleCount.find(ite->first) == master->theParticleCount.end() ) master->theParticleCount[ite->first] = new msi;

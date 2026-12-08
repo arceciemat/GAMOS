@@ -128,8 +128,8 @@ void DicomDrawerSVG::ApplyImageOperators( DicomVImage* image, G4bool bApplyRefle
 	break;
       }
     }
-    if( !bFound ) G4Exception("DicomDrawerSVG::ApplyImageOperators","",JustWarning,
-			      "ReflectY is set, but no DicomOperReflectY exists: image is not reflected");
+    if( !bFound ) { if( DicomVerb(warningVerb) ) G4Exception("DicomDrawerSVG::ApplyImageOperators","",JustWarning,
+			      "ReflectY is set, but no DicomOperReflectY exists: image is not reflected"); }
     theReflectYImages.insert(image);
   }
   if( bRotateXY180 && theRotateXY180Images.find(image) == theRotateXY180Images.end() ) {
@@ -141,8 +141,8 @@ void DicomDrawerSVG::ApplyImageOperators( DicomVImage* image, G4bool bApplyRefle
 	break;
       }
     }
-    if( !bFound ) G4Exception("DicomDrawerSVG::ApplyImageOperators","",JustWarning,
-			      "RotateXY180 is set, but no DicomOperRotateXY180 exists: image is not rotated");
+    if( !bFound ) { if( DicomVerb(warningVerb) ) G4Exception("DicomDrawerSVG::ApplyImageOperators","",JustWarning,
+			      "RotateXY180 is set, but no DicomOperRotateXY180 exists: image is not rotated"); }
     theRotateXY180Images.insert(image);
   }
 }
@@ -466,9 +466,11 @@ void DicomDrawerSVG::DrawXY( DicomVImage* image, std::vector<DicomVLineSet*> lin
   G4double imWidthZ = image->GetVoxelDimZ();
   G4int canvasW = theCanvasNPixelsX;
   G4int canvasH = G4int(theCanvasNPixelsY*(imMaxY-imMinY)/(imMaxX-imMinX));
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     G4cout << " DicomDrawerSVG::DrawXY IMAGE NAME " << image->GetName() << " " << DicomVImage::GetModalityStr( image->GetModality() ) << G4endl;
   }
+#endif
   std::vector<G4double>* imgDatap = image->GetData();
   G4double* imgData = &(imgDatap->at(0));
 
@@ -562,9 +564,11 @@ void DicomDrawerSVG::DrawXZ( DicomVImage* image, std::vector<DicomVLineSet*> lin
   G4double imWidthY = image->GetVoxelDimY();
   G4int canvasW = theCanvasNPixelsX;
   G4int canvasH = G4int(theCanvasNPixelsZ*(imMaxZ-imMinZ)/(imMaxX-imMinX));
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     G4cout << " DicomDrawerSVG::DrawXZ IMAGE NAME " << image->GetName() << " " << DicomVImage::GetModalityStr( image->GetModality() ) << G4endl;
   }
+#endif
   std::vector<G4double>* imgDatap = image->GetData();
   G4double* imgData0 = &(imgDatap->at(0));
   std::string hisName1All = GmGenUtils::ReplaceChar(image->GetName()+"_XZ"+extraFileName,'/',':');
@@ -654,9 +658,11 @@ void DicomDrawerSVG::DrawYZ( DicomVImage* image, std::vector<DicomVLineSet*> lin
   G4double imWidthX = image->GetVoxelDimX();
   G4int canvasW = theCanvasNPixelsY;
   G4int canvasH = G4int(theCanvasNPixelsZ*(imMaxZ-imMinZ)/(imMaxY-imMinY));
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     G4cout << " DicomDrawerSVG::DrawYZ IMAGE NAME " << image->GetName() << " " << DicomVImage::GetModalityStr( image->GetModality() ) << G4endl;
   }
+#endif
   std::vector<G4double>* imgDatap = image->GetData();
   G4double* imgData0 = &(imgDatap->at(0));
   std::string hisName1All = GmGenUtils::ReplaceChar(image->GetName()+"_YZ"+extraFileName,'/',':');
@@ -764,9 +770,11 @@ void DicomDrawerSVG::DrawLines( DicomVLineSet* lineSet, G4double minPos, G4doubl
 {
   if( !theFrame ) return;
   theLineDrawingOptions = DicomMgr::GetInstance()->GetLineDrawingOptions();
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     G4cout << " DicomDrawerSVG::DrawLines lineSet " << lineSet->GetName() << " " << DicomVLine::GetOrientationName(lineSet->GetOrientation()) << " =? " << DicomVLine::GetOrientationName(orient) << G4endl;
   }
+#endif
   if( lineSet->GetOrientation() != orient ) return;
   std::vector<DicomVLineList*> lineLists = lineSet->GetLineLists();
   for( size_t ill = 0; ill < lineLists.size(); ill++ ) {

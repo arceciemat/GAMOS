@@ -187,7 +187,7 @@ GmRunManager::~GmRunManager()
     G4cout << "@@@ Number of random numbers used: " << nCalls << " / " << nev << " = " << nCalls/nev << " numbers/event" << G4endl;
   }
   if(bRestoreSeedsUsed && nCalls > theNSeedsInFile ) {
-    G4Exception("GmRunManager::~GmRunManager",
+    if( UAVerb(warningVerb) ) G4Exception("GmRunManager::~GmRunManager",
 		"Warning",
 		JustWarning,
 		G4String("Too many random numbers used: " + GmGenUtils::itoa(nCalls) + ", more than those in file: " + GmGenUtils::itoa(theNSeedsInFile) + " There is a very small chance of random number repetition ").c_str());
@@ -398,6 +398,20 @@ void GmRunManager::SelectVerbosity( const G4String& name )
  }
   
   GmVVerbosity::SetVerbosityLevel( verbName, val );
+
+#ifdef GAMOS_NO_VERBOSE
+  if( val >= infoVerb ) {
+    G4cerr << "\n!!!!! WARNING: /gamos/verbosity " << name << G4endl
+	   << "  This GAMOS was compiled with GAMOS_NO_VERBOSE=ON (the default, for speed): the verbosity code" << G4endl
+	   << "  for levels info, debug and test has been removed, so you will get little or no extra output." << G4endl
+	   << "  To enable it, recompile GAMOS with verbosity:" << G4endl
+	   << "     cd GAMOS.7.0/build      (your GAMOS installation directory, subdirectory build)" << G4endl
+	   << "     cmake -DGAMOS_NO_VERBOSE=OFF ." << G4endl
+	   << "     make -j8                (or make -j <number of CPUs>)" << G4endl
+	   << "     make install" << G4endl
+	   << "  To go back to the fast version use -DGAMOS_NO_VERBOSE=ON in the same way.\n" << G4endl;
+  }
+#endif
 }
 
 //---------------------------------------------------------------------

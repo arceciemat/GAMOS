@@ -176,7 +176,7 @@ void RTGeneratorPhaseSpace::Init()
 #endif
   if( theNEventsInFile <= theNEventsSkip ){
     //    G4Exception("RTGeneratorPhaseSpace:","Asking to skip more events that the number of events in file ",FatalErrorInArgument,G4String("NEventsInFile= " + GmGenUtils::itoa(theNEventsInFile) + " <= NEventsSkip= " + GmGenUtils::itoa(theNEventsSkip)).c_str());
-    G4Exception("RTGeneratorPhaseSpace:",
+    if( RTVerb(warningVerb) ) G4Exception("RTGeneratorPhaseSpace:",
 		"Asking to skip more events that the number of events in file ",
 		JustWarning,
 		G4String("NEventsInFile= " + GmGenUtils::ftoa(theNEventsInFile) + " <= NEventsSkip= " + GmGenUtils::ftoa(theNEventsSkip)).c_str());
@@ -262,7 +262,7 @@ void RTGeneratorPhaseSpace::GeneratePrimaries(G4Event* evt)
       theExtraInfoMgr->FillExtraInfo( p_iaea_read );
       if( readResult == RTIAEASharedReader::RTIAEA_EXHAUSTED ) {
 	G4RunManager::GetRunManager()->AbortRun();
-	G4Exception("RTGeneratorPhaseSpace::GeneratePrimaries",
+	if( RTVerb(warningVerb) ) G4Exception("RTGeneratorPhaseSpace::GeneratePrimaries",
 		    "Too many events demanded",
 		    JustWarning,
 		    G4String("FAILED reading event  " + GmGenUtils::itoa(evt->GetEventID())).c_str() );

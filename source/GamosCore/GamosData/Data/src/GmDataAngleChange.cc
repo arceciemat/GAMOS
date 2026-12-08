@@ -36,10 +36,12 @@ G4double GmDataAngleChange::GetValueFromTrack( const G4Track* aTrack, G4int )
 G4double GmDataAngleChange::GetValueFromSecoTrack( const G4Track* aTrack1, const G4Track*, G4int )
 {
 #ifndef WIN32 //WINDEB
+#ifndef GAMOS_NO_VERBOSE
   if( DataVerb(debugVerb) ) G4cout << " GmDataAngleChange::GetValueFromSecoTrack " 
 	 << acos(aTrack1->GetStep()->GetPostStepPoint()->GetMomentumDirection()*aTrack1->GetStep()->GetPreStepPoint()->GetMomentumDirection())/CLHEP::deg
 	 << " anglePost " << aTrack1->GetStep()->GetPostStepPoint()->GetMomentumDirection()
 	 << " anglePre " << aTrack1->GetStep()->GetPreStepPoint()->GetMomentumDirection() << G4endl;
+#endif
 #endif
   return acos(aTrack1->GetStep()->GetPostStepPoint()->GetMomentumDirection()*aTrack1->GetStep()->GetPreStepPoint()->GetMomentumDirection())/CLHEP::deg;
 }

@@ -70,7 +70,7 @@ void RTVZRLimitsUA::GetWorld()
 	theWorldY = tubs->GetOuterRadius();
 	theWorldZ = tubs->GetZHalfLength();
       } else {
-	G4Exception("RTZRLimitsUA::BeginOfRunAction",
+	if( RTVerb(warningVerb) ) G4Exception("RTZRLimitsUA::BeginOfRunAction",
 		    " world is not a G4Box or G4Tubs",
 		    JustWarning,
 		    (G4String(" is is a ")+solid->GetEntityType()).c_str());

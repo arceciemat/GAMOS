@@ -94,7 +94,7 @@ void GmSDSimpleSmearDOI::UpdateHit( GmHit* hit, G4Step* aStep  )
     }
   }
   if( ii > 10000 ) {
-    G4Exception("GmSDSimpleSmearDOI::UpdateHit ",
+    if( SDVerb(warningVerb) ) G4Exception("GmSDSimpleSmearDOI::UpdateHit ",
 		"",
 		JustWarning,
 		("More than 10000 iterations and resulting Zposition is always outside SD: "
@@ -145,7 +145,7 @@ void GmSDSimpleSmearDOI::CalculateAndSetPosition( GmHit* hit, G4Step* aStep)
     }
   }
   if( ii > 10000 ) {
-    G4Exception("GmSDSimpleSmearDOI::UpdateHit ",
+    if( SDVerb(warningVerb) ) G4Exception("GmSDSimpleSmearDOI::UpdateHit ",
 		"",
 		JustWarning,
 		("More than 10000 iterations and resulting Zposition is always outside SD: "

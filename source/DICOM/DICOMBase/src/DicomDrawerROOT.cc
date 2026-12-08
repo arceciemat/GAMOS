@@ -127,9 +127,11 @@ void DicomDrawerROOT::DrawXY( DicomVImage* image, std::vector<DicomVLineSet*> li
   G4double imWidthZ = image->GetVoxelDimZ();
   canvas->SetCanvasSize(theCanvasNPixelsX,theCanvasNPixelsY*(imMaxY-imMinY)/(imMaxX-imMinX));
 
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     G4cout << " DrawXY IMAGE NAME " << image->GetName() << " " << DicomVImage::GetModalityStr( image->GetModality() )<< std::endl;
   }
+#endif
   std::vector<G4double>* imgDatap = image->GetData();
   G4double* imgData = &(imgDatap->at(0));
 
@@ -322,9 +324,11 @@ void DicomDrawerROOT::DrawXY( DicomVImage* image, std::vector<DicomVLineSet*> li
 	}*/
 
       
+#ifndef GAMOS_NO_VERBOSE
       if( DicomVerb(debugVerb) ) {
 	G4cout << " DicomDrawerROOT::DrawXY DrawLinesXY " << lineSet->GetName() << " " << imMinZ+iz*imWidthZ << G4endl;
       }
+#endif
       DrawLinesXY( lineSet, imMinZ+iz*imWidthZ, imMinZ+(iz+1)*imWidthZ);
     }
     
@@ -394,9 +398,11 @@ void DicomDrawerROOT::DrawXZ( DicomVImage* image, std::vector<DicomVLineSet*> li
   G4double imWidthY = image->GetVoxelDimY();
   canvas->SetCanvasSize(theCanvasNPixelsX,theCanvasNPixelsZ*(imMaxZ-imMinZ)/(imMaxX-imMinX));
   
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     G4cout << " DrawXZ DICOM IMAGE NAME " << image->GetName() << " " << DicomVImage::GetModalityStr( image->GetModality() )<< std::endl;
   }
+#endif
   std::vector<G4double>* imgDatap = image->GetData();
   G4double* imgData = &(imgDatap->at(0));
   G4double* imgData0 = &(imgDatap->at(0)); 
@@ -585,9 +591,11 @@ void DicomDrawerROOT::DrawYZ( DicomVImage* image, std::vector<DicomVLineSet*> li
   G4double imWidthX = image->GetVoxelDimX();
   canvas->SetCanvasSize(theCanvasNPixelsY,theCanvasNPixelsZ*(imMaxZ-imMinZ)/(imMaxY-imMinY));
   
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     G4cout << "DrawYZ DICOM IMAGE NAME " << image->GetName() << " " << DicomVImage::GetModalityStr( image->GetModality() )<< std::endl;
   }
+#endif
   std::vector<G4double>* imgDatap = image->GetData();
   G4double* imgData = &(imgDatap->at(0));
   G4double* imgData0 = &(imgDatap->at(0));
@@ -805,20 +813,28 @@ void DicomDrawerROOT::DrawLines( DicomVLineSet* lineSet, G4double minPos, G4doub
   }
 
 
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     G4cout << " DicomDrawerROOT::DrawLines lineSet " << lineSet->GetName() << " " << DicomVLine::GetOrientationName(lineSet->GetOrientation()) << " =? " << DicomVLine::GetOrientationName(orient) << G4endl; 
   }  
+#endif
 
   if( lineSet->GetOrientation() != orient ) return;
   std::vector<DicomVLineList*> lineLists = lineSet->GetLineLists();
   for( size_t ill = 0; ill < lineLists.size(); ill++ ) {
     std::vector<DicomVLine*> lines = lineLists[ill]->GetLines();
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(testVerb) ) G4cout << " DicomDrawerROOT::DrawLines " << lineLists[ill]->GetName() << " N LINES " <<  lines.size()<< G4endl;  
+#endif
     for( size_t il = 0; il < lines.size(); il++ ) {
       G4double planePos = lines[il]->GetPlanePosition();
+#ifndef GAMOS_NO_VERBOSE
       if( DicomVerb(testVerb) ) G4cout << il << " DicomDrawerROOT::DrawLines ?? LINE " << lineLists[ill]->GetName() << " ZPOS " << minPos <<  " <? " << planePos << " <? " << maxPos << G4endl;
+#endif
       if( planePos >= minPos && planePos <= maxPos ) {
+#ifndef GAMOS_NO_VERBOSE
 	if( DicomVerb(testVerb) ) G4cout << " DicomDrawerROOT::DrawLines LINE OK " << lineLists[ill]->GetName() << " ZPOS " << planePos << G4endl; 
+#endif
 	std::vector<G4ThreeVector> points = lines[il]->GetPoints();
 	G4int ns4 = points.size()/4;
 	G4int ntxt = G4int(CLHEP::RandFlat::shoot()*ns4); // point where to draw the text
@@ -835,7 +851,9 @@ void DicomDrawerROOT::DrawLines( DicomVLineSet* lineSet, G4double minPos, G4doub
 	  if( ns4 != 0 ) bDrawText = bDrawText || (G4int(ip%ns4) == ntxt);
 	  //	  }
 	  DrawLineColorAndStyle( line, lines[il]->GetName(), bDrawText );
+#ifndef GAMOS_NO_VERBOSE
 	  if( DicomVerb(testVerb) ) G4cout << " DicomDrawerROOT " << il << " " << ip << " DRAW LINE " << points[ip-1] << " " << points[ip] << G4endl;
+#endif
 	}
       }
     }
@@ -846,17 +864,23 @@ void DicomDrawerROOT::DrawLines( DicomVLineSet* lineSet, G4double minPos, G4doub
 //-----------------------------------------------------------------------------
 void DicomDrawerROOT::DrawLineColorAndStyle( TLine* line, G4String name, G4bool bDrawText )
 {
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << " DicomDrawerROOT::DrawLineColorAndStyle(  LINE " << name << " bDrawText " << bDrawText << G4endl;
+#endif
   // set line colors
   // if( !bLineDrawingOptions = false ) return; // take default options
   DicomLineDrawingOptions* ldo; 
  
   vpsldo::const_iterator ite;
   for( ite = theLineDrawingOptions.begin(); ite != theLineDrawingOptions.end(); ite++ ) {
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(testVerb) ) G4cout << " CHECK theLineDrawingOptions " <<  ite->first << " == " << name << G4endl; 
+#endif
   
     if( GmGenUtils::AreWordsEquivalent( ite->first, name ) ) {
+#ifndef GAMOS_NO_VERBOSE
       if( DicomVerb(debugVerb) ) G4cout << " theLineDrawingOptions.begin FOUND " <<  ite->first << " == " << name << G4endl; 
+#endif
       break;
     }
   }

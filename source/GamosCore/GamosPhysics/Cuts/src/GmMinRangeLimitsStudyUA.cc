@@ -292,9 +292,9 @@ void GmMinRangeLimitsStudyUA::SetTrackInfoAccepted()
       MinRanges[reg] = range;
       regions.push_back(reg);
 #ifndef GAMOS_NO_VERBOSE
-      if( PhysicsVerb(infoVerb) ) G4cout << " GmMinRangeLimitsStudyUA: ACCEPTED: " << nTrkI;
+      if( PhysicsVerb(debugVerb) ) G4cout << " GmMinRangeLimitsStudyUA: ACCEPTED: " << nTrkI;
+      if( PhysicsVerb(debugVerb) ) trkI->Print();
 #endif
-      if( PhysicsVerb(infoVerb) ) trkI->Print();
     }
     
     trkStepInfo = (GmCSTrackStepInfo*)trkStepInfo->GetParent();
@@ -328,7 +328,7 @@ void GmMinRangeLimitsStudyUA::EndOfEventAction(const G4Event* )
   GmCutsStudyMgr* csMgr = GmCutsStudyMgr::GetInstance();
   mmrcs trackInfos = csMgr->GetTrackInfos();
 #ifndef GAMOS_NO_VERBOSE
-  if( PhysicsVerb(infoVerb) ) G4cout << " GmMinRangeLimitsStudyUA::EndOfEventAction n trackInfos " << trackInfos.size() << G4endl;
+  if( PhysicsVerb(debugVerb) ) G4cout << " GmMinRangeLimitsStudyUA::EndOfEventAction n trackInfos " << trackInfos.size() << G4endl;
 #endif
   mmrcs::const_iterator ite;
   for( ite = trackInfos.begin(); ite != trackInfos.end(); ite++ ){

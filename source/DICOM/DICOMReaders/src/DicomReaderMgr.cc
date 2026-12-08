@@ -66,7 +66,9 @@ void DicomReaderMgr::AddReader( DicomVReader* reader, DRModality mod )
 void DicomReaderMgr::AddImageReader( DicomVReaderImage* reader, DRModality mod )
 {
   theImageReaders.insert(mmmdri::value_type(mod,reader));
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << reader << " " << theImageReaders.size() << " " << reader << " DicomReaderMgr::AddImageReader " << DicomVReader::GetModalityStr(mod) << " " << reader->GetName() <<  G4endl;
+#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -85,7 +87,9 @@ void DicomReaderMgr::DeleteImageReader(DicomVReaderImage* reader)
 {
   for( mmmdri::const_iterator ite = theImageReaders.begin(); ite != theImageReaders.end(); ite++ ) {
     if( reader == ite->second ) {
+#ifndef GAMOS_NO_VERBOSE
       if( DicomVerb(debugVerb) )  G4cout << " DeleteImageReader " << DicomVReader::GetModalityStr(reader->GetModality()) << " "<< reader->GetName() << " " << reader <<" N= " << theImageReaders.size()-1 <<  G4endl;
+#endif
       theImageReaders.erase(ite);
       break;
     }
@@ -98,7 +102,7 @@ void DicomReaderMgr::ProcessData()
 {
   
 #ifndef GAMOS_NO_VERBOSE
-      if( DicomVerb(infoVerb) ) G4cout << " DicomReaderMgr::ProcessData() " << G4endl; 
+      if( DicomVerb(debugVerb) ) G4cout << " DicomReaderMgr::ProcessData() " << G4endl; 
 #endif
   CreateReaders();
   CreateImages();
@@ -110,7 +114,7 @@ void DicomReaderMgr::ProcessData()
 void DicomReaderMgr::CreateReaders()
 {
 #ifndef GAMOS_NO_VERBOSE
-  if( DicomVerb(infoVerb) )  G4cout << " DicomReaderMgr::CreateReaders() " << G4endl;
+  if( DicomVerb(debugVerb) )  G4cout << " DicomReaderMgr::CreateReaders() " << G4endl;
 #endif
 
   std::vector<G4String> files;
@@ -174,7 +178,7 @@ void DicomReaderMgr::CreateReaders()
   }
   
 #ifndef GAMOS_NO_VERBOSE
-  if( DicomVerb(infoVerb) ) {
+  if( DicomVerb(debugVerb) ) {
     std::vector<DicomVReaderImage*>  imageReaders = GetImageReaders(DRM_CT,false);
     G4cout << " DicomReaderMgr N READERS " << imageReaders.size() << G4endl;
   }
@@ -185,7 +189,7 @@ void DicomReaderMgr::CreateReaders()
 void DicomReaderMgr::CreateReaders_InReadingOrder()
 {
 #ifndef GAMOS_NO_VERBOSE
-  if( DicomVerb(infoVerb) )  G4cout << " DicomReaderMgr::CreateReaders_InReadingOrder() " << G4endl;
+  if( DicomVerb(debugVerb) )  G4cout << " DicomReaderMgr::CreateReaders_InReadingOrder() " << G4endl;
 #endif
   
   mmss files = theParamMgr->GetDICOMImageFileNames();
@@ -219,7 +223,7 @@ void DicomReaderMgr::CreateReaders_InReadingOrder()
   }
   
 #ifndef GAMOS_NO_VERBOSE
-  if( DicomVerb(infoVerb) ) {
+  if( DicomVerb(debugVerb) ) {
     std::vector<DicomVReaderImage*>  imageReaders = GetImageReaders(DRM_CT,false);
     G4cout << " DicomReaderMgr N READERS " << imageReaders.size() << G4endl;
   }
@@ -355,7 +359,7 @@ void DicomReaderMgr::CreateImagesCT( DicomReaderCT* imgMergedReaderCT )
   //--- First resize g4dcm density image and then redo g4dcm mate ID image
   DicomVOperator* operResize = theDicomMgr->FindOperator("DicomOperResize");
 #ifndef GAMOS_NO_VERBOSE
-  if( DicomVerb(infoVerb) ) G4cout << " operResize " << operResize << std::endl; 
+  if( DicomVerb(debugVerb) ) G4cout << " operResize " << operResize << std::endl; 
 #endif
   DicomVImage* imageDens = imgMergedReaderCT->GetMateDensImage();
   if( operResize ) {
@@ -400,7 +404,9 @@ void DicomReaderMgr::CreateImagesCT( DicomReaderCT* imgMergedReaderCT )
 void DicomReaderMgr::CheckSlices(std::map<G4double,DicomVReaderImage*> files)
 {
   size_t nSlices = files.size();
-  if( DicomVerb(warningVerb) ) G4cout << " DicomReaderMgr::Checking CT slices: " << nSlices << G4endl;
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(infoVerb) ) G4cout << " DicomReaderMgr::Checking CT slices: " << nSlices << G4endl;
+#endif
 
   G4bool uniformSliceThickness = true;
   
@@ -480,7 +486,9 @@ void DicomReaderMgr::CheckSlices(std::map<G4double,DicomVReaderImage*> files)
 //-----------------------------------------------------------------------------
 DicomReaderCT* DicomReaderMgr::MergeSlicesCT(mdri files)
 {
-  if( DicomVerb(warningVerb) ) G4cout << " DicomReaderMgr::MergeSlicesCT Merging CT Files " << files.size() << G4endl;
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(debugVerb) ) G4cout << " DicomReaderMgr::MergeSlicesCT Merging CT Files " << files.size() << G4endl;
+#endif
   DicomReaderCT* fileAll = new DicomReaderCT();
   //  ite++;
   //---- Check if all slices have a different thickness than slice separation
@@ -506,7 +514,7 @@ DicomReaderCT* DicomReaderMgr::MergeSlicesCT(mdri files)
     G4double separ = countSliceSeparation.begin()->first;
     G4double thick = countSliceThickness.begin()->first;
     if( separ != thick ) {
-      G4Exception("DicomReaderMgr::MergeSlicesCT",
+      if( DicomVerb(warningVerb) ) G4Exception("DicomReaderMgr::MergeSlicesCT",
 		  "",
 		  JustWarning,
 		  ("For all previous slices thickness = "+GmGenUtils::ftoa(thick)+" is different than slice separation = "+GmGenUtils::ftoa(separ)).c_str());
@@ -534,7 +542,9 @@ DicomReaderCT* DicomReaderMgr::MergeSlicesCT(mdri files)
 //-----------------------------------------------------------------------------
 DicomReaderNM* DicomReaderMgr::MergeSlicesNM(mdri files)
 {
-  if( DicomVerb(warningVerb) ) G4cout << " DicomReaderMgr::MergeSlicesNM Merging Files " << files.size() << G4endl;
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(debugVerb) ) G4cout << " DicomReaderMgr::MergeSlicesNM Merging Files " << files.size() << G4endl;
+#endif
   mdri::const_iterator ite = files.begin();
   DicomReaderNM* fileAll = new DicomReaderNM();
   //  ite++;
@@ -548,7 +558,9 @@ DicomReaderNM* DicomReaderMgr::MergeSlicesNM(mdri files)
 //-----------------------------------------------------------------------------
 DicomReaderRTDose* DicomReaderMgr::MergeRTDose(vdri files)
 {
-  if( DicomVerb(warningVerb) ) G4cout << " DicomReaderMgr::MergeRTDose Merging Files " << files.size() << G4endl;
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(debugVerb) ) G4cout << " DicomReaderMgr::MergeRTDose Merging Files " << files.size() << G4endl;
+#endif
   vdri::const_iterator ite = files.begin();
   DicomReaderRTDose* fileAll = new DicomReaderRTDose();
   //  ite++;
@@ -588,9 +600,11 @@ std::vector<DicomVReader*> DicomReaderMgr::GetReaders(G4String name, G4bool bMus
 //-----------------------------------------------------------------------------
 std::vector<DicomVReaderImage*> DicomReaderMgr::GetImageReaders(DRModality mod, G4bool bMustExist ) const
 {
-  if( DicomVerb(infoVerb) ) {
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(debugVerb) ) {
     G4cout << " DicomReaderMgr::GetImageReaders Modality: " << DicomVReader::GetModalityStr(mod) << " bMustExist "<< bMustExist << G4endl;
   }
+#endif
   std::vector<DicomVReaderImage*> vfr;
    mmmdri::const_iterator ite;
   /*  for( mmmdri::const_iterator itep1 = theImageReaders.begin(); itep1 != theImageReaders.end(); itep1++ ) {
@@ -600,16 +614,18 @@ std::vector<DicomVReaderImage*> DicomReaderMgr::GetImageReaders(DRModality mod, 
     G4cout << this << DicomVReader::GetModalityStr(mod) << "GetImageReaders N READERS " << std::distance(itep.first,itep.second) << G4endl; 
   for( ite = itep.first; ite != itep.second; ite++ ) {
     vfr.push_back( (*ite).second );
-    if( DicomVerb(infoVerb) ) { // GDEB
+    if( DicomVerb(debugVerb) ) { // GDEB
       G4cout << (*ite).second  << " GetImageReaders READER Modality: " << DicomVReader::GetModalityStr((*ite).first) << " N= " <<  vfr.size() << G4endl;
     }
     }*/
   for(mmmdri::const_iterator itei = theImageReaders.begin(); itei != theImageReaders.end(); itei++ )  {
     if( itei->first == mod ) {
       vfr.push_back( itei->second );
-      if( DicomVerb(infoVerb) ) { // GDEB
+#ifndef GAMOS_NO_VERBOSE
+      if( DicomVerb(debugVerb) ) { // GDEB
 	G4cout << (*itei).second  << " GetImageReaders READER Modality: " << DicomVReader::GetModalityStr((*itei).first) << " N= " <<  vfr.size() << G4endl;
       }
+#endif
     }
     //G4cout << " CHECKED theImageReaders " << itei->first << "=="<< mod << G4endl; //GDEB 
   }
@@ -660,11 +676,13 @@ std::vector<DicomVReader*> DicomReaderMgr::GetReaders(DRModality mod, G4bool bMu
     }
   }
   
-  if( DicomVerb(infoVerb) ) {
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(debugVerb) ) {
     for(mmmdr::const_iterator ite1 = theReaders.begin(); ite1 != theReaders.end(); ite1++ )  {
       G4cout << this << " " << theReaders.size() << " DicomReaderMgr::GetReaders " << DicomVReader::GetModalityStr(ite1->first) << " " << ite1->second << G4endl;
     }
   }
+#endif
   
   return vfr;
 }
@@ -753,7 +771,7 @@ std::map<G4int,G4String> DicomReaderMgr::GetStructIDsNames()
 	stIDsNames = reader->GetStructNames();
       } else {
 	if( reader->GetStructNames().size() != 0 ) {
-	  G4Exception("DicomReaderMgr::GetStructIDsNames",
+	  if( DicomVerb(warningVerb) ) G4Exception("DicomReaderMgr::GetStructIDsNames",
 		      "",
 		      JustWarning,
 		      "More than one G4dcmCT files contain a structure, taking the last one");
@@ -770,7 +788,7 @@ std::map<G4int,G4String> DicomReaderMgr::GetStructIDsNames()
       DicomReaderRTStruct* reader = dynamic_cast<DicomReaderRTStruct*>(*ite);
       DicomPolygonSet* polySet = reader->GetPolygonSet();
       if( stIDsNames.size() != 0 ) {
-	G4Exception("DicomReaderMgr::GetStructIDsNames",
+	if( DicomVerb(warningVerb) ) G4Exception("DicomReaderMgr::GetStructIDsNames",
 		    "",
 		    JustWarning,
 		    "More than one RTStruct or G4dcmCT files contain a structure, taking the last one");

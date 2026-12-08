@@ -71,7 +71,7 @@ G4bool GmScoringSurfaceOrb::IsSelectedSurface(G4StepPoint* stepPoint, G4Step* aS
     }
 
     if( G4int(theSurfaces.size()) == theNSurfaceMax ) {
-      G4Exception("GmScoringSurfaceOrb::IsSelectedSurface",
+      if( ScoringVerb(warningVerb) ) G4Exception("GmScoringSurfaceOrb::IsSelectedSurface",
 		  "Area (and therefore flux) will be wrongly calculated! Step is in one surface not identified",
 		  JustWarning,
 		  "It is probably due a volume placed inside the scoring volume");

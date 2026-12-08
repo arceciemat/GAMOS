@@ -95,7 +95,7 @@ void RTPSPDoseHistos::BookHistos(G4double doseMin, G4double doseMax)
 void RTPSPDoseHistos::CheckHistoLimits( G4double nXmin, G4double nXmax, G4double nYmin, G4double nYmax, G4double nZmin, G4double nZmax )
 {
   if( nXmin < 0 ) {
-    G4Exception("RTPSPDoseHistos::FillHisto",
+    if( RTVerb(warningVerb) ) G4Exception("RTPSPDoseHistos::FillHisto",
 		"X min too small",
 		JustWarning,
 		G4String(GmGenUtils::itoa(nXmin)+" < "
@@ -103,7 +103,7 @@ void RTPSPDoseHistos::CheckHistoLimits( G4double nXmin, G4double nXmax, G4double
     nXmin = 0;
   }
   if( nXmax >= theNVoxelX ) {
-    G4Exception("RTPSPDoseHistos::FillHisto",
+    if( RTVerb(warningVerb) ) G4Exception("RTPSPDoseHistos::FillHisto",
 		"X max too big",
 		JustWarning,
 		G4String(GmGenUtils::itoa(nXmax)+" >= "
@@ -111,7 +111,7 @@ void RTPSPDoseHistos::CheckHistoLimits( G4double nXmin, G4double nXmax, G4double
     nXmax = theNVoxelX-1;
   }
   if( nYmin < 0 ) {
-    G4Exception("RTPSPDoseHistos::FillHisto",
+    if( RTVerb(warningVerb) ) G4Exception("RTPSPDoseHistos::FillHisto",
 		"Y min too small",
 		JustWarning,
 		G4String(GmGenUtils::itoa(nYmin)+" < "
@@ -119,7 +119,7 @@ void RTPSPDoseHistos::CheckHistoLimits( G4double nXmin, G4double nXmax, G4double
     nYmin = 0;
   }
   if( nYmax >= theNVoxelY ) {
-    G4Exception("RTPSPDoseHistos::FillHisto",
+    if( RTVerb(warningVerb) ) G4Exception("RTPSPDoseHistos::FillHisto",
 		"Y max too big",
 		JustWarning,
 		G4String(GmGenUtils::itoa(nYmax)+" >= "
@@ -127,7 +127,7 @@ void RTPSPDoseHistos::CheckHistoLimits( G4double nXmin, G4double nXmax, G4double
     nYmax = theNVoxelY-1;
   }
   if( nZmin < 0 ) {
-    G4Exception("RTPSPDoseHistos::FillHisto",
+    if( RTVerb(warningVerb) ) G4Exception("RTPSPDoseHistos::FillHisto",
 		"Z min too small",
 		JustWarning,
 		G4String(GmGenUtils::itoa(nZmin)+" < "
@@ -135,7 +135,7 @@ void RTPSPDoseHistos::CheckHistoLimits( G4double nXmin, G4double nXmax, G4double
     nZmin = 0;
   }
   if( nZmax >= theNVoxelZ ) {
-    G4Exception("RTPSPDoseHistos::FillHisto",
+    if( RTVerb(warningVerb) ) G4Exception("RTPSPDoseHistos::FillHisto",
 		"Z max too big",
 		JustWarning,
 		G4String(GmGenUtils::itoa(nZmax)+" >= "
@@ -863,7 +863,7 @@ void RTPSPDoseHistos::FillAllHistos2D( G4String dimensions )
     }
     
   }  else {
-    G4Exception("RTPSPDoseHistos::FillAllHistos2D",
+    if( RTVerb(warningVerb) ) G4Exception("RTPSPDoseHistos::FillAllHistos2D",
 		"Wrong dimensions",
 		JustWarning,
 		G4String("It must be XY, XZ or YZ, it is " + dimensions).c_str());

@@ -72,7 +72,7 @@ void GmReadNMDicom::ReadData( std::string fileName )
 	G4int nnew = ix + (iy)*nVoxelX + (iz)*nVoxelX*nVoxelY;
 	G4double pixID = atof(stemp.c_str());
 	if( pixID < 0. ) {
-	  if( ReadDICOMVerb(infoVerb) ) {
+	  if( ReadDICOMVerb(warningVerb) ) {
 	    G4Exception("GmReadNMDicom::ReadData",
 			"",
 			JustWarning,

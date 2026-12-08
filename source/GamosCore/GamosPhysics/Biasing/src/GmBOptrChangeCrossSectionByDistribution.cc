@@ -144,7 +144,7 @@ GmBOptrChangeCrossSectionByDistribution::ProposeOccurenceBiasingOperation(const 
           // -- should not happen !
           G4ExceptionDescription ed;
           ed << " Logic problem in operation handling !" << G4endl;
-          G4Exception("GmBOptrChangeCrossSectionByDistribution::ProposeOccurenceBiasingOperation(...)",
+          if( BiasingVerb(warningVerb) ) G4Exception("GmBOptrChangeCrossSectionByDistribution::ProposeOccurenceBiasingOperation(...)",
                       "exGB01.02",
                       JustWarning,
                       ed);

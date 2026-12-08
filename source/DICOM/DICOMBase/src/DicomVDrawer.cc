@@ -37,25 +37,31 @@ DicomPolygonSet* DicomVDrawer::VoxelsInUseClosest( DicomPolygonSet* polySet, Dic
   for( size_t ipl = 0; ipl < lineLists.size(); ipl++ ) {
     DicomPolygonList* polyList = (DicomPolygonList*)(lineLists[ipl]);
     DicomPolygonList* newPolyList = new DicomPolygonList(polyList->GetName(),polyList->GetNumber(),polySet->GetOrientation());
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) {
       G4cout << " bVoxelsInUseClosest polylist " << polyList->GetName() << " N " << polyList->GetLines().size() << G4endl;
     }
+#endif
     std::vector<DicomVLine*> lines = polyList->GetLines();
     if( lines.size() == 0 ) continue;
     
     mmddp posOrderedLines = polyList->BuildPosOrderedLines();
     pmmddpi polygonsInPlane;
     pmmddpi pitet;
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) {
       G4cout << "DicomPolygonList bVoxelsInUseClosest N " << posOrderedLines.size() << G4endl;
     }
+#endif
     // line_range=line+-1/2*distance_between_lines
     G4double line_range = 0;
     mmddp::const_iterator iteDOWN = posOrderedLines.begin();
     mmddp::const_iterator iteUP = posOrderedLines.end(); iteUP--;
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) {
       G4cout << imMinZ << " posOrderedLines BOTTOM " << iteDOWN->first << " TOP " << iteUP->first << G4endl; 
     }
+#endif
     G4bool bOnePolygonZ = false;
     pitet = posOrderedLines.equal_range((*iteDOWN).first);
     if( pitet.first->first == pitet.second->first ) bOnePolygonZ = true;
@@ -106,9 +112,11 @@ DicomPolygonSet* DicomVDrawer::VoxelsInUseClosest( DicomPolygonSet* polySet, Dic
 	// loop to all voxels from the ones of the minimum polygon to the maximum one
 	G4int iPolygonZMin = std::max(iteDOWN->second->GetPolygonZIndex( image ),0);
 	G4int iPolygonZMax = std::min(iteUP->second->GetPolygonZIndex( image ),G4int(image->GetNoVoxelsZ())-1);
+#ifndef GAMOS_NO_VERBOSE
 	if( DicomVerb(debugVerb) ) {
 	  G4cout << " DicomPolygonList  iPolygonZMin/Max " << iPolygonZMin << " " << iPolygonZMax << G4endl;
 	}
+#endif
 	mmddp::const_iterator mite;
 	for( int ipz = iPolygonZMin; ipz <= iPolygonZMax; ipz++ ) {
 	  line_range = 0.;
@@ -116,16 +124,20 @@ DicomPolygonSet* DicomVDrawer::VoxelsInUseClosest( DicomPolygonSet* polySet, Dic
 	  iteUP = posOrderedLines.upper_bound(poszUP);
 	  G4double poszDOWN = imMinZ+ipz*imWidthZ; // lower position of voxels in Z plane
 	  iteDOWN = posOrderedLines.upper_bound(poszDOWN);
+#ifndef GAMOS_NO_VERBOSE
 	  if( DicomVerb(debugVerb) ) {
 	    G4cout << iteUP->first << " FROM poszUP " << poszUP << " = " << imMinZ << " + " << (ipz+1) << " * " << imWidthZ << G4endl;
 	    G4cout << iteDOWN->first << " FROM poszDOWN " << poszDOWN << " = " << imMinZ << " + " << ipz << " * " << imWidthZ << G4endl;
 	  }
+#endif
 	  std::set<G4double> positions; // how many different Z pos in this Z plane
 	  for( mite = iteDOWN; mite != iteUP; mite++ )  {
 	    positions.insert((*mite).first);
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) {
 	      G4cout << " INSERT POSITION " << (*mite).first << G4endl;
 	    }
+#endif
 	  }
 	  positions.insert((*mite).first); // iteUP
 	  
@@ -140,9 +152,11 @@ DicomPolygonSet* DicomVDrawer::VoxelsInUseClosest( DicomPolygonSet* polySet, Dic
 	    iteDOWN = pitet.first; iteDOWN--; // polygon below poszDOWN
 	    G4double dist2down = poszDOWN - iteDOWN->first;
 	    line_range = ((*iteUP).first-(*iteDOWN).first)/2.;
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) {
 	      G4cout << " DISTANCE 0  UP: " << dist2up << " = " << iteUP->first << " - " << poszUP << " DOWN: " << dist2down << " = " << poszDOWN << " -  " << iteDOWN->first << " line_range " << line_range << G4endl;
 	    }
+#endif
 	    if(dist2up <= dist2down) {
 	      polygonsInPlane = posOrderedLines.equal_range((*iteUP).first);
 	      for( mmddpi item = polygonsInPlane.first; item != polygonsInPlane.second; item++ ) {
@@ -157,9 +171,11 @@ DicomPolygonSet* DicomVDrawer::VoxelsInUseClosest( DicomPolygonSet* polySet, Dic
 	      //	      line_range *= +1;
 	    }
 	  } else if( distance == 1 ) {
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) {
 	      G4cout << " DISTANCE 1  USE DOWN : " << iteDOWN->first << G4endl;
 	    }
+#endif
 	    // OK: loop to all Polygon's with  Z = the one below
 	    polygonsInPlane = posOrderedLines.equal_range((*iteDOWN).first);
 	    for( mmddpi item = polygonsInPlane.first; item != polygonsInPlane.second; item++ ) {
@@ -174,9 +190,11 @@ DicomPolygonSet* DicomVDrawer::VoxelsInUseClosest( DicomPolygonSet* polySet, Dic
 	    G4double distMin = DBL_MAX; 
 	    for( iteoC = iteDOWN; iteoC != iteUP; iteoC++ ) {
 	      G4double dist = fabs( (*iteoC).first - poszCENTRE );
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(debugVerb) ) {
 		G4cout << " DISTANCE >1  DIST " << dist << " = fabs " << (*iteoC).first << " - " << poszCENTRE << G4endl;
 	      }
+#endif
 	      if( dist < distMin ) {
 		dist = distMin;
 		iteoClosest = iteoC;
@@ -191,9 +209,11 @@ DicomPolygonSet* DicomVDrawer::VoxelsInUseClosest( DicomPolygonSet* polySet, Dic
       }
     }
     newLineLists.push_back(newPolyList);
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) {
       G4cout << " bVoxelsInUseClosest newLineLists ADD " << newPolyList->GetName() << " N " << newLineLists.size() << G4endl;
     }
+#endif
   } // end of old poly list loop
   newPolySet->SetLineLists(newLineLists);
 

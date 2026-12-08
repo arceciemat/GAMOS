@@ -56,7 +56,7 @@ void SHActivationUA::InitialiseRun()
   std::vector<G4String> periods;
   periods = GmParameterMgr::GetInstance()->GetVStringValue(theName+":Periods",periods);
   if( periods.size() != 0 ) {
-        G4Exception("SHActivationUA:BeginOfRunAction",
+        if( SHVerb(warningVerb) ) G4Exception("SHActivationUA:BeginOfRunAction",
 		    "",
 		    JustWarning,
 		    G4String(theName+":Periods is deprecated, please use "+theName+":BeamPeriods <PERIOD_LIST>").c_str());
@@ -79,7 +79,7 @@ void SHActivationUA::InitialiseRun()
 
   if( fileName != "" ) {
     if( periods.size() != 0 ) {
-      G4Exception("SHActivation::BeginOfRun",
+      if( SHVerb(warningVerb) ) G4Exception("SHActivation::BeginOfRun",
 		  "Warning in argument",
 		  JustWarning,
 		  G4String(theName + " Setting periods as parameter and reading them from file, second will be used").c_str());

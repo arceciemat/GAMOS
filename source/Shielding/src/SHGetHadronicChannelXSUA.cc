@@ -28,6 +28,7 @@
 #include "G4IonTable.hh"
 
 #include <iomanip>
+#include "Shielding/include/ShieldingVerbosity.hh"
 
 //------------------------------------------------------------------
 SHGetHadronicChannelXSUA::SHGetHadronicChannelXSUA() 
@@ -123,7 +124,7 @@ void SHGetHadronicChannelXSUA::BeginOfEventAction(const G4Event* evt)
  
   const G4ParticleDefinition* primary =evt->GetPrimaryVertex(0)->GetPrimary(0)->GetParticleDefinition();
   if( thePrimaryParticle != 0 && primary != thePrimaryParticle ) {
-    G4Exception("SHGetHadronicChannelXSUA::BeginOfEventAction",
+    if( SHVerb(warningVerb) ) G4Exception("SHGetHadronicChannelXSUA::BeginOfEventAction",
 		"Warning",
 		JustWarning,
 		G4String("First primary of current event different than previous event : " + primary->GetParticleName() + " <> " + thePrimaryParticle->GetParticleName()).c_str());

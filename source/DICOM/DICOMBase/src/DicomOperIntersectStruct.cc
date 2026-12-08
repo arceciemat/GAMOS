@@ -62,7 +62,9 @@ void DicomOperIntersectStruct::Operate( DicomVImage* image, DicomPolygonList* po
     }
 
     std::vector<G4ThreeVector> points = poly->GetPoints();
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout << " INTERS CONTOUR WITH Z SLICE " << points[0].z() << " zMin " << imMinZ << " zMax " << imMinZ+imVoxelDimZ*image->GetNoVoxelsZ() << G4endl;
+#endif
  
     //--- Set min/max extensions
     double minXc = DBL_MAX;
@@ -80,7 +82,7 @@ void DicomOperIntersectStruct::Operate( DicomVImage* image, DicomPolygonList* po
 	     << " maxXc= " << maxXc << " > " << imMaxX
 	     << " minYc= " << minYc << " < " << imMinY
 	     << " maxYc= " << maxYc << " > " << imMaxY << G4endl;
-      G4Exception("DicomPolygon::FindVoxelsInXY",
+      if( DicomVerb(warningVerb) ) G4Exception("DicomPolygon::FindVoxelsInXY",
 		  "",
 		  JustWarning,
 		  "Contour limits exceed Z slice extent");
@@ -90,6 +92,7 @@ void DicomOperIntersectStruct::Operate( DicomVImage* image, DicomPolygonList* po
     int idMaxX = std::min(int(imNoVoxelsX-1),int((maxXc-imMinX)/imVoxelDimX+1));
     int idMinY = std::max(0,int((minYc-imMinY)/imVoxelDimY));
     int idMaxY = std::min(int(imNoVoxelsY-1),int((maxYc-imMinY)/imVoxelDimY+1));
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) {
       G4cout << " OK CONTOUR INSIDE X/Y OF Z SLICE "
 	     << " minXc " << minXc << " < " << imMinX
@@ -101,13 +104,16 @@ void DicomOperIntersectStruct::Operate( DicomVImage* image, DicomPolygonList* po
 	     << " idMinY " << idMinY 
 	     << " idMaxY " << idMaxY << G4endl;
     }
+#endif
     //for each voxel: build 4 lines from the corner towards the center and check how many contour segments it crosses, and the minimum distance to a segment
     
     //if( DicomVerb(debugVerb) ) G4cout << " LOOPING POLYGON " << theName << " from " << theLineList->GetName() << G4endl; 
     for( int ix = idMinX; ix <= idMaxX; ix++ ) {
      G4cout << ix << "ix loop @@@@@ CHECKING VOXEL AT (" << imMinX + imVoxelDimX*(ix+0.5) << G4endl;
       for( int iy = idMinY; iy <= idMaxY; iy++ ) {
+#ifndef GAMOS_NO_VERBOSE
 	if( DicomVerb(testVerb) ) G4cout << ix << " " << iy << "@@@@@ CHECKING VOXEL AT (" <<  imMinX + imVoxelDimX*(ix+0.5) << "," <<  imMinY + imVoxelDimY*(iy+0.5) << ")" << G4endl;
+#endif
 	// intersect a G4Box of this voxel with polygon G4ExtrudedSolid
 	double c0x = imMinX + imVoxelDimX * (ix+0.5); // CENTRE X
 	double c0y = imMinY + imVoxelDimY * (iy+0.5); // CENTRE Y
@@ -116,7 +122,9 @@ void DicomOperIntersectStruct::Operate( DicomVImage* image, DicomPolygonList* po
 	G4double voluIntersect = intersSolid.GetCubicVolume();
 	//	G4double voluIntersect = intersSolid.CreatePolyhedron()->GetSurfaceArea()*imVoxelDimZ;
 	
+#ifndef GAMOS_NO_VERBOSE
 	if( DicomVerb(testVerb) ) G4cout << " VOLUME INTERSECT " << voluIntersect << " BOX " << voxelBox.GetCubicVolume() << " : " << extrSolid->GetCubicVolume() << " NV " << extrSolid->GetNofVertices() << " NZ " << extrSolid->GetNofZSections() << G4endl;
+#endif
         image->SetData(ix+iy*imNoVoxelsX+iPolygonZ*imNoVoxelsXY, voluIntersect/imVoxelVolume);
       }
     }

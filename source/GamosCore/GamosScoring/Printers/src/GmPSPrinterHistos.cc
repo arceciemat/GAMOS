@@ -81,7 +81,7 @@ void GmPSPrinterHistos::DumpAll( G4THitsMap<G4double>* RunMap, GmVPrimitiveScore
 {
   if( b2D ) {
     if( !scorer->GetClassifier()->IsCompound() ) {
-      G4Exception("GmPSPrinterHistos::DumpAll",
+      if( ScoringVerb(warningVerb) ) G4Exception("GmPSPrinterHistos::DumpAll",
 		  G4String("Error in SCORER= " + scorer->GetName() + "  CLASSIFIER= " +  scorer->GetClassifier()->GetName()).c_str(),
 		  JustWarning,
 		  G4String("Making a 2D histogram is not possible if you do not use a GmCompoundClassifier. SCORER= " + scorer->GetName() + "  CLASSIFIER= " +  scorer->GetClassifier()->GetName()).c_str());
@@ -174,7 +174,6 @@ void GmPSPrinterHistos::DumpAll( G4THitsMap<G4double>* RunMap, GmVPrimitiveScore
     if( index > theNBinsX ) index = theNBinsX;
 
 
-#ifndef GAMOS_NO_VERBOSE
     if( ScoringVerb(warningVerb) ) {
       if( index < theOffsetX || index > theOffsetX+theNBinsX ) {
 	G4Exception("GmPSPrinterHisto",
@@ -183,7 +182,6 @@ void GmPSPrinterHistos::DumpAll( G4THitsMap<G4double>* RunMap, GmVPrimitiveScore
 		    G4String("CLASSIFIER= " + thePrinterName + " INDEX= " + GmGenUtils::itoa(index) + " MIN_INDEX= " + GmGenUtils::ftoa(theOffsetX) + " MAX_INDEX= " + GmGenUtils::ftoa(theOffsetX+theNBinsX)).c_str());
       }
     }
-#endif
 
 #ifndef GAMOS_NO_VERBOSE
     if( ScoringVerb(debugVerb) ) {
@@ -212,7 +210,6 @@ void GmPSPrinterHistos::DumpAll( G4THitsMap<G4double>* RunMap, GmVPrimitiveScore
       if( indexX > theNBinsX ) indexX = theNBinsX;
       if( indexY < 0 ) indexY = 0;
       if( indexY > theNBinsY ) indexY = theNBinsY;
-#ifndef GAMOS_NO_VERBOSE
       if( ScoringVerb(warningVerb) ) {
 	if( indexX < theOffsetX || indexX > theOffsetX+theNBinsX ) {
 	  G4Exception("GmPSPrinterHisto",
@@ -227,7 +224,6 @@ void GmPSPrinterHistos::DumpAll( G4THitsMap<G4double>* RunMap, GmVPrimitiveScore
 		      G4String("CLASSIFIER= " + thePrinterName + " INDEX= " + GmGenUtils::itoa(indexY) + " MIN_INDEX= " + GmGenUtils::ftoa(theOffsetY) + " MAX_INDEX= " + GmGenUtils::ftoa(theOffsetY+theNBinsY)).c_str());
 	}
       }
-#endif
       
       G4double errorPastY = hisY->GetBinError( indexY );
       hisY->AddBinContent( indexY, aveVal );
@@ -244,7 +240,7 @@ void GmPSPrinterHistos::DumpAll( G4THitsMap<G4double>* RunMap, GmVPrimitiveScore
       if( bHistoEachRow ) {
 	if( indexX < 0 || indexX >= theNBinsX ) {
           hisY1 = 0;
-	  G4Exception("GmPSPrinterHistos::DumpAll",
+	  if( ScoringVerb(warningVerb) ) G4Exception("GmPSPrinterHistos::DumpAll",
 		      "Out of limits",
 		      JustWarning,
 		      G4String("Index X is out of limits, histo per row will not be filled. Index= " + GmGenUtils::itoa(indexX) + " Value skipped="+GmGenUtils::ftoa(aveVal)).c_str());
@@ -260,7 +256,7 @@ void GmPSPrinterHistos::DumpAll( G4THitsMap<G4double>* RunMap, GmVPrimitiveScore
 
 	if( indexY < 0 || indexY >= theNBinsY ) {
           hisX1 = 0;
-	  G4Exception("GmPSPrinterHistos::DumpAll",
+	  if( ScoringVerb(warningVerb) ) G4Exception("GmPSPrinterHistos::DumpAll",
 		      "Out of limits",
 		      JustWarning,
 		      G4String("Index Y is out of limits, histo per row will not be filled. Index= " + GmGenUtils::itoa(index) + " Value skipped="+GmGenUtils::ftoa(aveVal)).c_str());

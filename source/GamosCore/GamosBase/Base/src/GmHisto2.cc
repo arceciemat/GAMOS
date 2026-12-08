@@ -4,6 +4,7 @@
 #include "G4Exception.hh"
 #include <algorithm>
 #include <iostream>
+#include "GamosCore/GamosBase/Base/include/GmBaseVerbosity.hh"
 
 // The algorithms reproduce those of ROOT 6.26 classes TH1, TH2, TH2F and TAxis (fixed bin size, no buffer, no axis range, no extendable axes,
 // statistics without underflow/overflow (TH1::GetStatOverflows() false), default error option)
@@ -28,12 +29,12 @@ void GmHisto2::CheckLimits()
   //-- Check consistency of data
   if(theNBinsX <= 0) {
     G4cerr << "!!! ERROR creating GmHisto2: " << theName << "     The number of bins in Xaxis is " << theNBinsX << std::endl;
-    G4Exception("GmHisto2::CheckLimits","",JustWarning,("Wrong number of bins in histogram "+theName+", set to 1").c_str());
+    if( BaseVerb(warningVerb) ) G4Exception("GmHisto2::CheckLimits","",JustWarning,("Wrong number of bins in histogram "+theName+", set to 1").c_str());
     theNBinsX = 1;
   }
   if(theNBinsY <= 0) {
     G4cerr << "!!! ERROR creating GmHisto2: " << theName << "     The number of bins in Yaxis is " << theNBinsY << std::endl;
-    G4Exception("GmHisto2::CheckLimits","",JustWarning,("Wrong number of bins in histogram "+theName+", set to 1").c_str());
+    if( BaseVerb(warningVerb) ) G4Exception("GmHisto2::CheckLimits","",JustWarning,("Wrong number of bins in histogram "+theName+", set to 1").c_str());
     theNBinsY = 1;
   }
 

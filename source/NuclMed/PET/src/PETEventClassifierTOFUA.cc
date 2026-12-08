@@ -447,7 +447,9 @@ void PETEventClassifierTOFUA::Get511ComptonRecHits( const gamosRecHitList& rhitL
 #ifndef GAMOS_NO_VERBOSE
     if( PETVerb(debugVerb) ) G4cout << "PETEventClassifierTOFUA::Get511ComptonRecHits: firstRecHitSet change pos to " << pos << " biggest E  " << G4endl;
 #endif
+#ifndef GAMOS_NO_VERBOSE
     if( PETVerb(debugVerb) ) firstRecHitSet.Print();
+#endif
     firstRecHitSet.SetPosition(pos);
   }
 
@@ -475,7 +477,9 @@ void PETEventClassifierTOFUA::Get511ComptonRecHits( const gamosRecHitList& rhitL
       if( PETVerb(debugVerb) ) G4cout << "PETEventClassifierTOFUA::Get511ComptonRecHits: secondRecHitSet change pos " << pos << G4endl;
 #endif
       secondRecHitSet.SetPosition(pos);
+#ifndef GAMOS_NO_VERBOSE
       if( PETVerb(debugVerb) ) secondRecHitSet.Print();
+#endif
     }
 #ifndef GAMOS_NO_VERBOSE
     if( PETVerb(debugVerb) ) G4cout << "PETEventClassifierTOFUA::Get511ComptonRecHits: secondRecHitSet pos final " << secondRecHitSet.GetPosition() << G4endl;

@@ -42,7 +42,7 @@ std::vector<GVSTouchableInfo*> GmPositionUserVolumes::AddTouchableInfos( const s
       || params[1] == "SPHERE" 
       || params[1] == "ORB" 
       || params[1] == "ELLIPSOID" )  { // using old format
-    G4Exception("GmPositionUserVolumes::AddTouchableInfos",
+    if( GenerVerb(warningVerb) ) G4Exception("GmPositionUserVolumes::AddTouchableInfos",
 		"You are using the old format to create a User volume",
 		JustWarning,
 		"Please use new one (read User's Guide)");

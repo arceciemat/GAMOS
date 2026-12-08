@@ -41,7 +41,9 @@ DicomReaderRTStruct::DicomReaderRTStruct(G4String fName ): DicomVReader(DRM_RTSt
 {
   bVOI = false;
   theFileName = fName;
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(infoVerb) ) G4cout << " DicomReaderRTStruct " << fName << G4endl; 
+#endif
   DcmFileFormat dfile;
   if( ! (dfile.loadFile(fName.c_str())).good() ) {
     G4Exception("DicomHandler::ReadFile",
@@ -74,31 +76,41 @@ void DicomReaderRTStruct::ReadData()
   //@@@@@@@@@@@@ DRTReferencedFrameOfReferenceSequence
   DRTReferencedFrameOfReferenceSequence refSeq = rtstruct.getReferencedFrameOfReferenceSequence();
   if( refSeq.isEmpty() ) {
-    G4Exception("DicomReaderRTStruct::ReadData",
+    if( DicomVerb(warningVerb) ) G4Exception("DicomReaderRTStruct::ReadData",
 		"DFS002",
 		JustWarning,
 		"DRTReferencedFrameOfReferenceSequence is empty");
   }
 
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << "@@@@@ NUMBER OF ReferenceSequences " << refSeq.getNumberOfItems() << G4endl;
+#endif
   refSeq.gotoFirstItem();
   for( size_t i1 = 0; i1 < refSeq.getNumberOfItems(); i1++ ) {
     DRTReferencedFrameOfReferenceSequence::Item &item = refSeq.getCurrentItem();
     OFString uid;
     item.getFrameOfReferenceUID(uid);
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout << " FrameOfReferenceUID " << uid << G4endl;
+#endif
     DRTRTReferencedStudySequence &reference_study_sequence_ref = item.getRTReferencedStudySequence();   
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout << "@@@@ NUMBER OF ReferenceStudySequences " << reference_study_sequence_ref.getNumberOfItems() << G4endl;
+#endif
     reference_study_sequence_ref.gotoFirstItem();
     for( size_t i2 = 0; i2 < reference_study_sequence_ref.getNumberOfItems(); i2++ ) {
       DRTRTReferencedStudySequence::Item &rss_item = reference_study_sequence_ref.getCurrentItem();
       DRTRTReferencedSeriesSequence &series_seq_ref = rss_item.getRTReferencedSeriesSequence();
+#ifndef GAMOS_NO_VERBOSE
       if( DicomVerb(debugVerb) ) G4cout << "@@@ NUMBER OF SeriesSequences " << series_seq_ref.getNumberOfItems() << G4endl;
+#endif
       series_seq_ref.gotoFirstItem();
       for( size_t i3 = 0; i3 < series_seq_ref.getNumberOfItems(); i3++ ) {
 	DRTRTReferencedSeriesSequence::Item &ref_series_seq_item = series_seq_ref.getCurrentItem();
 	DRTContourImageSequence &image_sequence_seq_ref = ref_series_seq_item.getContourImageSequence();
+#ifndef GAMOS_NO_VERBOSE
 	if( DicomVerb(debugVerb) ) G4cout << "@@ NUMBER OF ContourImageSequences " << image_sequence_seq_ref.getNumberOfItems() << G4endl;
+#endif
 	image_sequence_seq_ref.gotoFirstItem();
 	for( size_t i4 = 0; i4 < image_sequence_seq_ref.getNumberOfItems(); i4++ ) {
 	  DRTContourImageSequence::Item &image_contour_item = image_sequence_seq_ref.getCurrentItem();
@@ -116,7 +128,9 @@ void DicomReaderRTStruct::ReadData()
   
   //@@@@@@@@@@@@   DRTROISequence 
   DRTStructureSetROISequence ROISeq = rtstruct.getStructureSetROISequence();
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << "@@@@@ NUMBER OF ROISequences " << ROISeq.getNumberOfItems() << G4endl;
+#endif
   for( size_t i1 = 0; i1 < ROISeq.getNumberOfItems(); i1++ ) {
     DRTStructureSetROISequence::Item &item = ROISeq.getCurrentItem();
     OFString ROIName, ROINumber, ROIGenerationAlgorithm;
@@ -127,7 +141,9 @@ void DicomReaderRTStruct::ReadData()
       G4int roiID = GmGenUtils::GetInt(ROINumber.c_str());
       DicomROI* roi = new DicomROI(roiID, ROIName.c_str());
       theROIs[roiID] = roi;
+#ifndef GAMOS_NO_VERBOSE
       if( DicomVerb(debugVerb) ) G4cout << "New ROI: " << roiID << " = " << roi->GetNumber() << " " << roi->GetName() << " " << ROIGenerationAlgorithm << G4endl;
+#endif
     }
 
     ROISeq.gotoNextItem().good();
@@ -136,7 +152,9 @@ void DicomReaderRTStruct::ReadData()
 
   //@@@@@@@@@@@@   DRTROIContourSequence
   DRTROIContourSequence ROIContourSeq = rtstruct.getROIContourSequence();
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << "@@@@@ NUMBER OF ROIContourSequences " << ROIContourSeq.getNumberOfItems() << G4endl;
+#endif
   /*  if( ROISeq.getNumberOfItems() != ROIContourSeq.getNumberOfItems() ) {
     G4ExceptionSeverity sever = FatalException;
     if( ROISeq.getNumberOfItems() == 0 ) sever = JustWarning;
@@ -153,25 +171,29 @@ void DicomReaderRTStruct::ReadData()
     item.getROIDisplayColor(displayColor);
     OFString refROINumberStr;
     item.getReferencedROINumber(refROINumberStr);   
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout << " ROINumber " << refROINumberStr << " ROIDisplayColor " << displayColor << G4endl;
+#endif
     DicomROI* roi = 0;
     if( refROINumberStr != "" ) {
       G4int refROINumber = GmGenUtils::GetInt(refROINumberStr.c_str());
       std::map<G4int,DicomROI*>::const_iterator iter = theROIs.find(refROINumber); 
       if( iter == theROIs.end() ) {
-	G4Exception("DicomReaderRTStruct::ReadData",
+	if( DicomVerb(warningVerb) ) G4Exception("DicomReaderRTStruct::ReadData",
 		    "",
 		    JustWarning,
 		    ("Contour sequence has a ReferencedROINumber tag that does not correspond to any ROI in DRTStructureSetROISequence, a new ROI will be created with name Struct"+refROINumberStr).c_str());
 	roi = new DicomROI(refROINumber,(G4String("Struct")+refROINumberStr).c_str());
 	theROIs[refROINumber] = roi;
+#ifndef GAMOS_NO_VERBOSE
 	if( DicomVerb(debugVerb) ) G4cout << "New ROI: " << roi->GetNumber() << " " << roi->GetName() << G4endl;
+#endif
       } else {
 	roi = (*iter).second;
       }
 
     } else {
-      G4Exception("DicomReaderRTStruct::ReadData",
+      if( DicomVerb(warningVerb) ) G4Exception("DicomReaderRTStruct::ReadData",
 		  "",
 		  JustWarning,
 		  "Contour sequence does not have any ReferencedROINumber tag, it will be assigned to the last ROI");
@@ -269,6 +291,7 @@ void DicomReaderRTStruct::ReadData()
 
   //@@@@ Print ROIs
   std::map<G4int,DicomROI*>::const_iterator iter; 
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) {
     G4cout << " @@@@@@@@@@@ ROIs " << G4endl;
     for( iter = theROIs.begin(); iter != theROIs.end(); iter++ ) {
@@ -276,6 +299,7 @@ void DicomReaderRTStruct::ReadData()
       roi->Print(G4cout);
     }
   }
+#endif
 
 
   //  for( size_t jj = 0; jj < theROIs.size(); jj++ ){    
@@ -315,7 +339,9 @@ void DicomReaderRTStruct::BuildPolygonSet()
     G4int roiID = roi->GetNumber(); 
     DicomPolygonList* polyList = new DicomPolygonList(roi->GetName().c_str(), roiID, DPOrientXY);
     thePolygonSet->AddLineList(static_cast<DicomVLineList*>(polyList));
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout << thePolygonSet->GetName() << " DicomReaderRTStruct::BuildPolygonSet AddLineList " << roi->GetName() << " " << roiID << " NLists " << thePolygonSet->GetLineLists().size() << G4endl;
+#endif
 
     //    roi->GetContours();
     //    G4cout << jj << " " << roi << " BuildStructureIDs checking ROI "<< roiID << " " << roi->GetName() << " CONT " << roi->GetContours().size() << G4endl; //GDEB
@@ -329,22 +355,26 @@ void DicomReaderRTStruct::BuildPolygonSet()
   	// Get min and max X and Y, and corresponding slice indexes
 	std::vector<G4ThreeVector> points = roic->GetPoints();	  
 	if( points.size() < 3 ) {
-	  G4Exception("DicomReaderRTStruct::BuildPolygonSet",
+	  if( DicomVerb(warningVerb) ) G4Exception("DicomReaderRTStruct::BuildPolygonSet",
 		      "",
 		      JustWarning,
 		      ("Number of points less than 3 for contour " + roi->GetName() + " : "+GmGenUtils::itoa(kk)+" No  polygon will be built").c_str());
 	  continue; 
 	}
+#ifndef GAMOS_NO_VERBOSE
 	if( DicomVerb(debugVerb) ) G4cout << " " << kk << " NPOINTS " << points.size() << G4endl;
+#endif
 	std::vector<G4ThreeVector> dirs = roic->GetDirections();
 	DicomPolygon* polyg = new DicomPolygon(points,dirs,roi->GetName().c_str(), DPOrientXY);
 	polyList->AddLine(polyg);
 	if( DicomVerb(-debugVerb) ) G4cout << "DicomReaderRTStruct::BuildPolygonSet AddPolygon FROM " << roi->GetName() << " ID " << roiID << " contour " << kk << " " << dirs[1] << " " << points[2] << " " << points[1] << " Npoly " << polyList->GetLines().size() << G4endl;
+#ifndef GAMOS_NO_VERBOSE
 	if( DicomVerb(testVerb) ) {
 	  for( size_t ii = 0; ii < points.size(); ii++ ) {
 	    G4cout << "DicomReaderRTStruct::BuildPolygonSet AddPolygon FROM " << roi->GetName() << " ID " << roiID << " contour " << kk << " pt " << ii << " " << points[ii] << G4endl;
 	  }
 	}
+#endif
 	
       }
     }

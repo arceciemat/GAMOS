@@ -21,7 +21,9 @@ G4double GmPSRBEPhenom_Peeler::GetRBEMin( G4double LETd, G4double alphaBetaX )
 {
 
   G4double rbeMin = 1.24 + 0.00074 * alphaBetaX *LETd*LETd*LETd;
+#ifndef GAMOS_NO_VERBOSE
   if( ScoringVerb(debugVerb) ) G4cout << " GmPSRBEPhenom_Peeler::GetRBEMin " << rbeMin << G4endl; 
+#endif
   return rbeMin;
 }
 
@@ -29,7 +31,9 @@ G4double GmPSRBEPhenom_Peeler::GetRBEMin( G4double LETd, G4double alphaBetaX )
 G4double GmPSRBEPhenom_Peeler::GetRBEMax( G4double LETd, G4double alphaBetaX )
 {
   G4double rbeMax = 0.75 + 0.00143 * LETd*LETd*LETd/alphaBetaX;
+#ifndef GAMOS_NO_VERBOSE
   if( ScoringVerb(debugVerb) ) G4cout << " GmPSRBEPhenom_Peeler::GetRBEMax " << rbeMax << G4endl; 
+#endif
   return rbeMax;
 }
 

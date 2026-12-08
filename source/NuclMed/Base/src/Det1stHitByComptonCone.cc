@@ -34,7 +34,9 @@ GmRecHit* Det1stHitByComptonCone::Get1stRecHit( const DetRecHitSet& set1, const 
       if( theSelectionOrder != 0 ) {
 	G4double dist = rhc->GetDist(set2.GetPosition());
 	if(dist < minDist ){
+#ifndef GAMOS_NO_VERBOSE
 	  if( DetVerb(debugVerb) ) G4cout << " Det1stHitByXYPos::GetRecHitComptonCone minDist " << minDist << " new min dist " << dist << (*ites11)->GetPosition() << G4endl;
+#endif
 	  minDist = dist;
 	  selectItes = ites11;
 	}

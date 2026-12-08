@@ -143,7 +143,7 @@ G4VPhysicalVolume* GmReadPhantomGeometry::Construct()
   } else {
     std::vector<G4VPhysicalVolume*> physiMothers = GmGeometryUtils::GetInstance()->GetPhysicalVolumes(motherName);
     if( physiMothers.size() > 1 ) {
-      G4Exception("GmReadPhantomGeometry::Construct","Mother volume name corresponds to more than G4VPhysicalVolume, only the first one will be used",JustWarning,motherName);
+      if( GeomVerb(warningVerb) ) G4Exception("GmReadPhantomGeometry::Construct","Mother volume name corresponds to more than G4VPhysicalVolume, only the first one will be used",JustWarning,motherName);
     }
     physiMother = physiMothers[0];
   }
@@ -310,7 +310,7 @@ void GmReadPhantomGeometry::ConstructPhantom(G4LogicalVolume* parentLV)
 G4Material* GmReadPhantomGeometry::BuildMaterialChangingDensity( G4Material* origMate, float density, G4String mateName, const G4Material* baseMate )
 {
   if( density == 0 ) {
-    G4Exception("GmReadPhantomGeometry::BuildMaterialChangingDensity",
+    if( GeomVerb(warningVerb) ) G4Exception("GmReadPhantomGeometry::BuildMaterialChangingDensity",
 		"",
 		JustWarning,
 		("Material " + origMate->GetName() + " HAS 0 DENSITY, it is changed to 1e-25 g/cm3").c_str());

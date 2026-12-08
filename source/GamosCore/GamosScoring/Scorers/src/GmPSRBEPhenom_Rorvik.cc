@@ -21,7 +21,9 @@ G4double GmPSRBEPhenom_Rorvik::GetRBEMin( G4double , G4double )
 {
 
   G4double rbeMin = 1.;
+#ifndef GAMOS_NO_VERBOSE
   if( ScoringVerb(debugVerb) ) G4cout << " GmPSRBEPhenom_Rorvik::GetRBEMin " << rbeMin << G4endl; 
+#endif
   return rbeMin;
 }
 
@@ -29,7 +31,9 @@ G4double GmPSRBEPhenom_Rorvik::GetRBEMin( G4double , G4double )
 G4double GmPSRBEPhenom_Rorvik::GetRBEMax( G4double LETd, G4double alphaBetaX )
 {
   G4double rbeMax = 1. + 0.645 * LETd/alphaBetaX;
+#ifndef GAMOS_NO_VERBOSE
   if( ScoringVerb(debugVerb) ) G4cout << " GmPSRBEPhenom_Rorvik::GetRBEMax " << rbeMax << G4endl; 
+#endif
   return rbeMax;
 }
 

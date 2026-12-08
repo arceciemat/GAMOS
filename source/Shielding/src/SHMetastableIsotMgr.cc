@@ -113,7 +113,7 @@ void SHMetastableIsotMgr::ReadData()
       }
     }
     if( closestEnergy - md.energy != 0. ) {
-      G4Exception("SHMetastableIsotMgr::ReadData",
+      if( SHVerb(warningVerb) ) G4Exception("SHMetastableIsotMgr::ReadData",
                   "Warning",
 		  JustWarning,
 		  G4String("Excitation energy not found in G4RADIOACTIVEDATA, please check it \n. Looking at isotope " + md.name + " with energy " + GmGenUtils::ftoa(md.energy) + " closest energy is " + GmGenUtils::ftoa(closestEnergy) + " ; difference is " + GmGenUtils::ftoa(closestEnergy-md.energy)).c_str());
@@ -159,7 +159,9 @@ std::pair<G4Ions*,G4double> SHMetastableIsotMgr::FindIsomere( G4ParticleDefiniti
 
   // loop to tracks to match nucleus mass + track energy with mass of some of the isomeres stored
   std::vector<ppdd>::const_iterator itet;
+#ifndef GAMOS_NO_VERBOSE
   if( SHVerb(debugVerb) ) G4cout << " SHMetastableIsotMgr::FindIsomere N TRACKS " << tracks.size() << G4endl;
+#endif
   for( itet = tracks.begin(); itet != tracks.end(); itet++ ) {
 #ifndef GAMOS_NO_VERBOSE
     if( SHVerb(debugVerb) ) G4cout << " SHMetastableIsotMgr::FindIsomere particle " << (*itet).first->GetParticleName() << G4endl;

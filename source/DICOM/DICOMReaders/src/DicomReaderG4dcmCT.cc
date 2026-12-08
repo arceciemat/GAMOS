@@ -24,7 +24,9 @@ DicomReaderG4dcmCT::DicomReaderG4dcmCT(G4String fName, G4String name) : DicomVRe
 //-----------------------------------------------------------------------------
 void DicomReaderG4dcmCT::ReadHeaderAndPixels( G4bool bReadPixelData )
 {
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << " DicomReaderG4dcmCT::ReadHeaderAndPixels theFileName " << theFileName << G4endl; 
+#endif
   theFileName = GmGenUtils::FileInPath( theFileName );
   if( theFileName.substr(0,2) == "./" ) theFileName = theFileName.substr(2,theFileName.length());
   std::vector<G4String> wl;
@@ -34,11 +36,15 @@ void DicomReaderG4dcmCT::ReadHeaderAndPixels( G4bool bReadPixelData )
   if( !fing.GetWordsInLine(wl) ) return;
   nMaterials = GmGenUtils::GetInteger(wl[0]);
   G4int imate;
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << " DicomReaderG4dcmCT::ReadHeaderAndPixels NMATE " << nMaterials << G4endl; 
+#endif
   for( G4int ii = 0; ii < nMaterials; ii++ ){
     if( !fing.GetWordsInLine(wl) ) return;
     imate = GmGenUtils::GetInteger(wl[0]);
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout << "DicomReaderG4dcmCT::ReadHeaderAndPixels reading nmate " << ii << " = " << imate << " mate " << wl[1] << G4endl;
+#endif
     if( ii != imate ) G4Exception("DicomReaderG4dcmCT::ReadHeaderAndPixels",
 				  "Wrong argument",
 				  FatalErrorInArgument,
@@ -49,7 +55,7 @@ void DicomReaderG4dcmCT::ReadHeaderAndPixels( G4bool bReadPixelData )
   *fin >> thePatientPosition;
   //  G4cout << "DicomReaderG4dcmCT::ReadHeaderAndPixels thePatientPosition " << thePatientPosition << G4endl; //GDEB
   if( GmGenUtils::IsNumber( thePatientPosition ) ) {
-    G4Exception("DicomReaderG4dcmCT::ReadHeaderAndPixels",
+    if( DicomVerb(warningVerb) ) G4Exception("DicomReaderG4dcmCT::ReadHeaderAndPixels",
 		"Wrong argument",
 		//		FatalErrorInArgument,
 		JustWarning,
@@ -66,12 +72,18 @@ void DicomReaderG4dcmCT::ReadHeaderAndPixels( G4bool bReadPixelData )
   if( !bReadPixelData ) return;
   theMateIDImage = new DicomVImage("G4dcmCT_MateID",DIM_G4dcmCT_MateID);
   theMateIDImage->ReadDataFromTextFile( *fin, true );
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(testVerb) ) G4cout << " DicomReaderG4dcmCT::ReadHeaderAndPixels theMateIDImage  NDATA " << theMateIDImage->GetNoVoxels() << G4endl; 
+#endif
 
   theMateDensImage = new DicomVImage(theMateIDImage,"G4dcmCT_MateDens",DIM_G4dcmCT_MateDens);
   G4bool bEOF = theMateDensImage->ReadDataFromTextFile( *fin, false );
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(testVerb) ) G4cout << " DicomReaderG4dcmCT::ReadHeaderAndPixels theMateDensImage NDATA " << theMateDensImage->GetNoVoxels() << G4endl; 
+#endif
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(testVerb) ) G4cout << " DicomReaderG4dcmCT::ReadHeaderAndPixels bEOF " << bEOF << G4endl; 
+#endif
 
   // }
   //-- read structure names
@@ -82,7 +94,7 @@ void DicomReaderG4dcmCT::ReadHeaderAndPixels( G4bool bReadPixelData )
     //    G4cout << theStructIDImage << " TO READ STRUCT READ " << theStructIDImage->GetNoVoxels() << G4endl;  //GDEB
     G4bool bEOFSt = theStructIDImage->ReadDataFromTextFile( *fin, false );
     if( bEOFSt ) {
-      G4Exception("DicomReaderG4dcmCT::ReadHeaderAndPixels",
+      if( DicomVerb(warningVerb) ) G4Exception("DicomReaderG4dcmCT::ReadHeaderAndPixels",
 		  "",
 		  JustWarning,
 		  //		  FatalException,
@@ -128,7 +140,7 @@ void DicomReaderG4dcmCT::ReadHeaderAndPixels( G4bool bReadPixelData )
       //--- AVOID REPEATED NAMES
       for( std::map<G4int,G4String>::const_iterator itest =  theStructNames.begin(); itest != theStructNames.end(); itest++ ) {
 	if( (*itest).second == stName ) {
-	  if( DicomVerb(infoVerb) ) {
+	  if( DicomVerb(warningVerb) ) {
 	    G4Exception("DicomReaderG4dcmCT::ReadHeaderAndPixels",
 			"",
 			JustWarning,
@@ -138,7 +150,9 @@ void DicomReaderG4dcmCT::ReadHeaderAndPixels( G4bool bReadPixelData )
 	}
       }
       theStructNames[ist] = stName;
+#ifndef GAMOS_NO_VERBOSE
       if( DicomVerb(debugVerb) ) G4cout << this << " DicomReaderG4dcmCT::ReadHeaderAndPixels ADD Structure " << ist << " : " << stName << " NSts " << theStructNames.size() << G4endl; 
+#endif
       //      G4cout << " DicomReaderG4dcmCT ADD StructureMINY " << ist << " : " << stName << "  = " << stMinY[ist] << G4endl; //GDEB
       //      if( fin->eof() ) break; 
     }

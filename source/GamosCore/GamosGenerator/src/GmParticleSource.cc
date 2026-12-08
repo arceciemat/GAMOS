@@ -264,7 +264,7 @@ void GmParticleSource::BiasPosition()
       thePosition = thePositionDistribution->GeneratePosition( this );
       ii++;
       if( ii == theMaxBiasIterations ) {
-	G4Exception("GmParticleSource::BiasPosition",
+	if( GenerVerb(warningVerb) ) G4Exception("GmParticleSource::BiasPosition",
 		    "Too many iterations to calculate bias",
 		    JustWarning,
 		    G4String("N iterations = " + GmGenUtils::itoa(ii)).c_str());
@@ -290,7 +290,7 @@ void GmParticleSource::BiasPosition()
       thePosition = thePositionDistribution->GeneratePosition( this );
       ii++;
       if( ii == theMaxBiasIterations ) {
-	G4Exception("GmParticleSource::BiasPosition",
+	if( GenerVerb(warningVerb) ) G4Exception("GmParticleSource::BiasPosition",
 		    "Too many iterations to calculate bias",
 		    JustWarning,
 		    G4String("N iterations = " + GmGenUtils::itoa(ii)).c_str());
@@ -316,7 +316,7 @@ void GmParticleSource::BiasPosition()
       thePosition = thePositionDistribution->GeneratePosition( this );  // previous position not OK, recalculate it
       ii++;
       if( ii == theMaxBiasIterations ) {
-	G4Exception("GmParticleSource::BiasPosition",
+	if( GenerVerb(warningVerb) ) G4Exception("GmParticleSource::BiasPosition",
 		    "Too many iterations to calculate bias",
 		    JustWarning,
 		    G4String("N iterations = " + GmGenUtils::itoa(ii)).c_str());
@@ -342,7 +342,7 @@ void GmParticleSource::BiasPosition()
       thePosition = thePositionDistribution->GeneratePosition( this );
       ii++;
       if( ii == theMaxBiasIterations ) {
-	G4Exception("GmParticleSource::BiasPosition",
+	if( GenerVerb(warningVerb) ) G4Exception("GmParticleSource::BiasPosition",
 		    "Too many iterations to calculate bias",
 		    JustWarning,
 		    G4String("N iterations = " + GmGenUtils::itoa(ii)).c_str());
@@ -368,7 +368,7 @@ void GmParticleSource::BiasPosition()
       thePosition = thePositionDistribution->GeneratePosition( this );
       ii++;
       if( ii == theMaxBiasIterations ) {
-	G4Exception("GmParticleSource::BiasPosition",
+	if( GenerVerb(warningVerb) ) G4Exception("GmParticleSource::BiasPosition",
 		    "Too many iterations to calculate bias",
 		    JustWarning,
 		    G4String("N iterations = " + GmGenUtils::itoa(ii)).c_str());
@@ -394,7 +394,7 @@ void GmParticleSource::BiasPosition()
       thePosition = thePositionDistribution->GeneratePosition( this );
       ii++;
       if( ii == theMaxBiasIterations ) {
-	G4Exception("GmParticleSource::BiasPosition",
+	if( GenerVerb(warningVerb) ) G4Exception("GmParticleSource::BiasPosition",
 		    "Too many iterations to calculate bias",
 		    JustWarning,
 		    G4String("N iterations = " + GmGenUtils::itoa(ii)).c_str());
@@ -420,7 +420,7 @@ void GmParticleSource::BiasPosition()
       thePosition = thePositionDistribution->GeneratePosition( this );
       ii++;
       if( ii == theMaxBiasIterations ) {
-	G4Exception("GmParticleSource::BiasPosition",
+	if( GenerVerb(warningVerb) ) G4Exception("GmParticleSource::BiasPosition",
 		    "Too many iterations to calculate bias",
 		    JustWarning,
 		    G4String("N iterations = " + GmGenUtils::itoa(ii)).c_str());
@@ -455,7 +455,7 @@ void GmParticleSource::BiasDirection()
       theDirection = theDirectionDistribution->GenerateDirection( this );
       ii++;
       if( ii == theMaxBiasIterations ) {
-	G4Exception("GmParticleSource::BiasDirection",
+	if( GenerVerb(warningVerb) ) G4Exception("GmParticleSource::BiasDirection",
 		    "Too many iterations to calculate bias",
 		    JustWarning,
 		    G4String("N iterations = " + GmGenUtils::itoa(ii)).c_str());
@@ -483,7 +483,7 @@ void GmParticleSource::BiasDirection()
       theDirection = theDirectionDistribution->GenerateDirection( this );
       ii++;
       if( ii == theMaxBiasIterations ) {
-	G4Exception("GmParticleSource::BiasDirection",
+	if( GenerVerb(warningVerb) ) G4Exception("GmParticleSource::BiasDirection",
 		    "Too many iterations to calculate bias",
 		    JustWarning,
 		    G4String("N iterations = " + GmGenUtils::itoa(ii)).c_str());
@@ -513,7 +513,7 @@ void GmParticleSource::BiasEnergy()
       theEnergy = theEnergyDistribution->GenerateEnergy( this );
       ii++;
       if( ii == theMaxBiasIterations ) {
-	G4Exception("GmParticleSource::BiasEnergy",
+	if( GenerVerb(warningVerb) ) G4Exception("GmParticleSource::BiasEnergy",
 		    "Too many iterations to calculate bias",
 		    JustWarning,
 		    G4String("N iterations = " + GmGenUtils::itoa(ii)).c_str());

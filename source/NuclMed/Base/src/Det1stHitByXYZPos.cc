@@ -22,7 +22,9 @@ GmRecHit* Det1stHitByXYZPos::Get1stRecHit( const DetRecHitSet& set1, const DetRe
   for( ites = set1.begin(); ites != set1.end(); ites++ ) {
     G4double value = (*ites)->GetPosition().mag();
     recHitMap.insert(mmdrh::value_type(value,*ites));
+#ifndef GAMOS_NO_VERBOSE
     if( DetVerb(debugVerb) ) G4cout << " GetRecHitByXYZRadius add" << value << " " << (*ites) << " " << (*ites)->GetPosition() << G4endl;
+#endif
   }
 
   return GetRecHitByX( recHitMap, 0 );

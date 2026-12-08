@@ -200,7 +200,7 @@ void GmPDSProcessHelper::BookHistos(G4int index)
 
 	G4int scoreID = ((*itet).second)->GetID();
 	if( scoreID >= 500 ) {
-	  G4Exception("GmPDSProcessHelper::BookHistos",
+	  if( ScoringVerb(warningVerb) ) G4Exception("GmPDSProcessHelper::BookHistos",
 		      "More than 500 scores, not enough histograms",
 		      JustWarning,
 		      "If you really need so many scores, please contact the GAMOS authors");

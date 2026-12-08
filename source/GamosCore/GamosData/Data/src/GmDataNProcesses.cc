@@ -42,7 +42,9 @@ void GmDataNProcesses::Accumulate( const G4Step* aStep, G4int index )
       theDataAccumulated[index] += 1;
     }
 #ifndef WIN32
+#ifndef GAMOS_NO_VERBOSE
 	if( DataVerb(debugVerb) ) G4cout << " GmDataNProcesses::Accumulate " << index << " : " <<  theDataAccumulated[index] << G4endl; 
+#endif
 #endif
 
   }
@@ -67,7 +69,9 @@ G4double GmDataNProcesses::GetValueFromStep( const G4Step* aStep, G4int index )
   }
 
 #ifndef WIN32
+#ifndef GAMOS_NO_VERBOSE
   if( DataVerb(debugVerb) ) G4cout << " GmDataNProcesses::GetValueFromStep " << theNSteps[index] << " " << index << " : " <<  theDataAccumulated[index] << G4endl; 
+#endif
 #endif
 
   return theNSteps[index];

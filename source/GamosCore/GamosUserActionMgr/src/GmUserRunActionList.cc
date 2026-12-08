@@ -67,7 +67,7 @@ G4Run* GmUserRunActionList::GenerateRun()
       G4Run* newRun = (*aite)->GenerateRun();
       if( newRun != 0 ) {
 	if( run != 0 ){
-	  G4Exception("GmUserRunActionList::GenerateRun()","Two Run Actions create a G4Run",JustWarning,(" Only G4Run of this action will be taken "+(*aite)->GetName()).c_str());
+	  if( UAVerb(warningVerb) ) G4Exception("GmUserRunActionList::GenerateRun()","Two Run Actions create a G4Run",JustWarning,(" Only G4Run of this action will be taken "+(*aite)->GetName()).c_str());
 	}
 	run = newRun;
       } 

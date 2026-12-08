@@ -27,6 +27,7 @@
 #include "GmG4PSNofStep.hh"
 #include "GamosCore/GamosUtils/include/GmGenUtils.hh"
 #include "GamosCore/GamosGeometry/include/GmGeometryUtils.hh"
+#include "GamosCore/GamosScoring/Management/include/GmScoringVerbosity.hh"
 
 // (Description)
 //   This is a primitive scorer class for scoring number of steps in the
@@ -73,7 +74,7 @@ void GmG4PSNofStep::SetParameters( const std::vector<G4String>& params)
     for( unsigned int ii = 0; ii < params.size(); ii++ ){
       parastr += params[ii] + " ";
     }
-    G4Exception("GmG4PSNofStep::SetParameters",
+    if( ScoringVerb(warningVerb) ) G4Exception("GmG4PSNofStep::SetParameters",
 		"There should be one parameter: boundaryFlag",
 		JustWarning,
 		G4String("They are: "+parastr).c_str());

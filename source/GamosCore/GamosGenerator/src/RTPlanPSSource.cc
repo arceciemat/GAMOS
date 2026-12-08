@@ -74,7 +74,7 @@ void RTPlanPSSource::ReadPlanData()
   }
   //  Check if various FractionGroup's exists (very rare)
   if( fracGroups.size() != 1 ) {
-    G4Exception("RTPlanPSSource::ReadPlanData",
+    if( GenerVerb(warningVerb) ) G4Exception("RTPlanPSSource::ReadPlanData",
 		"",
 		JustWarning,
 		"More than one FractionGroup in 'RTPlan', please contact GAMOS authors");
@@ -107,14 +107,14 @@ void RTPlanPSSource::ReadPlanData()
 	beam->SetSource(this);
 	bOneFile = true;
       } else {
-	G4Exception("RTPlanPSSource::RTPlanPSSource",
+	if( GenerVerb(warningVerb) ) G4Exception("RTPlanPSSource::RTPlanPSSource",
 		    "",
 		    JustWarning,
 		    ("Beam file not found: " + theBeamFileName
 		     + "_" +GmGenUtils::itoa(ib)).c_str());
       }
       if( !bOneFile ) {
-	G4Exception("RTPlanPSSource::RTPlanPSSource",
+	if( GenerVerb(warningVerb) ) G4Exception("RTPlanPSSource::RTPlanPSSource",
 		    "",
 		    JustWarning,
 		    ("No Beam file found with prefix: " + theBeamFileName

@@ -168,7 +168,7 @@ void RTGeneratorPSPenelope::Init()
   if( !theSharedFileIn ) { // first generator instance (in MT the first worker) opens the file and skips the first particles
     theSharedFileIn = new std::ifstream(theFileName);
     if( !theSharedFileIn->is_open() ) {
-      G4Exception("RTGeneratorPSPenelope::RTGeneratorPSPenelope",
+      if( RTVerb(warningVerb) ) G4Exception("RTGeneratorPSPenelope::RTGeneratorPSPenelope",
 		  "",
 		  JustWarning,
 		  G4String("FAILED opening file " + theFileName).c_str() );
@@ -259,7 +259,7 @@ void RTGeneratorPSPenelope::GeneratePrimaries(G4Event* evt)
     }
     if( bExhausted ) {
       G4RunManager::GetRunManager()->AbortRun();
-      G4Exception("RTGeneratorPSPenelope::GeneratePrimaries",
+      if( RTVerb(warningVerb) ) G4Exception("RTGeneratorPSPenelope::GeneratePrimaries",
 		  "Too many events demanded",
 		  JustWarning,
 		  G4String("FAILED reading event  " + GmGenUtils::itoa(evt->GetEventID())).c_str() );

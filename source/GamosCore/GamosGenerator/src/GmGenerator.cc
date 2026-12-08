@@ -225,7 +225,7 @@ GmParticleSource* GmGenerator::FindSource( const G4String& name, G4bool mustExis
 		  FatalErrorInArgument,
 		  G4String("Source not found: " + name ).c_str()); 
     } else {
-      G4Exception(" GmGenerator::FindSource",
+      if( GenerVerb(warningVerb) ) G4Exception(" GmGenerator::FindSource",
 		  "Warning",
 		  JustWarning,
 		  G4String("Source not found: " + name ).c_str()); 
@@ -382,7 +382,7 @@ void GmGenerator::BiasTime(GmParticleSource* source, G4double& time)
       time = source->GenerateTime();
       ii++;
       if( ii == maxBiasIterations ) {
-	G4Exception("GmSingleParticleSource::BiasTime",
+	if( GenerVerb(warningVerb) ) G4Exception("GmSingleParticleSource::BiasTime",
 		    "Warning",
 		    JustWarning,
 		    G4String("Too many iterations to calculate bias. N iterations = " + GmGenUtils::itoa(ii)).c_str());

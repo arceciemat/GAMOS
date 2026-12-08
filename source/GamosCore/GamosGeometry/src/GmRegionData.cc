@@ -1,6 +1,7 @@
 
 #include "GmRegionData.hh"
 #include "GamosCore/GamosUtils/include/GmGenUtils.hh"
+#include "GamosCore/GamosGeometry/include/GmGeomVerbosity.hh"
 
 //-----------------------------------------------------------------------
 GmRegionData::GmRegionData(const std::vector<G4String>& wl )
@@ -32,7 +33,7 @@ void GmRegionData::SetCutsData( const std::vector<G4String>& rc )
   }
 
  if( bCutsSet ) {
-    G4Exception("GmRegionData::SetCuts","Error in argument",JustWarning,G4String("Cuts are already set for region " + theRegionName).c_str() );
+    if( GeomVerb(warningVerb) ) G4Exception("GmRegionData::SetCuts","Error in argument",JustWarning,G4String("Cuts are already set for region " + theRegionName).c_str() );
   }
 
   theGammaCut = GmGenUtils::GetValue( rc[1] );

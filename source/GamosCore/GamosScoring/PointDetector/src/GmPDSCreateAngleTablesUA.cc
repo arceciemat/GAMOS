@@ -286,7 +286,7 @@ void GmPDSCreateAngleTablesUA::UserSteppingAction(const G4Step* aStep)
 	for( itep = theProcesses.begin(); itep != theProcesses.end(); itep++ ) {
 	  G4cerr << "PROCESS: " << itep->first << " : " << itep->second << G4endl; 
 	}
-	G4Exception("GmPDSCreateAngleTablesUA::UserSteppingAction",
+	if( ScoringVerb(warningVerb) ) G4Exception("GmPDSCreateAngleTablesUA::UserSteppingAction",
 		    "Process not defined: particle is not the same as the primary one!",
 		    JustWarning,
 		    "Use /gamos/userAction GmKillAtStackingActionUA GmSecondaryFilter");

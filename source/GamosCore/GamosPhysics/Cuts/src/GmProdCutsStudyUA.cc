@@ -24,7 +24,7 @@ void GmProdCutsStudyUA::BeginOfRunAction(const G4Run* )
 {
   theAnaMgr = GmAnalysisMgr::GetInstance("prodcuts");
   if( theFilters.size() == 0 ){
-    G4Exception("GmProdCutsStudyUA::BeginOfRunAction",
+    if( PhysicsVerb(warningVerb) ) G4Exception("GmProdCutsStudyUA::BeginOfRunAction",
 		" No filter defined, all particles will be taken",JustWarning,"");
   }
 
@@ -219,9 +219,11 @@ void GmProdCutsStudyUA::SetTrackInfoAccepted()
     trkInfo->SetAccepted(true);
     nTrkI++;
 #ifndef GAMOS_NO_VERBOSE
-    if( PhysicsVerb(infoVerb) ) G4cout << " GmProdCutsStudyUA: ACCEPTED: ";
+    if( PhysicsVerb(debugVerb) ) {
+      G4cout << " GmProdCutsStudyUA: ACCEPTED: ";
+      trkInfo->Print();
+    }
 #endif
-    if( PhysicsVerb(infoVerb) ) trkInfo->Print();
     regions.push_back(trkInfo->GetRegion());  
     trkInfo = trkInfo->GetParent();
   }

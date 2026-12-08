@@ -152,7 +152,7 @@ G4String GmClassifierByParallelLogicalVolume::GetIndexName(int64_t index)
   if( iten == theIndexNameMap.end() ) {
     theIndexNameMap[index] = "NOT_FOUND";
     iten = theIndexNameMap.find( index );
-    G4Exception("GmClassifierByParallelLogicalVolume::GetIndexName",
+    if( ClassifierVerb(warningVerb) ) G4Exception("GmClassifierByParallelLogicalVolume::GetIndexName",
 		"",
 		JustWarning,
 		("Index not found in index name map, please contact GAMOS authors. Index name assigned is 'NOT_FOUND'"));

@@ -99,7 +99,7 @@ void SHRadDecayChainSet::AddNEvents(std::vector<G4String>& wl )
   double jobTime = GmGenUtils::GetValue( wl[8] ); // in nanoseconds
   //first time 
   if( theNEventsPerNanoSecond != 0 && fabs(theNEventsPerNanoSecond - nEventsPerNanoSecond)/theNEventsPerNanoSecond > 1.E-9 ) {
-    G4Exception("SHRadDecayChainSet::AddNEvents",
+    if( SHVerb(warningVerb) ) G4Exception("SHRadDecayChainSet::AddNEvents",
 		"Warning",
 		JustWarning,
 		G4String("Two jobs with different NeventsPerNanoSecond: " + GmGenUtils::ftoa(theNEventsPerNanoSecond) + " <> " + wl[3]).c_str());
@@ -405,7 +405,7 @@ void SHRadDecayChainSet::AddDaughters( SHRadDecayChain* chain )
 	  if( chain->GetIon(ii) == daughterIon ) bInChain = true;
 	}
 	if( bInChain ) {
-	  G4Exception("SHRadDecayChainSet::AddDaughters",
+	  if( SHVerb(warningVerb) ) G4Exception("SHRadDecayChainSet::AddDaughters",
 		      "Warning",
 		      JustWarning,
 		      ("Decay loop: " + daughterIon->GetParticleName() + " is already in chain " + chain->GetName() + " , it will not be added again").c_str());

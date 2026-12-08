@@ -217,7 +217,7 @@ void RTGeneratorPhaseSpace_EGS::Init()
 #endif
   if( theNEventsInFile <= theNEventsSkip ){
     //    G4Exception("RTGeneratorPhaseSpace_EGS:","Asking to skip more events that the number of events in file ",FatalErrorInArgument,G4String("NEventsInFile= " + GmGenUtils::itoa(theNEventsInFile) + " <= NEventsSkip= " + GmGenUtils::itoa(theNEventsSkip)).c_str());
-    G4Exception("RTGeneratorPhaseSpace_EGS:",
+    if( RTVerb(warningVerb) ) G4Exception("RTGeneratorPhaseSpace_EGS:",
 		"Asking to skip more events that the number of events in file ",
 		JustWarning,
 		G4String("NEventsInFile= " + GmGenUtils::itoa(theNEventsInFile) + " <= NEventsSkip= " + GmGenUtils::ftoa(theNEventsSkip)).c_str());
@@ -239,7 +239,7 @@ void RTGeneratorPhaseSpace_EGS::Init()
 
   theFilePosZ = parmgr->GetNumericValue("RTGeneratorPhaseSpace_EGS:FilePosZ", DBL_MAX);
   if( theFilePosZ == DBL_MAX ) {
-    G4Exception("RTGeneratorPhaseSpace_EGS::Init",
+    if( RTVerb(warningVerb) ) G4Exception("RTGeneratorPhaseSpace_EGS::Init",
 		"",
 		JustWarning,
 		"No parameter RTGeneratorPhaseSpace_EGS:FilePosZ defined, it will be set to 0.");
@@ -346,7 +346,7 @@ void RTGeneratorPhaseSpace_EGS::GeneratePrimaries(G4Event* evt)
     if( bExhausted ) {
       thePhspfile = nullptr;
       G4RunManager::GetRunManager()->AbortRun();
-      G4Exception("RTGeneratorPhaseSpace_EGS::GeneratePrimaries",
+      if( RTVerb(warningVerb) ) G4Exception("RTGeneratorPhaseSpace_EGS::GeneratePrimaries",
 		  "Too many events demanded",
 		  JustWarning,
 		  G4String("FAILED reading event  " + GmGenUtils::itoa(evt->GetEventID())).c_str() );

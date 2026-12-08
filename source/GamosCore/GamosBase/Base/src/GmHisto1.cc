@@ -4,6 +4,7 @@
 #include "G4Exception.hh"
 #include <algorithm>
 #include <iostream>
+#include "GamosCore/GamosBase/Base/include/GmBaseVerbosity.hh"
 
 // The algorithms reproduce those of ROOT 6.26 classes TH1, TH1F and TAxis (fixed bin size, no buffer, no axis range, no extendable axes,
 // statistics without underflow/overflow (TH1::GetStatOverflows() false), default error option)
@@ -28,7 +29,7 @@ void GmHisto1::CheckLimits()
   //-- Check consistency of data
   if(theNBins <= 0) {
     G4cerr << "!!! ERROR creating GmHisto1: " << theName << "     The number of bins is " << theNBins << std::endl;
-    G4Exception("GmHisto1::CheckLimits","",JustWarning,("Wrong number of bins in histogram "+theName+", set to 1").c_str());
+    if( BaseVerb(warningVerb) ) G4Exception("GmHisto1::CheckLimits","",JustWarning,("Wrong number of bins in histogram "+theName+", set to 1").c_str());
     theNBins = 1;
   }
 

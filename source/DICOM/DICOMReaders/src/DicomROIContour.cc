@@ -28,10 +28,10 @@ void DicomROIContour::SetData( std::vector<G4ThreeVector> points )
     theDirections.push_back( thePoints[0] - thePoints[thePoints.size()-1] ); // (0,0)
   } else {
 #ifndef WIN32
-    G4Exception("DicomROIContour::SetData",
+    { if( DicomVerb(warningVerb) ) G4Exception("DicomROIContour::SetData",
 		"DRC001",
 		JustWarning,
-		("Contour is not of type CLOSED_PLANAR, but " + theGeomType + "  It will not be drawn").c_str());
+		("Contour is not of type CLOSED_PLANAR, but " + theGeomType + "  It will not be drawn").c_str()); }
 #endif
   }
 }
@@ -44,7 +44,9 @@ G4double DicomROIContour::GetZ()
 		"DRC001",
 		FatalException,
 		"No Point in contour");
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) Print(G4cout);
+#endif
     return DBL_MAX;
   }
   return thePoints[0].z();

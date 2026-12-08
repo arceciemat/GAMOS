@@ -5,6 +5,7 @@
 #include "DicomVerbosity.hh"
 
 #include "GamosCore/GamosUtils/include/GmGenUtils.hh"
+#include "DICOM/DICOMBase/include/DicomVerbosity.hh"
 
 
 //-----------------------------------------------------------------------------
@@ -38,7 +39,7 @@ void DicomVLineList::AddLine( DicomVLine* line )
     if( theOrientation != line->GetOrientation() ) {
       line->DetectOrientation(1);
       if( line->GetOrientation() != DPOrientNone && theOrientation != line->GetOrientation() ) {
-	G4Exception(" DicomVLineList::AddLine",
+	if( DicomVerb(warningVerb) ) G4Exception(" DicomVLineList::AddLine",
 		  "",
 		    JustWarning,
 		    ("Adding a line with Orientation="+DicomVLine::GetOrientationName(line->GetOrientation())+" while previous lines have Orientation="+DicomVLine::GetOrientationName(theOrientation)+"  SETTING IT TO DPOrientXY").c_str());
@@ -69,7 +70,7 @@ void DicomVLineList::SetOrientation( DPOrientation ori, G4bool bChildren )
       theLineSet->SetOrientation(ori,false); // this will set of line's belonging to it
     } else {
       if( theLineSet->GetOrientation() != ori ) {
-	G4Exception("DicomVLineList::SetOrientation",
+	if( DicomVerb(warningVerb) ) G4Exception("DicomVLineList::SetOrientation",
 		    "",
 		    JustWarning,
 		    ("Setting LineList orientation "+DicomVLine::GetOrientationName(ori)+" different than its LineSet orientation "+ DicomVLine::GetOrientationName(theLineSet->GetOrientation())+"  SETTING IT TO DPOrientXY").c_str());

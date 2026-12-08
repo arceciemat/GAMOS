@@ -17,7 +17,7 @@ void GmClassifierByKineticEnergy::SetParameters( std::vector<G4String>& wl)
 {
   G4bool bStepExp = 1;
   if( wl.size() != 3 &&  wl.size() != 4 ) {
-    G4Exception("GmClassifierByKineticEnergy::SetParameters"
+    if( ClassifierVerb(warningVerb) ) G4Exception("GmClassifierByKineticEnergy::SetParameters"
 		,"Error in number of parameters"
   		,JustWarning
 		,G4String("There should be 3 or 4 arguments: MIN MAX STEP (IS_EXPONENTIAL_STEP), and there are only "+GmGenUtils::itoa(wl.size())).c_str());
@@ -36,7 +36,7 @@ void GmClassifierByKineticEnergy::SetParameters( std::vector<G4String>& wl)
 
   G4bool bMinCorrected = 0;
   if( bStepExp && theMin == 0. ) {
-    G4Exception("GmClassifierByKineticEnergy::SetParameters"
+    if( ClassifierVerb(warningVerb) ) G4Exception("GmClassifierByKineticEnergy::SetParameters"
 		,"Minimum energy is 0. and step is exponential: minimum bin will be taken as 0 - 1.E-6 MeV"
 		,JustWarning
 		,G4String("Set the minimum energy <> 0 or set the IS_EXPONENTIAL_STEP (4th argument) to 0"));

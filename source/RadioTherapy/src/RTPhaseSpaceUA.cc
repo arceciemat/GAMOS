@@ -301,7 +301,7 @@ void RTPhaseSpaceUA::StoreTrackRecord( const G4Step* aStep, G4double zstop)
     break;
   default:
     p_iaea_record->particle = 9; // other
-    G4Exception("RTPhaseSpaceUA::StoreTrackRecord:",
+    if( RTVerb(warningVerb) ) G4Exception("RTPhaseSpaceUA::StoreTrackRecord:",
 		" particle code not supported, particle not saved ",
 		JustWarning,
 		G4String("particle: "+GmGenUtils::itoa(pdgCode)+aTrack->GetParticleDefinition()->GetParticleName()).c_str() );
@@ -508,7 +508,7 @@ namespace {
       strcpy(L_fname,mp.first.c_str());
       mps.header->fheader = open_file(L_fname,(char *)(".IAEAheader"),(char *)("wb"));
       if( mps.header->fheader == NULL || mps.header->write_header() != OK ) {
-	G4Exception("RTPhaseSpaceUA::WriteMergedPS","",JustWarning,
+	if( RTVerb(warningVerb) ) G4Exception("RTPhaseSpaceUA::WriteMergedPS","",JustWarning,
 		    ("Error writing merged IAEA header " + mp.first + ".IAEAheader").c_str());
       } else {
 	G4cout << "RTPhaseSpaceUA: phase space files of " << mps.nThreads << " threads merged into "

@@ -47,9 +47,11 @@ GmCSTrackInfo* GmCutsStudyMgr::GetTrackInfo( G4int id )
 #ifndef GAMOS_NO_VERBOSE
       if( PhysicsVerb(debugVerb) ) G4cout << " GmCutsStudyMgr::GetTrackInfo ";
 #endif
+#ifndef GAMOS_NO_VERBOSE
       if( PhysicsVerb(debugVerb) ) ti->Print();
+#endif
      if( nti != 0 ){
-       G4Exception("GmCutsStudyMgr::GetTrackInfo",
+       if( PhysicsVerb(warningVerb) ) G4Exception("GmCutsStudyMgr::GetTrackInfo",
 		   " Two track infos with same track ID ",JustWarning,G4String("Track ID = "+ GmGenUtils::itoa(id)).c_str());
      }
      nti++;

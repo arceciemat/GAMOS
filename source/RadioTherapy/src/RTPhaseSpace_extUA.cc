@@ -204,7 +204,7 @@ void RTPhaseSpace_extUA::StoreTrackRecord( const G4Step* aStep, G4double zstop)
     p_iaea_record->particle = 5; // proton
     break;
   default:
-    G4Exception("RTPhaseSpace_extUA::StoreTrackRecord:",
+    if( RTVerb(warningVerb) ) G4Exception("RTPhaseSpace_extUA::StoreTrackRecord:",
 		" particle code not supported ",
 		JustWarning,
 		G4String("particle: "+GmGenUtils::itoa(pdgCode)).c_str() );

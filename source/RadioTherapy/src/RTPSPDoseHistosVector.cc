@@ -10,6 +10,7 @@
 #include "GamosCore/GamosReadDICOM/include/GmSqdoseHeader.hh"
 #include "GamosCore/GamosGeometry/include/GmGeometryUtils.hh"
 #include "G4PhantomParameterisation.hh"
+#include "RadioTherapy/include/RTVerbosity.hh"
 
 //------------------------------------------------------------------
 RTPSPDoseHistosVector::RTPSPDoseHistosVector(G4String name, GmSqdoseHeader* doseh) :
@@ -69,7 +70,7 @@ void RTPSPDoseHistosVector::BookHistos()
 void RTPSPDoseHistosVector::CheckHistoLimits( G4int nXmin, G4int nXmax, G4int nYmin, G4int nYmax, G4int nZmin, G4int nZmax )
 {
   if( nXmin < 0 ) {
-    G4Exception("RTPSPDoseHistosVector::FillHisto",
+    if( RTVerb(warningVerb) ) G4Exception("RTPSPDoseHistosVector::FillHisto",
 		"X min too small",
 		JustWarning,
 		G4String(GmGenUtils::itoa(nXmin)+" < "
@@ -77,7 +78,7 @@ void RTPSPDoseHistosVector::CheckHistoLimits( G4int nXmin, G4int nXmax, G4int nY
     nXmin = 0;
   }
   if( nXmax >= theNVoxelX ) {
-    G4Exception("RTPSPDoseHistosVector::FillHisto",
+    if( RTVerb(warningVerb) ) G4Exception("RTPSPDoseHistosVector::FillHisto",
 		"X max too big",
 		JustWarning,
 		G4String(GmGenUtils::itoa(nXmax)+" >= "
@@ -85,7 +86,7 @@ void RTPSPDoseHistosVector::CheckHistoLimits( G4int nXmin, G4int nXmax, G4int nY
     nXmax = theNVoxelX-1;
   }
   if( nYmin < 0 ) {
-    G4Exception("RTPSPDoseHistosVector::FillHisto",
+    if( RTVerb(warningVerb) ) G4Exception("RTPSPDoseHistosVector::FillHisto",
 		"Y min too small",
 		JustWarning,
 		G4String(GmGenUtils::itoa(nYmin)+" < "
@@ -93,7 +94,7 @@ void RTPSPDoseHistosVector::CheckHistoLimits( G4int nXmin, G4int nXmax, G4int nY
     nYmin = 0;
   }
   if( nYmax >= theNVoxelY ) {
-    G4Exception("RTPSPDoseHistosVector::FillHisto",
+    if( RTVerb(warningVerb) ) G4Exception("RTPSPDoseHistosVector::FillHisto",
 		"Y max too big",
 		JustWarning,
 		G4String(GmGenUtils::itoa(nYmax)+" >= "
@@ -101,7 +102,7 @@ void RTPSPDoseHistosVector::CheckHistoLimits( G4int nXmin, G4int nXmax, G4int nY
     nYmax = theNVoxelY-1;
   }
   if( nZmin < 0 ) {
-    G4Exception("RTPSPDoseHistosVector::FillHisto",
+    if( RTVerb(warningVerb) ) G4Exception("RTPSPDoseHistosVector::FillHisto",
 		"Z min too small",
 		JustWarning,
 		G4String(GmGenUtils::itoa(nZmin)+" < "
@@ -109,7 +110,7 @@ void RTPSPDoseHistosVector::CheckHistoLimits( G4int nXmin, G4int nXmax, G4int nY
     nZmin = 0;
   }
   if( nZmax >= theNVoxelZ ) {
-    G4Exception("RTPSPDoseHistosVector::FillHisto",
+    if( RTVerb(warningVerb) ) G4Exception("RTPSPDoseHistosVector::FillHisto",
 		"Z max too big",
 		JustWarning,
 		G4String(GmGenUtils::itoa(nZmax)+" >= "

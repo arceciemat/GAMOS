@@ -44,14 +44,12 @@ void GmVGenerDistPosition2D::SetRotation( G4ThreeVector dir )
 #endif
   theRotation = G4RotationMatrix();
   if( fabs(dir.mag()-1.) > G4GeometryTolerance::GetInstance()->GetSurfaceTolerance() ) {
-#ifndef GAMOS_NO_VERBOSE
-    if( GenerVerb(debugVerb) ) {
+    if( GenerVerb(warningVerb) ) {
       G4Exception("GmVGenerDistPosition2D::SetParams",
 		  "Warning",
 		  JustWarning,
 		  G4String("direction cosines are normalized to one, they were " + GmGenUtils::ftoa(dir.mag())).c_str());
     }
-#endif
     dir /= dir.mag();
   } 
   G4double angx;

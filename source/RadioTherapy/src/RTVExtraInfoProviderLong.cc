@@ -43,7 +43,7 @@ void RTVExtraInfoProviderLong::InitVariables()
   }
 
   if( theShift+theNBits> NUM_EXTRA_LONG*32 ) {
-    G4Exception("RTVExtraInfoProviderLong::RTVExtraInfoProviderLong",
+    if( RTVerb(warningVerb) ) G4Exception("RTVExtraInfoProviderLong::RTVExtraInfoProviderLong",
 		"Too many bits asked for",
 		JustWarning,
 		G4String("Asking for "+GmGenUtils::itoa(theShift+theNBits)

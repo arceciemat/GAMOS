@@ -11,6 +11,7 @@
 #include "Randomize.hh"
 
 #include "G4InteractionLawPhysical.hh"
+#include "GamosCore/GamosPhysics/Biasing/include/GmBiasingVerbosity.hh"
 
 GmBOptrChangeCrossSection::GmBOptrChangeCrossSection(G4String name)
   : GmVBiasingOperator(name),
@@ -132,7 +133,7 @@ GmBOptrChangeCrossSection::ProposeOccurenceBiasingOperation(const G4Track*      
           // -- should not happen !
           G4ExceptionDescription ed;
           ed << " Logic problem in operation handling !" << G4endl;
-          G4Exception("GmBOptrChangeCrossSection::ProposeOccurenceBiasingOperation(...)",
+          if( BiasingVerb(warningVerb) ) G4Exception("GmBOptrChangeCrossSection::ProposeOccurenceBiasingOperation(...)",
                       "exGB01.02",
                       JustWarning,
                       ed);

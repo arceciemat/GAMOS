@@ -60,7 +60,7 @@ int64_t RTClassifierByEILong::GetIndexFromStep(const G4Step* )
     G4int iw = ii/32;
     if( theExtraInfoMgr->GetExtraInfoLong(iw) & 1<<ii ) {
       if( nFound > theMaxNFound ) {
-	G4Exception("RTClassifierByEILong::GetIndexFromStep",
+	if( RTVerb(warningVerb) ) G4Exception("RTClassifierByEILong::GetIndexFromStep",
 		    "Too many bits found, last will not be taken into account",
 		    JustWarning,
 		    G4String("There are already "+GmGenUtils::itoa(nFound)+" bits").c_str());

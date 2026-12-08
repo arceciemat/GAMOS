@@ -17,10 +17,12 @@ G4double GmNumericDistributionLinLog::InterpolateValue(const G4double& indexVal,
 {
   G4double value = valDown + exp( (indexVal-indexDown)/(indexUp-indexDown)*(log(valUp)-log(valDown)));
 #ifndef GAMOS_NO_VERB
+#ifndef GAMOS_NO_VERBOSE
   if( DistVerb(debugVerb) ) G4cout << " GmNumericDistributionLinLog::InterpolateValue " << value 
 				   << " logValDown= " << log(valDown) << " logValUp= " << log(valUp)
 				   << " indexVal= " << indexVal 
 				   << " indexDown= " << indexDown << " indexUp= " << indexUp << G4endl;
+#endif
 #endif
 
 

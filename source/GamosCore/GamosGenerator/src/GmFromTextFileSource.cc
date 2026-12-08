@@ -111,7 +111,9 @@ std::vector<G4PrimaryVertex*> GmFromTextFileSource::GenerateVerticesFromFile( G4
   if( !bInitialised ) {
     if( bRandomNEventsToSkip ) {
       theNEventsToSkip = CLHEP::RandFlat::shoot()*theNEventsInFile;
-      if( GenerVerb(warningVerb) ) G4cout << theName << " GmFromTextFileSource::GenerateVertices SKIP N EVENTS " << theNEventsToSkip << " out of " << theNEventsInFile << G4endl;
+#ifndef GAMOS_NO_VERBOSE
+      if( GenerVerb(debugVerb) ) G4cout << theName << " GmFromTextFileSource::GenerateVertices SKIP N EVENTS " << theNEventsToSkip << " out of " << theNEventsInFile << G4endl;
+#endif
     }
     bInitialised = true;
   }
@@ -121,7 +123,7 @@ std::vector<G4PrimaryVertex*> GmFromTextFileSource::GenerateVerticesFromFile( G4
     G4int nVertRead = 0;
     for( ;; ) {
       if( nVertRead > theMaxNVertices ) {
-	G4Exception("GmFromTextFileSource::GenerateVertices",
+	if( GenerVerb(warningVerb) ) G4Exception("GmFromTextFileSource::GenerateVertices",
 		    "",
 		    JustWarning,
 		    (theName+" Stop reading lines to build vertices, after "+GmGenUtils::itoa(theMaxNVertices)+
@@ -134,7 +136,9 @@ std::vector<G4PrimaryVertex*> GmFromTextFileSource::GenerateVerticesFromFile( G4
 	   nVertRead = 0;
 	 } 
 	 nVertRead ++;
+#ifndef GAMOS_NO_VERBOSE
 	 if( GenerVerb(testVerb) ) G4cout << " GmFromTextFileSource::GenerateVertices SKIP EVENTS? " << theCurrentData.eventID << "  theNEventsRead= " << theNEventsRead << " >= theNEventsToSkip= " << theNEventsToSkip << G4endl;
+#endif
 	 thePrevData = theCurrentData;
 	 if( theNEventsRead >= theNEventsToSkip ) { // END SKIPPING EVENTS
 	   break;
@@ -152,7 +156,7 @@ std::vector<G4PrimaryVertex*> GmFromTextFileSource::GenerateVerticesFromFile( G4
   //--- Loop until a different event is found
   for( G4int ii = 0;; ii++ ) {
     if( ii > theMaxNVertices ) {
-      G4Exception("GmFromTextFileSource::GenerateVertices",
+      if( GenerVerb(warningVerb) ) G4Exception("GmFromTextFileSource::GenerateVertices",
 		  "",
 		  JustWarning,
 		  (theName+" Stop reading lines to build vertices, after "+GmGenUtils::itoa(theMaxNVertices)+
@@ -162,11 +166,15 @@ std::vector<G4PrimaryVertex*> GmFromTextFileSource::GenerateVerticesFromFile( G4
     if( !ReadOneParticle() ) {
       return vtxs;
     }
+#ifndef GAMOS_NO_VERBOSE
     if( GenerVerb(testVerb) ) G4cout << " GmFromTextFileSource::GenerateVertices thePrevData.eventID " << thePrevData.eventID << " =? " << theCurrentData.eventID << G4endl; 
+#endif
     // After the first line read: check skip events. Also if line is the same event as previous line
     if( thePrevData.eventID == theCurrentData.eventID ) {
       vtxs.push_back(GenerateVertex( time )); // add event data read previously 
+#ifndef GAMOS_NO_VERBOSE
       if( GenerVerb(testVerb) ) G4cout << " GmFromTextFileSource::GenerateVertices ADD LINE TO EVENT " << theCurrentData.eventID << G4endl; 
+#endif
     } else {
       thePrevData = theCurrentData;
       break;
@@ -297,7 +305,9 @@ G4bool GmFromTextFileSource::ReadOneParticle()
 				    << G4endl;
 #endif
   theTime = theCurrentData.time-theLastEventTime;
+#ifndef GAMOS_NO_VERBOSE
   if( GenerVerb(testVerb) ) G4cout << theName << " GmFromTextFileSource::ReadOneParticle(  TIME = " << theTime << " : " << theCurrentData.time << " theLastEventTime " << theLastEventTime << " POSX " << theCurrentData.posx << G4endl;
+#endif
 
   return true;
 }

@@ -375,7 +375,9 @@ void GmDataTTreeUA::EndOfEventAction(const G4Event* evt)
 void GmDataTTreeUA::EndOfRunAction(const G4Run*)
 {
   //saving the TTree
-  if( DataVerb(infoVerb) ) G4cout<<"saving TTree"<<G4endl;
+#ifndef GAMOS_NO_VERBOSE
+  if( DataVerb(debugVerb) ) G4cout<<"saving TTree"<<G4endl;
+#endif
   SaveTree();
 }
 
@@ -388,7 +390,9 @@ void GmDataTTreeUA::EndOfRunAction(const G4Run*)
 bool GmDataTTreeUA::CreateTree(const G4String TreeName) 
 {
   if(!this->theTree) {
-    if( DataVerb(infoVerb) ) G4cout<<"*** GmDataTTreeUA::CreateTree ***"<<G4endl;
+#ifndef GAMOS_NO_VERBOSE
+    if( DataVerb(debugVerb) ) G4cout<<"*** GmDataTTreeUA::CreateTree ***"<<G4endl;
+#endif
     //--- Multithreading: each worker thread writes its own file NAME_tree_INDEX.thN.root (same TTree name, to be merged with hadd)
     G4String FileName = GmMTMergeMgr::GetThreadFileName(Form("%s_tree_%d.root",this->theTreeFileName.c_str(),theTTreeStartingIndex));
     this->theTreeFile = new TFile(FileName.c_str(),"RECREATE");
@@ -399,10 +403,14 @@ bool GmDataTTreeUA::CreateTree(const G4String TreeName)
     return true;
   }
   else {
-    if( DataVerb(infoVerb) ) G4cout<<"GmSDTTreeUA::CreateTree  tree already in memory"<<G4endl;
+#ifndef GAMOS_NO_VERBOSE
+    if( DataVerb(debugVerb) ) G4cout<<"GmSDTTreeUA::CreateTree  tree already in memory"<<G4endl;
+#endif
     return false;
   }
-  if( DataVerb(infoVerb) ) G4cout<<"GmSDTTreeUA::CreateTree end"<<G4endl;
+#ifndef GAMOS_NO_VERBOSE
+  if( DataVerb(debugVerb) ) G4cout<<"GmSDTTreeUA::CreateTree end"<<G4endl;
+#endif
 }
 
 
@@ -411,12 +419,18 @@ bool GmDataTTreeUA::CreateTree(const G4String TreeName)
 void GmDataTTreeUA::SaveTree()
 {
   if(this->theTree) {
-    if( DataVerb(infoVerb) ) G4cout<<"GmSDTTreeUA::SaveTree"<<G4endl;
+#ifndef GAMOS_NO_VERBOSE
+    if( DataVerb(debugVerb) ) G4cout<<"GmSDTTreeUA::SaveTree"<<G4endl;
+#endif
     this->theTreeFile = this->theTree->GetCurrentFile(); 
     this->theTreeFile->cd(); //mandatory to avoid overlap with other open files
     this->theTree->Write();
-    if( DataVerb(infoVerb) ) G4cout<<"treeFile Address = "<<this->theTreeFile<<G4endl;
-    if( DataVerb(infoVerb) ) G4cout<<"treeFile Name = "<<this->theTreeFile->GetName()<<G4endl;
+#ifndef GAMOS_NO_VERBOSE
+    if( DataVerb(debugVerb) ) G4cout<<"treeFile Address = "<<this->theTreeFile<<G4endl;
+#endif
+#ifndef GAMOS_NO_VERBOSE
+    if( DataVerb(debugVerb) ) G4cout<<"treeFile Name = "<<this->theTreeFile->GetName()<<G4endl;
+#endif
     delete this->theTree;
     this->theTreeFile->Close();
     delete this->theTreeFile;
@@ -440,7 +454,9 @@ bool GmDataTTreeUA::FillTree()
     if(this->theTreeFile->GetSize() > MAX_BYTES) {
       this->theTreeFile = this->theTree->ChangeFile(this->theTreeFile);
       //      this->theTree->SetDirectory(this->theTreeFile);
-      if( DataVerb(infoVerb) ) G4cout<<"new file name = "<<this->theTree->GetCurrentFile()->GetName()<<G4endl;
+#ifndef GAMOS_NO_VERBOSE
+      if( DataVerb(debugVerb) ) G4cout<<"new file name = "<<this->theTree->GetCurrentFile()->GetName()<<G4endl;
+#endif
     }
     return true;
   }
@@ -459,32 +475,32 @@ void GmDataTTreeUA::BuildData()
   theEventDataList = GmParameterMgr::GetInstance()->GetVStringValue(theUserName+":EventDataList",theEventDataList);
   BuildDataFromLoopOnDataList(theEventData,theEventDataList);
 #ifndef GAMOS_NO_VERBOSE
-  if( DataVerb(infoVerb) ) G4cout << " param " << theUserName+":EventDataList " << theEventDataList.size() << G4endl;
-  if( DataVerb(infoVerb) ) G4cout << " param " << theUserName+":EventData " << theEventData.size() << G4endl;
+  if( DataVerb(debugVerb) ) G4cout << " param " << theUserName+":EventDataList " << theEventDataList.size() << G4endl;
+  if( DataVerb(debugVerb) ) G4cout << " param " << theUserName+":EventData " << theEventData.size() << G4endl;
 #endif
 
   //Reading list for Step Data
   theStepDataList = GmParameterMgr::GetInstance()->GetVStringValue(theUserName+":StepDataList",theStepDataList);
   BuildDataFromLoopOnDataList(theStepData,theStepDataList);
 #ifndef GAMOS_NO_VERBOSE
-  if( DataVerb(infoVerb) ) G4cout << " param " << theUserName+":StepDataList " << theStepDataList.size() << G4endl;
-  if( DataVerb(infoVerb) ) G4cout << " param " << theUserName+":StepData " << theStepData.size() << G4endl;
+  if( DataVerb(debugVerb) ) G4cout << " param " << theUserName+":StepDataList " << theStepDataList.size() << G4endl;
+  if( DataVerb(debugVerb) ) G4cout << " param " << theUserName+":StepData " << theStepData.size() << G4endl;
 #endif
 
   //Reading list for Track Data
   theTrackDataList = GmParameterMgr::GetInstance()->GetVStringValue(theUserName+":TrackDataList",theTrackDataList);
   BuildDataFromLoopOnDataList(theTrackData,theTrackDataList);
 #ifndef GAMOS_NO_VERBOSE
-  if( DataVerb(infoVerb) ) G4cout << " param " << theUserName+":TrackDataList " << theTrackDataList.size() << G4endl;
-  if( DataVerb(infoVerb) ) G4cout << " param " << theUserName+":TrackData " << theTrackData.size() << G4endl;
+  if( DataVerb(debugVerb) ) G4cout << " param " << theUserName+":TrackDataList " << theTrackDataList.size() << G4endl;
+  if( DataVerb(debugVerb) ) G4cout << " param " << theUserName+":TrackData " << theTrackData.size() << G4endl;
 #endif
 
   //Reading list for SecondaryTrack Data
   theSecondaryTrackDataList = GmParameterMgr::GetInstance()->GetVStringValue(theUserName+":SecondaryTrackDataList",theSecondaryTrackDataList);
   BuildDataFromLoopOnDataList(theSecondaryTrackData,theSecondaryTrackDataList);
 #ifndef GAMOS_NO_VERBOSE
-  if( DataVerb(infoVerb) ) G4cout << " param " << theUserName+":SecondaryTrackDataList" << theSecondaryTrackDataList.size() << G4endl;
-  if( DataVerb(infoVerb) ) G4cout << " param " << theUserName+":SecondaryTrackData" << theSecondaryTrackData.size() << G4endl;
+  if( DataVerb(debugVerb) ) G4cout << " param " << theUserName+":SecondaryTrackDataList" << theSecondaryTrackDataList.size() << G4endl;
+  if( DataVerb(debugVerb) ) G4cout << " param " << theUserName+":SecondaryTrackData" << theSecondaryTrackData.size() << G4endl;
 #endif
 
 }
@@ -503,7 +519,7 @@ void GmDataTTreeUA::BuildDataFromLoopOnDataList(std::vector<GmVData*> &myData, s
         G4String dataName = myDataList[ii];
         GmVData* data = Build1Data(dataName);
 #ifndef GAMOS_NO_VERBOSE 
-        if( DataVerb(infoVerb) ) G4cout <<  "GmDataTTreeUA::BuildData 1D " << dataName << G4endl;
+        if( DataVerb(debugVerb) ) G4cout <<  "GmDataTTreeUA::BuildData 1D " << dataName << G4endl;
 #endif
         data->SetName( myDataList[ii] );
         myData.push_back( data );

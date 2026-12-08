@@ -18,7 +18,7 @@ void GmIOMgr::InitDebugging()
   G4String fnout = "Output:"+theOutputType+":DebugIn";
   G4int debugInOld = GmParameterMgr::GetInstance()->GetNumericValue(fnout,-99);
   if( debugInOld != -99 ) {
-    G4Exception("GmIOMgr::InitDebugging",
+    if( BaseVerb(warningVerb) ) G4Exception("GmIOMgr::InitDebugging",
 		"Old parameter format, please use the new one: delete 'Output:'",
 		JustWarning,
 		G4String("Parameter used: " + fnout).c_str());
@@ -32,7 +32,7 @@ void GmIOMgr::InitDebugging()
   fnout = "Output:"+theOutputType+":DebugOut";
   G4int debugOutOld = GmParameterMgr::GetInstance()->GetNumericValue(fnout,-99);
   if( debugOutOld != -99 ) {
-    G4Exception("GmIOMgr::InitDebugging",
+    if( BaseVerb(warningVerb) ) G4Exception("GmIOMgr::InitDebugging",
 		"Old parameter format, please use the new one: delete 'Output:'",
 		JustWarning,
 		G4String("Parameter used: " + fnout).c_str());
@@ -64,7 +64,7 @@ void GmIOMgr::SetFileNameIn( const G4String& fname )
     theFileNameIn = GmParameterMgr::GetInstance()->GetStringValue(fnout,"");
 
     if( theFileNameIn != "" ) {
-      G4Exception("GmIOMgr::SetFileNameIn",
+      if( BaseVerb(warningVerb) ) G4Exception("GmIOMgr::SetFileNameIn",
 		"Old parameter format, please use the new one: delete 'Output:' and substitute 'FileNameIn' by 'FileName'",
 		JustWarning,
 		G4String("Parameter used: " + fnout).c_str());
@@ -97,7 +97,7 @@ void GmIOMgr::SetFileNameOut( const G4String& fname )
     theFileNameOut = GmParameterMgr::GetInstance()->GetStringValue(fnout,"");
 
     if( theFileNameOut != "" ) {
-      G4Exception("GmIOMgr::SetFileNameOut",
+      if( BaseVerb(warningVerb) ) G4Exception("GmIOMgr::SetFileNameOut",
 		"Old parameter format, please use the new one: delete 'Output:' and substitute 'FileNameOut' by 'FileName'",
 		JustWarning,
 		G4String("Parameter used: " + fnout).c_str());

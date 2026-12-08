@@ -43,7 +43,9 @@ std::map<G4double,G4double> DicomLine::FindValuesInVoxels( DicomVImage* image)
 {
   std::map<G4double,G4double> intersValues;
   
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(infoVerb) ) G4cout << theName << " DicomLine::FindValuesInVoxels in image " << image->GetName() << " " << DicomVImage::GetModalityStr(image->GetModality()) << G4endl;
+#endif
   //  double PRECISION = G4GeometryTolerance::GetInstance()->GetSurfaceTolerance();
   //  G4double PRECISION = 1.e-6;
   G4double PRECISION = image->GetPrecision();
@@ -52,7 +54,9 @@ std::map<G4double,G4double> DicomLine::FindValuesInVoxels( DicomVImage* image)
   G4ThreeVector dir = theDirections[0];
   G4ThreeVector pos0 = thePos0;
   std::vector<G4double>* data = image->GetData();
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(infoVerb) ) G4cout << theName << " DicomLine::FindValuesInVoxels pos " << pos << " dir " << dir << " pos0 " << pos0 << G4endl;
+#endif
  
   //--- Store XYZ variables in  vectors
   std::vector<size_t> nVoxelV = image->GetNoVoxelsV();
@@ -84,7 +88,7 @@ std::map<G4double,G4double> DicomLine::FindValuesInVoxels( DicomVImage* image)
   for( size_t ii=0; ii < 3; ii++ ){
     if( pos[ii] > fMaxV[ii] ) {
       if( dir[ii] >= 0 ) {
-	G4Exception("DicomLine::FindValuesInVoxels",
+	if( DicomVerb(warningVerb) ) G4Exception("DicomLine::FindValuesInVoxels",
 		    "",
 		    JustWarning,
 		    ("Position in "+ fAxisNameV[ii] + " is bigger than phantom limits but direction is not negative").c_str());
@@ -92,7 +96,7 @@ std::map<G4double,G4double> DicomLine::FindValuesInVoxels( DicomVImage* image)
       isOut += 2*std::pow(10,ii);
     } else if( pos[ii] < fMinV[ii]) {
       if( dir[ii] <= 0 ) {
-	G4Exception("DicomLine::FindValuesInVoxels",
+	if( DicomVerb(warningVerb) ) G4Exception("DicomLine::FindValuesInVoxels",
 		    "",
 		    //		    FatalException,
 		    JustWarning,
@@ -153,7 +157,7 @@ std::map<G4double,G4double> DicomLine::FindValuesInVoxels( DicomVImage* image)
       G4cerr << "@@@@ FindValuesInVoxels pos " << " = " << pos << G4endl;
       G4cerr << "@@@@ FindValuesInVoxels dir " << " = " << dir << G4endl;
       G4cerr << " IMAGE " << *image << G4endl; 
-      G4Exception("DicomLine::FindValuesInVoxels",
+      if( DicomVerb(warningVerb) ) G4Exception("DicomLine::FindValuesInVoxels",
 		  "FindValuesInVoxels",
 		  JustWarning,
 		  "line does not intersect phantom");
@@ -224,8 +228,8 @@ std::map<G4double,G4double> DicomLine::FindValuesInVoxels( DicomVImage* image)
     }
 #ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(debugVerb) ) G4cout << "@@@@ FindValuesInVoxels copyNo " << copyNo << " VALUE= " << value << " at dist " << distHis
-#endif
 				      << " voxel_centre (" << fMinV[0]+(voxelID[0]+0.5)*fVoxelDimV[0] << "," << fMinV[1]+(voxelID[1]+0.5)*fVoxelDimV[1] << "," << fMinV[2]+(voxelID[2]+0.5)*fVoxelDimV[2] << ") pos " << pos << G4endl;
+#endif
     //    G4double maxValInFile = 100;
     //t    if( fabs(distHis) < maxValInFile )
     intersValues[distHis] = value;
@@ -284,7 +288,7 @@ std::map<G4double,G4double> DicomLine::FindValuesInSteps( DicomVImage* image, G4
   for( size_t ii=0; ii < 3; ii++ ){
     if( pos[ii] > fMaxV[ii] ) {
       if( dir[ii] >= 0 ) {
-	G4Exception("DicomLine::FindValuesInSteps",
+	if( DicomVerb(warningVerb) ) G4Exception("DicomLine::FindValuesInSteps",
 		    "",
 		    JustWarning,
 		    ("Position in "+ fAxisNameV[ii] + " is bigger than phantom limits but direction is not negative").c_str());
@@ -292,7 +296,7 @@ std::map<G4double,G4double> DicomLine::FindValuesInSteps( DicomVImage* image, G4
       isOut += 2*std::pow(10,ii);
     } else if( pos[ii] < fMinV[ii]) {
       if( dir[ii] <= 0 ) {
-	G4Exception("DicomLine::FindValuesInSteps",
+	if( DicomVerb(warningVerb) ) G4Exception("DicomLine::FindValuesInSteps",
 		    "",
 		    //		    FatalException,
 		    JustWarning,
@@ -353,7 +357,7 @@ std::map<G4double,G4double> DicomLine::FindValuesInSteps( DicomVImage* image, G4
       G4cerr << "@@@@ FindValuesInSteps pos " << " = " << pos << G4endl;
       G4cerr << "@@@@ FindValuesInSteps dir " << " = " << dir << G4endl;
       G4cerr << " IMAGE " << *image << G4endl; 
-      G4Exception("DicomLine::FindValuesInSteps",
+      if( DicomVerb(warningVerb) ) G4Exception("DicomLine::FindValuesInSteps",
 		  "FindValuesInSteps",
 		  JustWarning,
 		  "line does not intersect phantom");

@@ -426,7 +426,7 @@ void DicomOperResize::Operate( DicomVImage* image, G4int newNoVoxelsX, G4double 
 		      } */
 	if( fracTOT < 0.99 ) {
 	  G4cerr << "@@FINAL newData: " << newData->at(newCopyNo) << " " << newCopyNo << "    fracTot " << fracTOT << "nOldVox " << nOldVox << G4endl;
-	  G4Exception("DicomOperResize::Operate",
+	  if( DicomVerb(warningVerb) ) G4Exception("DicomOperResize::Operate",
 		      "",
 		      JustWarning,
 		      ("Sum of old voxels volumes it is not 1., but "+GmGenUtils::ftoa(fracTOT)+", correct it").c_str());
@@ -773,7 +773,7 @@ void DicomOperResize::OperateStr( DicomVImageStr* imageStr, G4int newNoVoxelsX, 
       structRead->FindVoxelsInXY( imageStr, polygonSet );
     }
   } else {
-    G4Exception("DicomOperResize::Operate(imageStr) ",
+    if( DicomVerb(warningVerb) ) G4Exception("DicomOperResize::Operate(imageStr) ",
 		"",
 		JustWarning,
 		("Operating on an image Structure with no -fRTStruct or -fVOIStruct "+imageStr->GetName()).c_str());

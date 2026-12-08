@@ -126,7 +126,7 @@ void GmInterfileHeader::Read( std::ifstream* fin )
     } else if( thePatientRotation == "prone" ) {
       thePatientPosition = "HFS";
     } else { // "other"
-      G4Exception("GmInterfileHeader::Read",
+      if( ReadDICOMVerb(warningVerb) ) G4Exception("GmInterfileHeader::Read",
 		  "",
 		  JustWarning,
 		  G4String("!!!! patient rotation is not supported: "+thePatientRotation+" PatientPosition will be set to HFS").c_str()); 
@@ -137,13 +137,13 @@ void GmInterfileHeader::Read( std::ifstream* fin )
     } else if( thePatientRotation == "prone" ) {
       thePatientPosition = "HFS";
     } else { // "other"
-      G4Exception("GmInterfileHeader::Read",
+      if( ReadDICOMVerb(warningVerb) ) G4Exception("GmInterfileHeader::Read",
 		  "",
 		  JustWarning,
 		  G4String("!!!! patient rotation is not supported: "+thePatientRotation+" PatientPosition will be set to HFS").c_str()); 
     }
   } else { // "other
-    G4Exception("GmInterfileHeader::Read",
+    if( ReadDICOMVerb(warningVerb) ) G4Exception("GmInterfileHeader::Read",
 		"",
 		JustWarning,
 		("!!!! patient orientation is not supported: "+thePatientOrientation+" PatientPosition will be set to HFS").c_str()); 

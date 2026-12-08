@@ -84,7 +84,7 @@ void GmUserStackingActionList::AddAction( GmUserStackingAction* ua )
   if( theStackingActions.size() == 1 && (!G4Threading::IsMultithreadedApplication() || !G4Threading::IsMasterThread()) ) G4RunManager::GetRunManager()->SetUserAction( this );
   ua->SetStackManager( stackManager );
   if( theStackingActions.size() >1) {
-    G4Exception("GmUserStackingActionList::AddAction ", 
+    if( UAVerb(warningVerb) ) G4Exception("GmUserStackingActionList::AddAction ", 
 		" more than 1 action registered",
 		JustWarning,
 		"The last action will be taken (run /gamos/verbosity GmUAVerbosity debug to get details");

@@ -38,7 +38,9 @@ GmCSTrackStepInfo::GmCSTrackStepInfo(const G4Track* aTrack)
   thePosition = aTrack->GetPosition();
   theTrackLength = aTrack->GetTrackLength();
   theParent = 0;
+#ifndef GAMOS_NO_VERBOSE
   if( PhysicsVerb(debugVerb) ) Print();
+#endif
 }
 
 GmCSTrackStepInfo::~GmCSTrackStepInfo()

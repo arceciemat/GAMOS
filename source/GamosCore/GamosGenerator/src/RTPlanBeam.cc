@@ -34,7 +34,7 @@ RTPlanBeam::RTPlanBeam( const G4String& fileName, const G4String cpFileName )
 		      + "_" + GmGenUtils::itoa(icp), this));
       //      bOneFile = true;
     } else {
-      G4Exception("RTPlanBeam::RTPlanBeam",
+      if( GenerVerb(warningVerb) ) G4Exception("RTPlanBeam::RTPlanBeam",
 		  "",
 		  JustWarning,
 		  ("Control Point file not found: " + CPFileName
@@ -115,7 +115,7 @@ void RTPlanBeam::ReorderControlPoints()
 	  // ANALYZE DIFFERENCE
 	  G4bool bSkip0CPs = G4bool(GmParameterMgr::GetInstance()->GetNumericValue("RTPlanBeam:Skip0ControlPoints",1));
 	  if( bSkip0CPs ) {
-	    G4Exception("RTPlanBeam::ReorderControlPoints",
+	    if( GenerVerb(warningVerb) ) G4Exception("RTPlanBeam::ReorderControlPoints",
 			"",
 			JustWarning,
 			"ControlPoint file has 0 meterset and next one is not equivalent, do not know what to do with this file. Please contact GAMOS authors");

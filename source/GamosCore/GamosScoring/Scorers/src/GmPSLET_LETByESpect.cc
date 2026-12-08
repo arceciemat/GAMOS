@@ -30,7 +30,7 @@ G4bool GmPSLET_LETByESpect::ProcessHits(G4Step* aStep,G4TouchableHistory*)
   if( !AcceptByFilter( aStep ) ) return false;
 
   if( aStep->GetTrack()->GetDefinition() != G4Proton::Proton() ) {
-    G4Exception("GmPSLET_LETByESpect::processHits",
+    if( ScoringVerb(warningVerb) ) G4Exception("GmPSLET_LETByESpect::processHits",
 		"",
 		JustWarning,
 		("LET can only be calculated for protons, while particle is " +  aStep->GetTrack()->GetDefinition()->GetParticleName() + " , please set the appropiate filter for your scorer " + GetName()).c_str());

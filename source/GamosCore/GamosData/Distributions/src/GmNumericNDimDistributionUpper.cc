@@ -29,7 +29,9 @@ G4double GmNumericNDimDistributionUpper::InterpolateValue( const std::vector<std
   G4double val = theValuesNDim[indexVal];
   
 #ifndef GAMOS_NO_VERB
+#ifndef GAMOS_NO_VERBOSE
   if( DistVerb(debugVerb) ) G4cout << " GmNumericNDimDistributionUpper::InterpolateValue " << val << G4endl;
+#endif
 #endif
 
   //   std::map<std::vector<G4int>,G4double> theValuesNDim;

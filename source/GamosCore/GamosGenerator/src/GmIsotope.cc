@@ -33,10 +33,14 @@ std::vector<GmIsotopeDecay*> GmIsotope::GenerateDecayProducts()
   while(decs.size() == 0 ){
     for( unsigned int ii=0; ii < theDecays.size(); ii++ ) {
       double rand = CLHEP::RandFlat::shoot();
+#ifndef GAMOS_NO_VERBOSE
       if( GenerVerb(debugVerb) ) G4cout << ii << " " << rand << " <? " << theDecays[ii]->GetProbability()  << " TEST " << theDecays[ii]->GetEnergy() << " GmIsotope::GenerateDecayProducts() trying decay " << theDecays[ii]->GetProductName() << " decs size " << decs.size() << G4endl;
+#endif
       if( rand < theDecays[ii]->GetProbability() ){
 	decs.push_back( theDecays[ii] );
+#ifndef GAMOS_NO_VERBOSE
 	if( GenerVerb(debugVerb) ) G4cout << ii << " " << rand << " <? " << theDecays[ii]->GetProbability()  << " OK " << theDecays[ii]->GetEnergy() << " GmIsotope::GenerateDecayProducts() trying decay " << theDecays[ii]->GetProductName() << " decs size " << decs.size() << G4endl;
+#endif
 
       }      
 #ifndef GAMOS_NO_VERBOSE

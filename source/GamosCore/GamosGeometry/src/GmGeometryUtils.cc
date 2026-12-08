@@ -160,7 +160,7 @@ G4Material* GmGeometryUtils::GetMaterial( const G4String& name, bool exists )
     if( GmGenUtils::AreWordsEquivalent( name, (*matite)->GetName()) ) {
       //    if( (*matite)->GetName() == name ) {
       if( mate != 0 ) {
-	G4Exception("GmGeometryUtils::GetMaterial","WARNING",JustWarning,("More than one material with same name: "+name + " The first will be taken").c_str());
+	if( GeomVerb(warningVerb) ) G4Exception("GmGeometryUtils::GetMaterial","WARNING",JustWarning,("More than one material with same name: "+name + " The first will be taken").c_str());
       }
       mate = *matite;
     }
@@ -213,7 +213,7 @@ std::vector<G4Material*> GmGeometryUtils::GetMaterials( const G4String& name, bo
     if( exists ) {
       G4Exception("GmGeometryUtils::GetMaterials","ERROR",FatalErrorInArgument,("Material does not exist: " + name).c_str());
     } else {
-      G4Exception("GmGeometryUtils::GetMaterials","WARNING",JustWarning,("Material does not exist: " + name).c_str());
+      if( GeomVerb(warningVerb) ) G4Exception("GmGeometryUtils::GetMaterials","WARNING",JustWarning,("Material does not exist: " + name).c_str());
     }
 
   }
@@ -709,6 +709,7 @@ std::vector<GmTouchable*> GmGeometryUtils::GetTouchables( const G4String& name, 
 
     for( kk = 0; kk < sizv; kk++ ) {
     //----- dump ancestor line
+#ifndef GAMOS_NO_VERBOSE
       if( GeomVerb(debugVerb) ) {
        	G4cout << ii << " theAncestorLine: ";
 	for( jj = 0; jj < G4int(vpv.size()); jj++ ){
@@ -716,6 +717,7 @@ std::vector<GmTouchable*> GmGeometryUtils::GetTouchables( const G4String& name, 
 	}
 	G4cout << G4endl;
       }
+#endif
 
       //----- Build GmTouchable: from vpv you will get the PV info, the list of copyNo's used will be vvi[kk], not the copyNo's of the PV's, because the copy No has no meaning for replicas
       //build the long name to find if it exists already:
@@ -820,7 +822,6 @@ std::vector<G4VPhysicalVolume*> GmGeometryUtils::GetPhysicalVolumes( const G4Str
 		  FatalErrorInArgument,
 		  G4String("No physical volume found with name " + name).c_str());
     } else {
-#ifndef GAMOS_NO_VERBOSE
       if( GeomVerb(warningVerb) ) {
 	G4Exception(" GmGeometryUtils::GetPhysicalVolumes",
 		    "Wrong argument",
@@ -828,7 +829,6 @@ std::vector<G4VPhysicalVolume*> GmGeometryUtils::GetPhysicalVolumes( const G4Str
 		    G4String("No physical volume found with name " + name).c_str());
 	//      G4cerr << "!!WARNING: GmGeometryUtils::GetPhysicalVolumes: no physical volume found with name " << name << G4endl;
       }
-#endif
     }
   }
 
@@ -907,7 +907,7 @@ std::vector<G4String> GmGeometryUtils::GetPhysicalVolumeNames( const G4String& n
 		  FatalErrorInArgument,
 		  G4String("No physical volume found with name " + name).c_str());
     } else {
-      G4Exception("GmGeometryUtils::GetPhysicalVolumeNames:","ERROR",JustWarning,("GmGeometryUtils::GetPhysicalVolumes: no physical volume found with name " + name).c_str());
+      if( GeomVerb(warningVerb) ) G4Exception("GmGeometryUtils::GetPhysicalVolumeNames:","ERROR",JustWarning,("GmGeometryUtils::GetPhysicalVolumes: no physical volume found with name " + name).c_str());
     }
   }
 
@@ -944,7 +944,7 @@ std::vector<G4LogicalVolume*> GmGeometryUtils::GetLogicalVolumes( const G4String
     if(exists) {
       G4Exception("GmGeometryUtils::GetLogicalVolumes:","ERROR",FatalErrorInArgument,("no logical volume found with name " + name).c_str());
     } else {
-      G4Exception("GmGeometryUtils::GetLogicalVolumes:","ERROR",JustWarning,("no  logical volume found with name " + name).c_str());
+      if( GeomVerb(warningVerb) ) G4Exception("GmGeometryUtils::GetLogicalVolumes:","ERROR",JustWarning,("no  logical volume found with name " + name).c_str());
     }
   }
 
@@ -977,7 +977,7 @@ std::vector<G4Region*> GmGeometryUtils::GetRegions( const G4String& name, bool e
     if(exists) {
       G4Exception("GmGeometryUtils:::GetRegions","ERROR",FatalErrorInArgument,("no region found with name " + name).c_str());
     } else {
-      G4Exception("GmGeometryUtils::GetRegions:","ERROR",JustWarning,("no regionfound with name " + name).c_str());
+      if( GeomVerb(warningVerb) ) G4Exception("GmGeometryUtils::GetRegions:","ERROR",JustWarning,("no regionfound with name " + name).c_str());
     }
   }
 
@@ -1181,6 +1181,7 @@ void GmGeometryUtils::ExpandCopyNoList( std::vector< std::vector<G4int> >& vvi, 
   }
   vvi.push_back( viNew );
 
+#ifndef GAMOS_NO_VERBOSE
   if(GeomVerb(debugVerb)) {
     G4cout << vvi.size() << " expandList copyNo: ";
     for( ii=0; ii < siz; ii ++ ){
@@ -1188,6 +1189,7 @@ void GmGeometryUtils::ExpandCopyNoList( std::vector< std::vector<G4int> >& vvi, 
     }
     G4cout << G4endl;
   }
+#endif
 
 }
 

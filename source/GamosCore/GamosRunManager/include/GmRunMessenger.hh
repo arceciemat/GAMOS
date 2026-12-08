@@ -22,6 +22,7 @@ public:
   virtual void SetNewValue(G4UIcommand * command,G4String newValues);
   
 private:
+  void SetSeedingForBeamOn( G4int nEvents ); // seed the random engine once per bunch of events, see the .cc
   GmUIcmdWithAString* randomSetSeedsCmd;
   GmUIcmdWithAString* randomRestoreSeedsCmd;
   GmUIcmdWithAString* randomEngineCmd;

@@ -29,7 +29,7 @@ DicomVLine::DicomVLine( std::vector<G4ThreeVector> points, G4String name, DPOrie
   theLineList = 0;
   theOrientation = DPOrientXY;
   if( points.size() == 0 ) {
-    G4Exception("DicomVLine::DicomVLine",
+    if( DicomVerb(warningVerb) ) G4Exception("DicomVLine::DicomVLine",
 		"",
 		JustWarning,
 		("Building Line with 0 points: "+name).c_str());
@@ -47,12 +47,12 @@ DicomVLine::DicomVLine( std::vector<G4ThreeVector> points, std::vector<G4ThreeVe
   theLineList = 0;
   theOrientation = DPOrientXY;
   if( points.size() == 0 ) {
-    G4Exception("DicomVLine::DicomVLine",
+    if( DicomVerb(warningVerb) ) G4Exception("DicomVLine::DicomVLine",
 		"",
 		JustWarning,
 		("Building Line with 0 points: "+name).c_str());
   }
-  if( DicomVerb(debugVerb) ) {
+  if( DicomVerb(warningVerb) ) {
     if( points.size() != dirs.size() ) {
       G4Exception("DicomVLine::DicomVLine",
 		  "",
@@ -141,7 +141,7 @@ void DicomVLine::BuildDirections()
 void DicomVLine::DetectOrientation(G4int iOrder)
 {
   if( thePoints.size() < 2 ) {
-    G4Exception("DicomVLine::DetectOrientation",
+    if( DicomVerb(warningVerb) ) G4Exception("DicomVLine::DetectOrientation",
 		"",
 		JustWarning,
 		("LINE "+theName+" has less than 2 points="+GmGenUtils::itoa(thePoints.size())+"\n Orientation will be set to None").c_str());
@@ -157,24 +157,32 @@ void DicomVLine::DetectOrientation(G4int iOrder)
     G4ThreeVector pt1 = thePoints[iip];
     G4ThreeVector pt2 = thePoints[iip+1];
     G4bool bOrient = false;
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(testVerb) ) G4cout << iip << " DicomVLine::DetectOrientation: pt1 " << pt1 << " pt2 " << pt2 << G4endl; 
+#endif
     if( fabs( pt1.x() - pt2.x() ) < PRECISION ) {
       nOrient[DPOrientYZ]++;
       bOrient = true;
+#ifndef GAMOS_NO_VERBOSE
       if( DicomVerb(testVerb) ) G4cout << iip << " DicomVLine::DetectOrientation: [DPOrientYZ " << pt1.x() << " == " << pt2.x() << " : " <<  nOrient[DPOrientYZ] << G4endl;
+#endif
     }
     if( fabs( pt1.y() - pt2.y() ) < PRECISION ) {
       nOrient[DPOrientXZ]++;
       bOrient = true;
+#ifndef GAMOS_NO_VERBOSE
       if( DicomVerb(testVerb) ) G4cout << iip << " DicomVLine::DetectOrientation: [DPOrientXZ " << pt1.y() << " == " << pt2.y() << " : " <<  nOrient[DPOrientXZ] << G4endl;
+#endif
     }
     if( fabs( pt1.z() - pt2.z() ) < PRECISION ) {
       nOrient[DPOrientXY]++;
       bOrient = true;
+#ifndef GAMOS_NO_VERBOSE
       if( DicomVerb(testVerb) ) G4cout << iip << " DicomVLine::DetectOrientation: [DPOrientXY " << pt1.z() << " == " << pt2.z() << " : " <<  nOrient[DPOrientXY] << G4endl;
+#endif
     }
     if( !bOrient ) {
-      if( DicomVerb(infoVerb) ) {
+      if( DicomVerb(warningVerb) ) {
 		G4Exception("DicomVLine::DetectOrientation",
 		  "",
 		    JustWarning,
@@ -195,13 +203,19 @@ void DicomVLine::DetectOrientation(G4int iOrder)
   }
   mmio::reverse_iterator iterr = nOrientInv.rbegin();
   for( G4int ij = 0; ij < iOrder; ij++ ) { // get previous one if it has the same coincidences than last
+#ifndef GAMOS_NO_VERBOSE
     if( DicomVerb(testVerb) ) G4cout << " DicomVLine " << theName << " previous orientation? " << ij << " now " << (*iterr).second << G4endl;
+#endif
     mmio::reverse_iterator iterr2 = iterr;
     iterr2++;
     if( iterr->first == iterr2->first ) {
+#ifndef GAMOS_NO_VERBOSE
       if( DicomVerb(testVerb) ) G4cout << " DicomVLine " << theName << " NOW orientation " << ij << " : " <<  (*iterr).second << G4endl;
+#endif
       iterr++;
+#ifndef GAMOS_NO_VERBOSE
       if( DicomVerb(testVerb) ) G4cout << " DicomVLine " << theName << " TAKE previous orientation " << ij << " : " <<  (*iterr).second << G4endl;
+#endif
     }
   }
   
@@ -214,7 +228,9 @@ void DicomVLine::DetectOrientation(G4int iOrder)
   } else if( theOrientation == DPOrientYZ ) {
     thePlanePosition = thePoints[0].x();
   }
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(testVerb) ) G4cout << " DicomVLine " << theName << " FINAL Orientation " << theOrientation << "=" << DicomVLine::GetOrientationName(theOrientation) << G4endl;
+#endif
 
   if( theLineList ) theLineList->SetOrientation(theOrientation,false);
 }
@@ -273,7 +289,7 @@ void DicomVLine::ReflectY( G4ThreeVector rotPoint )
 {
   //    G4cout << "ReflectY: " << angle << " = " << rotPoint << G4endl; //GDEB
   if( theOrientation != DPOrientXY ) {
-    G4Exception("DicomVLine::ReflectY",
+    if( DicomVerb(warningVerb) ) G4Exception("DicomVLine::ReflectY",
 		"",
 		JustWarning,
 		//t FatalException,
@@ -297,7 +313,7 @@ void DicomVLine::RotateXY180( G4double angle, G4ThreeVector rotPoint )
 {
   //    G4cout << "RotateXY180: " << angle << " = " << rotPoint << G4endl; //GDEB
   if( theOrientation != DPOrientXY ) {
-    G4Exception("DicomVLine::RotateXY180",
+    if( DicomVerb(warningVerb) ) G4Exception("DicomVLine::RotateXY180",
 		"",
 		JustWarning,
 		//t FatalException,

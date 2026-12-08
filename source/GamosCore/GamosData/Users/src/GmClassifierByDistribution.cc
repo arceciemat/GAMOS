@@ -21,7 +21,7 @@ GmClassifierByDistribution::GmClassifierByDistribution(G4String name) : GmVClass
 void GmClassifierByDistribution::SetParameters( std::vector<G4String>& params)
 {
   if( params.size() != 1 ) {
-    G4Exception("GmClassifierByDistribution::SetParameters",
+    if( DataVerb(warningVerb) ) G4Exception("GmClassifierByDistribution::SetParameters",
 		"Error in number of parameters",
   		JustWarning,
 		G4String("There should be one argument: DISTRIBUTION_NAME, and there are "+GmGenUtils::itoa(params.size())).c_str());

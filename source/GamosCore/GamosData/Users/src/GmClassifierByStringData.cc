@@ -33,7 +33,7 @@ void GmClassifierByStringData::SetParameters( std::vector<G4String>& params)
   theData.push_back( data );
  
   if( theData[0]->GetCType() != "char" ) {
-    G4Exception("GmClassifierByStringData::SetParameters",
+    if( DataVerb(warningVerb) ) G4Exception("GmClassifierByStringData::SetParameters",
 		"Data is not of string type",
   		JustWarning,
 		G4String("Data is " + params[0] + " Maybe you want to use GmClassifierByNumericData?").c_str());

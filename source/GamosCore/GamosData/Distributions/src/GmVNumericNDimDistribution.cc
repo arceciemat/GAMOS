@@ -160,7 +160,7 @@ void GmVNumericNDimDistribution::CheckOtherFileNames( G4String& fileNameROOT, G4
       fname = "fileNameText" + fileNameText;
       break;
     }
-    G4Exception("GmVNumericNDimDistribution::GmVNumericNDimDistribution",
+    if( DistVerb(warningVerb) ) G4Exception("GmVNumericNDimDistribution::GmVNumericNDimDistribution",
 		G4String("if "+fname + " is used, fileName will be overridden").c_str(),
 		JustWarning,
 		G4String("DISTRIBUTION: "+theName +
@@ -473,7 +473,7 @@ G4double GmVNumericNDimDistribution::GetNumericValueFromIndex(const std::vector<
     G4double PRECISION = fabs(1e-5*theMinimumNDim[ii]);
     if( (indexVals[ii]-theMinimumNDim[ii]) < -PRECISION ) {
       if( bAllowOutOfLimits ) {
-	G4Exception(G4String(theName+"::GetIndexFromValue").c_str(),
+	if( DistVerb(warningVerb) ) G4Exception(G4String(theName+"::GetIndexFromValue").c_str(),
 		    "Value is smaller than mininum, output is 0.",
 		    JustWarning,
 		    G4String("DISTRIBUTION= " + theName + ": " + GmGenUtils::itoa(ii) + " VALUE= " + GmGenUtils::ftoa(indexVals[ii]) + " MINIMUM= " + GmGenUtils::ftoa(theMinimumNDim[ii])+" DIFF= "+GmGenUtils::ftoa(indexVals[ii]-theMinimumNDim[ii]) ).c_str());
@@ -488,7 +488,7 @@ G4double GmVNumericNDimDistribution::GetNumericValueFromIndex(const std::vector<
     
     if( indexVals[ii] > theMaximumNDim[ii]*(1.+PRECISION) ) { // precision problems
       if( bAllowOutOfLimits ) {
-	G4Exception(G4String(theName+"::GetIndexFromValue").c_str(),
+	if( DistVerb(warningVerb) ) G4Exception(G4String(theName+"::GetIndexFromValue").c_str(),
 		     "Value is bigger than the maximum, output is 0.",
 		    JustWarning,
 		    G4String("DISTRIBUTION= " + theName + ": " + GmGenUtils::itoa(ii) + " VALUE= " + GmGenUtils::ftoa(indexVals[ii]) + " MAXIMUM= " + GmGenUtils::ftoa(theMaximumNDim[ii])).c_str());

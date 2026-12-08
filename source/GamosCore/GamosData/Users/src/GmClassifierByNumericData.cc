@@ -19,7 +19,7 @@ GmClassifierByNumericData::GmClassifierByNumericData(G4String name) : GmVClassif
 void GmClassifierByNumericData::SetParameters( std::vector<G4String>& params)
 {
   if( params.size() != 4 ) {
-    G4Exception(G4String(theName+"::SetParameters").c_str(),
+    if( DataVerb(warningVerb) ) G4Exception(G4String(theName+"::SetParameters").c_str(),
 		"Error in number of parameters",
   		JustWarning,
 		G4String("There should be four arguments: DATA_NAME NBINS MIN MAX (IS_EXPONENTIAL_STEP), and there are "+GmGenUtils::itoa(params.size())).c_str());
@@ -33,7 +33,7 @@ void GmClassifierByNumericData::SetParameters( std::vector<G4String>& params)
   theData.push_back( data );
   
   if( theData[0]->GetCType() == "char" ) {
-    G4Exception(G4String(theName+"::SetParameters").c_str(),
+    if( DataVerb(warningVerb) ) G4Exception(G4String(theName+"::SetParameters").c_str(),
 		"Data is not of numeric type",
   		JustWarning,
 		G4String("Data is " + params[0] + " Maybe you want to use GmClassifierByStringData?").c_str());
@@ -97,14 +97,12 @@ int64_t GmClassifierByNumericData::GetIndexFromValue(const G4double val )
 {
   if( (val - theMin) < -1.E-5 || (val - theMax) > 1.E-5 ) {
     if( theAllowOutOfLimits == 1 ) {
-#ifndef GAMOS_NO_VERBOSE
-      if( DataVerb(infoVerb) ) {
+      if( DataVerb(warningVerb) ) {
 	G4Exception(G4String(theName+"::GetIndexFromValue").c_str(),
 		    "Value out of limits",
 		    JustWarning,
 		    G4String(GmGenUtils::ftoa(theMin)+ " <=? " + GmGenUtils::ftoa(val)+" <=? "+GmGenUtils::ftoa(theMax)).c_str());
       }
-#endif
       if( val < theMin ) return 0;
       if( val > theMax ) return INT_MAX;
     } else if( theAllowOutOfLimits == 0 ) {

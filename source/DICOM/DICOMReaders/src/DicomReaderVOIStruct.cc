@@ -39,7 +39,9 @@ DicomReaderVOIStruct::DicomReaderVOIStruct(G4String fName )
   theFileIn = GmFileIn::GetInstance(fName);
   theFileIn.SetUseCommentHashtag(false);
   
-  if( DicomVerb(infoVerb) ) G4cout << " DicomReaderVOIStruct " << fName << G4endl; 
+#ifndef GAMOS_NO_VERBOSE
+  if( DicomVerb(debugVerb) ) G4cout << " DicomReaderVOIStruct " << fName << G4endl; 
+#endif
   /*  DcmFileFormat dfile;
       if( ! (dfile.loadFile(fName.c_str())).good() ) {
     G4Exception("DicomReaderVOIStruct::ReadFile",
@@ -73,14 +75,18 @@ void DicomReaderVOIStruct::ReadData()
   nVoxY = GmGenUtils::GetInt(wl[0]);
   JumpLine(1); //  # number_of_columns_z
   nVoxZ = GmGenUtils::GetInt(wl[0]);
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << " NVOXXYZ " << nVoxX << " " << nVoxY << " " << nVoxZ << G4endl;
+#endif
   JumpLine(3); //  # x_pixel_size
   widthX = GmGenUtils::GetValue(wl[0]);
   JumpLine(1); //  # y_pixel_size
   widthY = GmGenUtils::GetValue(wl[0]);
   JumpLine(1); //  # z_pixel_size
   widthZ = GmGenUtils::GetValue(wl[0]);
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << " WIDTHXYZ " << widthX << " " << widthY << " " << widthZ << G4endl;
+#endif
   JumpLine(2); //  # # x_origin_location
   minX = GmGenUtils::GetValue(wl[0])-widthX/2.;
   maxX = minX + nVoxX*widthX;
@@ -90,8 +96,12 @@ void DicomReaderVOIStruct::ReadData()
   JumpLine(1); //  # # z_origin_location
   minZ = GmGenUtils::GetValue(wl[0])-widthZ/2.;
   maxZ = minZ + nVoxZ*widthZ;
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << " MINXYZ " << minX << " " << minY << " " << minZ << G4endl;
+#endif
+#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(debugVerb) ) G4cout << " MAXXYZ " << maxX << " " << maxY << " " << maxZ << G4endl;
+#endif
   for( ;; ){
     if(! theFileIn.GetWordsInLine( wl ) ) break;
     //    #NUMBER OF VOI TIME LISTS:
@@ -99,7 +109,9 @@ void DicomReaderVOIStruct::ReadData()
       // START READING FIXED STRUCTURE
       JumpLine(1); // 2       tif(! theFileIn.GetWordsInLine( wl ) ) break;
       nROIs = GmGenUtils::GetInt(wl[0]);  // VOI is DICOM 2 ROI
+#ifndef GAMOS_NO_VERBOSE
       if( DicomVerb(debugVerb) ) G4cout << " VOI nROIs " << nROIs << G4endl;
+#endif
       JumpLine(1); // #VOI TIME LIST DEFINITION:
       for( int ir = 0; ir < nROIs; ir++ ) {
 	JumpLine(1);  // #VOI TIME LIST NUMBER 1 DEFINITION:
@@ -109,7 +121,7 @@ void DicomReaderVOIStruct::ReadData()
 	  bReadingData = true;
 	  //	ROINumber = wl[0];
 	} else {
-	  G4Exception("DicomReaderVOIStruct::ReadData",
+	  if( DicomVerb(warningVerb) ) G4Exception("DicomReaderVOIStruct::ReadData",
 		      "",
 		      JustWarning,
 		      ("Only VOI with ROIs in Z direction (=2) can be read, this is direction="+wl[1]).c_str());
@@ -120,7 +132,7 @@ void DicomReaderVOIStruct::ReadData()
 	ROIName = wl[0];
 	JumpLine(6); // 1 # voi_index(1 ..)
 	if ( wl[2].find("voi_index(") == std::string::npos) {
-	  G4Exception("DicomReaderVOIStruct::ReadData",
+	  if( DicomVerb(warningVerb) ) G4Exception("DicomReaderVOIStruct::ReadData",
 		      "",
 		      JustWarning,
 		      ("Error Reading ROI number "+GmGenUtils::itoa(ir)+" It seems to be empty. Aborting data reading").c_str());
@@ -135,16 +147,22 @@ void DicomReaderVOIStruct::ReadData()
 	JumpLine(4); // 35 # number_of_rois
 	CheckLine(3,"number_of_rois");
 	int nROICs = GmGenUtils::GetInt(wl[0]);  // ROI is DICOM 2 ROIContour
+#ifndef GAMOS_NO_VERBOSE
 	if( DicomVerb(debugVerb) ) G4cout << " VOI nROICs " << nROICs << G4endl;
+#endif
 	JumpLine(2); // 272 1 # #ROIS DEFINITION:
 	for( int irc = 0; irc < nROICs; irc++ ) {
 	  JumpLine(2); // 272 1 # roi_slice_index number_of_contours (skip #ROI ON SLICE 273 DEFINITION:)
 	  CheckLine(5,"number_of_contours");
 	  int nROICsubs = GmGenUtils::GetInt(wl[1]); // Two contours with same Z are considered as 1 ROIs, in DICOM 2 ROIContours
+#ifndef GAMOS_NO_VERBOSE
 	  if( DicomVerb(debugVerb) ) G4cout << " VOI nROICsubs " << nROICsubs << G4endl;
+#endif
 	  for( int ircs = 0; ircs < nROICsubs; ircs++ ) {
 	    if ( GmGenUtils::GetInt(wl[0]) == -1 ) {
+#ifndef GAMOS_NO_VERBOSE
 	      if(DicomVerb(debugVerb) ) G4cout << " SKIPPING ROI: nPoints = -1 " << G4endl;
+#endif
 	      JumpLine(2);
 	      continue;
 	    }
@@ -152,10 +170,14 @@ void DicomReaderVOIStruct::ReadData()
 	    roiC->SetGeomType("CLOSED_PLANAR");
 	    JumpLine(2); // 21 137.0 -137.0 false 0 false " Contour 1 " # number_of_vertices [sector_start_angle sector_stop_angle] is_line_contour operation is_bspline name VERTICES_DEFINITION_x_y_z_IN_MM:
 	    int nPoints = GmGenUtils::GetInt(wl[0]) - 1;
+#ifndef GAMOS_NO_VERBOSE
 	    if( DicomVerb(debugVerb) ) G4cout << " VOI nPoints " << nPoints << G4endl;
+#endif
 	    std::vector<G4ThreeVector> dataV;
 	    for( int ipt = 0; ipt < nPoints; ipt++ ) {
+#ifndef GAMOS_NO_VERBOSE
 	      if( DicomVerb(testVerb) )  G4cout << ir << " " << irc << " " << ircs << " TO READ PT " << ipt << G4endl;
+#endif
 	      JumpLine(1); // 37.80435205078125 -29.016818359374998 -37.664
 	      dataV.push_back( G4ThreeVector( maxX-GmGenUtils::GetValue(wl[0]),maxY+GmGenUtils::GetValue(wl[1]),GmGenUtils::GetValue(wl[2])));
 	    }

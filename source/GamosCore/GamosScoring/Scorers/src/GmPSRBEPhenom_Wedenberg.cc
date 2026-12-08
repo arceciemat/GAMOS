@@ -21,7 +21,9 @@ G4double GmPSRBEPhenom_Wedenberg::GetRBEMin( G4double , G4double )
 {
 
   G4double rbeMin = 1.;
+#ifndef GAMOS_NO_VERBOSE
   if( ScoringVerb(debugVerb) ) G4cout << " GmPSRBEPhenom_Wedenberg::GetRBEMin " << rbeMin << G4endl; 
+#endif
   return rbeMin;
 }
 
@@ -29,7 +31,9 @@ G4double GmPSRBEPhenom_Wedenberg::GetRBEMin( G4double , G4double )
 G4double GmPSRBEPhenom_Wedenberg::GetRBEMax( G4double LETd, G4double alphaBetaX )
 {
   G4double rbeMax = 1. + 0.434 * LETd/alphaBetaX;
+#ifndef GAMOS_NO_VERBOSE
   if( ScoringVerb(debugVerb) ) G4cout << " GmPSRBEPhenom_Wedenberg::GetRBEMax " << rbeMax << G4endl; 
+#endif
   return rbeMax;
 }
 

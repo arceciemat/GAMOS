@@ -228,7 +228,7 @@ RTGeneratorPhaseSpaceMultiE::PSFileData* RTGeneratorPhaseSpaceMultiE::GetFileDat
   if( fd->theNOrigEvents > 0. ) {
     fd->theWeightFactor = fd->theNParticles / fd->theNOrigEvents;
   } else {
-    G4Exception("RTGeneratorPhaseSpaceMultiE::GetFileData",
+    if( RTVerb(warningVerb) ) G4Exception("RTGeneratorPhaseSpaceMultiE::GetFileData",
 		"",
 		JustWarning,
 		("Number of original histories is 0 in file " + fd->theName + ", assuming that it is equal to the number of particles").c_str());
@@ -317,7 +317,7 @@ void RTGeneratorPhaseSpaceMultiE::GeneratePrimaries(G4Event* evt)
 
   if( !ReadParticle( theCurrentFile ) ) {
     G4RunManager::GetRunManager()->AbortRun();
-    G4Exception("RTGeneratorPhaseSpaceMultiE::GeneratePrimaries",
+    if( RTVerb(warningVerb) ) G4Exception("RTGeneratorPhaseSpaceMultiE::GeneratePrimaries",
 		"Too many events demanded",
 		JustWarning,
 		G4String("FAILED reading event " + GmGenUtils::itoa(evt->GetEventID()) + " from file " + theCurrentFile->theName

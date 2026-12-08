@@ -106,11 +106,15 @@ void GmHistosAtCavityUA::UserSteppingAction( const G4Step* aStep )
     if( nSecoStep > 0 ) {
       if( theGoodSecondaries1.find(aTrack->GetTrackID()) != theGoodSecondaries1.end() ) {
 	theGoodSteps1.push_back(aStep->GetPostStepPoint()->GetPosition());
+#ifndef GAMOS_NO_VERBOSE
 	if( ScoringVerb(testVerb) ) G4cout << " GmHistosAtCavityUA::UserSteppingAction  ADD theGoodSteps 1ary " << aStep->GetPostStepPoint()->GetPosition() << G4endl;
+#endif
       }
       if( theGoodSecondaries2.find(aTrack->GetTrackID()) != theGoodSecondaries2.end() ) {
 	theGoodSteps2.push_back(aStep->GetPostStepPoint()->GetPosition());
+#ifndef GAMOS_NO_VERBOSE
 	if( ScoringVerb(testVerb) ) G4cout << " GmHistosAtCavityUA::UserSteppingAction  ADD theGoodSteps 2ary " << aStep->GetPostStepPoint()->GetPosition() << G4endl;
+#endif
       }
     }
   }
@@ -170,20 +174,28 @@ void GmHistosAtCavityUA::PreUserTrackingAction(const G4Track* aTrack)
       G4double dist = (vtxPos-theGoodSteps1[ii]).mag();
       if( dist == 0 ) {
 	theGoodSecondaries1.insert(aTrack->GetTrackID());
+#ifndef GAMOS_NO_VERBOSE
 	if( ScoringVerb(testVerb) ) G4cout << " GmHistosAtCavityUA::PreUserTrackingAction  Dist to goodStep = 0 GOODSecondary1 " << ii << " : " << dist << " = " << vtxPos << " - " << theGoodSteps1[ii] << G4endl;
+#endif
 	break;
       }
+#ifndef GAMOS_NO_VERBOSE
       if( ScoringVerb(testVerb) ) G4cout << " GmHistosAtCavityUA::PreUserTrackingAction  Dist to goodStep " << ii << " : " << dist << " = " << vtxPos << " - " << theGoodSteps1[ii] << G4endl;
+#endif
     }
 
     for( size_t ii = 0; ii < theGoodSteps2.size(); ii++ ) {
       G4double dist = (vtxPos-theGoodSteps2[ii]).mag();
       if( dist == 0 ) {
 	theGoodSecondaries2.insert(aTrack->GetTrackID());
+#ifndef GAMOS_NO_VERBOSE
 	if( ScoringVerb(testVerb) ) G4cout << " GmHistosAtCavityUA::PreUserTrackingAction  Dist to goodStep = 0 GOODSecondary2 " << ii << " : " << dist << " = " << vtxPos << " - " << theGoodSteps2[ii] << G4endl;
+#endif
 	break;
       }
+#ifndef GAMOS_NO_VERBOSE
       if( ScoringVerb(testVerb) ) G4cout << " GmHistosAtCavityUA::PreUserTrackingAction  Dist to goodStep " << ii << " : " << dist << " = " << vtxPos << " - " << theGoodSteps2[ii] << G4endl;
+#endif
     }
   }
 }

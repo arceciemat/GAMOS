@@ -176,7 +176,7 @@ void GmScoringMessenger::SetNewValue(G4UIcommand * command,
 				    FatalErrorInArgument,
 				    G4String("Command: "+ command->GetCommandPath() + "/" + command->GetCommandName() + " " + newValues + "  needs at least 2 arguments: FilterClass/Name ScorerName").c_str()); 
     if( wl.size() == 3 ) {
-      G4Exception("GmScoringMessenger::SetNewValue",
+      if( ScoringVerb(warningVerb) ) G4Exception("GmScoringMessenger::SetNewValue",
 		  "Deprecated command",
 		  JustWarning,
 		  G4String("Command: "+ command->GetCommandPath() + "/" + command->GetCommandName() + " " + newValues + " has 3 arguments, first one will be ignored").c_str()); 
@@ -199,7 +199,7 @@ void GmScoringMessenger::SetNewValue(G4UIcommand * command,
 				    G4String("Command: "+ command->GetCommandPath() + "/" + command->GetCommandName() + " " + newValues + "  needs at least 2 arguments: PrinterClass/Name ScorerName").c_str()); 
 
     if( wl.size() == 3 ) {
-      G4Exception("GmScoringMessenger::SetNewValue",
+      if( ScoringVerb(warningVerb) ) G4Exception("GmScoringMessenger::SetNewValue",
 		  "Deprecated command",
 		  JustWarning,
 		  G4String("Command: "+ command->GetCommandPath() + "/" + command->GetCommandName() + " " + newValues + " has 3 arguments, first one will be ignored").c_str()); 

@@ -272,7 +272,7 @@ void GmUserLimitsMgr::AssociateLVAndParticle( G4String& lvName, G4String& partNa
     std::vector<G4ParticleDefinition*> particleList = GmGetParticleMgr::GetInstance()->GetG4ParticleList( partName );
     for( unsigned int jj = 0; jj < particleList.size(); jj++ ){
       if( bCheckRepeat && partUL->find( particleList[jj] ) != partUL->end() ){
-	G4Exception("GmUserLimitsMgr::AssociateLVAndParticle",G4String("Repeated User Limit for volume= " + lvName + " and particle= " + partName).c_str(),JustWarning," Previous User Limit will be overwritten");
+	if( PhysicsVerb(warningVerb) ) G4Exception("GmUserLimitsMgr::AssociateLVAndParticle",G4String("Repeated User Limit for volume= " + lvName + " and particle= " + partName).c_str(),JustWarning," Previous User Limit will be overwritten");
       }
       (*partUL)[ particleList[jj] ] = ul;
 #ifndef GAMOS_NO_VERBOSE

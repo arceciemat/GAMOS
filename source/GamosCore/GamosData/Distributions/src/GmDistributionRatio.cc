@@ -58,7 +58,7 @@ G4double GmDistributionRatio::GetValueFromStep(const G4Step* aStep)
   } else {
     G4double indexVal = valuePost/valuePre;
     if( indexVal > theMaxValue ) {
-      G4Exception("GmDistributionRatio::GetValueFromStep",
+      if( DistVerb(warningVerb) ) G4Exception("GmDistributionRatio::GetValueFromStep",
 		  "Too big return value",
 		  JustWarning,
 		  G4String("Value = "+GmGenUtils::ftoa(indexVal)+ " >= " + GmGenUtils::ftoa(theMaxValue)).c_str());
@@ -90,7 +90,7 @@ G4double GmDistributionRatio::GetValueFromTrack(const G4Track* aTrack)
   } else {
     G4double indexVal = valuePost/valuePre;
     if( indexVal > theMaxValue ) {
-      G4Exception("GmDistributionRatio::GetValueFromTrack",
+      if( DistVerb(warningVerb) ) G4Exception("GmDistributionRatio::GetValueFromTrack",
 		  "Too big return value",
 		  JustWarning,
 		  G4String("Value = "+GmGenUtils::ftoa(indexVal)+ " >= " + GmGenUtils::ftoa(theMaxValue)).c_str());

@@ -9,7 +9,7 @@
 GmDeltaEnergyFilter::GmDeltaEnergyFilter(G4String name)
   :GmVFilter(name)
 {
-  G4Exception("GmDeltaEnergyFilter::GmDeltaEnergyFilter",
+  if( FilterVerb(warningVerb) ) G4Exception("GmDeltaEnergyFilter::GmDeltaEnergyFilter",
 	      "",
 	      JustWarning,
 	      "GmDeltaEnergyFilter is deprecated, please use GmEnergyChangeFilter instead");

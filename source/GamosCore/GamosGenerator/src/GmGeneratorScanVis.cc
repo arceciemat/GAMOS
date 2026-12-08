@@ -438,7 +438,7 @@ G4bool GmGeneratorScanVis::IncrementPosTransv()
   }
 
   if( !bOK ) {
-    G4Exception("GmGeneratorScanVis::IncrementPosTransv",
+    if( GenerVerb(warningVerb) ) G4Exception("GmGeneratorScanVis::IncrementPosTransv",
 		"",
 		JustWarning,
 		("TooBig transversal position"+GmGenUtils::ftoa(thePosTransv)

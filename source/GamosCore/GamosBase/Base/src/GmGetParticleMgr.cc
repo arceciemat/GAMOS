@@ -219,9 +219,11 @@ G4Ions* GmGetParticleMgr::CreateIon( G4int atomicNumber,
     }  
     } */
 
-#ifdef GAMOS_NO_VERBOSE
+#if 0 // dead code: pmanager only exists in the commented block above
   // look if G4RadioactiveProcess exists 
+#ifndef GAMOS_NO_VERBOSE
   if( BaseVerb(debugVerb) ) G4cout << " add RadioactiveDecay " << G4GenericIon::GenericIon()->GetParticleName() << " pmanager " << pmanager <<  G4endl;
+#endif
 #endif
   
  

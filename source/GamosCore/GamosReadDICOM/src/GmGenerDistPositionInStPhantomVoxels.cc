@@ -243,7 +243,9 @@ G4ThreeVector GmGenerDistPositionInStPhantomVoxels::GeneratePosition( GmParticle
 //---------------------------------------------------------------------
 void GmGenerDistPositionInStPhantomVoxels::SetParams( const std::vector<G4String>& params )
 {
+#ifndef GAMOS_NO_VERBOSE
   if( ReadDICOMVerb(debugVerb) ) G4cout << "GmGenerDistPositionInStPhantomVoxels::SetParams" << G4endl;
+#endif
   if( params.size() < 1 ) {
     G4Exception(" GmGenerDistPositionInStPhantomVoxels::SetParams",
 		"Wrong argument",

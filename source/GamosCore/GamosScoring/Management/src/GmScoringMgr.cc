@@ -68,7 +68,7 @@ void GmScoringMgr::CreateMFD( const std::vector<G4String>& wl )
 {
   G4String name = wl[0];
   if( theMFDs.find(name) != theMFDs.end() ) {
-    G4Exception("GmScoringMgr::CreateMFD",
+    if( ScoringVerb(warningVerb) ) G4Exception("GmScoringMgr::CreateMFD",
 		"Warning",
 		JustWarning,
 		("Repeated declaration of G4MultiFunctionalDetector with name: " + name).c_str() );
@@ -103,7 +103,9 @@ void GmScoringMgr::CreateMFD( const std::vector<G4String>& wl )
 //----------------------------------------------------------------------
 void GmScoringMgr::CreateScorer( const G4String& scorerName, const G4String& scorerClass, std::vector<G4String>& params )
 {
+#ifndef GAMOS_NO_VERBOSE
   if( ScoringVerb(debugVerb) ) G4cout << " @@@ CreateScorer " << scorerName << " " << scorerClass << " " << params.size() << G4endl;
+#endif
   GmVPrimitiveScorer* scorer = 0;
 #ifdef ROOT5
   scorer = Reflex::PluginService::Create<GmVPrimitiveScorer*>(scorerClass,scorerName);
@@ -127,18 +129,22 @@ void GmScoringMgr::CreateScorer( const G4String& scorerName, const G4String& sco
 //----------------------------------------------------------------------
 void GmScoringMgr::AddScorerToMFD( std::vector<G4String>& wl )
 {
+#ifndef GAMOS_NO_VERBOSE
   if( ScoringVerb(debugVerb) ) G4cout << " @@@ AddScorerToMFD " << wl[0] << " " << wl[1] << " " << wl.size() << G4endl; 
+#endif
   G4String scorerName = wl[0];
   G4String scorerClass = "";
   G4String MFDName = "";
   GmVPrimitiveScorer* scorer = 0;
   //----- Check that Scorer exists  
   std::map<G4String,GmVPrimitiveScorer*>::iterator itesco = theScorers.find(scorerName);
+#ifndef GAMOS_NO_VERBOSE
   if( ScoringVerb(debugVerb) ) {
     for( std::map<G4String,GmVPrimitiveScorer*>::iterator ite = theScorers.begin(); ite != theScorers.end(); ite++ ) {
       G4cout << " @@@ SCORER " << ite->first << " " << ite->second->GetName() << G4endl; 
     }
   }
+#endif
   if( itesco != theScorers.end() ) {
     if( wl.size() < 2 ) G4Exception("GmScoringMgr::AddScorerToMFD",
 				    "Wrong argument",
@@ -456,7 +462,7 @@ GmVPrimitiveScorer* GmScoringMgr::GetScorer( G4String name, G4bool bMustExist ) 
 		  FatalException,
 		  ("Scorer does not exists " + name).c_str());
     } else {
-      G4Exception("GmcoringMgr::GetScorer",
+      if( ScoringVerb(warningVerb) ) G4Exception("GmcoringMgr::GetScorer",
 		  "",
 		  JustWarning,
 		  ("Scorer does not exists " + name).c_str());

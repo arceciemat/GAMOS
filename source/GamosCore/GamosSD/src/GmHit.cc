@@ -41,7 +41,7 @@ GmHit::GmHit(G4Step* aStep, G4double energy, unsigned long long id, const G4Stri
 
   //  G4cout << " TIMEMIN " << theTimeMin << " MAX " << theTimeMax << " GLOBAL_TIME " << aTrack->GetGlobalTime() << G4endl; //GDEB
 #ifndef GAMOS_NO_VERBOSE
-  if( SDVerb(infoVerb) ) G4cout << " new GmHit " << id << " in det type " << sdtyp << " E " << theEnergy << " posXYZ " << aStep->GetTrack()->GetPosition().x() << " " << aStep->GetTrack()->GetPosition().y() << " " << aStep->GetTrack()->GetPosition().z() << " time= " << GetTime() << " " << theTimeMin << " " << theTimeMax << " " <<  aStep->GetTrack()->GetGlobalTime() << G4endl;
+  if( SDVerb(debugVerb) ) G4cout << " new GmHit " << id << " in det type " << sdtyp << " E " << theEnergy << " posXYZ " << aStep->GetTrack()->GetPosition().x() << " " << aStep->GetTrack()->GetPosition().y() << " " << aStep->GetTrack()->GetPosition().z() << " time= " << GetTime() << " " << theTimeMin << " " << theTimeMax << " " <<  aStep->GetTrack()->GetGlobalTime() << G4endl;
 #endif
   //<< " posRPHIZ " << aStep->GetTrack()->GetPosition().perp() << " " << aStep->GetTrack()->GetPosition().phi()/deg << " " << aStep->GetTrack()->GetPosition().z() << G4endl;
 
@@ -336,7 +336,9 @@ void GmHit::Build(std::vector<G4String>& wl )
   thePosition = G4ThreeVector( posx, posy, posz );
   theHitsTimeType = 1;
 
-  if( SDVerb(infoVerb) ) Print(G4cout, 0);
+#ifndef GAMOS_NO_VERBOSE
+  if( SDVerb(debugVerb) ) Print(G4cout, 0);
+#endif
 
 }
 
@@ -350,7 +352,7 @@ void GmHit::PrintBadHit(std::vector<G4String>& wl )
     G4cerr << *ite << " ";
   }
   G4cerr << G4endl;
-  G4Exception("GmHit::Build","WARNING",JustWarning," problem building hit");
+  if( SDVerb(warningVerb) ) G4Exception("GmHit::Build","WARNING",JustWarning," problem building hit");
 
 }
 

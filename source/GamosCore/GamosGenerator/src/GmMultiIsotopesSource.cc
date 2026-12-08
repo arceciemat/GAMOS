@@ -59,7 +59,9 @@ void GmMultiIsotopesSource::SetIsotopeData(GmGenerIsotopeData isotd )
 {
   theIsotopeData = isotd;
   theProductionTime = 1./theIsotopeData.prodPerTime;
+#ifndef GAMOS_NO_VERBOSE
   if( GenerVerb(debugVerb) ) G4cout << " GmMultiIsotopesSource::SetIsotopeData( " << theName << " LIFETIME= " << theIsotopeData.lifeTime << " PRODUC_PER_PARTICLE_BEAM " << theIsotopeData.prodPerTime << G4endl;
+#endif
 }
 
 //-----------------------------------------------------------------------
@@ -71,7 +73,9 @@ void GmMultiIsotopesSource::BuildGenerTimeDecayProd(G4double prevDecayTime )
   thePreviousTime = prevDecayTime;
   tdp->SetPreviousTime(thePreviousTime);
   theTimeDistribution = tdp;
+#ifndef GAMOS_NO_VERBOSE
   if( GenerVerb(testVerb) ) G4cout << this << " tdp " << tdp << " GmMultiIsotopesSource::BuildGenerTimeDecayProd " << theName << " LIFETIME= " << theIsotopeData.lifeTime << " PRODUCTION " << theIsotopeData.prodPerTime << G4endl;
+#endif
 }
 
 //-----------------------------------------------------------------------
@@ -80,7 +84,9 @@ void GmMultiIsotopesSource::BuildGenerTimeConstantChangeRandom(G4double )
   GmGenerDistTimeConstantChangeRandom* tdp = new GmGenerDistTimeConstantChangeRandom();
   tdp->SetInterval(theProductionTime);
   theTimeDistribution = tdp;
+#ifndef GAMOS_NO_VERBOSE
   if( GenerVerb(testVerb) ) G4cout << " GmMultiIsotopesSource::BuildGenerTimeConstantChangeRandom( " << theName << " LIFETIME= " << theIsotopeData.lifeTime << " PRODUCTION " << theIsotopeData.prodPerTime << G4endl; 
+#endif
 }
 
 //-----------------------------------------------------------------------
@@ -95,7 +101,9 @@ G4bool GmMultiIsotopesSource::BuildGenerTimeDecay(G4double prodTime, G4double pr
   tdp->SetLifeTime(theIsotopeData.lifeTime);
   theTimeDistribution = tdp;
   thePreviousTime = prevDecayTime;
+#ifndef GAMOS_NO_VERBOSE
   if( GenerVerb(testVerb) ) G4cout << " GmMultiIsotopesSource::BuildGenerTimeDecay( " << theName << " NISOTOPES " << nIsotopes << " ACTIVITY_PER_ns= " << currentActivity << " PROD_TIME " << prodTime << " PROD_PER_TIME " << theIsotopeData.prodPerTime << "*(1.-exp(-(PRODTIME*LAMBDA " << prodTime << " * " << lambda << "*" << exp(-prevDecayTime*lambda) << G4endl;
+#endif
   if( currentActivity < theMinimumActivity ) { 
     return false;
   } else {
@@ -107,7 +115,9 @@ G4bool GmMultiIsotopesSource::BuildGenerTimeDecay(G4double prodTime, G4double pr
 //-----------------------------------------------------------------------
 G4double GmMultiIsotopesSource::GenerateTime()
 {
+#ifndef GAMOS_NO_VERBOSE
   if( GenerVerb(testVerb) ) G4cout << " GmMultiIsotopesSource::GenerateTime " << theName << " bUsedLastTime " << bUsedLastTime << G4endl;
+#endif
   if( bUsedLastTime ) {
     //    G4cout << " GmMultiIsotopesSource::GenerateTime " << theName << " bUsedLastTime " << bUsedLastTime << G4endl; //GDEB
     theTime = theTimeDistribution->GenerateTime( this );

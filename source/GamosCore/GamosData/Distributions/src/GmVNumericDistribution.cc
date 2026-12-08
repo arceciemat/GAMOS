@@ -173,7 +173,7 @@ void GmVNumericDistribution::CheckOtherFileNames( G4String& fileNameROOT, G4Stri
       fname = "fileNameText" + fileNameText;
       break;
     }
-    G4Exception("GmVNumericDistribution::GmVNumericDistribution",
+    if( DistVerb(warningVerb) ) G4Exception("GmVNumericDistribution::GmVNumericDistribution",
 		G4String("if "+fname + " is used, fileName will be overridden").c_str(),
 		JustWarning,
 		G4String("DISTRIBUTION: "+theName +
@@ -299,7 +299,7 @@ void GmVNumericDistribution::ReadFileText( G4String& fileName )
       
       theValues[ GmGenUtils::GetValue( wl[0] ) ] = GmGenUtils::GetValue( wl[iValColumn] );
     } else if( wl.size() == 1 ) {
-      G4Exception("GmVNumericDistribution::ReadFileText",
+      if( DistVerb(warningVerb) ) G4Exception("GmVNumericDistribution::ReadFileText",
 		  "Warning in number of words in line",
 		  JustWarning,
 		  G4String("Reading file " + fileName 
@@ -382,14 +382,12 @@ G4double GmVNumericDistribution::GetNumericValueFromIndex(const G4double indexVa
       G4cerr << " VALUE " << ite->first << " = " << ite->second << G4endl; //GDEB
       } */
     if( theAllowOutOfLimits == 1 ) {
-#ifndef GAMOS_NO_VERBOSE
-      if( DataVerb(infoVerb) ) {
+      if( DataVerb(warningVerb) ) {
 	G4Exception(G4String(theName+"::GetIndexFromValue").c_str(),
 		    "Value out of limits",
 		    JustWarning,
 		    G4String(GmGenUtils::ftoa(theMinimum)+ " <=? " + GmGenUtils::ftoa(indexVal)+" <=? "+GmGenUtils::ftoa(theMaximum)).c_str());
       }
-#endif
       return 0;
     } else if( theAllowOutOfLimits == 0 ) {
       G4Exception("GmVNumericDistribution::GmGenUtils::GetValue",
@@ -402,14 +400,12 @@ G4double GmVNumericDistribution::GetNumericValueFromIndex(const G4double indexVa
   }
   if( indexVal > theMaximum*1.000001 ) { // precision problems
     if( theAllowOutOfLimits == 1 ) {
-#ifndef GAMOS_NO_VERBOSE
-      if( DataVerb(infoVerb) ) {
+      if( DataVerb(warningVerb) ) {
 	G4Exception(G4String(theName+"::GetIndexFromValue").c_str(),
 		    "Value out of limits",
 		    JustWarning,
 		    G4String(GmGenUtils::ftoa(theMinimum)+ " <=? " + GmGenUtils::ftoa(indexVal)+" <=? "+GmGenUtils::ftoa(theMaximum)).c_str());
       }
-#endif
       return INT_MAX;
     } else if( theAllowOutOfLimits == 0 ) {
       G4Exception("GmVNumericDistribution::GmGenUtils::GetValue",
