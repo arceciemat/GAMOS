@@ -55,14 +55,12 @@ void RTPSPDoseHistos::Initialize()
   }
   thePhantomTranslation = phantomRot * thePhantomTranslation;
 
-#ifndef GAMOS_NO_VERBOSE
   if( RTVerb(warningVerb) ) {
     G4cout << " RTPSPDoseHistos nvoxel " << theNVoxelX << " " << theNVoxelY << " " << theNVoxelZ << G4endl;
     G4cout << " RTPSPDoseHistos half dim " << theDimX << " " << theDimY << " " << theDimZ << G4endl;
     G4cout << " RTPSPDoseHistos translation " <<  thePhantomTranslation << G4endl;
     G4cout << " RTPSPDoseHistos rotation " << phantomRot << G4endl;
   }
-#endif
 }
 
 //------------------------------------------------------------------
@@ -594,12 +592,8 @@ void RTPSPDoseHistos::DumpAll( G4THitsMap<G4double>* RunMap, GmVPrimitiveScorer*
     //    G4cout << " RTPSPDoseHistos::DumpAll " << val << " " << iir << " min " << doseMin << " max " << doseMax << G4endl;  //GDEB
   }
   BookHistos(doseMin, doseMax);
-#ifndef GAMOS_NO_VERBOSE
   if( RTVerb(warningVerb) ) G4cout << thePrinterName << " MINIMUM DOSE " << doseMin << " Gy " << G4endl;
-#endif
-#ifndef GAMOS_NO_VERBOSE
   if( RTVerb(warningVerb) ) G4cout << thePrinterName << " MAXIMUM DOSE " << doseMax << " Gy " << G4endl;
-#endif
 //--- Average errors
   G4double theF20 = 0.;
   G4double theF50 = 0.;
@@ -716,7 +710,6 @@ void RTPSPDoseHistos::DumpAll( G4THitsMap<G4double>* RunMap, GmVPrimitiveScorer*
   } else {
     theF90 = 0.;
   }
-#ifndef GAMOS_NO_VERBOSE
   if( RTVerb(warningVerb) ) {
     G4cout << thePrinterName << " AVERAGE ERROR 20% = " << theF20 << G4endl;
     G4cout << thePrinterName << " AVERAGE ERROR 50% = " << theF50 << G4endl;
@@ -724,8 +717,6 @@ void RTPSPDoseHistos::DumpAll( G4THitsMap<G4double>* RunMap, GmVPrimitiveScorer*
     if( theTotalDose != 0 ) theTotalError = sqrt(theTotalError)/theTotalDose;
     G4cout << thePrinterName << " TOTAL DOSE = " << theTotalDose << " +-(REL) " << theTotalError << G4endl;
   }
-#endif
-
   
   G4String fileName = GmParameterMgr::GetInstance()->GetStringValue(thePrinterName+":HistosFileName","");
   if( fileName != "" ) {

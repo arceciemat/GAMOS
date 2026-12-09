@@ -818,9 +818,7 @@ void RTPlanMgr::DumpHistosAndScorers( G4int iType )
     suffixNew = suffix + ".b"+GmGenUtils::itoa(idBeam)+ ".cp"+GmGenUtils::itoa(idCP) + ".ss"+GmGenUtils::itoa(theSubCPEvt[theLastControlPointCHANGEDSubCPEvt]->GetID());
   }
 
-#ifndef GAMOS_NO_VERBOSE
   if( GenerVerb(warningVerb) ) G4cout << "@@@@  RTPlanMgr::DumpHistosAndScorersBeam IsChangeBeam(or CP) " << iType << " suffixNew " << suffixNew << G4endl;
-#endif
   theParamMgr->AddParam("GmAnalysisMgr:FileNameSuffix "+suffixNew,PTstring);
 
   const G4Run* aRun = G4RunManager::GetRunManager()->GetCurrentRun();

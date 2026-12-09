@@ -144,9 +144,7 @@ void GmGenerDistDirectionThetaFromFile::ReadThetaDist()
 #endif
   }
 
-#ifndef GAMOS_NO_VERBOSE
   if( tp != 1. && GenerVerb(warningVerb) ) G4cerr << "GmGenerDistDirectionThetaFromFile::ReadThetaDist probabilities do not sum up to 1., but to " << tp << " They will be normalized to 1. " << G4endl;
-#endif
   std::multimap<G4double,G4double>::iterator itea;
   for( itea = probaccumTheta0.begin(); itea != probaccumTheta0.end(); itea++ ) {
     theProbaccumTheta.insert( std::multimap<G4double,G4double>::value_type((*itea).first / tp, (*itea).second));

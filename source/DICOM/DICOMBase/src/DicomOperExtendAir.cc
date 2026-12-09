@@ -63,7 +63,6 @@ void DicomOperExtendAir::Operate( DicomVImage* image, G4int newNoVoxelsX, G4doub
   G4double imVoxDimY = image->GetVoxelDimY();
   G4double imVoxDimZ = image->GetVoxelDimZ();
 
-#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(warningVerb) ) {
     G4cout << "IMAGE SIZE " << G4endl
 	   << " X: " << imNVoxX << " " << imMinX << " " << imMaxX << G4endl
@@ -79,7 +78,6 @@ void DicomOperExtendAir::Operate( DicomVImage* image, G4int newNoVoxelsX, G4doub
 	   << " Z: " << -imMinZ + newMinZ << " " << imMaxZ - newMaxZ << G4endl;
     G4cout << "PRECISION " << PRECISION << G4endl;
   }
-#endif
 
   //----- CHECK NEW VOXEL DIMS ARE EQUAL TO OLD ONES
   G4double newVoxDimY = (newMaxY-newMinY)/newNoVoxelsY;
@@ -277,7 +275,6 @@ void DicomOperExtendAir::OperateStr( DicomVImageStr* imageStr, G4int newNoVoxels
   G4double imVoxDimY = imageStr->GetVoxelDimY();
   G4double imVoxDimZ = imageStr->GetVoxelDimZ();
 
-#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(warningVerb) ) {
     G4cout << "IMAGE SIZE " << G4endl
 	   << " X: " << imNVoxX << " " << imMinX << " " << imMaxX << G4endl
@@ -293,7 +290,6 @@ void DicomOperExtendAir::OperateStr( DicomVImageStr* imageStr, G4int newNoVoxels
 	   << " Z: " << -imMinZ + newMinZ << " " << imMaxZ - newMaxZ << G4endl;
     G4cout << "PRECISION " << PRECISION << G4endl;
   }
-#endif
 
   //----- CHECK NEW VOXEL DIMS ARE EQUAL TO OLD ONES
   G4double newVoxDimY = (newMaxY-newMinY)/newNoVoxelsY;

@@ -259,9 +259,7 @@ void GmPDSGeantinoProcess::ChangeGeantinoWeight(const G4Step* aStep)
     //    wei *= (2/pow(XS,3.)-exp(-theExclusionRadius*XS)*(2.*pow(mfpcm,3.)+2*eRcm*mfpcm*mfpcm+eRcm*eRcm*mfpcm))/(pow(eRcm,3.)/mfpcm/3.);
     wei *= (1-exp(-theExclusionRadius*XS))/(2./3.*CLHEP::pi*pow(eRcm,3.)/mfpcm);
     SetWeight( aTracknc, wei );
-#ifndef GAMOS_NO_VERBOSE
     if( ScoringVerb(warningVerb) ) G4cerr << " GmPDSGeantinoProcess::ChangeGeantinoWeight  particle in exclusion sphere " << dist << " WEIGHT = " << wei << " f " << (2.+2*eRcm+eRcm*eRcm) << " " << exp(-theExclusionRadius*XS) << " " << (2-exp(-theExclusionRadius*XS)*(2.+2*eRcm+eRcm*eRcm)) << " " << pow(eRcm,3.) << " " << XS/CLHEP::cm/3. << " XS " << XS <<  G4endl;
-#endif
   } else {
 
     G4double nmfp = aStep->GetStepLength() * XS;  //mfp is inverted!

@@ -53,9 +53,7 @@ void GmGenerDistEnergyMCNPisolethargical::ReadEnergyDist()
   for(ite = enerprob.begin(); ite != enerprob.end(); ite++){
     tp += (*ite).second;
   }
-#ifndef GAMOS_NO_VERBOSE
   if( tp != 1. && GenerVerb(warningVerb) ) G4cerr << "GmGenerDistEnergyMCNPisolethargical::ReadEnergyDist probabilities do not sum up to 1., but to " << tp << " diff= " << tp-1. << " They will be normalized to 1. " << G4endl;
-#endif
   G4double maxProbInv = 1./tp;
 
   //--- Get the inverse of probabilities - energies distribution

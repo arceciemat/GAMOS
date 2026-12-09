@@ -97,9 +97,7 @@ void GmSqdose::Print( FILE* out )
     for( size_t ii = 0; ii < siz; ii++ ) {
       float dose = theDoses[ii];
       float dose2 = theDoseSqs[ii];
-#ifndef GAMOS_NO_VERBOSE
     if( ReadDICOMVerb(warningVerb) ) if( ii%1000000 == 0 ) G4cout << " GmSqdose Print DOSE " << ii <<" " << dose << " " << dose2 << G4endl;
-#endif
       if( dose != 0. ) {
 	if(GmGenUtils::fwriteLittleEndian4(&ii,
 		  sizeof(size_t),1,out)!=1){
@@ -187,9 +185,7 @@ void GmSqdose::Read( FILE* fin )
 		    FatalException,
 		"Problem reading type ");
   }
-#ifndef GAMOS_NO_VERBOSE
   if( ReadDICOMVerb(warningVerb) ) G4cout << " GmSqdose::Read type " << theType << G4endl;
-#endif
 
   size_t nv = 0;
   if( theType == SqTALL ) {

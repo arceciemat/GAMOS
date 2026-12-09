@@ -158,9 +158,7 @@ void GmGenerDistPositionDiscFromFile::ReadPositionDist()
 #endif
   }
 
-#ifndef GAMOS_NO_VERBOSE
   if( tp != 1. && GenerVerb(warningVerb) ) G4cerr << "GmGenerDistPositionDiscFromFile::ReadPositionDist probabilities do not sum up to 1., but to " << tp << " They will be normalized to 1. " << G4endl;
-#endif
   std::multimap<G4double,G4double>::iterator itea;
   for( itea = probaccumRadius0.begin(); itea != probaccumRadius0.end(); itea++ ) {
     theProbaccumRadius.insert( std::multimap<G4double,G4double>::value_type((*itea).first / tp, (*itea).second));

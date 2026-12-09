@@ -216,7 +216,6 @@ void DicomOperResize::Operate( DicomVImage* image, G4int newNoVoxelsX, G4double 
   G4double oldVoxDimY = image->GetVoxelDimY();
   G4double oldVoxDimZ = image->GetVoxelDimZ();
 
-#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(warningVerb) ) {
     G4cout << "IMAGE SIZE " << G4endl
 	   << " X: " << oldNVoxX << " " << oldMinX << " " << oldMaxX << G4endl
@@ -232,7 +231,6 @@ void DicomOperResize::Operate( DicomVImage* image, G4int newNoVoxelsX, G4double 
 	   << " Z: " << -oldMinZ + newMinZ << " " << oldMaxZ - newMaxZ << G4endl;
     G4cout << "PRECISION " << PRECISION << G4endl;
   }
-#endif
 
   //----- Check that new limits are inside old limits
   G4bool bInLimits = true;
@@ -630,7 +628,6 @@ void DicomOperResize::OperateStr( DicomVImageStr* imageStr, G4int newNoVoxelsX, 
   // G4double oldVoxDimY = imageStr->GetVoxelDimY();
   // G4double oldVoxDimZ = imageStr->GetVoxelDimZ();
 
-#ifndef GAMOS_NO_VERBOSE
   if( DicomVerb(warningVerb) ) {
     G4cout << "IMAGESTR SIZE " << G4endl
 	   << " X: " << oldNVoxX << " " << oldMinX << " " << oldMaxX << G4endl
@@ -646,7 +643,6 @@ void DicomOperResize::OperateStr( DicomVImageStr* imageStr, G4int newNoVoxelsX, 
 	   << " Z: " << -oldMinZ + newMinZ << " " << oldMaxZ - newMaxZ << G4endl;
     G4cout << "PRECISION " << PRECISION << G4endl;
   }
-#endif
 
   //  G4double newVoxDimX = (newMaxX-newMinX)/newNoVoxelsX;
   //  G4double newVoxDimY = (newMaxY-newMinY)/newNoVoxelsY;

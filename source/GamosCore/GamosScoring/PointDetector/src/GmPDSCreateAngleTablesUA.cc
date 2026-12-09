@@ -245,9 +245,7 @@ void GmPDSCreateAngleTablesUA::UserSteppingAction(const G4Step* aStep)
 #endif
     } else {
 #ifndef WIN32
-#ifndef GAMOS_NO_VERBOSE
 	  if( ScoringVerb(warningVerb) ) G4cerr << " GmPDSCreateAngleTablesUA::UserSteppingAction no seco and no change direction!!?!?  PROCESS= " << aStep->GetPostStepPoint()->GetProcessDefinedStep()->GetProcessName() << " momPre " << aTracknc->GetStep()->GetPreStepPoint()->GetMomentumDirection() << " momPost " << aTracknc->GetStep()->GetPostStepPoint()->GetMomentumDirection() << G4endl;
-#endif
 #endif
       seco = aTracknc;
 	}

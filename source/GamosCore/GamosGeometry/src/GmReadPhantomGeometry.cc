@@ -384,9 +384,7 @@ static G4bool FastParsePlainNumber( const G4String& str, G4double& val )
 //-----------------------------------------------------------------------
 void GmReadPhantomGeometry::ReadVoxelDensities( std::ifstream& fin )
 {
-#ifndef GAMOS_NO_VERBOSE
     if( GeomVerb(warningVerb) ) G4cout << " ReadVoxelDensities " << G4endl;
-#endif
   G4String stemp;
   std::map<G4int, std::pair<G4double,G4double> > densiMinMax;
   std::map<G4int, std::pair<G4double,G4double> >::iterator mpite;

@@ -43,9 +43,7 @@ void GmHitsIOtextMgr::ReadHits()
   }
 
   if( bLastHitRead ) {
-#ifndef GAMOS_NO_VERBOSE
     if( SDVerb(warningVerb) ) G4cerr << " GmHitsIOtextMgr::ReadHits : last hit read, run is being aborted " << G4endl;
-#endif
     G4RunManager::GetRunManager()->AbortRun();
     return;
   }

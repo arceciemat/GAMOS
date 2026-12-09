@@ -129,9 +129,7 @@ void GmPDSProcessHelper::BookHistos(G4int index)
 
   bControlHistos = G4bool( GetPDSNumericParameter("ControlHistograms",theOriginalParticleName,1) );
 #ifndef WIN32
-#ifndef GAMOS_NO_VERBOSE
   if( ScoringVerb(warningVerb) ) G4cout << "GmPDSProcessHelper::BookHistos " << index << " " << bControlHistos << G4endl;
-#endif
 #endif
 
   if( bControlHistos ) {

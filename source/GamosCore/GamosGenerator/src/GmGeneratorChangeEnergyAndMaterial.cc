@@ -275,9 +275,7 @@ void GmGeneratorChangeEnergyAndMaterial::ChangeMaterialOrSource()
       theCurrentMaterial+1 == G4int(theMaterials.size()) ){
     theCurrentSource = -1;
     G4int nevtmax = theNEventsPerRun * theMaterials.size() * theSourceCommands.size();
-#ifndef GAMOS_NO_VERBOSE
     if( GenerVerb(warningVerb) ) G4cerr << "GmGeneratorChangeEnergyAndMaterial::ChangeMaterialOrSource()  maximum number of worlds reached and still some events not produced, please diminish the number of events to be at most " << nevtmax << G4endl;
-#endif
     runMgr->AbortRun();
 
     return;

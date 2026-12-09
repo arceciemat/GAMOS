@@ -227,15 +227,11 @@ void GmAnalysisMgr::Save( const G4String& name, const G4String& format)
    hisWriter = new GmHistoWriterTXT( fileName );
  }
 
-#ifndef GAMOS_NO_VERBOSE
   if( BaseVerb(warningVerb) ) G4cout << "=== saving histograms in file === " << fileName << G4endl;
-#endif
   G4int nhistos = theHistos1.size() + theHistos2.size();
   nhistos += theHistosProf1.size() + theHistosProf2.size();
 
-#ifndef GAMOS_NO_VERBOSE
   if( nhistos == 0 )  if( BaseVerb(warningVerb) ) G4cerr << "=== No histograms in file === " << fileName << " ! " << G4endl;
-#endif
   //-  TFile fout(fileName.c_str(),"recreate");
   // write out the histos
   mih1::const_iterator ite1;
@@ -531,9 +527,7 @@ bool GmAnalysisMgr::CreateHisto1D(const G4String & pathAndTitle, int nBins, doub
   theHistos1[ih] = new GmHisto1( pathAndTitle, nBins, lowerEdge, upperEdge );
 #endif
 
-#ifndef GAMOS_NO_VERBOSE
   if( BaseVerb(warningVerb) ) G4cout << " CreateHisto1D " << pathAndTitle << " = " << ih << G4endl;
-#endif
 
   return true;
 }
@@ -589,9 +583,7 @@ bool GmAnalysisMgr::CreateHisto2D(const G4String & pathAndTitle, int nBinsX, dou
   theHistos2[ih] = new GmHisto2( pathAndTitle.c_str(), nBinsX, lowerEdgeX, upperEdgeX, nBinsY, lowerEdgeY, upperEdgeY);
 #endif
 
-#ifndef GAMOS_NO_VERBOSE
   if( BaseVerb(warningVerb) ) G4cout << " CreateHisto2D " << pathAndTitle << " = " << ih << G4endl;
-#endif
 
   return true;
 }
@@ -631,9 +623,7 @@ bool GmAnalysisMgr::CreateHistoProfile1D(const G4String & pathAndTitle, int nBin
   theHistosProf1[ih] = new GmHistoProfile1( pathAndTitle.c_str(), nBins, lowerEdge, upperEdge);
 #endif
 
-#ifndef GAMOS_NO_VERBOSE
   if( BaseVerb(warningVerb) ) G4cout << " CreateHistoProfile1D " << pathAndTitle << " = " << ih << G4endl;
-#endif
 
   return true;
 
@@ -689,9 +679,7 @@ bool GmAnalysisMgr::CreateHistoProfile2D(const G4String & pathAndTitle, int nBin
   theHistosProf2[ih] = new GmHistoProfile2( pathAndTitle.c_str(), nBinsX, lowerEdgeX, upperEdgeX, nBinsY, lowerEdgeY, upperEdgeY);
 #endif
 
-#ifndef GAMOS_NO_VERBOSE
   if( BaseVerb(warningVerb) ) G4cout << " CreateHistoProfile2D " << pathAndTitle << " = " << ih << G4endl;
-#endif
 
   return true;
 }

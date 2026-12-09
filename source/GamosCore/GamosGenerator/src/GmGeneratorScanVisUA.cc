@@ -282,9 +282,7 @@ void GmGeneratorScanVisUA::EndOfRunAction(const G4Run* )
 void GmGeneratorScanVisUA::EndOfEventAction(const G4Event* event)
 {
   G4double posTransv = theGenerator->GetPosTransv();
-#ifndef GAMOS_NO_VERBOSE
   if( GenerVerb(warningVerb) ) G4cout << "EndOfEventAction " << posTransv << " : " << thePoints.size() << G4endl; 
-#endif
 
   if( thePoints.size() == 0 ) {
     if( GenerVerb(warningVerb) ) G4Exception("GmGeneratorScanVisUA",

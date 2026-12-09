@@ -164,9 +164,7 @@ void GmGenerDistEnergyFromFile::BuildAccumProbEnergy()
 #endif
   }
 
-#ifndef GAMOS_NO_VERBOSE
   if( tp != 1. && GenerVerb(warningVerb) ) G4cerr << "GmGenerDistEnergyFromFile::ReadEnergyDist probabilities do not sum up to 1., but to " << tp << " They will be normalized to 1. " << G4endl;
-#endif
   mmdd::iterator itea;
   for( itea = probaccumEner0.begin(); itea != probaccumEner0.end(); itea++ ) {
     theProbaccumEner.insert( mmdd::value_type((*itea).first / tp, (*itea).second));

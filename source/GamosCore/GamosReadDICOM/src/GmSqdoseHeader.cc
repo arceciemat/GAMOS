@@ -49,9 +49,7 @@ GmSqdoseHeader::GmSqdoseHeader(const Gm3ddoseHeader& dh3d)
   for( size_t ii = 0; ii < theNoVoxelsZ+1; ii++ ){
     theVoxelLimitsZ[ii] *= CLHEP::cm;
   } 
-#ifndef GAMOS_NO_VERBOSE
     if( ReadDICOMVerb(warningVerb) ) G4cout << "GmSqdoseHeader(3ddose)  VoxelDim " <<theVoxelLimitsX[1]-theVoxelLimitsX[0] << " " << theVoxelLimitsY[1]-theVoxelLimitsY[0] << " " << theVoxelLimitsZ[1]-theVoxelLimitsZ[0] << G4endl;
-#endif
   //  G4cout << "GmSqdoseHeader(3ddose)  VoxelLimits " << theVoxelLimitsZ[0] << " " << theVoxelLimitsZ[1] << " " << theVoxelLimitsZ[2] << G4endl;
 
   // check first Z voxel
@@ -73,9 +71,7 @@ void GmSqdoseHeader::Read( FILE* fin )
 		"Problem reading number of events");
   }
 
-#ifndef GAMOS_NO_VERBOSE
   if( ReadDICOMVerb(warningVerb) ) G4cout << " GmSqdoseHeader::Read NEvent " << std::setprecision(4) << (theNoEvent) << G4endl; 
-#endif
   
   if( GmGenUtils::freadLittleEndian8(&theNoVoxelsX, sizeof(size_t),  1, fin) != 1) {
     G4Exception("GmSqdoseHeader::Read",
@@ -95,9 +91,7 @@ void GmSqdoseHeader::Read( FILE* fin )
 		FatalException,
 		"Problem reading number of voxels Z");
   }
-#ifndef GAMOS_NO_VERBOSE
   if( ReadDICOMVerb(warningVerb) ) G4cout << " GmSqdoseHeader::Read NVoxels " << theNoVoxelsX << " " << theNoVoxelsY << " " << theNoVoxelsZ << G4endl;
-#endif
   
   float vlim;
   for( size_t ii = 0; ii < theNoVoxelsX+1; ii++ ){
@@ -131,12 +125,10 @@ void GmSqdoseHeader::Read( FILE* fin )
     //    G4cout << ii << " READ theVoxelLimitsZ " << vlim << G4endl; //GDEB
   }
 
-#ifndef GAMOS_NO_VERBOSE
   if( ReadDICOMVerb(warningVerb) ) {
     G4cout << " GmSqdoseHeader::Read VoxelDims " <<theVoxelLimitsX[1]-theVoxelLimitsX[0] << " " << theVoxelLimitsY[1]-theVoxelLimitsY[0] << " " << theVoxelLimitsZ[1]-theVoxelLimitsZ[0] << G4endl;
     G4cout << " GmSqdoseHeader::Read Limits X: " <<theVoxelLimitsX[0] << " " << theVoxelLimitsX[theVoxelLimitsX.size()-1] << " Y: " << theVoxelLimitsY[0] << " " << theVoxelLimitsY[theVoxelLimitsY.size()-1] << " Z: " << theVoxelLimitsZ[0] << "  " << theVoxelLimitsZ[theVoxelLimitsZ.size()-1] << G4endl;
   }
-#endif
 
   float rotxx, rotxy, rotxz, rotyx, rotyy, rotyz, rotzx, rotzy, rotzz;
   if( GmGenUtils::freadLittleEndian4(&rotxx, sizeof(float),  1, fin) != 1) {

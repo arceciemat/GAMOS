@@ -67,9 +67,7 @@ void GmUserEventActionList::RemoveAction(  GmUserEventAction* ua )
     //--- No user actions in list, unregister it to G4RunManager
     if( theEventActions.size() == 0) G4RunManager::GetRunManager()->SetUserAction( (G4UserEventAction*)0 );
   } else {
-#ifndef GAMOS_NO_VERBOSE
     if( UAVerb(warningVerb) ) G4cerr << " !!WARNING UserEventActionaction is not in List " << ua->GetName() << G4endl;
-#endif
   }
 #ifndef GAMOS_NO_VERBOSE
   if( UAVerb(infoVerb) ) G4cout << " GmUserEventActionList::RemoveAction " << ua << " N " << theEventActions.size() << G4endl;

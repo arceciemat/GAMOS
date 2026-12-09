@@ -72,9 +72,7 @@ void GmVChangeWorldAndSource::BeginOfEventAction(const G4Event* )
 {
   if( bTooManyEvents ) {
     G4double nevtmax = theNEventsPerRun * theWorlds.size() * theSourceCommands.size();
-#ifndef GAMOS_NO_VERBOSE
     if( ScoringVerb(warningVerb) ) G4cerr << "GmVChangeWorldAndSource::ChangeWorld()  maximum number of worlds reached and still some events not produced, please diminish the number of events to be at most " << nevtmax << G4endl;
-#endif
     G4RunManager::GetRunManager()->AbortRun();
   }
 }
