@@ -3,9 +3,7 @@
 #include "GmPDSScore.hh"
 #include "GmPDSUtils.hh"
 #include "GmPDSDetector.hh"
-#ifndef WIN32
 #include "GamosCore/GamosScoring/Management/include/GmScoringVerbosity.hh"
-#endif
 
 #include "GamosCore/GamosBase/Base/include/GmTrackInfo.hh"
 #include "GamosCore/GamosBase/Base/include/GmAnalysisMgr.hh"

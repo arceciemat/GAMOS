@@ -14,6 +14,14 @@ public:
 
 };
 
-extern GmVerbosity UAVerb;
+#ifdef WIN32
+  #if defined GamosCore_GamosUserActionMgr_EXPORTS
+    extern __declspec(dllexport) GmVerbosity UAVerb;
+  #else
+    extern __declspec(dllimport) GmVerbosity UAVerb;
+  #endif
+#else
+  extern GmVerbosity UAVerb;
+#endif
 
 #endif
