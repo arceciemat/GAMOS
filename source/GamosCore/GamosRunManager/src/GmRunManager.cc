@@ -313,10 +313,13 @@ void GmRunManager::SelectUserAction( const G4String& values )
   } else {
     userAction->SetName( name );
 //    if( UAVerb(infoVerb) ) G4cout << " GmRunManager::SelectUserAction user action added: " << name << G4endl;
-    GmUserActionMgr::GetInstance()->CheckIfRepeated( name );
     for( unsigned int ii = 1; ii < wl.size(); ii++ ){
       userAction->SetFilterOrClassifier(wl[ii]);
     }
+    //--- The same user action may be declared several times with different filters/classifiers.
+    //    SetFilterOrClassifier appends them to the action name, so checking the name after it
+    //    warns only if an action with the same filters/classifier has already been declared
+    GmUserActionMgr::GetInstance()->CheckIfRepeated( userAction->GetName() );
     userAction->InitialiseHistoNames();
     //--- Multithreading: workers may merge their results into the master instance with the same name
     GmUserAction::RegisterMasterUserAction( userAction );
