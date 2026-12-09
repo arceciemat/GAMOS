@@ -1,9 +1,9 @@
 /control/execute exercise2a.in
 /tracking/verbose 0
-/gamos/setParam GmGeometryFromText:FileName ../exercise1/phantomBox.geom
+/gamos/setParam GmGeometryFromText:FileName ../exercise0/phantom.geom
 /gamos/geometry GmGeometryFromText
-/gamos/physicsList G4QGSP_BIC_HP
-<<< Geant4 Physics List simulation engine: QGSP_BIC_HP
+/gamos/physicsList G4QGSP_BIC_AllHP
+<<< Geant4 Physics List simulation engine: QGSP_BIC_AllHP
 
 /gamos/generator GmGenerator
 /run/initialize
@@ -12,9 +12,9 @@
 G4TaskRunManager :: Using G4ThreadPool...
 ==========================================================================================
 
-Checking overlaps for volume phantomBox:1 (G4Box) ... OK! 
+Checking overlaps for volume phantom:1 (G4Tubs) ... OK! 
 
- hInelastic QGSP_BIC_HP  Thresholds: 
+ hInelastic QGSP_BIC_AllHP  Thresholds: 
     0) between BIC and BERT for p, n over the interval 1 to 1.5 GeV. 
     1) between BERT  and FTF/P over the interval 3 to 6 GeV. 
     2) between FTF/P and QGS/P over the interval 12 to 25 GeV. 
@@ -26,6 +26,11 @@ NeutronHP: /Inelastic file for Z = 18, A = 36 is not found and NeutronHP will us
 NeutronHP: /Capture file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Capture/CrossSection/18_39_Argon
 NeutronHP: /Elastic file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Elastic/CrossSection/18_39_Argon
 NeutronHP: /Inelastic file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Inelastic/CrossSection/18_39_Argon
+@@@ G4ParticleHPInelasticData instantiated for particle proton data directory variable is G4PROTONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Proton
+@@@ G4ParticleHPInelasticData instantiated for particle deuteron data directory variable is G4DEUTERONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Deuteron
+@@@ G4ParticleHPInelasticData instantiated for particle triton data directory variable is G4TRITONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Triton
+@@@ G4ParticleHPInelasticData instantiated for particle He3 data directory variable is G4HE3HPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/He3
+@@@ G4ParticleHPInelasticData instantiated for particle alpha data directory variable is G4ALPHAHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Alpha
 /run/physicsModified
 =======================================================================
 ======                 Electromagnetic Physics Parameters      ========
@@ -251,6 +256,26 @@ nuclearStopping:  for proton SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
 
+=======================================================
+======       ParticleHP Physics Parameters     ========
+=======================================================
+ Use only photo-evaporation      0
+ Skip missing isotopes           0
+ Neglect Doppler                 0
+ Do not adjust final state       0
+ Produce fission fragments       0
+ Use WendtFissionModel           0
+ Use NRESP71Model                0
+ Use DBRC                        0
+ PHP use Poisson                 1
+ PHP check                       1
+ CHECK HP NAMES                  0
+ Enable DEBUG                    0
+ Use probability tables from     
+=======================================================
+
+@@@ G4ParticleHPInelastic instantiated for particle proton/n    data directory is /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Proton/Inelastic
+
 msc:  for GenericIon  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -469,26 +494,6 @@ NeutronHP: /Inelastic file for Z = 18, A = 38 is not found and NeutronHP will us
 NeutronHP: /Elastic file for Z = 18, A = 36 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Elastic/CrossSection/18_37_Argon
 NeutronHP: /Elastic file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Elastic/CrossSection/18_39_Argon
 
-=======================================================
-======       ParticleHP Physics Parameters     ========
-=======================================================
- Use only photo-evaporation      0
- Skip missing isotopes           0
- Neglect Doppler                 0
- Do not adjust final state       0
- Produce fission fragments       0
- Use WendtFissionModel           0
- Use NRESP71Model                0
- Use DBRC                        0
- PHP use Poisson                 1
- PHP check                       1
- CHECK HP NAMES                  0
- Enable DEBUG                    0
- Use probability tables from     
-=======================================================
-
-@@@ G4ParticleHPInelastic instantiated for particle neutron/n    data directory is /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Inelastic
-
 msc:  for pi+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
         WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=240 100 eV  - 100 TeV
@@ -571,8 +576,10 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
         Model:              hElasticLHEP: 0 eV /n ---> 100 TeV/n
      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
   Process: He3Inelastic
-        Model:  Binary Light Ion Cascade: 0 eV /n ---> 6 GeV/n
+        Model:       ParticleHPInelastic: 0 eV /n ---> 200 MeV/n
+        Model:  Binary Light Ion Cascade: 190 MeV/n ---> 6 GeV/n
         Model:                      FTFP: 3 GeV/n ---> 100 TeV/n
+     Cr_sctns:          He3HPInelasticXS: 0 eV  ---> 200 MeV
      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
 -----------------------------------------------------------------------
                            Hadronic Processes for alpha
@@ -580,8 +587,10 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
         Model:              hElasticLHEP: 0 eV /n ---> 100 TeV/n
      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
   Process: alphaInelastic
-        Model:  Binary Light Ion Cascade: 0 eV /n ---> 6 GeV/n
+        Model:       ParticleHPInelastic: 0 eV /n ---> 200 MeV/n
+        Model:  Binary Light Ion Cascade: 190 MeV/n ---> 6 GeV/n
         Model:                      FTFP: 3 GeV/n ---> 100 TeV/n
+     Cr_sctns:        AlphaHPInelasticXS: 0 eV  ---> 200 MeV
      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
 -----------------------------------------------------------------------
                            Hadronic Processes for anti_He3
@@ -662,8 +671,10 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
         Model:              hElasticLHEP: 0 eV /n ---> 100 TeV/n
      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
   Process: dInelastic
-        Model:  Binary Light Ion Cascade: 0 eV /n ---> 6 GeV/n
+        Model:       ParticleHPInelastic: 0 eV /n ---> 200 MeV/n
+        Model:  Binary Light Ion Cascade: 190 MeV/n ---> 6 GeV/n
         Model:                      FTFP: 3 GeV/n ---> 100 TeV/n
+     Cr_sctns:     DeuteronHPInelasticXS: 0 eV  ---> 200 MeV
      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
 -----------------------------------------------------------------------
                            Hadronic Processes for e+
@@ -777,8 +788,10 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
         Model:                      QGSP: 12 GeV ---> 100 TeV
         Model:                      FTFP: 3 GeV ---> 25 GeV
         Model:            BertiniCascade: 1 GeV ---> 6 GeV
-        Model:            Binary Cascade: 0 eV  ---> 1.5 GeV
-     Cr_sctns:  BarashenkovGlauberGribov: 0 eV  ---> 100 TeV
+        Model:            Binary Cascade: 190 MeV ---> 1.5 GeV
+        Model:         ProtonHPInelastic: 0 eV  ---> 200 MeV
+     Cr_sctns:       ProtonHPInelasticXS: 0 eV  ---> 200 MeV
+     Cr_sctns:          protonParticleXS: 0 eV  ---> 100 TeV
 -----------------------------------------------------------------------
                            Hadronic Processes for sigma-
   Process: hadElastic
@@ -796,8 +809,10 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
         Model:              hElasticLHEP: 0 eV /n ---> 100 TeV/n
      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
   Process: tInelastic
-        Model:  Binary Light Ion Cascade: 0 eV /n ---> 6 GeV/n
+        Model:       ParticleHPInelastic: 0 eV /n ---> 200 MeV/n
+        Model:  Binary Light Ion Cascade: 190 MeV/n ---> 6 GeV/n
         Model:                      FTFP: 3 GeV/n ---> 100 TeV/n
+     Cr_sctns:       TritonHPInelasticXS: 0 eV  ---> 200 MeV
      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
   Process: RadioactiveDecay
 =======================================================================
@@ -838,18 +853,32 @@ Max 2J for sampling of angular correlations         10
 --> G4TaskRunManager::CreateAndStartWorkers() --> Initializing workers...
 =========================================================================
 
-/control/execute ../exercise1/pbsSource.in
+/gamos/physics/addPhysics radioactiveDecay
+G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
+It will not be added !!
+
+-------- WWWW ------- G4Exception-START -------- WWWW -------
+*** G4Exception : Run0111
+      issued by : G4PhysicsListHelper::RegisterProcess
+Duplication of processes
+*** This is just a warning message. ***
+-------- WWWW -------- G4Exception-END --------- WWWW -------
+
+/control/execute ../exercise0/pbsSource.in
 /gamos/generator/addSingleParticleSource source proton 226.62*MeV
+/gamos/generator/energyDist source GmGenerDistEnergyConstant 226.62*MeV
+/gamos/generator/timeDist source GmGenerDistTimeConstantChange 32.*ps
 /gamos/generator/positionDist source GmGenerDistPositionDisc 1.5*mm 0. 0. -400.*mm
 /gamos/generator/directionDist source GmGenerDistDirectionCone 0. 0. 1. 3.6*mrad
 /gamos/userAction GmCountTracksUA
-/gamos/filter exitPhantomFilter GmExitLogicalVolumeFilter phantomBox
+/gamos/filter exitPhantomFilter GmExitLogicalVolumeFilter phantom
 /gamos/setParam GmStepDataHistosUA_exitPhantomFilter_GmClassifierByParticle:FileName Ekin_exitPhantom
 /gamos/setParam GmStepDataHistosUA_exitPhantomFilter_GmClassifierByParticle:DataList FinalKineticEnergy
-/gamos/analysis/histo1Max GmStepDataHistosUA_exitPhantomFilter_GmClassifierByParticle:*:FinalKineticEnergy 250
-/gamos/analysis/histo1NBins GmStepDataHistosUA_exitPhantomFilter_GmClassifierByParticle:*:FinalKineticEnergy 125
+/gamos/analysis/histo1Max GmStepDataHistosUA_exitPhantomFilter_GmClassifierByParticle:*:FinalKineticEnergy 20
+/gamos/analysis/histo1NBins GmStepDataHistosUA_exitPhantomFilter_GmClassifierByParticle:*:FinalKineticEnergy 200
 /gamos/userAction GmStepDataHistosUA exitPhantomFilter GmClassifierByParticle
-/run/beamOn 10000
+/run/beamOn 100000
+GmRunMessenger: random engine seeded once every 200 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -861,9 +890,9 @@ Index : 0     used in the geometry : Yes
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
- Material : G4_WATER
+ Material : NIST_PMMA
  Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.52521 keV    e-  277.633 keV    e+  270.823 keV proton 0 eV 
+ Energy thresholds :  gamma  2.41092 keV    e-  306.404 keV    e+  298.561 keV proton 0 eV 
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
@@ -872,10 +901,10 @@ Index : 1     used in the geometry : Yes
 ### Run 0 starts.
 
 ============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 100 tasks with 100 events/task...
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 200 events/task...
 ============================================================================================
 
  Run terminated.
 Run Summary
-  Number of events processed : 10000
-  User=39.450000s Real=18.707431s Sys=0.040000s [Cpu=211.1%]
+  Number of events processed : 100000
+  User=451.640000s Real=62.784612s Sys=0.030000s [Cpu=719.4%]

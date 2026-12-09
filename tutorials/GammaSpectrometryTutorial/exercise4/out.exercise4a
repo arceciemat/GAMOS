@@ -1,5 +1,5 @@
 @@@@@ Running GAMOS with script: exercise4a.in
-GAMOS starts RUN at : Fri Nov 20 22:05:37 CET 2026
+GAMOS starts RUN at : Tue Dec  8 12:49:41 CET 2026
 
 **************************************************************
  Geant4 version Name: geant4-11-04-patch-03 [MT]   (01-October-2026)
@@ -479,12 +479,13 @@ hIoni:  for pi-  XStype:3  SubType=2
 /gamos/setParam GmStepDataHistosUA_exitDetF_GmClassifierByParticle:DataList FinalKineticEnergy
 /gamos/userAction GmStepDataHistosUA exitDetF GmClassifierByParticle
 /gamos/filter comptonF GmProcessFilter compt
-gamma GetG4Process compt compt 0x61b2ffbbe5b0
+gamma GetG4Process compt compt 0x61e6036f0d90
 /gamos/filter historyComptonF GmHistoryFilter comptonF
 /gamos/setParam GmStepDataHistosUA_enterDetF_historyComptonF:DataList FinalKineticEnergy
 /gamos/userAction GmStepDataHistosUA enterDetF historyComptonF
 /gamos/userAction GmCountProcessesUA
 /run/beamOn 100000
+GmRunMessenger: random engine seeded once every 200 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -526,2018 +527,201 @@ Index : 4     used in the geometry : Yes
 ==================================================================
 
 ### Run 0 starts.
-G4WT34 >  DeadTimeDUListByBlock: NShift 100
-G4WT34 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT34 > gamma GetG4Process compt compt 0x7602d8104170
-G4WT22 >  DeadTimeDUListByBlock: NShift 100
-G4WT22 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT42 >  DeadTimeDUListByBlock: NShift 100
-G4WT42 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT20 >  DeadTimeDUListByBlock: NShift 100
-G4WT20 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT44 >  DeadTimeDUListByBlock: NShift 100
-G4WT44 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT22 > gamma GetG4Process compt compt 0x760310104170
-G4WT11 >  DeadTimeDUListByBlock: NShift 100
-G4WT11 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT33 >  DeadTimeDUListByBlock: NShift 100
-G4WT33 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT4 >  DeadTimeDUListByBlock: NShift 100
-G4WT4 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT24 >  DeadTimeDUListByBlock: NShift 100
-G4WT24 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT43 >  DeadTimeDUListByBlock: NShift 100
-G4WT43 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT8 >  DeadTimeDUListByBlock: NShift 100
-G4WT8 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT41 >  DeadTimeDUListByBlock: NShift 100
-G4WT41 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT1 >  DeadTimeDUListByBlock: NShift 100
-G4WT1 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT2 >  DeadTimeDUListByBlock: NShift 100
-G4WT2 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT30 >  DeadTimeDUListByBlock: NShift 100
-G4WT30 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT38 >  DeadTimeDUListByBlock: NShift 100
-G4WT11 > gamma GetG4Process compt compt 0x760340104170
-G4WT38 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT27 >  DeadTimeDUListByBlock: NShift 100
-G4WT27 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT26 >  DeadTimeDUListByBlock: NShift 100
-G4WT26 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT47 >  DeadTimeDUListByBlock: NShift 100
-G4WT47 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT44 > gamma GetG4Process compt compt 0x7602b4104170
-G4WT28 >  DeadTimeDUListByBlock: NShift 100
-G4WT28 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT3 >  DeadTimeDUListByBlock: NShift 100
-G4WT3 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT15 >  DeadTimeDUListByBlock: NShift 100
-G4WT15 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT35 >  DeadTimeDUListByBlock: NShift 100
-G4WT35 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT13 >  DeadTimeDUListByBlock: NShift 100
-G4WT13 >  GmDetUnitIDBuilderFromAncestors sdType Detector
 G4WT6 >  DeadTimeDUListByBlock: NShift 100
 G4WT6 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT46 >  DeadTimeDUListByBlock: NShift 100
-G4WT46 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT39 >  DeadTimeDUListByBlock: NShift 100
-G4WT39 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT4 > gamma GetG4Process compt compt 0x760360104180
-G4WT29 >  DeadTimeDUListByBlock: NShift 100
-G4WT29 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT16 >  DeadTimeDUListByBlock: NShift 100
-G4WT16 >  GmDetUnitIDBuilderFromAncestors sdType Detector
+G4WT4 >  DeadTimeDUListByBlock: NShift 100
+G4WT4 >  GmDetUnitIDBuilderFromAncestors sdType Detector
+G4WT1 >  DeadTimeDUListByBlock: NShift 100
+G4WT1 >  GmDetUnitIDBuilderFromAncestors sdType Detector
 G4WT7 >  DeadTimeDUListByBlock: NShift 100
 G4WT7 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT31 >  DeadTimeDUListByBlock: NShift 100
-G4WT31 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT37 >  DeadTimeDUListByBlock: NShift 100
-G4WT37 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT20 > gamma GetG4Process compt compt 0x760318104170
-G4WT36 >  DeadTimeDUListByBlock: NShift 100
-G4WT36 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT12 >  DeadTimeDUListByBlock: NShift 100
-G4WT12 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT45 >  DeadTimeDUListByBlock: NShift 100
-G4WT45 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT19 >  DeadTimeDUListByBlock: NShift 100
-G4WT19 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT40 >  DeadTimeDUListByBlock: NShift 100
-G4WT40 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT42 > gamma GetG4Process compt compt 0x7602bc104180
-G4WT32 >  DeadTimeDUListByBlock: NShift 100
-G4WT32 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT14 >  DeadTimeDUListByBlock: NShift 100
-G4WT14 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT25 >  DeadTimeDUListByBlock: NShift 100
-G4WT25 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT17 >  DeadTimeDUListByBlock: NShift 100
-G4WT17 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT23 >  DeadTimeDUListByBlock: NShift 100
-G4WT23 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT0 >  DeadTimeDUListByBlock: NShift 100
-G4WT0 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT21 >  DeadTimeDUListByBlock: NShift 100
-G4WT21 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT18 >  DeadTimeDUListByBlock: NShift 100
-G4WT18 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT9 >  DeadTimeDUListByBlock: NShift 100
-G4WT9 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT10 >  DeadTimeDUListByBlock: NShift 100
-G4WT10 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT8 > gamma GetG4Process compt compt 0x760350104200
+G4WT6 > gamma GetG4Process compt compt 0x773ef8104170
 G4WT5 >  DeadTimeDUListByBlock: NShift 100
 G4WT5 >  GmDetUnitIDBuilderFromAncestors sdType Detector
-G4WT33 > gamma GetG4Process compt compt 0x7602e4104170
-G4WT41 > gamma GetG4Process compt compt 0x7602b8104170
-G4WT24 > gamma GetG4Process compt compt 0x760308104170
-G4WT29 > gamma GetG4Process compt compt 0x7602f0104170
-G4WT47 > gamma GetG4Process compt compt 0x7602a4104170
-G4WT37 > gamma GetG4Process compt compt 0x7602d4104170
-G4WT6 > gamma GetG4Process compt compt 0x760358104170
-G4WT26 > gamma GetG4Process compt compt 0x760304104170
-G4WT3 > gamma GetG4Process compt compt 0x760368104170
-G4WT38 > gamma GetG4Process compt compt 0x7602c8104170
-G4WT13 > gamma GetG4Process compt compt 0x760338104170
-G4WT39 > gamma GetG4Process compt compt 0x7602c0104170
-G4WT15 > gamma GetG4Process compt compt 0x760330104170
-G4WT46 > gamma GetG4Process compt compt 0x7602a0104170
-G4WT28 > gamma GetG4Process compt compt 0x7602fc104170
-G4WT2 > gamma GetG4Process compt compt 0x760374104170
-G4WT40 > gamma GetG4Process compt compt 0x7602c4104170
-G4WT7 > gamma GetG4Process compt compt 0x76035c104170
-G4WT10 > gamma GetG4Process compt compt 0x760348104180
-G4WT32 > gamma GetG4Process compt compt 0x7602e0104370
-G4WT1 > gamma GetG4Process compt compt 0x760370104160
-G4WT31 > gamma GetG4Process compt compt 0x7602e8104170
-G4WT36 > gamma GetG4Process compt compt 0x7602d0104170
-G4WT17 > gamma GetG4Process compt compt 0x760328104170
-G4WT19 > gamma GetG4Process compt compt 0x760324104170
-G4WT35 > gamma GetG4Process compt compt 0x7602dc104170
-G4WT18 > gamma GetG4Process compt compt 0x760320104170
-G4WT43 > gamma GetG4Process compt compt 0x7602b0104240
-G4WT16 > gamma GetG4Process compt compt 0x760334104240
-G4WT27 > gamma GetG4Process compt compt 0x7602f8104170
-G4WT9 > gamma GetG4Process compt compt 0x760354104170
-G4WT21 > gamma GetG4Process compt compt 0x76031c104170
-G4WT30 > gamma GetG4Process compt compt 0x7602f4104170
-G4WT12 > gamma GetG4Process compt compt 0x760344104170
-G4WT25 > gamma GetG4Process compt compt 0x760300104170
-G4WT14 > gamma GetG4Process compt compt 0x76033c104170
-G4WT0 > gamma GetG4Process compt compt 0x760378104170
-G4WT5 > gamma GetG4Process compt compt 0x760364104170
-G4WT23 > gamma GetG4Process compt compt 0x760314104170
-G4WT45 > gamma GetG4Process compt compt 0x7602a8104170
+G4WT0 >  DeadTimeDUListByBlock: NShift 100
+G4WT0 >  GmDetUnitIDBuilderFromAncestors sdType Detector
+G4WT2 >  DeadTimeDUListByBlock: NShift 100
+G4WT2 >  GmDetUnitIDBuilderFromAncestors sdType Detector
+G4WT3 >  DeadTimeDUListByBlock: NShift 100
+G4WT3 >  GmDetUnitIDBuilderFromAncestors sdType Detector
+G4WT4 > gamma GetG4Process compt compt 0x773f00104250
+G4WT7 > gamma GetG4Process compt compt 0x773efc104170
+G4WT3 > gamma GetG4Process compt compt 0x773f08104170
+G4WT5 > gamma GetG4Process compt compt 0x773f04104170
+G4WT2 > gamma GetG4Process compt compt 0x773f14104170
+G4WT1 > gamma GetG4Process compt compt 0x773f10104160
+G4WT0 > gamma GetG4Process compt compt 0x773f18104170
 
 ============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 316 tasks with 316 events/task...
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 200 events/task...
 ============================================================================================
 
-G4WT31 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT31 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT31 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT31 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT31 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT31 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT31 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT31 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT31 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT31 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT31 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT31 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT31 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT31 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT31 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT31 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT31 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT31 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT31 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT31 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT31 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT31 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT31 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT31 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT31 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT31 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT31 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT31 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT31 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT31 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT10 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT10 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT10 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT10 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT10 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT10 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT10 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT10 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT10 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT10 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT10 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT10 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT10 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT10 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT10 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT10 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT10 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT10 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT10 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT10 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT10 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT10 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT10 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT10 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT10 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT10 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT10 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT10 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT10 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT10 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT22 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT22 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT22 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT22 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT22 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT22 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT22 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT22 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT22 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT22 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT22 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT22 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT22 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT22 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT22 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT22 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT22 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT22 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT22 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT22 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT22 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT22 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT22 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT22 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT22 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT22 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT22 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT22 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT22 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT22 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT43 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT43 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT43 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT43 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT43 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT43 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT43 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT43 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT43 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT43 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT43 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT43 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT43 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT43 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT43 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT43 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT43 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT43 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT43 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT43 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT43 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT43 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT43 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT43 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT43 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT43 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT43 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT43 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT43 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT43 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT1 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT1 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT1 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT1 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT1 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT1 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT1 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT1 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT1 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT1 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT1 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT1 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT1 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT1 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT1 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT1 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT1 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT1 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT1 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT1 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT1 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT1 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT1 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT1 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT1 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT25 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT1 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT25 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT1 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT1 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT25 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT25 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT1 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT25 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT1 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT25 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT25 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT25 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT25 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT25 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT25 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT25 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT25 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT25 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT25 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT25 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT25 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT25 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT38 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT38 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT25 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT38 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT25 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT25 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT38 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT25 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT38 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT25 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT38 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT25 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT5 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT5 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT5 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT5 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT5 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT5 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT5 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT5 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT5 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT38 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT38 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT25 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT38 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT25 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT5 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT25 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT38 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT25 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT5 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT38 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT25 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT5 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT25 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT38 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT5 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT5 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT38 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT5 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT38 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT38 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT5 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT5 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT5 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT38 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT38 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT5 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT5 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT38 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT5 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT5 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT5 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT5 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT38 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT38 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT38 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT38 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT5 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT5 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT38 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT38 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT5 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT5 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT38 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT5 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT38 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT5 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT38 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT38 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT38 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT38 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT30 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT9 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT9 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT30 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT30 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT9 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT30 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT30 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT9 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT9 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT30 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT9 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT14 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT14 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT14 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT30 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT9 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT30 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT9 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT30 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT9 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT14 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT14 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT14 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT30 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT9 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT30 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT9 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT14 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT14 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT14 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT30 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT9 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT14 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT14 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT30 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT30 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT30 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT9 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT9 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT9 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT14 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT30 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT30 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT9 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT9 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT9 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT30 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT14 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT30 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT30 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT14 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT30 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT14 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT30 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT9 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT9 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT9 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT9 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT14 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT30 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT14 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT30 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT14 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT9 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT2 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT9 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT2 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT18 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT40 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT14 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT2 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT14 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT30 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT14 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT40 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT18 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT40 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT30 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT14 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT9 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT18 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT9 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT6 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT6 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT6 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT2 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT2 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT2 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT40 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT40 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT30 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT40 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT30 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT14 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT14 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT18 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT9 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT9 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT18 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT6 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT18 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT6 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT6 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT2 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT2 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT2 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT40 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT30 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT40 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT30 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT40 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT14 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT14 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT9 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT9 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT18 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT6 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT18 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT6 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT18 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT6 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT2 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT2 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT40 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT40 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT14 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT14 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT18 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT0 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT0 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT6 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT2 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT0 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT6 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT18 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT40 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT14 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT14 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT19 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT2 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT19 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT2 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT19 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT2 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT0 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT18 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT40 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT6 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT0 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT40 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT0 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT40 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT19 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT2 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT19 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT2 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT19 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT18 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT6 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT2 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT18 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT18 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT0 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT6 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT40 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT6 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT40 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT0 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT40 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT0 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT19 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT2 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT19 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT2 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT18 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT19 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT2 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT18 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT6 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT18 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT6 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT2 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT40 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT6 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT40 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT40 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT0 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT40 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT0 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT42 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT42 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT19 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT18 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT19 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT18 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT18 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT2 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT6 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT40 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT2 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT6 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT18 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT6 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT6 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT40 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT42 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT42 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT42 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT0 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT42 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT42 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT42 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT42 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT19 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT2 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT2 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT18 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT18 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT6 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT40 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT6 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT40 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT0 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT0 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT0 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT42 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT42 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT19 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT19 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT19 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT2 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT3 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT18 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT40 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT2 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT18 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT6 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT0 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT0 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT6 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT42 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT0 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT3 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT40 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT3 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT19 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT19 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT19 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT18 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT2 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT18 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT2 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT6 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT0 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT6 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT0 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT0 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT3 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT0 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT3 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT42 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT40 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT42 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT47 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT3 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT47 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT40 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT29 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT19 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT36 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT47 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT19 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT36 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT29 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT19 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT36 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT29 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT6 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT18 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT0 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT6 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT18 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT19 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT42 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT42 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT42 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT0 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT3 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT42 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT3 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT3 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT47 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT47 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT47 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT36 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT29 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT36 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT29 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT36 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT29 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT19 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT19 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT0 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT0 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT42 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT42 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT3 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT42 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT3 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT47 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT47 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT36 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT47 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT36 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT29 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT36 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT19 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT0 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT19 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT0 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT29 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT29 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT42 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT42 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT42 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT3 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT15 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT15 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT15 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT47 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT36 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT47 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT36 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT11 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT19 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT11 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT19 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT29 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT0 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT0 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT29 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT11 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT42 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT7 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT3 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT42 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT7 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT20 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT7 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT45 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT47 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT15 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT36 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT15 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT36 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT3 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT36 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT20 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT36 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT29 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT20 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT3 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT11 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT45 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT15 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT11 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT7 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT45 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT11 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT19 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT47 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT24 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT21 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT7 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT24 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT47 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT21 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT42 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT47 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT7 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT19 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT21 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT36 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT42 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT36 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT37 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT29 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT36 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT37 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT3 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT20 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT37 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT45 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT3 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT29 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT45 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT11 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT37 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT29 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT20 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT3 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT15 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT47 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT27 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT15 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT37 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT21 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT15 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT24 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT7 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT11 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT47 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT27 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT7 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT42 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT47 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT27 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT20 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT42 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT36 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT29 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT37 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT7 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT21 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT24 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT11 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT45 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT3 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT36 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT29 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT47 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT21 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT29 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT47 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT20 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT24 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT3 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT20 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT24 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT20 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT37 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT27 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT7 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT8 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT15 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT3 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT8 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT3 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT15 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT8 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT45 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT37 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT27 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT47 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT21 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT29 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT27 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT47 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT21 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT29 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT37 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT45 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT20 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT13 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT35 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT15 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT7 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT35 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT29 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT11 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT27 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT27 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT20 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT47 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT28 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT32 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT3 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT28 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT13 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT28 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT16 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT13 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT29 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT7 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT11 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT27 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT45 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT37 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT20 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT36 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT47 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT31 >  %%% EVENT 0 NTRACKS 8 TOTAL NTRACKS 8
-G4WT36 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT4 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT21 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT15 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT35 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT4 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT15 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT13 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT4 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT27 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT15 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT37 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT27 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT47 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT44 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT36 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT7 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT36 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT21 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT24 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT13 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT3 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT24 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT35 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT32 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT45 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT28 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT8 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT4 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT47 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT16 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT32 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT8 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT44 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT36 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT32 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT8 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT13 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT35 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT3 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT46 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT45 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT15 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT47 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT46 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT37 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT4 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT13 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT11 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT7 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT4 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT20 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT13 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT21 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT45 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT24 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT13 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT11 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT32 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT45 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT4 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT45 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT32 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT4 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT21 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT15 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT47 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT4 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT24 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT16 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT46 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT32 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT7 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT20 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT47 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT32 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT29 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT47 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT16 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT32 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT35 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT28 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT7 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT32 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT28 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT27 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT32 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT15 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT28 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT37 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT17 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT24 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT34 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT41 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT44 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT41 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT4 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT44 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT44 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT20 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT4 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT3 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT29 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT20 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT20 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT13 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT3 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT33 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT3 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT8 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT26 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT35 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT26 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT28 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT37 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT27 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT35 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT28 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT27 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT21 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT35 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT36 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT24 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT28 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT44 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT11 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT41 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT28 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT36 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT4 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT7 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT44 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT13 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT28 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT29 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT3 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT41 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT4 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT3 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT17 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT28 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT41 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT15 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT17 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT28 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT21 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT35 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT46 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT17 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT11 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT35 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT20 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT46 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT36 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT7 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT46 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT8 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT12 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT35 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT8 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT20 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT12 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT36 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT20 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT37 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT32 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT20 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT27 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT41 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT15 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT28 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT21 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT17 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT27 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT41 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT45 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT41 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT44 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT11 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT41 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT26 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT13 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT23 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT45 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT26 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT41 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT12 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT45 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT26 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT36 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT20 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT45 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT35 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT8 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT12 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT16 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT8 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT20 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT16 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT24 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT17 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT28 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT16 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT21 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT17 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT44 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT21 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT29 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT39 >  CreateHisto1D Hits: SD ALL:Nhits = 201001
-G4WT21 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT13 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT7 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT39 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT13 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT23 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT29 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT21 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT39 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT37 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT34 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT21 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT12 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT39 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT34 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT20 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT39 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT27 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT33 >  CreateHisto1D Hits: SD ALL:Energy (MeV) = 201002
-G4WT20 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT34 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT20 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT17 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT44 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT20 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT46 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT17 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT44 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT41 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT4 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT13 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT26 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT4 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT29 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT15 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT17 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT41 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT15 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT17 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT13 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT45 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT32 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT13 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT12 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT41 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT13 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT32 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT11 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT41 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT11 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT33 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT34 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT20 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT11 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT46 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT34 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT46 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT20 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT33 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT23 >  CreateHisto1D Hits: SD ALL:Width R3 (mm) = 201003
-G4WT35 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT4 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT34 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT29 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT35 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT4 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT8 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT34 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT4 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT39 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT23 >  CreateHisto1D Hits: SD ALL:Width Z (mm) = 201004
-G4WT16 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT34 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT27 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT23 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT24 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT28 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT4 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT23 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT28 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT4 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT11 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT37 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT20 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT26 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT11 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT46 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT28 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT24 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT15 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT45 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT28 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT17 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT24 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT15 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT28 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT12 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT17 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT39 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT28 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT17 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT7 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT39 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT27 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT17 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT28 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT33 >  CreateHisto1D Hits: SD ALL:Width phi (deg) = 201005
-G4WT37 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT28 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT17 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT11 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT33 >  CreateHisto1D Hits: SD ALL:N E depos = 201006
-G4WT29 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT37 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT28 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT8 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT11 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT16 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT13 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT8 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT41 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT12 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT16 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT32 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT12 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT44 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT7 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT32 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT4 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT44 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT32 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT4 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT44 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT27 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT21 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT17 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT35 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT45 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT21 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT5 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 571000101
-G4WT11 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT8 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT21 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT13 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT5 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 9000001
-G4WT8 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT34 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT8 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT8 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT15 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT34 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT8 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT41 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT7 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT12 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT41 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT7 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT23 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT41 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT46 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT7 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT32 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT4 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT23 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT37 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT17 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT7 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT28 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT7 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT45 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT32 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT17 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT24 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT21 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT32 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT28 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT24 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT5 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 317000101
-G4WT15 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT39 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT34 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT21 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT24 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT21 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT39 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT24 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT34 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT39 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT24 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT34 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT23 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT39 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT34 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT24 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT17 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT16 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT24 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT17 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT13 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT23 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT24 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT32 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT28 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT26 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT44 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT24 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT24 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT24 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT24 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT24 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT24 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT15 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT15 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT15 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT15 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT46 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT46 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT46 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT46 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT46 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT4 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT4 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT4 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT4 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT4 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT37 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT37 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT37 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT37 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT35 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT35 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT35 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT35 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT35 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT35 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT35 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT35 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT21 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT33 >  CreateHisto1D Hits: SD ALL:Time span (ns) = 201007
-G4WT33 >  CreateHisto1D Hits: SD ALL:Distance between hits (mm) = 201008
-G4WT33 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT33 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT33 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT33 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT33 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT33 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT33 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT11 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT11 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT11 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT11 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT11 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT11 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT39 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT39 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT39 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT39 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT39 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT39 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT7 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT39 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT39 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT39 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT39 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT7 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT39 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT39 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT39 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT7 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT39 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT7 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT39 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT39 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT34 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT39 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT39 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT8 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT34 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT34 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT8 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT8 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT34 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT8 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT34 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT8 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT34 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT45 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT45 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT16 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT45 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT45 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT45 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT45 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT17 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT45 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT45 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT16 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT16 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT16 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT13 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT16 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT16 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT16 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT12 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT23 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT12 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT12 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT41 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT12 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT12 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT12 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT12 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT12 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT12 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT12 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT12 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT12 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT32 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT12 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT12 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT32 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT12 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT32 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT27 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT43 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 840000201
-G4WT27 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT28 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT27 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT27 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT27 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT27 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT28 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT27 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT27 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT27 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT27 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT43 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 904000201
-G4WT9 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 301000101
-G4WT20 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 64000201
-G4WT9 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 8000101
-G4WT20 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 130000201
-G4WT38 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 605000101
-G4WT42 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 259000201
-G4WT38 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 606000001
-G4WT42 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 577000201
-G4WT38 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 993000101
-G4WT18 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 214000101
-G4WT19 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 214000201
-G4WT18 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 612000001
-G4WT6 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 473000101
-G4WT36 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 529000201
-G4WT6 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 326000001
-G4WT10 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 862000101
-G4WT36 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 82000201
-G4WT6 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 503000101
-G4WT10 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 53000001
-G4WT14 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 280000201
-G4WT10 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 164000101
-G4WT14 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 504000201
-G4WT29 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:e-:FinalKineticEnergy = 704000301
-G4WT14 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 280000101
-G4WT14 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 504000101
-G4WT0 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 351000201
-G4WT0 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 79000201
-G4WT2 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 595000201
-G4WT2 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 698000201
-G4WT1 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 607000201
-G4WT47 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 679000101
-G4WT40 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 257000101
-G4WT5 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 571000201
-G4WT40 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 960000001
-G4WT47 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 584000101
-G4WT5 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 317000201
-G4WT40 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 198000101
-G4WT46 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT46 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT46 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT46 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT46 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT46 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT46 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT4 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT37 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT37 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT37 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT37 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT35 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT21 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT35 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT33 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT35 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT33 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT35 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT34 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT8 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT35 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT17 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT13 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT23 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT34 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT17 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT13 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT34 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT26 >  CreateHisto1D Hits: SD ALL:X hit (mm) = 201011
-G4WT12 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT17 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT3 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 147000201
-G4WT17 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT44 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT23 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT26 >  CreateHisto1D Hits: SD ALL:Y hit (mm) = 201012
-G4WT25 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 711000101
-G4WT22 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 762000201
-G4WT3 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 881000201
-G4WT19 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 283000201
-G4WT1 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 823000201
-G4WT46 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT4 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT37 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT46 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT33 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT8 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT16 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT8 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT32 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT13 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT32 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT13 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT34 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT13 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT31 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 332000101
-G4WT13 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT44 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT23 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT44 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT26 >  CreateHisto1D Hits: SD ALL:Z hit (mm) = 201013
-G4WT23 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT17 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT12 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT44 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT22 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 867000201
-G4WT46 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT21 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT26 >  CreateHisto1D Hits: SD ALL:R2 hit (mm) = 201014
-G4WT21 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT46 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT16 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT46 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT26 >  CreateHisto1D Hits: SD ALL:PHI hit (deg) = 201015
-G4WT16 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT26 >  CreateHisto1D Hits: SD ALL:THETA hit (deg) = 201016
-G4WT33 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT26 >  CreateHisto1D Hits: SD ALL:R3 hit (mm) = 201017
-G4WT47 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 679000201
-G4WT26 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT33 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT26 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT32 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT34 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT26 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT13 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT17 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT30 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 837000201
-G4WT44 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT31 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 760000101
-G4WT34 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT35 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT23 >  CreateHisto1D Hits: SD Detector: Nhits = 201101
-G4WT37 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT41 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT0 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 351000101
-G4WT15 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 523000101
-G4WT8 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT33 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT13 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT32 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT33 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT26 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT32 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT17 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT26 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT32 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT26 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT17 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT0 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 79000101
-G4WT24 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 583000201
-G4WT23 >  CreateHisto1D Hits: SD Detector: Energy (MeV) = 201102
-G4WT16 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT41 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT23 >  CreateHisto1D Hits: SD Detector: Width R3 (mm) = 201103
-G4WT30 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 405000201
-G4WT12 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT16 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT47 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 584000201
-G4WT44 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT24 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 105000201
-G4WT34 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT44 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT26 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT46 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT8 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT41 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT46 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT26 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT34 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT23 >  CreateHisto1D Hits: SD Detector: Width Z (mm) = 201104
-G4WT26 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT43 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 840000101
-G4WT12 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT16 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT41 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT26 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT44 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT12 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT43 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 904000101
-G4WT33 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT34 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT23 >  CreateHisto1D Hits: SD Detector: Width phi (deg) = 201105
-G4WT33 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT41 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT23 >  CreateHisto1D Hits: SD Detector: N E depos = 201106
-G4WT8 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT26 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT33 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT23 >  CreateHisto1D Hits: SD Detector: Time span (ns) = 201107
-G4WT33 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT41 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT26 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT44 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT41 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT23 >  CreateHisto1D Hits: SD Detector: Distance between hits (mm) = 201108
-G4WT33 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT26 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT33 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT23 >  CreateHisto1D Hits: SD Detector: X hit (mm) = 201111
-G4WT41 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT44 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT26 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT29 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 704000101
-G4WT16 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT44 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT16 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT41 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT23 >  CreateHisto1D Hits: SD Detector: Y hit (mm) = 201112
-G4WT44 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT23 >  CreateHisto1D Hits: SD Detector: Z hit (mm) = 201113
-G4WT19 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 214000101
-G4WT41 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT44 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT9 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 744000001
-G4WT23 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT26 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT41 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT33 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT19 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 797000001
-G4WT44 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT23 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT0 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 225000001
-G4WT23 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT44 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT15 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 523000201
-G4WT33 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT29 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 377000101
-G4WT15 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 948000201
-G4WT4 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 160000101
-G4WT45 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 935000201
-G4WT45 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 221000201
-G4WT4 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 173000101
-G4WT29 >  %%% EVENT 7000 NTRACKS 17 TOTAL NTRACKS 479
-G4WT31 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 722000001
-G4WT27 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 449000201
-G4WT23 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT16 >  CreateHisto1D Hits: SD Detector: R2 hit (mm) = 201114
-G4WT16 >  CreateHisto1D Hits: SD Detector: PHI hit (deg) = 201115
-G4WT27 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 499000201
-G4WT16 >  CreateHisto1D Hits: SD Detector: THETA hit (deg) = 201116
-G4WT16 >  CreateHisto1D Hits: SD Detector: R3 hit (mm) = 201117
-G4WT19 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 283000101
-G4WT36 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 529000101
-G4WT36 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 82000101
-G4WT39 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 239000101
-G4WT39 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 131000001
-G4WT39 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 94000101
-G4WT34 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 269000101
-G4WT34 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 604000001
-G4WT34 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 71000101
-G4WT26 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 659000101
-G4WT13 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 964000201
-G4WT26 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 516000001
-G4WT13 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 459000201
-G4WT26 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 869000101
-G4WT24 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 583000101
-G4WT24 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 105000101
-G4WT33 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 29000201
-G4WT36 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 8000001
-G4WT33 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 260000201
-G4WT16 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 747000101
-G4WT16 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 186000101
-G4WT40 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 257000201
-G4WT40 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 198000201
-G4WT10 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 862000201
-G4WT10 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 164000201
-G4WT34 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 269000201
-G4WT34 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 71000201
-G4WT28 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 366000101
-G4WT28 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 452000001
-G4WT22 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 762000101
-G4WT22 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 942000001
-G4WT22 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 867000101
-G4WT13 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 964000101
-G4WT13 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 95000001
-G4WT13 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 459000101
-G4WT24 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 558000001
-G4WT25 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 597000101
-G4WT37 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 718000201
-G4WT37 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 840000201
-G4WT18 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 678000101
-G4WT28 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 17000101
-G4WT23 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 3000201
-G4WT23 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 538000201
-G4WT6 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 473000201
-G4WT6 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 503000201
-G4WT22 >  %%% EVENT 1000 NTRACKS 8 TOTAL NTRACKS 547
-G4WT41 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 965000201
-G4WT41 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 319000201
-G4WT20 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 64000101
-G4WT20 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 874000001
-G4WT20 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 130000101
-G4WT11 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 107000201
-G4WT11 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 998000201
-G4WT41 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 965000101
-G4WT41 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 410000001
-G4WT4 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 372000001
-G4WT35 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 251000101
-G4WT35 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 901000001
-G4WT9 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 301000201
-G4WT9 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 8000201
-G4WT46 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 651000101
-G4WT46 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 86000001
-G4WT46 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 73000101
-G4WT43 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 249000001
-G4WT29 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 704000201
-G4WT29 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 377000201
-G4WT26 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 659000201
-G4WT26 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 869000201
-G4WT46 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 651000201
-G4WT46 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 73000201
-G4WT32 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 623000101
-G4WT32 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 605000101
-G4WT25 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 711000201
-G4WT25 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 597000201
-G4WT27 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 449000101
-G4WT42 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 259000101
-G4WT27 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 126000001
-G4WT42 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 751000001
-G4WT27 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 499000101
-G4WT31 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 332000201
-G4WT31 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 760000201
-G4WT7 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 557000201
-G4WT7 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 820000201
-G4WT12 >  %%% EVENT 13000 NTRACKS 9 TOTAL NTRACKS 447
-G4WT15 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 514000001
-G4WT15 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 948000101
-G4WT12 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 394000101
-G4WT12 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 314000001
-G4WT12 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 266000101
-G4WT12 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 394000201
-G4WT12 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 266000201
-G4WT4 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 160000201
-G4WT4 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 173000201
-G4WT18 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 214000201
-G4WT18 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 678000201
-G4WT44 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 530000101
-G4WT44 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 790000101
-G4WT30 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 837000101
-G4WT30 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 912000001
-G4WT35 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 251000201
-G4WT35 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 162000201
-G4WT3 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 147000101
-G4WT3 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 881000101
-G4WT32 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 623000201
-G4WT32 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 605000201
-G4WT23 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 3000101
-G4WT23 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 538000101
-G4WT32 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 2000001
-G4WT35 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 162000101
-G4WT38 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 605000201
-G4WT38 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 993000201
-G4WT1 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 607000101
-G4WT1 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 26000001
-G4WT1 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 823000101
-G4WT17 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 840000101
-G4WT17 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 121000001
-G4WT17 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 993000101
-G4WT45 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 935000101
-G4WT45 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 221000101
-G4WT25 >  %%% EVENT 2000 NTRACKS 15 TOTAL NTRACKS 1146
-G4WT11 >  %%% EVENT 8000 NTRACKS 8 TOTAL NTRACKS 1086
-G4WT8 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 722000201
-G4WT8 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 898000201
-G4WT33 >  %%% EVENT 14000 NTRACKS 9 TOTAL NTRACKS 986
-G4WT42 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 577000101
-G4WT25 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 517000001
-G4WT30 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 405000101
-G4WT47 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 51000001
-G4WT16 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 747000201
-G4WT16 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 186000201
-G4WT44 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 62000001
-G4WT28 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 366000201
-G4WT28 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 17000201
-G4WT8 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 722000101
-G4WT8 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 804000001
-G4WT8 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 898000101
-G4WT23 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 864000001
-G4WT21 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 696000101
-G4WT21 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 996000101
-G4WT39 >  %%% EVENT 9000 NTRACKS 12 TOTAL NTRACKS 1647
-G4WT33 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 29000101
-G4WT33 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 260000101
-G4WT17 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 840000201
-G4WT17 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 993000201
-G4WT3 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 41000001
-G4WT37 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 718000101
-G4WT37 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 840000101
-G4WT41 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 319000101
-G4WT44 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 530000201
-G4WT44 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 790000201
-G4WT23 >  %%% EVENT 15000 NTRACKS 9 TOTAL NTRACKS 1525
-G4WT2 >  %%% EVENT 5000 NTRACKS 8 TOTAL NTRACKS 2688
-G4WT30 >  %%% EVENT 3000 NTRACKS 8 TOTAL NTRACKS 1712
-G4WT21 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 696000201
-G4WT21 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 996000201
-G4WT19 >  %%% EVENT 4000 NTRACKS 9 TOTAL NTRACKS 2215
-G4WT45 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 970000001
-G4WT16 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 35000001
-G4WT2 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 595000101
-G4WT2 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 698000101
-G4WT4 >  %%% EVENT 10000 NTRACKS 16 TOTAL NTRACKS 2144
-G4WT32 >  %%% EVENT 11000 NTRACKS 8 TOTAL NTRACKS 2694
-G4WT39 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 239000201
-G4WT39 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:anti_nu_e:FinalKineticEnergy = 94000201
-G4WT29 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 591000001
-G4WT34 >  %%% EVENT 12000 NTRACKS 8 TOTAL NTRACKS 3151
-G4WT3 >  %%% EVENT 6000 NTRACKS 8 TOTAL NTRACKS 3157
-G4WT18 >  %%% EVENT 19000 NTRACKS 11 TOTAL NTRACKS 3692
-G4WT0 >  %%% EVENT 25000 NTRACKS 11 TOTAL NTRACKS 3606
-G4WT11 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 107000101
-G4WT11 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 998000101
-G4WT42 >  %%% EVENT 20000 NTRACKS 9 TOTAL NTRACKS 4277
-G4WT7 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 557000101
-G4WT7 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 449000001
-G4WT7 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:gamma:FinalKineticEnergy = 820000101
-G4WT43 >  %%% EVENT 16000 NTRACKS 8 TOTAL NTRACKS 5343
-G4WT2 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 999000001
-G4WT27 >  %%% EVENT 26000 NTRACKS 14 TOTAL NTRACKS 4134
-G4WT37 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 495000001
-G4WT16 >  %%% EVENT 21000 NTRACKS 8 TOTAL NTRACKS 4640
-G4WT14 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 23000001
-G4WT4 >  %%% EVENT 27000 NTRACKS 8 TOTAL NTRACKS 4773
-G4WT14 >  %%% EVENT 17000 NTRACKS 8 TOTAL NTRACKS 5845
-G4WT9 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:e-:FinalKineticEnergy = 8000301
-G4WT9 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:e-:FinalKineticEnergy = 301000301
-G4WT20 >  %%% EVENT 22000 NTRACKS 8 TOTAL NTRACKS 5396
-G4WT31 >  %%% EVENT 31000 NTRACKS 9 TOTAL NTRACKS 6879
-G4WT33 >  %%% EVENT 28000 NTRACKS 8 TOTAL NTRACKS 5195
-G4WT11 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 934000001
-G4WT1 >  %%% EVENT 18000 NTRACKS 8 TOTAL NTRACKS 6339
-G4WT19 >  %%% EVENT 23000 NTRACKS 8 TOTAL NTRACKS 6049
-G4WT33 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 317000001
-G4WT23 >  %%% EVENT 29000 NTRACKS 8 TOTAL NTRACKS 5935
-G4WT34 >  %%% EVENT 24000 NTRACKS 8 TOTAL NTRACKS 6316
-G4WT2 >  %%% EVENT 32000 NTRACKS 12 TOTAL NTRACKS 7412
-G4WT44 >  %%% EVENT 30000 NTRACKS 14 TOTAL NTRACKS 6604
-G4WT32 >  %%% EVENT 37000 NTRACKS 8 TOTAL NTRACKS 6955
-G4WT34 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:e-:FinalKineticEnergy = 71000301
-G4WT39 >  %%% EVENT 43000 NTRACKS 8 TOTAL NTRACKS 6903
-G4WT1 >  %%% EVENT 33000 NTRACKS 8 TOTAL NTRACKS 7826
-G4WT19 >  %%% EVENT 38000 NTRACKS 8 TOTAL NTRACKS 7602
-G4WT44 >  %%% EVENT 44000 NTRACKS 10 TOTAL NTRACKS 7704
-G4WT21 >  CreateHisto1D GmStepDataHistosUA_enterDetF_historyComptonF:FinalKineticEnergy = 617000001
-G4WT34 >  %%% EVENT 39000 NTRACKS 10 TOTAL NTRACKS 7826
-G4WT40 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:e-:FinalKineticEnergy = 257000301
-G4WT40 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:e-:FinalKineticEnergy = 198000301
-G4WT46 >  %%% EVENT 34000 NTRACKS 9 TOTAL NTRACKS 8517
-G4WT13 >  %%% EVENT 45000 NTRACKS 9 TOTAL NTRACKS 8035
-G4WT27 >  %%% EVENT 40000 NTRACKS 9 TOTAL NTRACKS 8431
-G4WT22 >  %%% EVENT 35000 NTRACKS 10 TOTAL NTRACKS 9174
-G4WT17 >  %%% EVENT 41000 NTRACKS 9 TOTAL NTRACKS 8997
-G4WT36 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:e-:FinalKineticEnergy = 529000301
-G4WT36 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:e-:FinalKineticEnergy = 82000301
-G4WT18 >  %%% EVENT 36000 NTRACKS 24 TOTAL NTRACKS 9587
-G4WT38 >  %%% EVENT 49000 NTRACKS 10 TOTAL NTRACKS 10008
-G4WT43 >  %%% EVENT 46000 NTRACKS 10 TOTAL NTRACKS 11698
-G4WT25 >  %%% EVENT 42000 NTRACKS 12 TOTAL NTRACKS 9443
-G4WT34 >  %%% EVENT 55000 NTRACKS 11 TOTAL NTRACKS 9937
-G4WT29 >  %%% EVENT 50000 NTRACKS 11 TOTAL NTRACKS 10518
-G4WT6 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:e-:FinalKineticEnergy = 473000301
-G4WT10 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:e-:FinalKineticEnergy = 164000301
-G4WT5 >  %%% EVENT 56000 NTRACKS 10 TOTAL NTRACKS 13641
-G4WT42 >  %%% EVENT 51000 NTRACKS 8 TOTAL NTRACKS 11282
-G4WT43 >  %%% EVENT 61000 NTRACKS 13 TOTAL NTRACKS 13307
-G4WT14 >  %%% EVENT 47000 NTRACKS 8 TOTAL NTRACKS 12250
-G4WT26 >  %%% EVENT 57000 NTRACKS 8 TOTAL NTRACKS 11183
-G4WT11 >  %%% EVENT 52000 NTRACKS 9 TOTAL NTRACKS 11698
-G4WT4 >  %%% EVENT 58000 NTRACKS 8 TOTAL NTRACKS 11733
-G4WT1 >  %%% EVENT 48000 NTRACKS 28 TOTAL NTRACKS 12674
-G4WT37 >  %%% EVENT 53000 NTRACKS 8 TOTAL NTRACKS 12150
-G4WT39 >  %%% EVENT 59000 NTRACKS 11 TOTAL NTRACKS 12142
-G4WT36 >  %%% EVENT 62000 NTRACKS 8 TOTAL NTRACKS 13764
-G4WT28 >  %%% EVENT 54000 NTRACKS 9 TOTAL NTRACKS 12743
-G4WT11 >  %%% EVENT 67000 NTRACKS 8 TOTAL NTRACKS 13169
-G4WT30 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:e-:FinalKineticEnergy = 405000301
-G4WT23 >  %%% EVENT 60000 NTRACKS 8 TOTAL NTRACKS 12712
-G4WT21 >  %%% EVENT 73000 NTRACKS 15 TOTAL NTRACKS 13202
-G4WT1 >  %%% EVENT 63000 NTRACKS 16 TOTAL NTRACKS 14223
-G4WT37 >  %%% EVENT 68000 NTRACKS 8 TOTAL NTRACKS 13723
-G4WT39 >  %%% EVENT 74000 NTRACKS 8 TOTAL NTRACKS 13607
-G4WT34 >  %%% EVENT 69000 NTRACKS 9 TOTAL NTRACKS 14213
-G4WT16 >  %%% EVENT 64000 NTRACKS 10 TOTAL NTRACKS 14656
-G4WT41 >  %%% EVENT 75000 NTRACKS 8 TOTAL NTRACKS 14340
-G4WT28 >  %%% EVENT 70000 NTRACKS 8 TOTAL NTRACKS 14795
-G4WT38 >  %%% EVENT 65000 NTRACKS 9 TOTAL NTRACKS 15374
-G4WT0 >  %%% EVENT 71000 NTRACKS 10 TOTAL NTRACKS 15496
-G4WT43 >  %%% EVENT 76000 NTRACKS 9 TOTAL NTRACKS 18073
-G4WT46 >  %%% EVENT 66000 NTRACKS 12 TOTAL NTRACKS 15909
-G4WT24 >  %%% EVENT 79000 NTRACKS 10 TOTAL NTRACKS 16370
-G4WT30 >  %%% EVENT 72000 NTRACKS 9 TOTAL NTRACKS 16014
-G4WT7 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:e-:FinalKineticEnergy = 557000301
-G4WT15 >  %%% EVENT 80000 NTRACKS 25 TOTAL NTRACKS 16672
-G4WT45 >  %%% EVENT 86000 NTRACKS 13 TOTAL NTRACKS 17071
-G4WT40 >  %%% EVENT 77000 NTRACKS 8 TOTAL NTRACKS 18674
-G4WT38 >  %%% EVENT 81000 NTRACKS 8 TOTAL NTRACKS 17417
-G4WT18 >  %%% EVENT 87000 NTRACKS 8 TOTAL NTRACKS 17360
-G4WT6 >  %%% EVENT 82000 NTRACKS 9 TOTAL NTRACKS 18003
-G4WT44 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:e-:FinalKineticEnergy = 790000301
-G4WT44 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:e-:FinalKineticEnergy = 530000301
-G4WT2 >  %%% EVENT 78000 NTRACKS 12 TOTAL NTRACKS 19012
-G4WT26 >  %%% EVENT 88000 NTRACKS 13 TOTAL NTRACKS 18055
-G4WT20 >  %%% EVENT 83000 NTRACKS 9 TOTAL NTRACKS 18507
-G4WT40 >  %%% EVENT 92000 NTRACKS 10 TOTAL NTRACKS 20248
-G4WT33 >  %%% EVENT 89000 NTRACKS 12 TOTAL NTRACKS 18334
-G4WT5 >  %%% EVENT 84000 NTRACKS 9 TOTAL NTRACKS 22205
-G4WT43 >  %%% EVENT 90000 NTRACKS 8 TOTAL NTRACKS 22256
-G4WT14 >  %%% EVENT 93000 NTRACKS 10 TOTAL NTRACKS 20672
-G4WT27 >  CreateHisto1D GmStepDataHistosUA_exitDetF_GmClassifierByParticle:e-:FinalKineticEnergy = 499000301
-G4WT27 >  CreateHisto1D GmStepDataHistosUA_enterDetF_GmClassifierByParticle:e-:FinalKineticEnergy = 449000301
-G4WT34 >  %%% EVENT 85000 NTRACKS 11 TOTAL NTRACKS 19574
-G4WT37 >  %%% EVENT 98000 NTRACKS 15 TOTAL NTRACKS 20137
-G4WT23 >  %%% EVENT 91000 NTRACKS 10 TOTAL NTRACKS 19684
-G4WT1 >  %%% EVENT 94000 NTRACKS 9 TOTAL NTRACKS 21045
-G4WT44 >  %%% EVENT 99000 NTRACKS 11 TOTAL NTRACKS 21101
-G4WT16 >  %%% EVENT 95000 NTRACKS 9 TOTAL NTRACKS 21683
-G4WT11 >  %%% EVENT 96000 NTRACKS 10 TOTAL NTRACKS 22313
-G4WT20 >  %%% EVENT 97000 NTRACKS 8 TOTAL NTRACKS 22833
+G4WT2 >  %%% EVENT 0 NTRACKS 8 TOTAL NTRACKS 8
+G4WT4 >  %%% EVENT 1000 NTRACKS 11 TOTAL NTRACKS 4245
+G4WT2 >  %%% EVENT 2000 NTRACKS 9 TOTAL NTRACKS 10306
+G4WT4 >  %%% EVENT 3000 NTRACKS 13 TOTAL NTRACKS 14603
+G4WT2 >  %%% EVENT 4000 NTRACKS 9 TOTAL NTRACKS 20591
+G4WT4 >  %%% EVENT 5000 NTRACKS 8 TOTAL NTRACKS 25195
+G4WT2 >  %%% EVENT 6000 NTRACKS 12 TOTAL NTRACKS 31130
+G4WT4 >  %%% EVENT 7000 NTRACKS 9 TOTAL NTRACKS 35773
+G4WT0 >  %%% EVENT 8000 NTRACKS 16 TOTAL NTRACKS 16
+G4WT4 >  %%% EVENT 9000 NTRACKS 8 TOTAL NTRACKS 39867
+G4WT3 >  %%% EVENT 10000 NTRACKS 10 TOTAL NTRACKS 2085
+G4WT4 >  %%% EVENT 11000 NTRACKS 9 TOTAL NTRACKS 43959
+G4WT6 >  %%% EVENT 12000 NTRACKS 8 TOTAL NTRACKS 4145
+G4WT4 >  %%% EVENT 13000 NTRACKS 10 TOTAL NTRACKS 48058
+G4WT2 >  %%% EVENT 14000 NTRACKS 9 TOTAL NTRACKS 49843
+G4WT5 >  %%% EVENT 15000 NTRACKS 8 TOTAL NTRACKS 8429
+G4WT4 >  %%% EVENT 16000 NTRACKS 10 TOTAL NTRACKS 52194
+G4WT2 >  %%% EVENT 17000 NTRACKS 8 TOTAL NTRACKS 54035
+G4WT3 >  %%% EVENT 18000 NTRACKS 9 TOTAL NTRACKS 12551
+G4WT4 >  %%% EVENT 19000 NTRACKS 9 TOTAL NTRACKS 56302
+G4WT2 >  %%% EVENT 20000 NTRACKS 13 TOTAL NTRACKS 58278
+G4WT7 >  %%% EVENT 21000 NTRACKS 8 TOTAL NTRACKS 14705
+G4WT6 >  %%% EVENT 22000 NTRACKS 8 TOTAL NTRACKS 16508
+G4WT5 >  %%% EVENT 23000 NTRACKS 9 TOTAL NTRACKS 18970
+G4WT4 >  %%% EVENT 24000 NTRACKS 10 TOTAL NTRACKS 62606
+G4WT2 >  %%% EVENT 25000 NTRACKS 12 TOTAL NTRACKS 64608
+G4WT7 >  %%% EVENT 26000 NTRACKS 11 TOTAL NTRACKS 20950
+G4WT6 >  %%% EVENT 27000 NTRACKS 8 TOTAL NTRACKS 22825
+G4WT0 >  %%% EVENT 28000 NTRACKS 9 TOTAL NTRACKS 25311
+G4WT3 >  %%% EVENT 29000 NTRACKS 9 TOTAL NTRACKS 27115
+G4WT1 >  %%% EVENT 30000 NTRACKS 9 TOTAL NTRACKS 26941
+G4WT5 >  %%% EVENT 31000 NTRACKS 9 TOTAL NTRACKS 29311
+G4WT4 >  %%% EVENT 32000 NTRACKS 8 TOTAL NTRACKS 72912
+G4WT2 >  %%% EVENT 33000 NTRACKS 8 TOTAL NTRACKS 75009
+G4WT3 >  %%% EVENT 34000 NTRACKS 10 TOTAL NTRACKS 33275
+G4WT6 >  %%% EVENT 35000 NTRACKS 8 TOTAL NTRACKS 33094
+G4WT0 >  %%% EVENT 36000 NTRACKS 8 TOTAL NTRACKS 35699
+G4WT7 >  %%% EVENT 37000 NTRACKS 14 TOTAL NTRACKS 35615
+G4WT1 >  %%% EVENT 38000 NTRACKS 9 TOTAL NTRACKS 37206
+G4WT5 >  %%% EVENT 39000 NTRACKS 9 TOTAL NTRACKS 39713
+G4WT4 >  %%% EVENT 40000 NTRACKS 8 TOTAL NTRACKS 83376
+G4WT2 >  %%% EVENT 41000 NTRACKS 9 TOTAL NTRACKS 85291
+G4WT3 >  %%% EVENT 42000 NTRACKS 13 TOTAL NTRACKS 43809
+G4WT6 >  %%% EVENT 43000 NTRACKS 8 TOTAL NTRACKS 43445
+G4WT0 >  %%% EVENT 44000 NTRACKS 8 TOTAL NTRACKS 46251
+G4WT7 >  %%% EVENT 45000 NTRACKS 8 TOTAL NTRACKS 46033
+G4WT1 >  %%% EVENT 46000 NTRACKS 8 TOTAL NTRACKS 47489
+G4WT3 >  %%% EVENT 47000 NTRACKS 9 TOTAL NTRACKS 50082
+G4WT4 >  %%% EVENT 48000 NTRACKS 10 TOTAL NTRACKS 93835
+G4WT2 >  %%% EVENT 49000 NTRACKS 10 TOTAL NTRACKS 95591
+G4WT3 >  %%% EVENT 50000 NTRACKS 20 TOTAL NTRACKS 54344
+G4WT6 >  %%% EVENT 51000 NTRACKS 12 TOTAL NTRACKS 53803
+G4WT0 >  %%% EVENT 52000 NTRACKS 8 TOTAL NTRACKS 56867
+G4WT7 >  %%% EVENT 53000 NTRACKS 8 TOTAL NTRACKS 56499
+G4WT1 >  %%% EVENT 54000 NTRACKS 8 TOTAL NTRACKS 58170
+G4WT3 >  %%% EVENT 55000 NTRACKS 8 TOTAL NTRACKS 60632
+G4WT4 >  %%% EVENT 56000 NTRACKS 10 TOTAL NTRACKS 104353
+G4WT2 >  %%% EVENT 57000 NTRACKS 12 TOTAL NTRACKS 105877
+G4WT7 >  %%% EVENT 58000 NTRACKS 9 TOTAL NTRACKS 62756
+G4WT6 >  %%% EVENT 59000 NTRACKS 9 TOTAL NTRACKS 64071
+G4WT0 >  %%% EVENT 60000 NTRACKS 12 TOTAL NTRACKS 67150
+G4WT4 >  %%% EVENT 61000 NTRACKS 8 TOTAL NTRACKS 110585
+G4WT1 >  %%% EVENT 62000 NTRACKS 8 TOTAL NTRACKS 68443
+G4WT0 >  %%% EVENT 63000 NTRACKS 8 TOTAL NTRACKS 71459
+G4WT5 >  %%% EVENT 64000 NTRACKS 9 TOTAL NTRACKS 72911
+G4WT1 >  %%% EVENT 65000 NTRACKS 18 TOTAL NTRACKS 72553
+G4WT4 >  %%% EVENT 66000 NTRACKS 8 TOTAL NTRACKS 116867
+G4WT2 >  %%% EVENT 67000 NTRACKS 10 TOTAL NTRACKS 118534
+G4WT3 >  %%% EVENT 68000 NTRACKS 10 TOTAL NTRACKS 76988
+G4WT7 >  %%% EVENT 69000 NTRACKS 8 TOTAL NTRACKS 77334
+G4WT6 >  %%% EVENT 70000 NTRACKS 8 TOTAL NTRACKS 78337
+G4WT0 >  %%% EVENT 71000 NTRACKS 10 TOTAL NTRACKS 81765
+G4WT4 >  %%% EVENT 72000 NTRACKS 9 TOTAL NTRACKS 125147
+G4WT6 >  %%% EVENT 73000 NTRACKS 8 TOTAL NTRACKS 82508
+G4WT7 >  %%% EVENT 74000 NTRACKS 10 TOTAL NTRACKS 83694
+G4WT2 >  %%% EVENT 75000 NTRACKS 8 TOTAL NTRACKS 129300
+G4WT3 >  %%% EVENT 76000 NTRACKS 8 TOTAL NTRACKS 87111
+G4WT4 >  %%% EVENT 77000 NTRACKS 8 TOTAL NTRACKS 131303
+G4WT1 >  %%% EVENT 78000 NTRACKS 16 TOTAL NTRACKS 89293
+G4WT3 >  %%% EVENT 79000 NTRACKS 8 TOTAL NTRACKS 91160
+G4WT5 >  %%% EVENT 80000 NTRACKS 12 TOTAL NTRACKS 93565
+G4WT6 >  %%% EVENT 81000 NTRACKS 10 TOTAL NTRACKS 92782
+G4WT3 >  %%% EVENT 82000 NTRACKS 10 TOTAL NTRACKS 95231
+G4WT2 >  %%% EVENT 83000 NTRACKS 28 TOTAL NTRACKS 139873
+G4WT0 >  %%% EVENT 84000 NTRACKS 8 TOTAL NTRACKS 98593
+G4WT4 >  %%% EVENT 85000 NTRACKS 9 TOTAL NTRACKS 141621
+G4WT1 >  %%% EVENT 86000 NTRACKS 8 TOTAL NTRACKS 99703
+G4WT4 >  %%% EVENT 87000 NTRACKS 29 TOTAL NTRACKS 143748
+G4WT5 >  %%% EVENT 88000 NTRACKS 8 TOTAL NTRACKS 104000
+G4WT0 >  %%% EVENT 89000 NTRACKS 8 TOTAL NTRACKS 104854
+G4WT3 >  %%% EVENT 90000 NTRACKS 9 TOTAL NTRACKS 105769
+G4WT5 >  %%% EVENT 91000 NTRACKS 8 TOTAL NTRACKS 108141
+G4WT6 >  %%% EVENT 92000 NTRACKS 24 TOTAL NTRACKS 107303
+G4WT4 >  %%% EVENT 93000 NTRACKS 8 TOTAL NTRACKS 152122
+G4WT6 >  %%% EVENT 94000 NTRACKS 11 TOTAL NTRACKS 109523
+G4WT2 >  %%% EVENT 95000 NTRACKS 10 TOTAL NTRACKS 154558
+G4WT4 >  %%% EVENT 96000 NTRACKS 9 TOTAL NTRACKS 156268
+G4WT0 >  %%% EVENT 97000 NTRACKS 19 TOTAL NTRACKS 115270
+G4WT4 >  %%% EVENT 98000 NTRACKS 9 TOTAL NTRACKS 158367
+G4WT7 >  %%% EVENT 99000 NTRACKS 11 TOTAL NTRACKS 116613
  Run terminated.
 Run Summary
   Number of events processed : 100000
-  User=42.630000s Real=1.102446s Sys=1.360000s [Cpu=3990.2%]
+  User=6.590000s Real=1.034007s Sys=0.070000s [Cpu=644.1%]
 @@@@ GmCountProcessesUA
  PART_COUNT: Co60 = 100000
  PART_COUNT: Ni60 = 100000
- PART_COUNT: Ni60[1332.51400] = 100000
+ PART_COUNT: Ni60[1332.51400] = 99999
  PART_COUNT: Ni60[2158.63200] = 4
- PART_COUNT: Ni60[2505.75300] = 99889
+ PART_COUNT: Ni60[2505.75300] = 99861
  PART_COUNT: anti_nu_e = 100000
- PART_COUNT: e+ = 49
- PART_COUNT: e- = 332357
- PART_COUNT: gamma = 206703
+ PART_COUNT: e+ = 42
+ PART_COUNT: e- = 333984
+ PART_COUNT: gamma = 206666
  PROC_COUNT Co60 : RadioactiveDecay = 100000
  PROC_COUNT Co60 : ALL = 100000
  PROC_COUNT Ni60 : NoProcess = 100000
  PROC_COUNT Ni60 : ionIoni_NoSeco = 100000
  PROC_COUNT Ni60 : ALL = 200000
- PROC_COUNT Ni60[1332.51400] : RadioactiveDecay = 100000
- PROC_COUNT Ni60[1332.51400] : ALL = 100000
+ PROC_COUNT Ni60[1332.51400] : RadioactiveDecay = 99999
+ PROC_COUNT Ni60[1332.51400] : ALL = 99999
  PROC_COUNT Ni60[2158.63200] : RadioactiveDecay = 4
  PROC_COUNT Ni60[2158.63200] : ALL = 4
- PROC_COUNT Ni60[2505.75300] : RadioactiveDecay = 99889
- PROC_COUNT Ni60[2505.75300] : ALL = 99889
- PROC_COUNT anti_nu_e : Transportation = 357101
- PROC_COUNT anti_nu_e : ALL = 357101
- PROC_COUNT e+ : annihil = 49
- PROC_COUNT e+ : eIoni_NoSeco = 51
- PROC_COUNT e+ : ALL = 100
- PROC_COUNT e- : Transportation = 7764
- PROC_COUNT e- : eBrem = 6249
- PROC_COUNT e- : eBrem_NoSeco = 127
- PROC_COUNT e- : eIoni = 26900
- PROC_COUNT e- : eIoni_NoSeco = 392892
- PROC_COUNT e- : msc = 93863
- PROC_COUNT e- : ALL = 527795
- PROC_COUNT gamma : Rayl = 3509
- PROC_COUNT gamma : Transportation = 728783
- PROC_COUNT gamma : compt = 166918
- PROC_COUNT gamma : conv = 49
- PROC_COUNT gamma : phot = 9574
-PROC_COUNT gamma : ALL = 908833
+ PROC_COUNT Ni60[2505.75300] : RadioactiveDecay = 99861
+ PROC_COUNT Ni60[2505.75300] : ALL = 99861
+ PROC_COUNT anti_nu_e : Transportation = 356862
+ PROC_COUNT anti_nu_e : ALL = 356862
+ PROC_COUNT e+ : Transportation = 2
+ PROC_COUNT e+ : annihil = 41
+ PROC_COUNT e+ : eIoni = 14
+ PROC_COUNT e+ : eIoni_NoSeco = 47
+ PROC_COUNT e+ : msc = 12
+ PROC_COUNT e+ : ALL = 116
+ PROC_COUNT e- : Transportation = 7657
+ PROC_COUNT e- : eBrem = 6230
+ PROC_COUNT e- : eBrem_NoSeco = 134
+ PROC_COUNT e- : eIoni = 26972
+ PROC_COUNT e- : eIoni_NoSeco = 394286
+ PROC_COUNT e- : msc = 92563
+ PROC_COUNT e- : ALL = 527842
+ PROC_COUNT gamma : Rayl = 3492
+ PROC_COUNT gamma : Transportation = 727846
+ PROC_COUNT gamma : compt = 167336
+ PROC_COUNT gamma : conv = 42
+ PROC_COUNT gamma : phot = 9757
+PROC_COUNT gamma : ALL = 908473
 PROC_CREATOR_COUNT Co60 : Primary = 100000
 PROC_CREATOR_COUNT Ni60 : RadioactiveDecay = 100000
-PROC_CREATOR_COUNT Ni60[1332.51400] : RadioactiveDecay = 100000
+PROC_CREATOR_COUNT Ni60[1332.51400] : RadioactiveDecay = 99999
 PROC_CREATOR_COUNT Ni60[2158.63200] : RadioactiveDecay = 4
-PROC_CREATOR_COUNT Ni60[2505.75300] : RadioactiveDecay = 99889
+PROC_CREATOR_COUNT Ni60[2505.75300] : RadioactiveDecay = 99861
 PROC_CREATOR_COUNT anti_nu_e : RadioactiveDecay = 100000
-PROC_CREATOR_COUNT e+ : conv = 49
-PROC_CREATOR_COUNT e- : RadioactiveDecay = 100158
-PROC_CREATOR_COUNT e- : compt = 166678
-PROC_CREATOR_COUNT e- : conv = 49
-PROC_CREATOR_COUNT e- : eIoni = 26900
-PROC_CREATOR_COUNT e- : phot = 38572
-PROC_CREATOR_COUNT gamma : RadioactiveDecay = 199877
-PROC_CREATOR_COUNT gamma : annihil = 98
-PROC_CREATOR_COUNT gamma : eBrem = 6249
-PROC_CREATOR_COUNT gamma : phot = 479
+PROC_CREATOR_COUNT e+ : conv = 42
+PROC_CREATOR_COUNT e- : RadioactiveDecay = 100182
+PROC_CREATOR_COUNT e- : compt = 167140
+PROC_CREATOR_COUNT e- : conv = 42
+PROC_CREATOR_COUNT e- : eIoni = 26986
+PROC_CREATOR_COUNT e- : phot = 39634
+PROC_CREATOR_COUNT gamma : RadioactiveDecay = 199844
+PROC_CREATOR_COUNT gamma : annihil = 82
+PROC_CREATOR_COUNT gamma : eBrem = 6230
+PROC_CREATOR_COUNT gamma : phot = 510
 Graphics systems deleted.
 Visualization Manager deleting...
  GmAnalysisMgr::~GmAnalysisMgr( bNormalizeToNEvents 1 GmStepDataHistosUA_enterDetF_GmClassifierByParticle.exercise4a:NormalizeToNEvents
-=== saving histograms in file === GmStepDataHistosUA_enterDetF_GmClassifierByParticle.exercise4a.csv
  GmAnalysisMgr::~GmAnalysisMgr( bNormalizeToNEvents 1 GmStepDataHistosUA_enterDetF_historyComptonF.exercise4a:NormalizeToNEvents
-=== saving histograms in file === GmStepDataHistosUA_enterDetF_historyComptonF.exercise4a.csv
  GmAnalysisMgr::~GmAnalysisMgr( bNormalizeToNEvents 1 GmStepDataHistosUA_exitDetF_GmClassifierByParticle.exercise4a:NormalizeToNEvents
-=== saving histograms in file === GmStepDataHistosUA_exitDetF_GmClassifierByParticle.exercise4a.csv
  GmAnalysisMgr::~GmAnalysisMgr( bNormalizeToNEvents 1 hits.exercise4a:NormalizeToNEvents
-=== saving histograms in file === hits.exercise4a.csv
-GAMOS ends RUN at : Fri Nov 20 22:05:40 CET 2026
+GAMOS ends RUN at : Tue Dec  8 12:49:43 CET 2026

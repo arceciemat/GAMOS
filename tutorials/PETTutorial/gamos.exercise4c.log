@@ -246,6 +246,7 @@ G4VDecayChannel::FillDaughters() - [ mu- ]2:nu_mu is not defined !!
 /gamos/generator/addIsotopeSource source F18 1.E9*becquerel
 /gamos/generator/positionDist source GmGenerDistPositionInG4Volumes "water sphere"
 /run/beamOn 1000
+GmRunMessenger: random engine seeded once every 2 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -281,27 +282,11 @@ Index : 3     used in the geometry : Yes
 
 ### Run 0 starts.
 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 20 (was 31) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 20 (was 31) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
 ==========================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 50 tasks with 20 events/task...
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 2 events/task...
 ==========================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=1.200000s Real=0.465706s Sys=0.290000s [Cpu=319.9%]
+  User=0.260000s Real=0.271276s Sys=0.020000s [Cpu=103.2%]

@@ -245,6 +245,7 @@ G4ThreeVector GmGenerDistPositionDiscFromFile::GeneratePosition( GmParticleSourc
 				      << " ener-prob D " << (*iteD).first << " " << (*iteD).second
 				      << " ener-prob U " << (*iteU).first << " " << (*iteU).second
 							     << " slope " << slope << G4endl;
+#endif
   }
 
   if( radius < 0 ) {
@@ -324,4 +325,3 @@ void GmGenerDistPositionDiscFromFile::SetParams( const std::vector<G4String>& pa
 
 }
 
-#endif

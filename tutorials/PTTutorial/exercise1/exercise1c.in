@@ -2,11 +2,13 @@
 /tracking/verbose 0
 
 # GEOMETRY
-/gamos/setParam GmGeometryFromText:FileName ./phantomBox.geom
+/gamos/setParam GmGeometryFromText:FileName ../exercise0/phantom.geom
 /gamos/geometry GmGeometryFromText
 
+#---------- exercise 1c ----------
 # PHYSICS
-/gamos/physicsList G4QGSP_BIC_AllHP
+/gamos/physicsList HadrontherapyPhysics
+#---------------------------------
 
 # PRIMARY GENERATOR
 /gamos/generator GmGenerator
@@ -14,18 +16,26 @@
 # GEANT4 INITIALISATION
 /run/initialize
 
+#---------- exercise 1c ----------
+# DECAY PROCESSES ARE INCLUDED TO HadronTherapyPhysics
+#---------------------------------
+
 # SOURCE
-/control/execute ./pbsSource.in
+/control/execute ../exercise0/pbsSource.in
 
 # STATISTICS
 /gamos/userAction GmCountTracksUA
 
-#---------- exercise 0b ----------
+#---------- exercise 1c ----------
 # FILTER "IN PHANTOM"
-/gamos/filter inPhantomFilter GmInLogicalVolumeFilter phantomBox
+/gamos/filter inPhantomFilter GmInLogicalVolumeFilter phantom
 
-# COUNT PROCESSES AND PARTICLES IN THE PHANTOM
-/gamos/userAction GmCountProcessesUA inPhantomFilter
+# FILTER "IN PHANTOM & ONLY SECONDARIES"
+/gamos/filter secondariesInPhantomFilter GmANDFilter inPhantomFilter GmSecondaryFilter
 
-# SIMULATION
+# COUNT SECONDARY PARTICLES IN PHANTOM
+/gamos/userAction GmCountProcessesUA secondariesInPhantomFilter
+#---------------------------------
+
+# RUN  SIMULATION
 /run/beamOn 1000

@@ -243,6 +243,7 @@ G4VDecayChannel::FillDaughters() - [ mu- ]2:nu_mu is not defined !!
 /gamos/userAction GmHitsHistosUA
 /gamos/userAction GmCountTracksUA
 /run/beamOn 100000
+GmRunMessenger: random engine seeded once every 200 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -272,10 +273,10 @@ Index : 2     used in the geometry : Yes
 ### Run 0 starts.
 
 ============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 316 tasks with 316 events/task...
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 200 events/task...
 ============================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 100000
-  User=14.480000s Real=0.599631s Sys=0.090000s [Cpu=2429.8%]
+  User=1.530000s Real=0.199000s Sys=0.020000s [Cpu=778.9%]

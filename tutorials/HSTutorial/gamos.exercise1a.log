@@ -237,17 +237,8 @@ G4VDecayChannel::FillDaughters() - [ mu- ]2:nu_mu is not defined !!
 /gamos/analysis/histo1Min *Pos* -2.5
 /gamos/analysis/histo1Max *Pos* 2.5
 /gamos/userAction GmGenerHistosUA
- CreateHisto1D gener: KinEnergy = 130000001
- CreateHisto1D gener: Position X = 130000011
- CreateHisto1D gener: Position Y = 130000012
- CreateHisto1D gener: Position Z = 130000013
- CreateHisto2D gener: Position XY = 130000021
- CreateHisto2D gener: Position XZ = 130000022
- CreateHisto2D gener: Position YZ = 130000023
- CreateHisto1D gener: Angle theta = 130000111
- CreateHisto1D gener: Angle phi = 130000112
- CreateHisto1D gener: Time between source decays (ns) = 130000211
 /run/beamOn 1000
+GmRunMessenger: random engine seeded once every 2 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -283,27 +274,11 @@ Index : 3     used in the geometry : Yes
 
 ### Run 0 starts.
 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 20 (was 31) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 20 (was 31) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
 ==========================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 50 tasks with 20 events/task...
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 2 events/task...
 ==========================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=0.710000s Real=0.581612s Sys=0.040000s [Cpu=129.0%]
+  User=0.190000s Real=11.412215s Sys=0.060000s [Cpu=2.2%]

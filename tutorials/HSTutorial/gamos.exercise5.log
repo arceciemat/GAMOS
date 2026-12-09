@@ -236,37 +236,37 @@ G4VDecayChannel::FillDaughters() - [ mu- ]2:nu_mu is not defined !!
 /gamos/generator/positionDist source GmGenerDistPositionInG4Volumes source
 /gamos/setParam GmStepDataBinFileUA_GmPrimaryFilter_noTransportFilter:DataList Particle InitialProcess InitialKineticEnergy AccumulatedEnergyLost
 /gamos/filter transportFilter GmProcessFilter Transportation
-GenericIon GetG4Process Transportation Transportation 0x5f8d7c550a00
-He3 GetG4Process Transportation Transportation 0x5f8d7c550a00
-alpha GetG4Process Transportation Transportation 0x5f8d7c550a00
-anti_He3 GetG4Process Transportation Transportation 0x5f8d7c550a00
-anti_alpha GetG4Process Transportation Transportation 0x5f8d7c550a00
-anti_deuteron GetG4Process Transportation Transportation 0x5f8d7c550a00
-anti_doublehyperH4 GetG4Process Transportation Transportation 0x5f8d7c550a00
-anti_doublehyperdoubleneutron GetG4Process Transportation Transportation 0x5f8d7c550a00
-anti_hyperH4 GetG4Process Transportation Transportation 0x5f8d7c550a00
-anti_hyperHe5 GetG4Process Transportation Transportation 0x5f8d7c550a00
-anti_hyperalpha GetG4Process Transportation Transportation 0x5f8d7c550a00
-anti_hypertriton GetG4Process Transportation Transportation 0x5f8d7c550a00
-anti_nu_e GetG4Process Transportation Transportation 0x5f8d7c550a00
-anti_triton GetG4Process Transportation Transportation 0x5f8d7c550a00
-chargedgeantino GetG4Process Transportation Transportation 0x5f8d7c550a00
-deuteron GetG4Process Transportation Transportation 0x5f8d7c550a00
-doublehyperH4 GetG4Process Transportation Transportation 0x5f8d7c550a00
-doublehyperdoubleneutron GetG4Process Transportation Transportation 0x5f8d7c550a00
-e+ GetG4Process Transportation Transportation 0x5f8d7c550a00
-e- GetG4Process Transportation Transportation 0x5f8d7c550a00
-gamma GetG4Process Transportation Transportation 0x5f8d7c550a00
-geantino GetG4Process Transportation Transportation 0x5f8d7c550a00
-hyperH4 GetG4Process Transportation Transportation 0x5f8d7c550a00
-hyperHe5 GetG4Process Transportation Transportation 0x5f8d7c550a00
-hyperalpha GetG4Process Transportation Transportation 0x5f8d7c550a00
-hypertriton GetG4Process Transportation Transportation 0x5f8d7c550a00
-mu+ GetG4Process Transportation Transportation 0x5f8d7c550a00
-mu- GetG4Process Transportation Transportation 0x5f8d7c550a00
-nu_e GetG4Process Transportation Transportation 0x5f8d7c550a00
-opticalphoton GetG4Process Transportation Transportation 0x5f8d7c550a00
-triton GetG4Process Transportation Transportation 0x5f8d7c550a00
+GenericIon GetG4Process Transportation Transportation 0x5c72e461d7a0
+He3 GetG4Process Transportation Transportation 0x5c72e461d7a0
+alpha GetG4Process Transportation Transportation 0x5c72e461d7a0
+anti_He3 GetG4Process Transportation Transportation 0x5c72e461d7a0
+anti_alpha GetG4Process Transportation Transportation 0x5c72e461d7a0
+anti_deuteron GetG4Process Transportation Transportation 0x5c72e461d7a0
+anti_doublehyperH4 GetG4Process Transportation Transportation 0x5c72e461d7a0
+anti_doublehyperdoubleneutron GetG4Process Transportation Transportation 0x5c72e461d7a0
+anti_hyperH4 GetG4Process Transportation Transportation 0x5c72e461d7a0
+anti_hyperHe5 GetG4Process Transportation Transportation 0x5c72e461d7a0
+anti_hyperalpha GetG4Process Transportation Transportation 0x5c72e461d7a0
+anti_hypertriton GetG4Process Transportation Transportation 0x5c72e461d7a0
+anti_nu_e GetG4Process Transportation Transportation 0x5c72e461d7a0
+anti_triton GetG4Process Transportation Transportation 0x5c72e461d7a0
+chargedgeantino GetG4Process Transportation Transportation 0x5c72e461d7a0
+deuteron GetG4Process Transportation Transportation 0x5c72e461d7a0
+doublehyperH4 GetG4Process Transportation Transportation 0x5c72e461d7a0
+doublehyperdoubleneutron GetG4Process Transportation Transportation 0x5c72e461d7a0
+e+ GetG4Process Transportation Transportation 0x5c72e461d7a0
+e- GetG4Process Transportation Transportation 0x5c72e461d7a0
+gamma GetG4Process Transportation Transportation 0x5c72e461d7a0
+geantino GetG4Process Transportation Transportation 0x5c72e461d7a0
+hyperH4 GetG4Process Transportation Transportation 0x5c72e461d7a0
+hyperHe5 GetG4Process Transportation Transportation 0x5c72e461d7a0
+hyperalpha GetG4Process Transportation Transportation 0x5c72e461d7a0
+hypertriton GetG4Process Transportation Transportation 0x5c72e461d7a0
+mu+ GetG4Process Transportation Transportation 0x5c72e461d7a0
+mu- GetG4Process Transportation Transportation 0x5c72e461d7a0
+nu_e GetG4Process Transportation Transportation 0x5c72e461d7a0
+opticalphoton GetG4Process Transportation Transportation 0x5c72e461d7a0
+triton GetG4Process Transportation Transportation 0x5c72e461d7a0
 /gamos/filter noTransportFilter GmInverseFilter transportFilter
 /gamos/userAction GmStepDataBinFileUA GmPrimaryFilter noTransportFilter
 /gamos/setParam GmTrackDataBinFileUA:DataList Particle AccumulatedEnergyLost
@@ -307,27 +307,11 @@ Index : 3     used in the geometry : Yes
 
 ### Run 0 starts.
 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 2 (was 10) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 2 (was 10) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
-=========================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 50 tasks with 2 events/task...
-=========================================================================================
+==========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 10 tasks with 10 events/task...
+==========================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 100
-  User=0.520000s Real=0.318191s Sys=0.010000s [Cpu=166.6%]
+  User=0.040000s Real=0.256761s Sys=0.010000s [Cpu=19.5%]

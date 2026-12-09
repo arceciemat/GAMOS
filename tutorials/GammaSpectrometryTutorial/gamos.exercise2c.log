@@ -408,6 +408,7 @@ hIoni:  for pi-  XStype:3  SubType=2
 /gamos/userAction GmTrackDataHistosUA GmPrimaryFilter GmClassifierByParticle
 /gamos/userAction GmCountProcessesUA
 /run/beamOn 5000
+GmRunMessenger: random engine seeded once every 10 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -450,68 +451,72 @@ Index : 4     used in the geometry : Yes
 
 ### Run 0 starts.
 
-==========================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 71 tasks with 70 events/task...
-==========================================================================================
+===========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 10 events/task...
+===========================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 5000
-  User=4.400000s Real=0.188212s Sys=1.530000s [Cpu=3150.7%]
+  User=0.740000s Real=0.291578s Sys=0.040000s [Cpu=267.5%]
 @@@@ GmCountProcessesUA
  PART_COUNT: Al27 = 5000
- PART_COUNT: Al27[2212.01000] = 8
- PART_COUNT: Al27[843.76000] = 3
+ PART_COUNT: Al27[1014.56000] = 1
+ PART_COUNT: Al27[2212.01000] = 13
+ PART_COUNT: Al27[2734.90000] = 2
  PART_COUNT: Si27 = 5000
- PART_COUNT: e+ = 4997
- PART_COUNT: e- = 20295
- PART_COUNT: gamma = 10926
+ PART_COUNT: e+ = 4998
+ PART_COUNT: e- = 20509
+ PART_COUNT: gamma = 10953
  PART_COUNT: nu_e = 5000
  PROC_COUNT Al27 : NoProcess = 5000
  PROC_COUNT Al27 : ionIoni_NoSeco = 5000
  PROC_COUNT Al27 : ALL = 10000
- PROC_COUNT Al27[2212.01000] : RadioactiveDecay = 8
- PROC_COUNT Al27[2212.01000] : ALL = 8
- PROC_COUNT Al27[843.76000] : RadioactiveDecay = 3
- PROC_COUNT Al27[843.76000] : ALL = 3
+ PROC_COUNT Al27[1014.56000] : RadioactiveDecay = 1
+ PROC_COUNT Al27[1014.56000] : ALL = 1
+ PROC_COUNT Al27[2212.01000] : RadioactiveDecay = 13
+ PROC_COUNT Al27[2212.01000] : ALL = 13
+ PROC_COUNT Al27[2734.90000] : RadioactiveDecay = 2
+ PROC_COUNT Al27[2734.90000] : ALL = 2
  PROC_COUNT Si27 : RadioactiveDecay = 5000
  PROC_COUNT Si27 : ALL = 5000
- PROC_COUNT e+ : Transportation = 1588
- PROC_COUNT e+ : annihil = 4939
- PROC_COUNT e+ : eBrem = 867
- PROC_COUNT e+ : eBrem_NoSeco = 26
- PROC_COUNT e+ : eIoni = 3331
- PROC_COUNT e+ : eIoni_NoSeco = 15353
- PROC_COUNT e+ : msc = 10999
- PROC_COUNT e+ : ALL = 37103
- PROC_COUNT e- : Transportation = 159
- PROC_COUNT e- : eBrem = 136
- PROC_COUNT e- : eBrem_NoSeco = 3
- PROC_COUNT e- : eIoni = 663
- PROC_COUNT e- : eIoni_NoSeco = 21328
- PROC_COUNT e- : msc = 2307
- PROC_COUNT e- : ALL = 24596
- PROC_COUNT gamma : Rayl = 373
- PROC_COUNT gamma : Transportation = 36990
- PROC_COUNT gamma : compt = 12259
+ PROC_COUNT e+ : Transportation = 1574
+ PROC_COUNT e+ : annihil = 4937
+ PROC_COUNT e+ : eBrem = 885
+ PROC_COUNT e+ : eBrem_NoSeco = 33
+ PROC_COUNT e+ : eIoni = 3303
+ PROC_COUNT e+ : eIoni_NoSeco = 15215
+ PROC_COUNT e+ : msc = 11348
+ PROC_COUNT e+ : ALL = 37295
+ PROC_COUNT e- : Transportation = 172
+ PROC_COUNT e- : eBrem = 130
+ PROC_COUNT e- : eBrem_NoSeco = 5
+ PROC_COUNT e- : eIoni = 775
+ PROC_COUNT e- : eIoni_NoSeco = 21725
+ PROC_COUNT e- : msc = 2338
+ PROC_COUNT e- : ALL = 25145
+ PROC_COUNT gamma : Rayl = 427
+ PROC_COUNT gamma : Transportation = 37035
+ PROC_COUNT gamma : compt = 12159
  PROC_COUNT gamma : conv = 1
- PROC_COUNT gamma : phot = 1206
- PROC_COUNT gamma : ALL = 50829
- PROC_COUNT nu_e : Transportation = 17719
-PROC_COUNT nu_e : ALL = 17719
+ PROC_COUNT gamma : phot = 1250
+ PROC_COUNT gamma : ALL = 50872
+ PROC_COUNT nu_e : Transportation = 17746
+PROC_COUNT nu_e : ALL = 17746
 PROC_CREATOR_COUNT Al27 : RadioactiveDecay = 5000
-PROC_CREATOR_COUNT Al27[2212.01000] : RadioactiveDecay = 8
-PROC_CREATOR_COUNT Al27[843.76000] : RadioactiveDecay = 3
+PROC_CREATOR_COUNT Al27[1014.56000] : RadioactiveDecay = 1
+PROC_CREATOR_COUNT Al27[2212.01000] : RadioactiveDecay = 13
+PROC_CREATOR_COUNT Al27[2734.90000] : RadioactiveDecay = 2
 PROC_CREATOR_COUNT Si27 : Primary = 5000
-PROC_CREATOR_COUNT e+ : RadioactiveDecay = 4996
+PROC_CREATOR_COUNT e+ : RadioactiveDecay = 4997
 PROC_CREATOR_COUNT e+ : conv = 1
-PROC_CREATOR_COUNT e- : RadioactiveDecay = 17
-PROC_CREATOR_COUNT e- : compt = 12238
+PROC_CREATOR_COUNT e- : RadioactiveDecay = 11
+PROC_CREATOR_COUNT e- : compt = 12139
 PROC_CREATOR_COUNT e- : conv = 1
-PROC_CREATOR_COUNT e- : eIoni = 3994
-PROC_CREATOR_COUNT e- : phot = 4045
-PROC_CREATOR_COUNT gamma : RadioactiveDecay = 11
-PROC_CREATOR_COUNT gamma : annihil = 9878
-PROC_CREATOR_COUNT gamma : eBrem = 1003
-PROC_CREATOR_COUNT gamma : phot = 34
+PROC_CREATOR_COUNT e- : eIoni = 4078
+PROC_CREATOR_COUNT e- : phot = 4280
+PROC_CREATOR_COUNT gamma : RadioactiveDecay = 17
+PROC_CREATOR_COUNT gamma : annihil = 9874
+PROC_CREATOR_COUNT gamma : eBrem = 1015
+PROC_CREATOR_COUNT gamma : phot = 47
 PROC_CREATOR_COUNT nu_e : RadioactiveDecay = 5000

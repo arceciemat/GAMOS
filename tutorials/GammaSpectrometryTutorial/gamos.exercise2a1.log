@@ -403,7 +403,7 @@ hIoni:  for pi-  XStype:3  SubType=2
 /gamos/userAction GmHitsHistosUA
 /gamos/userAction GmCountTracksUA
 /gamos/filter radF GmCreatorProcessFilter RadioactiveDecay
-GenericIon GetG4Process RadioactiveDecay RadioactiveDecay 0x5878b158ca00
+GenericIon GetG4Process RadioactiveDecay RadioactiveDecay 0x575251ac9380
 /gamos/analysis/histo1Max *Time* 1.E9
 /gamos/setParam GmTrackDataHistosUA:DataList InitialTime/second
 /gamos/userAction GmTrackDataHistosUA
@@ -452,27 +452,11 @@ Index : 4     used in the geometry : Yes
 
 ### Run 0 starts.
 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 2 (was 10) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 2 (was 10) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
-=========================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 50 tasks with 2 events/task...
-=========================================================================================
+==========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 10 tasks with 10 events/task...
+==========================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 100
-  User=1.490000s Real=5.312033s Sys=1.750000s [Cpu=61.0%]
+  User=0.320000s Real=0.355469s Sys=0.090000s [Cpu=115.3%]

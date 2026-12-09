@@ -414,6 +414,7 @@ hIoni:  for pi-  XStype:3  SubType=2
 /gamos/userAction GmCountProcessesUA
 /run/setCut 10
 /run/beamOn 10000
+GmRunMessenger: random engine seeded once every 20 events (GmRunManager:EventModulo)
 /run/physicsModified
 
 ### ===  Deexcitation model UAtomDeexcitation is activated for 1 region:
@@ -485,74 +486,73 @@ Index : 4     used in the geometry : Yes
 
 ### Run 0 starts.
 
-============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 100 tasks with 100 events/task...
-============================================================================================
+===========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 20 events/task...
+===========================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=32.710000s Real=16.527304s Sys=5.770000s [Cpu=232.8%]
+  User=25.320000s Real=13.640912s Sys=3.860000s [Cpu=213.9%]
 @@@@ GmCountProcessesUA
  PART_COUNT: Am241 = 10000
- PART_COUNT: Np237 = 9907
- PART_COUNT: Np237[102.95900] = 1418
- PART_COUNT: Np237[158.49700] = 150
- PART_COUNT: Np237[225.95700] = 3
- PART_COUNT: Np237[33.19629] = 2134
- PART_COUNT: Np237[368.60200] = 1
- PART_COUNT: Np237[59.54092] = 9924
- PART_COUNT: Np237[75.89900] = 6
+ PART_COUNT: Np237 = 9988
+ PART_COUNT: Np237[102.95900] = 1423
+ PART_COUNT: Np237[158.49700] = 176
+ PART_COUNT: Np237[225.95700] = 2
+ PART_COUNT: Np237[33.19629] = 2123
+ PART_COUNT: Np237[395.53000] = 1
+ PART_COUNT: Np237[59.54092] = 9933
+ PART_COUNT: Np237[75.89900] = 7
  PART_COUNT: alpha = 10000
- PART_COUNT: e- = 141974
- PART_COUNT: gamma = 8457
+ PART_COUNT: e- = 143710
+ PART_COUNT: gamma = 8442
  PROC_COUNT Am241 : RadioactiveDecay = 10000
  PROC_COUNT Am241 : ALL = 10000
- PROC_COUNT Np237 : RadioactiveDecay = 9907
- PROC_COUNT Np237 : ionIoni_NoSeco = 9907
- PROC_COUNT Np237 : ALL = 19814
- PROC_COUNT Np237[102.95900] : RadioactiveDecay = 1418
- PROC_COUNT Np237[102.95900] : ALL = 1418
- PROC_COUNT Np237[158.49700] : RadioactiveDecay = 150
- PROC_COUNT Np237[158.49700] : ALL = 150
- PROC_COUNT Np237[225.95700] : RadioactiveDecay = 3
- PROC_COUNT Np237[225.95700] : ALL = 3
- PROC_COUNT Np237[33.19629] : RadioactiveDecay = 2134
- PROC_COUNT Np237[33.19629] : ALL = 2134
- PROC_COUNT Np237[368.60200] : RadioactiveDecay = 1
- PROC_COUNT Np237[368.60200] : ALL = 1
- PROC_COUNT Np237[59.54092] : RadioactiveDecay = 9924
- PROC_COUNT Np237[59.54092] : ionIoni_NoSeco = 9923
- PROC_COUNT Np237[59.54092] : ALL = 19847
- PROC_COUNT Np237[75.89900] : RadioactiveDecay = 6
- PROC_COUNT Np237[75.89900] : ALL = 6
- PROC_COUNT alpha : Transportation = 16
- PROC_COUNT alpha : ionIoni_NoSeco = 9999
- PROC_COUNT alpha : ALL = 10015
- PROC_COUNT e- : Transportation = 15
- PROC_COUNT e- : eBrem = 3
- PROC_COUNT e- : eBrem_NoSeco = 1
- PROC_COUNT e- : eIoni_NoSeco = 142001
- PROC_COUNT e- : msc = 326
- PROC_COUNT e- : ALL = 142346
- PROC_COUNT gamma : Rayl = 1113
- PROC_COUNT gamma : Transportation = 9650
- PROC_COUNT gamma : compt = 4766
- PROC_COUNT gamma : phot = 6477
-PROC_COUNT gamma : ALL = 22006
+ PROC_COUNT Np237 : RadioactiveDecay = 9988
+ PROC_COUNT Np237 : ionIoni_NoSeco = 9988
+ PROC_COUNT Np237 : ALL = 19976
+ PROC_COUNT Np237[102.95900] : RadioactiveDecay = 1423
+ PROC_COUNT Np237[102.95900] : ALL = 1423
+ PROC_COUNT Np237[158.49700] : RadioactiveDecay = 176
+ PROC_COUNT Np237[158.49700] : ALL = 176
+ PROC_COUNT Np237[225.95700] : RadioactiveDecay = 2
+ PROC_COUNT Np237[225.95700] : ALL = 2
+ PROC_COUNT Np237[33.19629] : RadioactiveDecay = 2123
+ PROC_COUNT Np237[33.19629] : ALL = 2123
+ PROC_COUNT Np237[395.53000] : RadioactiveDecay = 1
+ PROC_COUNT Np237[395.53000] : ALL = 1
+ PROC_COUNT Np237[59.54092] : RadioactiveDecay = 9933
+ PROC_COUNT Np237[59.54092] : ionIoni_NoSeco = 9932
+ PROC_COUNT Np237[59.54092] : ALL = 19865
+ PROC_COUNT Np237[75.89900] : RadioactiveDecay = 7
+ PROC_COUNT Np237[75.89900] : ALL = 7
+ PROC_COUNT alpha : Transportation = 12
+ PROC_COUNT alpha : ionIoni_NoSeco = 10000
+ PROC_COUNT alpha : ALL = 10012
+ PROC_COUNT e- : Transportation = 9
+ PROC_COUNT e- : eBrem = 1
+ PROC_COUNT e- : eIoni_NoSeco = 143735
+ PROC_COUNT e- : msc = 184
+ PROC_COUNT e- : ALL = 143929
+ PROC_COUNT gamma : Rayl = 1048
+ PROC_COUNT gamma : Transportation = 9557
+ PROC_COUNT gamma : compt = 4685
+ PROC_COUNT gamma : phot = 6521
+PROC_COUNT gamma : ALL = 21811
 PROC_CREATOR_COUNT Am241 : Primary = 10000
-PROC_CREATOR_COUNT Np237 : RadioactiveDecay = 9907
-PROC_CREATOR_COUNT Np237[102.95900] : RadioactiveDecay = 1418
-PROC_CREATOR_COUNT Np237[158.49700] : RadioactiveDecay = 150
-PROC_CREATOR_COUNT Np237[225.95700] : RadioactiveDecay = 3
-PROC_CREATOR_COUNT Np237[33.19629] : RadioactiveDecay = 2134
-PROC_CREATOR_COUNT Np237[368.60200] : RadioactiveDecay = 1
-PROC_CREATOR_COUNT Np237[59.54092] : RadioactiveDecay = 9924
-PROC_CREATOR_COUNT Np237[75.89900] : RadioactiveDecay = 6
+PROC_CREATOR_COUNT Np237 : RadioactiveDecay = 9988
+PROC_CREATOR_COUNT Np237[102.95900] : RadioactiveDecay = 1423
+PROC_CREATOR_COUNT Np237[158.49700] : RadioactiveDecay = 176
+PROC_CREATOR_COUNT Np237[225.95700] : RadioactiveDecay = 2
+PROC_CREATOR_COUNT Np237[33.19629] : RadioactiveDecay = 2123
+PROC_CREATOR_COUNT Np237[395.53000] : RadioactiveDecay = 1
+PROC_CREATOR_COUNT Np237[59.54092] : RadioactiveDecay = 9933
+PROC_CREATOR_COUNT Np237[75.89900] : RadioactiveDecay = 7
 PROC_CREATOR_COUNT alpha : RadioactiveDecay = 10000
-PROC_CREATOR_COUNT e- : RadioactiveDecay = 119367
-PROC_CREATOR_COUNT e- : compt = 4630
-PROC_CREATOR_COUNT e- : phot = 17977
-PROC_CREATOR_COUNT gamma : RadioactiveDecay = 8344
-PROC_CREATOR_COUNT gamma : eBrem = 3
-PROC_CREATOR_COUNT gamma : phot = 110
+PROC_CREATOR_COUNT e- : RadioactiveDecay = 120850
+PROC_CREATOR_COUNT e- : compt = 4533
+PROC_CREATOR_COUNT e- : phot = 18327
+PROC_CREATOR_COUNT gamma : RadioactiveDecay = 8330
+PROC_CREATOR_COUNT gamma : eBrem = 1
+PROC_CREATOR_COUNT gamma : phot = 111

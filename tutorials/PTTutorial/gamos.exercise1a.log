@@ -1,6 +1,6 @@
-/control/execute exercise1a.inn
-/tracking/verbose 1
-/gamos/setParam GmGeometryFromText:FileName phantomBox.geom
+/control/execute exercise1a.in
+/tracking/verbose 0
+/gamos/setParam GmGeometryFromText:FileName ../exercise0/phantom.geom
 /gamos/geometry GmGeometryFromText
 /gamos/physicsList G4QGSP_BIC_HP
 <<< Geant4 Physics List simulation engine: QGSP_BIC_HP
@@ -12,7 +12,7 @@
 G4TaskRunManager :: Using G4ThreadPool...
 ==========================================================================================
 
-Checking overlaps for volume phantomBox:1 (G4Box) ... OK! 
+Checking overlaps for volume phantom:1 (G4Tubs) ... OK! 
 
  hInelastic QGSP_BIC_HP  Thresholds: 
     0) between BIC and BERT for p, n over the interval 1 to 1.5 GeV. 
@@ -838,16 +838,29 @@ Max 2J for sampling of angular correlations         10
 --> G4TaskRunManager::CreateAndStartWorkers() --> Initializing workers...
 =========================================================================
 
-/control/execute ./pbsSource.in
+/gamos/physics/addPhysics radioactiveDecay
+G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
+It will not be added !!
+
+-------- WWWW ------- G4Exception-START -------- WWWW -------
+*** G4Exception : Run0111
+      issued by : G4PhysicsListHelper::RegisterProcess
+Duplication of processes
+*** This is just a warning message. ***
+-------- WWWW -------- G4Exception-END --------- WWWW -------
+
+/control/execute ../exercise0/pbsSource.in
 /gamos/generator/addSingleParticleSource source proton 226.62*MeV
+/gamos/generator/energyDist source GmGenerDistEnergyConstant 226.62*MeV
+/gamos/generator/timeDist source GmGenerDistTimeConstantChange 32.*ps
 /gamos/generator/positionDist source GmGenerDistPositionDisc 1.5*mm 0. 0. -400.*mm
 /gamos/generator/directionDist source GmGenerDistDirectionCone 0. 0. 1. 3.6*mrad
 /gamos/userAction GmCountTracksUA
-/gamos/random/restoreSeeds 1201 1201
-Gamos Random: restoring seeds from file /home/arce/gamos/GAMOS.7.0/data/initialSeeds/initialSeeds.1e+11.1201 and throwing 1201+1 numbers
-Gamos Random: First random number is 0.454527
-
-/run/beamOn 20
+/gamos/filter inPhantomFilter GmInLogicalVolumeFilter phantom
+/gamos/filter secondariesInPhantomFilter GmANDFilter inPhantomFilter GmSecondaryFilter
+/gamos/userAction GmCountProcessesUA secondariesInPhantomFilter
+/run/beamOn 1000
+GmRunMessenger: random engine seeded once every 2 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -859,9 +872,9 @@ Index : 0     used in the geometry : Yes
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
- Material : G4_WATER
+ Material : NIST_PMMA
  Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.52521 keV    e-  277.633 keV    e+  270.823 keV proton 0 eV 
+ Energy thresholds :  gamma  2.41092 keV    e-  306.404 keV    e+  298.561 keV proton 0 eV 
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
@@ -869,27 +882,240 @@ Index : 1     used in the geometry : Yes
 
 ### Run 0 starts.
 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 1 (was 4) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 1 (was 4) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
-=========================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 20 tasks with 1 events/task...
-=========================================================================================
+==========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 2 events/task...
+==========================================================================================
 
  Run terminated.
 Run Summary
-  Number of events processed : 20
-  User=1.150000s Real=2.311484s Sys=0.050000s [Cpu=51.9%]
+  Number of events processed : 1000
+  User=1.450000s Real=0.207727s Sys=0.010000s [Cpu=702.8%]
+@@@@ GmCountProcessesUA_secondariesInPhantomFilter
+ PART_COUNT: B10 = 25
+ PART_COUNT: B10[718.38000] = 6
+ PART_COUNT: B11 = 51
+ PART_COUNT: Be10 = 1
+ PART_COUNT: Be7 = 9
+ PART_COUNT: Be8[3030.00000] = 1
+ PART_COUNT: Be9 = 4
+ PART_COUNT: C10 = 6
+ PART_COUNT: C11 = 26
+ PART_COUNT: C12 = 1297
+ PART_COUNT: C13 = 25
+ PART_COUNT: He3 = 13
+ PART_COUNT: Li6 = 7
+ PART_COUNT: Li7 = 16
+ PART_COUNT: Li8 = 1
+ PART_COUNT: N12 = 1
+ PART_COUNT: N13 = 2
+ PART_COUNT: N14 = 12
+ PART_COUNT: N14[2312.79800] = 3
+ PART_COUNT: N15 = 37
+ PART_COUNT: N16 = 1
+ PART_COUNT: O14 = 3
+ PART_COUNT: O15 = 21
+ PART_COUNT: O16 = 519
+ PART_COUNT: O16[6129.89000] = 1
+ PART_COUNT: O18 = 1
+ PART_COUNT: alpha = 423
+ PART_COUNT: anti_nu_e = 2
+ PART_COUNT: deuteron = 78
+ PART_COUNT: e+ = 60
+ PART_COUNT: e- = 5567
+ PART_COUNT: gamma = 504
+ PART_COUNT: neutron = 287
+ PART_COUNT: nu_e = 68
+ PART_COUNT: proton = 6495
+ PART_COUNT: triton = 3
+ PROC_COUNT B10 : NoProcess = 25
+ PROC_COUNT B10 : ionIoni_NoSeco = 135
+ PROC_COUNT B10 : ALL = 160
+ PROC_COUNT B10[718.38000] : RadioactiveDecay = 6
+ PROC_COUNT B10[718.38000] : ionIoni_NoSeco = 6
+ PROC_COUNT B10[718.38000] : ALL = 12
+ PROC_COUNT B11 : NoProcess = 51
+ PROC_COUNT B11 : ionIoni_NoSeco = 157
+ PROC_COUNT B11 : ALL = 208
+ PROC_COUNT Be10 : NoProcess = 1
+ PROC_COUNT Be10 : ionIoni_NoSeco = 3
+ PROC_COUNT Be10 : ALL = 4
+ PROC_COUNT Be7 : RadioactiveDecay = 9
+ PROC_COUNT Be7 : ionIoni_NoSeco = 64
+ PROC_COUNT Be7 : ALL = 73
+ PROC_COUNT Be8[3030.00000] : RadioactiveDecay = 1
+ PROC_COUNT Be8[3030.00000] : ALL = 1
+ PROC_COUNT Be9 : NoProcess = 4
+ PROC_COUNT Be9 : ionIoni_NoSeco = 43
+ PROC_COUNT Be9 : ALL = 47
+ PROC_COUNT C10 : RadioactiveDecay = 6
+ PROC_COUNT C10 : ionIoni_NoSeco = 34
+ PROC_COUNT C10 : ALL = 40
+ PROC_COUNT C11 : RadioactiveDecay = 26
+ PROC_COUNT C11 : ionIoni_NoSeco = 106
+ PROC_COUNT C11 : ALL = 132
+ PROC_COUNT C12 : NoProcess = 1297
+ PROC_COUNT C12 : ionIoni_NoSeco = 1560
+ PROC_COUNT C12 : ALL = 2857
+ PROC_COUNT C13 : NoProcess = 25
+ PROC_COUNT C13 : ionIoni_NoSeco = 53
+ PROC_COUNT C13 : ALL = 78
+ PROC_COUNT He3 : ionIoni_NoSeco = 78
+ PROC_COUNT He3 : ALL = 78
+ PROC_COUNT Li6 : NoProcess = 7
+ PROC_COUNT Li6 : ionIoni_NoSeco = 85
+ PROC_COUNT Li6 : ALL = 92
+ PROC_COUNT Li7 : NoProcess = 16
+ PROC_COUNT Li7 : ionIoni_NoSeco = 88
+ PROC_COUNT Li7 : ALL = 104
+ PROC_COUNT Li8 : RadioactiveDecay = 1
+ PROC_COUNT Li8 : ionIoni_NoSeco = 21
+ PROC_COUNT Li8 : ALL = 22
+ PROC_COUNT N12 : RadioactiveDecay = 1
+ PROC_COUNT N12 : ionIoni_NoSeco = 7
+ PROC_COUNT N12 : ALL = 8
+ PROC_COUNT N13 : RadioactiveDecay = 2
+ PROC_COUNT N13 : ionIoni_NoSeco = 8
+ PROC_COUNT N13 : ALL = 10
+ PROC_COUNT N14 : NoProcess = 12
+ PROC_COUNT N14 : ionIoni_NoSeco = 31
+ PROC_COUNT N14 : ALL = 43
+ PROC_COUNT N14[2312.79800] : RadioactiveDecay = 3
+ PROC_COUNT N14[2312.79800] : ALL = 3
+ PROC_COUNT N15 : NoProcess = 37
+ PROC_COUNT N15 : ionIoni_NoSeco = 60
+ PROC_COUNT N15 : ALL = 97
+ PROC_COUNT N16 : RadioactiveDecay = 1
+ PROC_COUNT N16 : ionIoni_NoSeco = 3
+ PROC_COUNT N16 : ALL = 4
+ PROC_COUNT O14 : RadioactiveDecay = 3
+ PROC_COUNT O14 : ionIoni_NoSeco = 14
+ PROC_COUNT O14 : ALL = 17
+ PROC_COUNT O15 : RadioactiveDecay = 21
+ PROC_COUNT O15 : ionIoni_NoSeco = 57
+ PROC_COUNT O15 : ALL = 78
+ PROC_COUNT O16 : NoProcess = 519
+ PROC_COUNT O16 : ionIoni_NoSeco = 579
+ PROC_COUNT O16 : ALL = 1098
+ PROC_COUNT O16[6129.89000] : RadioactiveDecay = 1
+ PROC_COUNT O16[6129.89000] : ALL = 1
+ PROC_COUNT O18 : NoProcess = 1
+ PROC_COUNT O18 : ionIoni_NoSeco = 1
+ PROC_COUNT O18 : ALL = 2
+ PROC_COUNT alpha : ionIoni_NoSeco = 1159
+ PROC_COUNT alpha : ALL = 1159
+ PROC_COUNT anti_nu_e : Transportation = 2
+ PROC_COUNT anti_nu_e : ALL = 2
+ PROC_COUNT deuteron : hIoni_NoSeco = 323
+ PROC_COUNT deuteron : ALL = 323
+ PROC_COUNT e+ : annihil = 60
+ PROC_COUNT e+ : eBrem = 2
+ PROC_COUNT e+ : eIoni = 4
+ PROC_COUNT e+ : eIoni_NoSeco = 784
+ PROC_COUNT e+ : ALL = 850
+ PROC_COUNT e- : Transportation = 8
+ PROC_COUNT e- : eBrem = 85
+ PROC_COUNT e- : eBrem_NoSeco = 4
+ PROC_COUNT e- : eIoni = 14
+ PROC_COUNT e- : eIoni_NoSeco = 49362
+ PROC_COUNT e- : msc = 1153
+ PROC_COUNT e- : ALL = 50626
+ PROC_COUNT gamma : Rayl = 59
+ PROC_COUNT gamma : Transportation = 358
+ PROC_COUNT gamma : compt = 1550
+ PROC_COUNT gamma : conv = 1
+ PROC_COUNT gamma : phot = 146
+ PROC_COUNT gamma : ALL = 2114
+ PROC_COUNT neutron : Transportation = 168
+ PROC_COUNT neutron : hadElastic = 7425
+ PROC_COUNT neutron : nCaptureHP = 55
+ PROC_COUNT neutron : neutronInelastic = 65
+ PROC_COUNT neutron : ALL = 7713
+ PROC_COUNT nu_e : Transportation = 68
+ PROC_COUNT nu_e : ALL = 68
+ PROC_COUNT proton : Transportation = 1
+ PROC_COUNT proton : hIoni = 22
+ PROC_COUNT proton : hIoni_NoSeco = 18304
+ PROC_COUNT proton : hadElastic = 36
+ PROC_COUNT proton : protonInelastic = 22
+ PROC_COUNT proton : ALL = 18385
+ PROC_COUNT triton : Decay = 3
+ PROC_COUNT triton : hIoni_NoSeco = 21
+PROC_COUNT triton : ALL = 24
+PROC_CREATOR_COUNT B10 : RadioactiveDecay = 6
+PROC_CREATOR_COUNT B10 : protonInelastic = 19
+PROC_CREATOR_COUNT B10[718.38000] : RadioactiveDecay = 6
+PROC_CREATOR_COUNT B11 : RadioactiveDecay = 26
+PROC_CREATOR_COUNT B11 : neutronInelastic = 6
+PROC_CREATOR_COUNT B11 : protonInelastic = 19
+PROC_CREATOR_COUNT Be10 : protonInelastic = 1
+PROC_CREATOR_COUNT Be7 : protonInelastic = 9
+PROC_CREATOR_COUNT Be8[3030.00000] : RadioactiveDecay = 1
+PROC_CREATOR_COUNT Be9 : neutronInelastic = 2
+PROC_CREATOR_COUNT Be9 : protonInelastic = 2
+PROC_CREATOR_COUNT C10 : protonInelastic = 6
+PROC_CREATOR_COUNT C11 : neutronInelastic = 1
+PROC_CREATOR_COUNT C11 : protonInelastic = 25
+PROC_CREATOR_COUNT C12 : RadioactiveDecay = 1
+PROC_CREATOR_COUNT C12 : hadElastic = 1253
+PROC_CREATOR_COUNT C12 : neutronInelastic = 17
+PROC_CREATOR_COUNT C12 : protonInelastic = 26
+PROC_CREATOR_COUNT C13 : RadioactiveDecay = 2
+PROC_CREATOR_COUNT C13 : hadElastic = 10
+PROC_CREATOR_COUNT C13 : nCaptureHP = 2
+PROC_CREATOR_COUNT C13 : neutronInelastic = 1
+PROC_CREATOR_COUNT C13 : protonInelastic = 10
+PROC_CREATOR_COUNT He3 : protonInelastic = 13
+PROC_CREATOR_COUNT Li6 : protonInelastic = 7
+PROC_CREATOR_COUNT Li7 : RadioactiveDecay = 9
+PROC_CREATOR_COUNT Li7 : neutronInelastic = 3
+PROC_CREATOR_COUNT Li7 : protonInelastic = 4
+PROC_CREATOR_COUNT Li8 : protonInelastic = 1
+PROC_CREATOR_COUNT N12 : protonInelastic = 1
+PROC_CREATOR_COUNT N13 : protonInelastic = 2
+PROC_CREATOR_COUNT N14 : RadioactiveDecay = 3
+PROC_CREATOR_COUNT N14 : neutronInelastic = 1
+PROC_CREATOR_COUNT N14 : protonInelastic = 8
+PROC_CREATOR_COUNT N14[2312.79800] : RadioactiveDecay = 3
+PROC_CREATOR_COUNT N15 : RadioactiveDecay = 21
+PROC_CREATOR_COUNT N15 : neutronInelastic = 4
+PROC_CREATOR_COUNT N15 : protonInelastic = 12
+PROC_CREATOR_COUNT N16 : neutronInelastic = 1
+PROC_CREATOR_COUNT O14 : protonInelastic = 3
+PROC_CREATOR_COUNT O15 : protonInelastic = 21
+PROC_CREATOR_COUNT O16 : RadioactiveDecay = 1
+PROC_CREATOR_COUNT O16 : conv = 1
+PROC_CREATOR_COUNT O16 : hadElastic = 507
+PROC_CREATOR_COUNT O16 : neutronInelastic = 5
+PROC_CREATOR_COUNT O16 : protonInelastic = 5
+PROC_CREATOR_COUNT O16[6129.89000] : RadioactiveDecay = 1
+PROC_CREATOR_COUNT O18 : hadElastic = 1
+PROC_CREATOR_COUNT alpha : RadioactiveDecay = 2
+PROC_CREATOR_COUNT alpha : neutronInelastic = 81
+PROC_CREATOR_COUNT alpha : protonInelastic = 340
+PROC_CREATOR_COUNT anti_nu_e : RadioactiveDecay = 2
+PROC_CREATOR_COUNT deuteron : nCaptureHP = 53
+PROC_CREATOR_COUNT deuteron : neutronInelastic = 2
+PROC_CREATOR_COUNT deuteron : protonInelastic = 23
+PROC_CREATOR_COUNT e+ : RadioactiveDecay = 59
+PROC_CREATOR_COUNT e+ : conv = 1
+PROC_CREATOR_COUNT e- : RadioactiveDecay = 11
+PROC_CREATOR_COUNT e- : compt = 1961
+PROC_CREATOR_COUNT e- : conv = 1
+PROC_CREATOR_COUNT e- : eIoni = 18
+PROC_CREATOR_COUNT e- : hIoni = 3291
+PROC_CREATOR_COUNT e- : phot = 285
+PROC_CREATOR_COUNT gamma : RadioactiveDecay = 10
+PROC_CREATOR_COUNT gamma : annihil = 120
+PROC_CREATOR_COUNT gamma : compt = 2
+PROC_CREATOR_COUNT gamma : eBrem = 87
+PROC_CREATOR_COUNT gamma : nCaptureHP = 56
+PROC_CREATOR_COUNT gamma : neutronInelastic = 73
+PROC_CREATOR_COUNT gamma : phot = 1
+PROC_CREATOR_COUNT gamma : protonInelastic = 155
+PROC_CREATOR_COUNT neutron : neutronInelastic = 63
+PROC_CREATOR_COUNT neutron : protonInelastic = 224
+PROC_CREATOR_COUNT nu_e : RadioactiveDecay = 68
+PROC_CREATOR_COUNT proton : hadElastic = 5999
+PROC_CREATOR_COUNT proton : neutronInelastic = 15
+PROC_CREATOR_COUNT proton : protonInelastic = 481
+PROC_CREATOR_COUNT triton : protonInelastic = 3

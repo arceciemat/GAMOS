@@ -8,6 +8,7 @@
 # If NOGAMOS is 1, gamos is not run: only the existing Nout.EXERCISE.SEED and NEXERCISE.SEED.*.csv files are merged
 # It needs EXERCISE_DIR/EXERCISE.in and EXERCISE_DIR/EXERCISE.qaref (the same configuration file as for run1qa.sh)
 # Output, in EXERCISE_DIR:
+#   Nfailed.EXERCISE        jobs that failed (gamos exit code != 0 or a fatal G4Exception in the output), one line each; empty if none failed (not written if NOGAMOS is 1)
 #   ref.out.EXERCISE        mean and spread of the selected text lines
 #   ref.HISTO_FILE.csv      sum of the CSV histogram files of the 10 runs (ref.EXERCISE.HISTO_FILE.csv if HISTO_FILE does not contain EXERCISE)
 
@@ -43,7 +44,7 @@ if [ $NOGAMOS == "0" ]; then
 	local seed=$1 rdir=$EXDIR/../run.$(basename $EXDIR).$2.$1
 	rm -rf $rdir; mkdir $rdir || return 1
 	for f in * ; do
-	    case "$f" in Nout.*|N$2.*|ref.*|qatest.*|*.inn|gamos.log|gamos_error.log) continue;; esac
+	    case "$f" in Nout.*|N$2.*|Nfailed.*|ref.*|qatest.*|*.inn|gamos.log|gamos_error.log) continue;; esac
 	    if [ -d "$f" ] || [ $(stat -c%s "$f") -gt 10000000 ]; then
 		ln -s "$EXDIR/$f" $rdir/
 	    else
@@ -56,17 +57,28 @@ if [ $NOGAMOS == "0" ]; then
 	grep beamOn $EXDIR/$2.in >> $2.inn
 	touch .start_job
 	gamos $2.inn < /dev/null > $EXDIR/Nout.$2.$seed 2>&1
-	grep "saving histograms in file" $EXDIR/Nout.$2.$seed | tr -d "\r" | tr -d "\r" | while read line; do
+	rc=$?
+	if [ $rc -ne 0 ]; then
+	    echo "seed $seed: gamos exit code $rc, last line: $(tail -1 $EXDIR/Nout.$2.$seed)" > $EXDIR/Nfailed.$2.$seed
+	elif grep -q "\*\*\* Fatal Exception \*\*\*" $EXDIR/Nout.$2.$seed; then
+	    echo "seed $seed: G4Exception fatal: $(grep -m1 -B3 'Fatal Exception' $EXDIR/Nout.$2.$seed | tr '\n' ' ')" > $EXDIR/Nfailed.$2.$seed
+	fi
+	grep "saving histograms in file" $EXDIR/Nout.$2.$seed | while read line; do
 	    file=`echo $line | awk '{ print $7}' `
 	    mv $file $EXDIR/N$2.$seed.$file
 	done
 	echo "JOB $seed FINISHED: $(tail -1 $EXDIR/Nout.$2.$seed)"
     }
+    rm -f $EXDIR/Nfailed.$2 $EXDIR/Nfailed.$2.[0-9]*
     for seed in $seeds ; do
 	run_job $seed $2 &
     done
     echo "WAITING FOR THE `echo $seeds | wc -w` JOBS ..."
     wait
+    # Nfailed.EXERCISE: one line per job that failed (gamos exit code != 0 or a fatal G4Exception in the output); empty if none failed
+    cat $EXDIR/Nfailed.$2.[0-9]* > $EXDIR/Nfailed.$2 2> /dev/null
+    rm -f $EXDIR/Nfailed.$2.[0-9]*
+    echo "FAILED JOBS: `wc -l < $EXDIR/Nfailed.$2` (see Nfailed.$2)"
     # as when the jobs were run one after the other, leave in EXERCISE_DIR the output files of the last job
     lastdir=$EXDIR/../run.$(basename $EXDIR).$2.$seed
     find $lastdir -maxdepth 1 -type f -newer $lastdir/.start_job ! -name "*.inn" -exec mv {} $EXDIR/ \;
@@ -88,7 +100,7 @@ else
 fi
 
 ### MERGE HISTO FILES
-grep "saving histograms in file" Nout.$2.$seed1st | tr -d "\r" | tr -d "\r" | while read line; do
+grep "saving histograms in file" Nout.$2.$seed1st | while read line; do
     file=`echo $line | awk '{ print $7}' `
     if [ "${file%.csv}" = "$file" ]; then
 	echo "!!! HISTOGRAM FILE $file IS NOT A CSV FILE, IT CANNOT BE MERGED WITHOUT ROOT"

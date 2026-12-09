@@ -271,27 +271,11 @@ Index : 3     used in the geometry : Yes
 
 ### Run 0 starts.
 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 2 (was 10) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 2 (was 10) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
-=========================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 50 tasks with 2 events/task...
-=========================================================================================
+==========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 10 tasks with 10 events/task...
+==========================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 100
-  User=0.540000s Real=0.269200s Sys=0.050000s [Cpu=219.2%]
+  User=0.030000s Real=2.888500s Sys=0.010000s [Cpu=1.4%]

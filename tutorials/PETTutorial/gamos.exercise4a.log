@@ -256,6 +256,7 @@ G4VDecayChannel::FillDaughters() - [ mu- ]2:nu_mu is not defined !!
 /gamos/generator/addIsotopeSource source F18 1.E9*becquerel
 /gamos/generator/positionDist source GmGenerDistPositionInG4Volumes "water sphere"
 /run/beamOn 10000
+GmRunMessenger: random engine seeded once every 20 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -291,43 +292,43 @@ Index : 3     used in the geometry : Yes
 
 ### Run 0 starts.
 
-============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 100 tasks with 100 events/task...
-============================================================================================
+===========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 20 events/task...
+===========================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=9.210000s Real=0.941980s Sys=0.200000s [Cpu=999.0%]
+  User=2.280000s Real=0.386529s Sys=0.020000s [Cpu=595.0%]
 @@@@ GmCountProcessesUA
  PART_COUNT: e+ = 10000
- PART_COUNT: e- = 81301
- PART_COUNT: gamma = 28619
- PROC_COUNT e+ : Transportation = 42
- PROC_COUNT e+ : annihil = 10001
- PROC_COUNT e+ : eBrem = 142
- PROC_COUNT e+ : eBrem_NoSeco = 5
- PROC_COUNT e+ : eIoni = 733
- PROC_COUNT e+ : eIoni_NoSeco = 12271
- PROC_COUNT e+ : msc = 1438
- PROC_COUNT e+ : ALL = 24632
- PROC_COUNT e- : Transportation = 261
- PROC_COUNT e- : eBrem = 834
- PROC_COUNT e- : eBrem_NoSeco = 50
- PROC_COUNT e- : eIoni = 1256
- PROC_COUNT e- : eIoni_NoSeco = 82869
- PROC_COUNT e- : msc = 8483
- PROC_COUNT e- : ALL = 93753
- PROC_COUNT gamma : Rayl = 3545
- PROC_COUNT gamma : Transportation = 69706
- PROC_COUNT gamma : compt = 59451
- PROC_COUNT gamma : phot = 19860
-PROC_COUNT gamma : ALL = 152562
+ PART_COUNT: e- = 80962
+ PART_COUNT: gamma = 28751
+ PROC_COUNT e+ : Transportation = 51
+ PROC_COUNT e+ : annihil = 10000
+ PROC_COUNT e+ : eBrem = 138
+ PROC_COUNT e+ : eBrem_NoSeco = 3
+ PROC_COUNT e+ : eIoni = 661
+ PROC_COUNT e+ : eIoni_NoSeco = 12167
+ PROC_COUNT e+ : msc = 1292
+ PROC_COUNT e+ : ALL = 24312
+ PROC_COUNT e- : Transportation = 248
+ PROC_COUNT e- : eBrem = 902
+ PROC_COUNT e- : eBrem_NoSeco = 53
+ PROC_COUNT e- : eIoni = 1154
+ PROC_COUNT e- : eIoni_NoSeco = 82428
+ PROC_COUNT e- : msc = 8916
+ PROC_COUNT e- : ALL = 93701
+ PROC_COUNT gamma : Rayl = 3551
+ PROC_COUNT gamma : Transportation = 70530
+ PROC_COUNT gamma : compt = 59128
+ PROC_COUNT gamma : phot = 20019
+PROC_COUNT gamma : ALL = 153228
 PROC_CREATOR_COUNT e+ : Primary = 10000
-PROC_CREATOR_COUNT e- : compt = 59451
-PROC_CREATOR_COUNT e- : eIoni = 1989
-PROC_CREATOR_COUNT e- : phot = 19861
+PROC_CREATOR_COUNT e- : compt = 59128
+PROC_CREATOR_COUNT e- : eIoni = 1815
+PROC_CREATOR_COUNT e- : phot = 20019
 PROC_CREATOR_COUNT gamma : annihil = 19998
-PROC_CREATOR_COUNT gamma : compt = 83
-PROC_CREATOR_COUNT gamma : eBrem = 976
-PROC_CREATOR_COUNT gamma : phot = 7562
+PROC_CREATOR_COUNT gamma : compt = 76
+PROC_CREATOR_COUNT gamma : eBrem = 1040
+PROC_CREATOR_COUNT gamma : phot = 7637

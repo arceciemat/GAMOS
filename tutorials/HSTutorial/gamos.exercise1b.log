@@ -7,7 +7,6 @@ GmEMPhysics PhysicsList:DEFAULT = gamma-standard is registered
 GmEMPhysics PhysicsList: DEFAULT = electron-standard is registered
 GmEMPhysics PhysicsList: DEFAULT = positron-standard is registered
 /gamos/generator GmGenerator
-/gamos/verbosity GmAnalysisVerbosity debug
 /run/initialize
 
 ==========================================================================================
@@ -238,19 +237,14 @@ G4VDecayChannel::FillDaughters() - [ mu- ]2:nu_mu is not defined !!
 /gamos/setParam GmTrackDataHistosUA_detectorFilter:FileName mystep
 /gamos/setParam GmTrackDataHistosUA_detectorFilter:DataList AccumulatedEnergyDeposited
 /gamos/userAction GmTrackDataHistosUA detectorFilter
- userHName mystep original hname GmTrackDataHistosUA_detectorFilter
- GmVHistoBuilder: FileName= mystep HistoFileName= mystep HistoNumber= 130000000
 /gamos/setParam GmStepDataHistosUA_GmClassifierByLogicalVolume:DataList AccumulatedEnergyLost
 /gamos/userAction GmStepDataHistosUA GmClassifierByLogicalVolume
- userHName  original hname GmStepDataHistosUA_GmClassifierByLogicalVolume
- GmVHistoBuilder: FileName= GmStepDataHistosUA_GmClassifierByLogicalVolume HistoFileName= GmStepDataHistosUA_GmClassifierByLogicalVolume HistoNumber= 995000000
 /gamos/filter enterDetectorFilter GmEnterLogicalVolumeFilter detector
 /gamos/setParam GmStepDataHistosUA_enterDetectorFilter_GmClassifierByParticle:DataList FinalKineticEnergy
 /gamos/analysis/histo1Max GmStepDataHistosUA_enterDetectorFilter_GmClassifierByParticle:*:FinalKineticEnergy 1.1
 /gamos/userAction GmStepDataHistosUA enterDetectorFilter GmClassifierByParticle
- userHName  original hname GmStepDataHistosUA_enterDetectorFilter_GmClassifierByParticle
- GmVHistoBuilder: FileName= GmStepDataHistosUA_enterDetectorFilter_GmClassifierByParticle HistoFileName= GmStepDataHistosUA_enterDetectorFilter_GmClassifierByParticle HistoNumber= 112000000
 /run/beamOn 10000
+GmRunMessenger: random engine seeded once every 20 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -286,11 +280,11 @@ Index : 3     used in the geometry : Yes
 
 ### Run 0 starts.
 
-============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 100 tasks with 100 events/task...
-============================================================================================
+===========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 20 events/task...
+===========================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=2.300000s Real=0.419512s Sys=0.020000s [Cpu=553.0%]
+  User=0.270000s Real=0.037477s Sys=0.010000s [Cpu=747.1%]

@@ -1,5 +1,5 @@
 @@@@@ Running GAMOS with script: exercise2a.in
-GAMOS starts RUN at : Fri Nov 20 18:14:25 CET 2026
+GAMOS starts RUN at : Tue Dec  8 12:08:27 CET 2026
 
 **************************************************************
  Geant4 version Name: geant4-11-04-patch-03 [MT]   (01-October-2026)
@@ -360,12 +360,12 @@ WARNING: The vis manager will keep up to 100 events.
 /vis/viewer/flush
 /vis/viewer/refresh viewer-0
 ===========================================
-Output VRML 2.0 file: g4_08.wrl
+Output VRML 2.0 file: g4_12.wrl
 Maximum number of files in the destination directory: 100
   (Customizable with the environment variable: G4VRMLFILE_MAX_FILE_NUM) 
 ===========================================
 /vis/viewer/update viewer-0
-*** VRML 2.0 File  g4_08.wrl  is generated.
+*** VRML 2.0 File  g4_12.wrl  is generated.
 MESSAGE from VRML2FILE driver:
     Set an environmental variable  G4VRMLFILE_VIEWER
     if you want to visualize the generated VRML file
@@ -425,277 +425,277 @@ Event modulo is reduced to 1 (was 3) to distribute events to all threads.
 --> G4TaskRunManager::CreateAndStartWorkers() --> Creating 10 tasks with 1 events/task...
 =========================================================================================
 
-G4WT33 > 
-G4WT33 > *********************************************************************************************************
-G4WT33 > * G4Track Information:   Particle = gamma,   Track ID = 1,   Parent ID = 0
-G4WT33 > *********************************************************************************************************
-G4WT33 > 
+G4WT5 > 
+G4WT5 > *********************************************************************************************************
+G4WT5 > * G4Track Information:   Particle = gamma,   Track ID = 1,   Parent ID = 0
+G4WT5 > *********************************************************************************************************
+G4WT5 > 
+G4WT5 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT5 >     0        0        0        0        10        0        0         0       world initStep
 G4WT6 > 
 G4WT6 > *********************************************************************************************************
 G4WT6 > * G4Track Information:   Particle = gamma,   Track ID = 1,   Parent ID = 0
+G4WT4 > 
+G4WT0 > 
+G4WT2 > 
+G4WT3 > 
+G4WT2 > *********************************************************************************************************
+G4WT4 > *********************************************************************************************************
 G4WT6 > *********************************************************************************************************
+G4WT3 > *********************************************************************************************************
+G4WT7 > 
+G4WT2 > * G4Track Information:   Particle = gamma,   Track ID = 1,   Parent ID = 0
+G4WT0 > *********************************************************************************************************
+G4WT7 > *********************************************************************************************************
 G4WT6 > 
-G4WT33 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT0 > * G4Track Information:   Particle = gamma,   Track ID = 1,   Parent ID = 0
+G4WT0 > *********************************************************************************************************
+G4WT3 > * G4Track Information:   Particle = gamma,   Track ID = 1,   Parent ID = 0
+G4WT0 > 
 G4WT6 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT33 >     0        0        0        0        10        0        0         0       world initStep
+G4WT4 > * G4Track Information:   Particle = gamma,   Track ID = 1,   Parent ID = 0
+G4WT5 >     1     -135   -1e+03     -970        10        0  1.4e+03   1.4e+03  OutOfWorld Transportation
+G4WT4 > *********************************************************************************************************
+G4WT4 > 
 G4WT6 >     0        0        0        0        10        0        0         0       world initStep
-G4WT47 > 
-G4WT47 > *********************************************************************************************************
-G4WT47 > * G4Track Information:   Particle = gamma,   Track ID = 1,   Parent ID = 0
-G4WT47 > *********************************************************************************************************
-G4WT47 > 
-G4WT47 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT47 >     0        0        0        0        10        0        0         0       world initStep
-G4WT33 >     1     -135   -1e+03     -970        10        0  1.4e+03   1.4e+03  OutOfWorld Transportation
-G4WT6 >     1   -1e+03     -9.8      -88        10        0    1e+03     1e+03  OutOfWorld Transportation
-G4WT47 >     1       25     8.99     5.79        10        0     27.2      27.2     Crystal Transportation
-G4WT47 >     2     27.8       10     6.44        10        0     3.04      30.2     Crystal Transportation
-G4WT39 > 
-G4WT39 > *********************************************************************************************************
-G4WT39 > * G4Track Information:   Particle = gamma,   Track ID = 1,   Parent ID = 0
-G4WT39 > *********************************************************************************************************
-G4WT39 > 
-G4WT47 >     3     42.3     15.2      9.8         0        0     15.8        46     Crystal conv
-G4WT47 > 
-G4WT39 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT47 > *********************************************************************************************************
-G4WT47 > * G4Track Information:   Particle = e+,   Track ID = 3,   Parent ID = 1
-G4WT47 > *********************************************************************************************************
-G4WT47 > 
-G4WT39 >     0        0        0        0        10        0        0         0       world initStep
-G4WT47 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT47 >     0     42.3     15.2      9.8      6.89        0        0         0     Crystal initStep
-G4WT39 >     1    1e+03     -535      908        10        0 1.45e+03  1.45e+03  OutOfWorld Transportation
-G4WT21 > 
-G4WT21 > *********************************************************************************************************
-G4WT21 > * G4Track Information:   Particle = gamma,   Track ID = 1,   Parent ID = 0
-G4WT21 > *********************************************************************************************************
-G4WT21 > 
-G4WT6 > 
-G4WT6 > *********************************************************************************************************
-G4WT21 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT21 >     0        0        0        0        10        0        0         0       world initStep
-G4WT6 > * G4Track Information:   Particle = gamma,   Track ID = 1,   Parent ID = 0
-G4WT6 > *********************************************************************************************************
-G4WT6 > 
-G4WT6 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT6 >     0        0        0        0        10        0        0         0       world initStep
-G4WT21 >     1   -1e+03     -366      392        10        0 1.13e+03  1.13e+03  OutOfWorld Transportation
+G4WT2 > *********************************************************************************************************
+G4WT4 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT2 > 
+G4WT3 > *********************************************************************************************************
+G4WT0 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT3 > 
+G4WT2 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT4 >     0        0        0        0        10        0        0         0       world initStep
+G4WT0 >     0        0        0        0        10        0        0         0       world initStep
+G4WT7 > * G4Track Information:   Particle = gamma,   Track ID = 1,   Parent ID = 0
+G4WT2 >     0        0        0        0        10        0        0         0       world initStep
 G4WT6 >     1     -902      124   -1e+03        10        0 1.35e+03  1.35e+03  OutOfWorld Transportation
-G4WT39 > 
-G4WT39 > *********************************************************************************************************
-G4WT39 > * G4Track Information:   Particle = gamma,   Track ID = 1,   Parent ID = 0
-G4WT39 > *********************************************************************************************************
-G4WT39 > 
-G4WT39 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT39 >     0        0        0        0        10        0        0         0       world initStep
-G4WT39 >     1    -44.8     -664      699      3.06        0      965       965       world compt
-G4WT39 >     2     -186     -798    1e+03      3.06        0      359  1.32e+03  OutOfWorld Transportation
-G4WT39 > 
-G4WT39 > *********************************************************************************************************
-G4WT39 > * G4Track Information:   Particle = e-,   Track ID = 2,   Parent ID = 1
-G4WT39 > *********************************************************************************************************
-G4WT39 > 
-G4WT39 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT39 >     0    -44.8     -664      699      6.94        0        0         0       world initStep
-G4WT39 >     1    -43.1     -678      710      6.93  0.00531     18.4      18.4       world eIoni
-G4WT39 >     2    -30.1     -769      784      6.92   0.0171      118       136       world eIoni
-G4WT39 >     3    -26.9     -798      806      6.91  0.00635     36.4       173       world eIoni
-G4WT39 >     4    -2.49   -1e+03      966      6.87   0.0372      259       432  OutOfWorld Transportation
-G4WT39 > 
-G4WT31 > 
-G4WT31 > *********************************************************************************************************
-G4WT31 > * G4Track Information:   Particle = gamma,   Track ID = 1,   Parent ID = 0
-G4WT31 > *********************************************************************************************************
-G4WT39 > *********************************************************************************************************
-G4WT31 > 
-G4WT39 > * G4Track Information:   Particle = e-,   Track ID = 5,   Parent ID = 2
-G4WT39 > *********************************************************************************************************
-G4WT39 > 
-G4WT39 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT31 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT39 >     0    -26.9     -798      806   0.00124        0        0         0       world initStep
-G4WT31 >     0        0        0        0        10        0        0         0       world initStep
-G4WT39 >     1    -26.9     -798      806         0  0.00124   0.0775    0.0775       world eIoni
-G4WT39 > 
-G4WT39 > *********************************************************************************************************
-G4WT39 > * G4Track Information:   Particle = e-,   Track ID = 4,   Parent ID = 2
-G4WT31 >     1     -214    1e+03      393        10        0  1.1e+03   1.1e+03  OutOfWorld Transportation
-G4WT39 > *********************************************************************************************************
-G4WT39 > 
-G4WT39 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT39 >     0    -30.1     -769      784   0.00129        0        0         0       world initStep
-G4WT39 >     1    -30.1     -770      784         0  0.00129    0.083     0.083       world eIoni
-G4WT39 > 
-G4WT39 > *********************************************************************************************************
-G4WT39 > * G4Track Information:   Particle = e-,   Track ID = 3,   Parent ID = 2
-G4WT39 > *********************************************************************************************************
-G4WT39 > 
-G4WT39 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT39 >     0    -43.1     -678      710   0.00116        0        0         0       world initStep
-G4WT39 >     1    -43.1     -678      710         0  0.00116   0.0704    0.0704       world eIoni
-G4WT46 > 
-G4WT46 > *********************************************************************************************************
-G4WT46 > * G4Track Information:   Particle = gamma,   Track ID = 1,   Parent ID = 0
-G4WT46 > *********************************************************************************************************
-G4WT46 > 
-G4WT46 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT46 >     0        0        0        0        10        0        0         0       world initStep
-G4WT46 >     1   -1e+03      532     -268        10        0 1.16e+03  1.16e+03  OutOfWorld Transportation
-G4WT47 >     1     42.4     15.3     9.84         0     0.11    0.142     0.142     Crystal annihil
-G4WT47 > 
-G4WT47 > *********************************************************************************************************
-G4WT47 > * G4Track Information:   Particle = gamma,   Track ID = 5,   Parent ID = 3
-G4WT47 > *********************************************************************************************************
-G4WT47 > 
-G4WT47 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT47 >     0     42.4     15.3     9.84      7.49        0        0         0     Crystal initStep
-G4WT47 >     1     42.8     15.5       10      7.49        0    0.526     0.526     Crystal Transportation
-G4WT47 >     2     50.1       20     12.6      7.49        0     8.93      9.45       world Transportation
-G4WT47 >     3     66.4       30     18.5      7.49        0       20      29.5     Crystal Transportation
-G4WT47 >     4     70.4     32.5       20      7.49        0     4.92      34.4       world Transportation
-G4WT47 >     5    1e+03      602      357      7.49        0 1.14e+03  1.18e+03  OutOfWorld Transportation
-G4WT47 > 
-G4WT47 > *********************************************************************************************************
-G4WT47 > * G4Track Information:   Particle = gamma,   Track ID = 4,   Parent ID = 3
-G4WT47 > *********************************************************************************************************
-G4WT47 > 
-G4WT47 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT47 >     0     42.4     15.3     9.84     0.303        0        0         0     Crystal initStep
-G4WT47 >     1     42.1     15.2     9.98         0  0.00202    0.379     0.379     Crystal phot
-G4WT47 > 
-G4WT47 > *********************************************************************************************************
-G4WT47 > * G4Track Information:   Particle = e-,   Track ID = 7,   Parent ID = 4
-G4WT47 > *********************************************************************************************************
-G4WT47 > 
-G4WT47 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT47 >     0     42.1     15.2     9.98      0.24        0        0         0     Crystal initStep
-G4WT47 >     1       42     15.2     9.99     0.229   0.0109  0.00982   0.00982     Crystal msc
-G4WT47 >     2       42     15.2     9.99     0.217   0.0118  0.00852    0.0183     Crystal msc
-G4WT47 >     3       42     15.2     9.99     0.208   0.0091  0.00941    0.0277     Crystal msc
-G4WT47 >     4       42     15.2     9.99     0.206  0.00167  0.00483    0.0326     Crystal msc
-G4WT47 >     5     42.1     15.2       10     0.191   0.0156  0.00601    0.0386     Crystal msc
-G4WT47 >     6     42.1     15.2       10     0.184  0.00699  0.00559    0.0442     Crystal msc
-G4WT47 >     7     42.1     15.2       10     0.176   0.0081   0.0048     0.049     Crystal msc
-G4WT47 >     8     42.1     15.1     9.99     0.162   0.0139  0.00558    0.0545     Crystal msc
-G4WT47 >     9     42.1     15.1     9.99     0.156  0.00571   0.0051    0.0597     Crystal msc
-G4WT47 >    10     42.1     15.1     9.99     0.145   0.0108  0.00618    0.0658     Crystal msc
-G4WT47 >    11     42.1     15.1     9.99     0.138  0.00761  0.00732    0.0731     Crystal msc
-G4WT47 >    12     42.1     15.1     9.98     0.131  0.00628  0.00761    0.0808     Crystal msc
-G4WT47 >    13     42.1     15.2     9.98     0.119   0.0128   0.0108    0.0915     Crystal msc
-G4WT47 >    14     42.1     15.2     9.98    0.0966    0.022   0.0094     0.101     Crystal msc
-G4WT47 >    15     42.1     15.2     9.98    0.0815   0.0151   0.0101     0.111     Crystal msc
-G4WT47 >    16     42.1     15.2     9.98         0   0.0815   0.0241     0.135     Crystal eIoni
-G4WT47 > 
-G4WT47 > *********************************************************************************************************
-G4WT47 > * G4Track Information:   Particle = gamma,   Track ID = 6,   Parent ID = 4
-G4WT47 > *********************************************************************************************************
-G4WT47 > 
-G4WT47 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT47 >     0     42.1     15.2     9.98    0.0614        0        0         0     Crystal initStep
-G4WT47 >     1     42.1     15.5     9.64         0   0.0109    0.486     0.486     Crystal phot
-G4WT47 > 
-G4WT47 > *********************************************************************************************************
-G4WT47 > * G4Track Information:   Particle = e-,   Track ID = 8,   Parent ID = 6
-G4WT47 > *********************************************************************************************************
-G4WT47 > 
-G4WT47 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT47 >     0     42.1     15.5     9.64    0.0506        0        0         0     Crystal initStep
-G4WT47 >     1     42.1     15.5     9.64         0   0.0506   0.0108    0.0108     Crystal eIoni
-G4WT47 > 
-G4WT47 > *********************************************************************************************************
-G4WT47 > * G4Track Information:   Particle = e-,   Track ID = 2,   Parent ID = 1
-G4WT47 > *********************************************************************************************************
-G4WT47 > 
-G4WT47 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT47 >     0     42.3     15.2      9.8      2.09        0        0         0     Crystal initStep
-G4WT47 >     1     42.4     15.2     9.81      1.95    0.103    0.105     0.105     Crystal eBrem
-G4WT47 >     2     42.4     15.1     9.81      1.88   0.0682    0.107     0.212     Crystal msc
-G4WT47 >     3     42.4       15     9.83      1.81   0.0459   0.0722     0.284     Crystal eBrem
-G4WT47 >     4     42.4       15     9.83      1.76  0.00646  0.00528      0.29     Crystal eBrem
-G4WT47 >     5     42.5     14.9     9.82      1.67   0.0876    0.123     0.413     Crystal msc
-G4WT47 >     6     42.4     14.9     9.85      1.58   0.0896    0.113     0.526     Crystal msc
-G4WT47 >     7     42.3       15      9.9      1.54   0.0469   0.0941      0.62     Crystal msc
-G4WT47 >     8     42.3       15     9.95      1.47   0.0645   0.0763     0.696     Crystal msc
-G4WT47 >     9     42.3     15.1       10      1.41    0.063   0.0804     0.776     Crystal Transportation
-G4WT47 >    10     42.3     15.1       10      1.41        0        0     0.776     Crystal Transportation
-G4WT47 >    11     42.3     15.1     9.97      1.37   0.0382   0.0579     0.834     Crystal msc
-G4WT47 >    12     42.3     15.1     9.95      1.29    0.075   0.0654       0.9     Crystal msc
-G4WT47 >    13     42.4     15.1     9.95      1.24   0.0519    0.062     0.962     Crystal msc
-G4WT47 >    14     42.4     15.1     9.92      1.16   0.0782   0.0542      1.02     Crystal msc
-G4WT47 >    15     42.4     15.2     9.89      1.15   0.0172    0.047      1.06     Crystal msc
-G4WT47 >    16     42.4     15.2     9.86      1.02    0.123   0.0685      1.13     Crystal msc
-G4WT47 >    17     42.4     15.3     9.86     0.964   0.0607   0.0773      1.21     Crystal msc
-G4WT47 >    18     42.3     15.3     9.81     0.785    0.179   0.0905       1.3     Crystal msc
-G4WT47 >    19     42.3     15.3     9.72     0.718   0.0667    0.108      1.41     Crystal msc
-G4WT47 >    20     42.3     15.1     9.69     0.609    0.109    0.161      1.57     Crystal msc
-G4WT47 >    21     42.3       15     9.67     0.318    0.291    0.222      1.79     Crystal msc
-G4WT47 >    22     42.3       15     9.65         0    0.318    0.208         2     Crystal eIoni
-G4WT47 > 
-G4WT47 > *********************************************************************************************************
-G4WT47 > * G4Track Information:   Particle = gamma,   Track ID = 11,   Parent ID = 2
-G4WT47 > *********************************************************************************************************
-G4WT47 > 
-G4WT47 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT47 >     0     42.4       15     9.83    0.0448        0        0         0     Crystal initStep
-G4WT47 >     1     42.6     14.9      9.9         0   0.0109    0.251     0.251     Crystal phot
-G4WT47 > 
-G4WT47 > *********************************************************************************************************
-G4WT47 > * G4Track Information:   Particle = e-,   Track ID = 12,   Parent ID = 11
-G4WT47 > *********************************************************************************************************
-G4WT47 > 
-G4WT47 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT47 >     0     42.6     14.9      9.9    0.0339        0        0         0     Crystal initStep
-G4WT47 >     1     42.6     14.9      9.9         0   0.0339  0.00554   0.00554     Crystal eIoni
-G4WT47 > 
-G4WT47 > *********************************************************************************************************
-G4WT47 > * G4Track Information:   Particle = gamma,   Track ID = 10,   Parent ID = 2
-G4WT47 > *********************************************************************************************************
-G4WT47 > 
-G4WT47 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT47 >     0     42.4       15     9.83    0.0238        0        0         0     Crystal initStep
-G4WT47 >     1     42.4       15     9.83         0   0.0109   0.0122    0.0122     Crystal phot
-G4WT47 > 
-G4WT47 > *********************************************************************************************************
-G4WT47 > * G4Track Information:   Particle = e-,   Track ID = 13,   Parent ID = 10
-G4WT47 > *********************************************************************************************************
-G4WT47 > 
-G4WT47 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT47 >     0     42.4       15     9.83    0.0129        0        0         0     Crystal initStep
-G4WT47 >     1     42.4       15     9.83         0   0.0129  0.00111   0.00111     Crystal eIoni
-G4WT47 > 
-G4WT47 > *********************************************************************************************************
-G4WT47 > * G4Track Information:   Particle = gamma,   Track ID = 9,   Parent ID = 2
-G4WT47 > *********************************************************************************************************
-G4WT47 > 
-G4WT47 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT47 >     0     42.4     15.2     9.81    0.0402        0        0         0     Crystal initStep
-G4WT47 >     1     42.4     15.2     9.84         0   0.0109    0.046     0.046     Crystal phot
-G4WT47 > 
-G4WT47 > *********************************************************************************************************
-G4WT47 > * G4Track Information:   Particle = e-,   Track ID = 14,   Parent ID = 9
-G4WT47 > *********************************************************************************************************
-G4WT47 > 
-G4WT47 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT47 >     0     42.4     15.2     9.84    0.0293        0        0         0     Crystal initStep
-G4WT47 >     1     42.4     15.2     9.84         0   0.0293  0.00433   0.00433     Crystal eIoni
+G4WT7 > *********************************************************************************************************
+G4WT7 > 
+G4WT3 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT7 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT3 >     0        0        0        0        10        0        0         0       world initStep
+G4WT7 >     0        0        0        0        10        0        0         0       world initStep
+G4WT2 >     1   -1e+03     -9.8      -88        10        0    1e+03     1e+03  OutOfWorld Transportation
+G4WT4 >     1       25     8.99     5.79        10        0     27.2      27.2     Crystal Transportation
+G4WT0 >     1    -44.8     -664      699      3.06        0      965       965       world compt
+G4WT3 >     1    1e+03     -535      908        10        0 1.45e+03  1.45e+03  OutOfWorld Transportation
+G4WT4 >     2     27.8       10     6.44        10        0     3.04      30.2     Crystal Transportation
+G4WT5 > 
+G4WT7 >     1   -1e+03     -366      392        10        0 1.13e+03  1.13e+03  OutOfWorld Transportation
+G4WT0 >     2     -186     -798    1e+03      3.06        0      359  1.32e+03  OutOfWorld Transportation
+G4WT5 > *********************************************************************************************************
+G4WT0 > 
+G4WT5 > * G4Track Information:   Particle = gamma,   Track ID = 1,   Parent ID = 0
+G4WT5 > *********************************************************************************************************
+G4WT0 > *********************************************************************************************************
+G4WT0 > * G4Track Information:   Particle = e-,   Track ID = 2,   Parent ID = 1
+G4WT4 >     3     42.3     15.2      9.8         0        0     15.8        46     Crystal conv
+G4WT0 > *********************************************************************************************************
+G4WT5 > 
+G4WT4 > 
+G4WT5 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT0 > 
+G4WT5 >     0        0        0        0        10        0        0         0       world initStep
+G4WT4 > *********************************************************************************************************
+G4WT0 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT4 > * G4Track Information:   Particle = e+,   Track ID = 3,   Parent ID = 1
+G4WT5 >     1     -214    1e+03      393        10        0  1.1e+03   1.1e+03  OutOfWorld Transportation
+G4WT4 > *********************************************************************************************************
+G4WT0 >     0    -44.8     -664      699      6.94        0        0         0       world initStep
+G4WT4 > 
+G4WT6 > 
+G4WT4 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT6 > *********************************************************************************************************
+G4WT6 > * G4Track Information:   Particle = gamma,   Track ID = 1,   Parent ID = 0
+G4WT6 > *********************************************************************************************************
+G4WT6 > 
+G4WT4 >     0     42.3     15.2      9.8      6.89        0        0         0     Crystal initStep
+G4WT6 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT6 >     0        0        0        0        10        0        0         0       world initStep
+G4WT6 >     1   -1e+03      532     -268        10        0 1.16e+03  1.16e+03  OutOfWorld Transportation
+G4WT0 >     1    -43.1     -678      710      6.93  0.00531     18.4      18.4       world eIoni
+G4WT0 >     2    -30.1     -769      784      6.92   0.0171      118       136       world eIoni
+G4WT4 >     1     42.4     15.3     9.84         0     0.11    0.142     0.142     Crystal annihil
+G4WT4 > 
+G4WT4 > *********************************************************************************************************
+G4WT0 >     3    -26.9     -798      806      6.91  0.00635     36.4       173       world eIoni
+G4WT4 > * G4Track Information:   Particle = gamma,   Track ID = 5,   Parent ID = 3
+G4WT4 > *********************************************************************************************************
+G4WT4 > 
+G4WT0 >     4    -2.49   -1e+03      966      6.87   0.0372      259       432  OutOfWorld Transportation
+G4WT4 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT0 > 
+G4WT0 > *********************************************************************************************************
+G4WT4 >     0     42.4     15.3     9.84      7.49        0        0         0     Crystal initStep
+G4WT0 > * G4Track Information:   Particle = e-,   Track ID = 5,   Parent ID = 2
+G4WT0 > *********************************************************************************************************
+G4WT0 > 
+G4WT0 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT4 >     1     42.8     15.5       10      7.49        0    0.526     0.526     Crystal Transportation
+G4WT0 >     0    -26.9     -798      806   0.00124        0        0         0       world initStep
+G4WT4 >     2     50.1       20     12.6      7.49        0     8.93      9.45       world Transportation
+G4WT0 >     1    -26.9     -798      806         0  0.00124   0.0775    0.0775       world eIoni
+G4WT4 >     3     66.4       30     18.5      7.49        0       20      29.5     Crystal Transportation
+G4WT0 > 
+G4WT0 > *********************************************************************************************************
+G4WT4 >     4     70.4     32.5       20      7.49        0     4.92      34.4       world Transportation
+G4WT0 > * G4Track Information:   Particle = e-,   Track ID = 4,   Parent ID = 2
+G4WT0 > *********************************************************************************************************
+G4WT0 > 
+G4WT0 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT4 >     5    1e+03      602      357      7.49        0 1.14e+03  1.18e+03  OutOfWorld Transportation
+G4WT4 > 
+G4WT0 >     0    -30.1     -769      784   0.00129        0        0         0       world initStep
+G4WT4 > *********************************************************************************************************
+G4WT4 > * G4Track Information:   Particle = gamma,   Track ID = 4,   Parent ID = 3
+G4WT4 > *********************************************************************************************************
+G4WT4 > 
+G4WT0 >     1    -30.1     -770      784         0  0.00129    0.083     0.083       world eIoni
+G4WT4 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT0 > 
+G4WT0 > *********************************************************************************************************
+G4WT4 >     0     42.4     15.3     9.84     0.303        0        0         0     Crystal initStep
+G4WT0 > * G4Track Information:   Particle = e-,   Track ID = 3,   Parent ID = 2
+G4WT0 > *********************************************************************************************************
+G4WT0 > 
+G4WT0 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT0 >     0    -43.1     -678      710   0.00116        0        0         0       world initStep
+G4WT0 >     1    -43.1     -678      710         0  0.00116   0.0704    0.0704       world eIoni
+G4WT4 >     1     42.1     15.2     9.98         0  0.00202    0.379     0.379     Crystal phot
+G4WT4 > 
+G4WT4 > *********************************************************************************************************
+G4WT4 > * G4Track Information:   Particle = e-,   Track ID = 7,   Parent ID = 4
+G4WT4 > *********************************************************************************************************
+G4WT4 > 
+G4WT4 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT4 >     0     42.1     15.2     9.98      0.24        0        0         0     Crystal initStep
+G4WT4 >     1       42     15.2     9.99     0.229   0.0109  0.00982   0.00982     Crystal msc
+G4WT4 >     2       42     15.2     9.99     0.217   0.0118  0.00852    0.0183     Crystal msc
+G4WT4 >     3       42     15.2     9.99     0.208   0.0091  0.00941    0.0277     Crystal msc
+G4WT4 >     4       42     15.2     9.99     0.206  0.00167  0.00483    0.0326     Crystal msc
+G4WT4 >     5     42.1     15.2       10     0.191   0.0156  0.00601    0.0386     Crystal msc
+G4WT4 >     6     42.1     15.2       10     0.184  0.00699  0.00559    0.0442     Crystal msc
+G4WT4 >     7     42.1     15.2       10     0.176   0.0081   0.0048     0.049     Crystal msc
+G4WT4 >     8     42.1     15.1     9.99     0.162   0.0139  0.00558    0.0545     Crystal msc
+G4WT4 >     9     42.1     15.1     9.99     0.156  0.00571   0.0051    0.0597     Crystal msc
+G4WT4 >    10     42.1     15.1     9.99     0.145   0.0108  0.00618    0.0658     Crystal msc
+G4WT4 >    11     42.1     15.1     9.99     0.138  0.00761  0.00732    0.0731     Crystal msc
+G4WT4 >    12     42.1     15.1     9.98     0.131  0.00628  0.00761    0.0808     Crystal msc
+G4WT4 >    13     42.1     15.2     9.98     0.119   0.0128   0.0108    0.0915     Crystal msc
+G4WT4 >    14     42.1     15.2     9.98    0.0966    0.022   0.0094     0.101     Crystal msc
+G4WT4 >    15     42.1     15.2     9.98    0.0815   0.0151   0.0101     0.111     Crystal msc
+G4WT4 >    16     42.1     15.2     9.98         0   0.0815   0.0241     0.135     Crystal eIoni
+G4WT4 > 
+G4WT4 > *********************************************************************************************************
+G4WT4 > * G4Track Information:   Particle = gamma,   Track ID = 6,   Parent ID = 4
+G4WT4 > *********************************************************************************************************
+G4WT4 > 
+G4WT4 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT4 >     0     42.1     15.2     9.98    0.0614        0        0         0     Crystal initStep
+G4WT4 >     1     42.1     15.5     9.64         0   0.0109    0.486     0.486     Crystal phot
+G4WT4 > 
+G4WT4 > *********************************************************************************************************
+G4WT4 > * G4Track Information:   Particle = e-,   Track ID = 8,   Parent ID = 6
+G4WT4 > *********************************************************************************************************
+G4WT4 > 
+G4WT4 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT4 >     0     42.1     15.5     9.64    0.0506        0        0         0     Crystal initStep
+G4WT4 >     1     42.1     15.5     9.64         0   0.0506   0.0108    0.0108     Crystal eIoni
+G4WT4 > 
+G4WT4 > *********************************************************************************************************
+G4WT4 > * G4Track Information:   Particle = e-,   Track ID = 2,   Parent ID = 1
+G4WT4 > *********************************************************************************************************
+G4WT4 > 
+G4WT4 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT4 >     0     42.3     15.2      9.8      2.09        0        0         0     Crystal initStep
+G4WT4 >     1     42.4     15.2     9.81      1.95    0.103    0.105     0.105     Crystal eBrem
+G4WT4 >     2     42.4     15.1     9.81      1.88   0.0682    0.107     0.212     Crystal msc
+G4WT4 >     3     42.4       15     9.83      1.81   0.0459   0.0722     0.284     Crystal eBrem
+G4WT4 >     4     42.4       15     9.83      1.76  0.00646  0.00528      0.29     Crystal eBrem
+G4WT4 >     5     42.5     14.9     9.82      1.67   0.0876    0.123     0.413     Crystal msc
+G4WT4 >     6     42.4     14.9     9.85      1.58   0.0896    0.113     0.526     Crystal msc
+G4WT4 >     7     42.3       15      9.9      1.54   0.0469   0.0941      0.62     Crystal msc
+G4WT4 >     8     42.3       15     9.95      1.47   0.0645   0.0763     0.696     Crystal msc
+G4WT4 >     9     42.3     15.1       10      1.41    0.063   0.0804     0.776     Crystal Transportation
+G4WT4 >    10     42.3     15.1       10      1.41        0        0     0.776     Crystal Transportation
+G4WT4 >    11     42.3     15.1     9.97      1.37   0.0382   0.0579     0.834     Crystal msc
+G4WT4 >    12     42.3     15.1     9.95      1.29    0.075   0.0654       0.9     Crystal msc
+G4WT4 >    13     42.4     15.1     9.95      1.24   0.0519    0.062     0.962     Crystal msc
+G4WT4 >    14     42.4     15.1     9.92      1.16   0.0782   0.0542      1.02     Crystal msc
+G4WT4 >    15     42.4     15.2     9.89      1.15   0.0172    0.047      1.06     Crystal msc
+G4WT4 >    16     42.4     15.2     9.86      1.02    0.123   0.0685      1.13     Crystal msc
+G4WT4 >    17     42.4     15.3     9.86     0.964   0.0607   0.0773      1.21     Crystal msc
+G4WT4 >    18     42.3     15.3     9.81     0.785    0.179   0.0905       1.3     Crystal msc
+G4WT4 >    19     42.3     15.3     9.72     0.718   0.0667    0.108      1.41     Crystal msc
+G4WT4 >    20     42.3     15.1     9.69     0.609    0.109    0.161      1.57     Crystal msc
+G4WT4 >    21     42.3       15     9.67     0.318    0.291    0.222      1.79     Crystal msc
+G4WT4 >    22     42.3       15     9.65         0    0.318    0.208         2     Crystal eIoni
+G4WT4 > 
+G4WT4 > *********************************************************************************************************
+G4WT4 > * G4Track Information:   Particle = gamma,   Track ID = 11,   Parent ID = 2
+G4WT4 > *********************************************************************************************************
+G4WT4 > 
+G4WT4 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT4 >     0     42.4       15     9.83    0.0448        0        0         0     Crystal initStep
+G4WT4 >     1     42.6     14.9      9.9         0   0.0109    0.251     0.251     Crystal phot
+G4WT4 > 
+G4WT4 > *********************************************************************************************************
+G4WT4 > * G4Track Information:   Particle = e-,   Track ID = 12,   Parent ID = 11
+G4WT4 > *********************************************************************************************************
+G4WT4 > 
+G4WT4 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT4 >     0     42.6     14.9      9.9    0.0339        0        0         0     Crystal initStep
+G4WT4 >     1     42.6     14.9      9.9         0   0.0339  0.00554   0.00554     Crystal eIoni
+G4WT4 > 
+G4WT4 > *********************************************************************************************************
+G4WT4 > * G4Track Information:   Particle = gamma,   Track ID = 10,   Parent ID = 2
+G4WT4 > *********************************************************************************************************
+G4WT4 > 
+G4WT4 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT4 >     0     42.4       15     9.83    0.0238        0        0         0     Crystal initStep
+G4WT4 >     1     42.4       15     9.83         0   0.0109   0.0122    0.0122     Crystal phot
+G4WT4 > 
+G4WT4 > *********************************************************************************************************
+G4WT4 > * G4Track Information:   Particle = e-,   Track ID = 13,   Parent ID = 10
+G4WT4 > *********************************************************************************************************
+G4WT4 > 
+G4WT4 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT4 >     0     42.4       15     9.83    0.0129        0        0         0     Crystal initStep
+G4WT4 >     1     42.4       15     9.83         0   0.0129  0.00111   0.00111     Crystal eIoni
+G4WT4 > 
+G4WT4 > *********************************************************************************************************
+G4WT4 > * G4Track Information:   Particle = gamma,   Track ID = 9,   Parent ID = 2
+G4WT4 > *********************************************************************************************************
+G4WT4 > 
+G4WT4 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT4 >     0     42.4     15.2     9.81    0.0402        0        0         0     Crystal initStep
+G4WT4 >     1     42.4     15.2     9.84         0   0.0109    0.046     0.046     Crystal phot
+G4WT4 > 
+G4WT4 > *********************************************************************************************************
+G4WT4 > * G4Track Information:   Particle = e-,   Track ID = 14,   Parent ID = 9
+G4WT4 > *********************************************************************************************************
+G4WT4 > 
+G4WT4 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT4 >     0     42.4     15.2     9.84    0.0293        0        0         0     Crystal initStep
+G4WT4 >     1     42.4     15.2     9.84         0   0.0293  0.00433   0.00433     Crystal eIoni
 G4VIS > ===========================================
-G4VIS > Output VRML 2.0 file: g4_09.wrl
+G4VIS > Output VRML 2.0 file: g4_13.wrl
 G4VIS > Maximum number of files in the destination directory: 100
 G4VIS >   (Customizable with the environment variable: G4VRMLFILE_MAX_FILE_NUM) 
 G4VIS > ===========================================
-G4WT11 > 
-G4WT11 > *********************************************************************************************************
-G4WT11 > * G4Track Information:   Particle = gamma,   Track ID = 1,   Parent ID = 0
-G4WT11 > *********************************************************************************************************
-G4WT11 > 
-G4WT11 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
-G4WT11 >     0        0        0        0        10        0        0         0       world initStep
-G4WT11 >     1   -1e+03     -162     -825        10        0 1.31e+03  1.31e+03  OutOfWorld Transportation
+G4WT1 > 
+G4WT1 > *********************************************************************************************************
+G4WT1 > * G4Track Information:   Particle = gamma,   Track ID = 1,   Parent ID = 0
+G4WT1 > *********************************************************************************************************
+G4WT1 > 
+G4WT1 > Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
+G4WT1 >     0        0        0        0        10        0        0         0       world initStep
+G4WT1 >     1   -1e+03     -162     -825        10        0 1.31e+03  1.31e+03  OutOfWorld Transportation
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.830000s Real=0.392794s Sys=0.000000s [Cpu=211.3%]
+  User=0.020000s Real=0.252847s Sys=0.010000s [Cpu=11.9%]
 @@@@ GmCountProcessesUA
  PART_COUNT: e+ = 1
  PART_COUNT: e- = 10
@@ -725,7 +725,7 @@ PROC_CREATOR_COUNT gamma : phot = 1
 10 events have been kept for refreshing and/or reviewing.
   "/vis/reviewKeptEvents" to review one by one.
   To see accumulated, "/vis/enable", then "/vis/viewer/flush" or "/vis/viewer/rebuild".
-*** VRML 2.0 File  g4_09.wrl  is generated.
+*** VRML 2.0 File  g4_13.wrl  is generated.
 MESSAGE from VRML2FILE driver:
     Set an environmental variable  G4VRMLFILE_VIEWER
     if you want to visualize the generated VRML file
@@ -735,4 +735,4 @@ ALSO you may change the file header with G4VRMLFILE_HEADER
     or the whole filename with G4VRMLFILE_FILE_NAME
 Graphics systems deleted.
 Visualization Manager deleting...
-GAMOS ends RUN at : Fri Nov 20 18:14:26 CET 2026
+GAMOS ends RUN at : Tue Dec  8 12:08:27 CET 2026

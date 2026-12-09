@@ -220,6 +220,7 @@ G4ThreeVector GmGenerDistDirectionThetaFromFile::GenerateDirection( GmParticleSo
 				      << " theta-prob D " << (*iteD).first << " " << (*iteD).second
 				      << " theta-prob U " << (*iteU).first << " " << (*iteU).second
 							     << " slope " << slope << G4endl;
+#endif
   }
 
   //--- Get direction 
@@ -302,4 +303,3 @@ void GmGenerDistDirectionThetaFromFile::SetParams( const std::vector<G4String>& 
 
 }
 
-#endif

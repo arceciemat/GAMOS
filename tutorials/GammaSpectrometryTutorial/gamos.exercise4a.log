@@ -407,12 +407,13 @@ hIoni:  for pi-  XStype:3  SubType=2
 /gamos/setParam GmStepDataHistosUA_exitDetF_GmClassifierByParticle:DataList FinalKineticEnergy
 /gamos/userAction GmStepDataHistosUA exitDetF GmClassifierByParticle
 /gamos/filter comptonF GmProcessFilter compt
-gamma GetG4Process compt compt 0x61b2ffbbe5b0
+gamma GetG4Process compt compt 0x61e6036f0d90
 /gamos/filter historyComptonF GmHistoryFilter comptonF
 /gamos/setParam GmStepDataHistosUA_enterDetF_historyComptonF:DataList FinalKineticEnergy
 /gamos/userAction GmStepDataHistosUA enterDetF historyComptonF
 /gamos/userAction GmCountProcessesUA
 /run/beamOn 100000
+GmRunMessenger: random engine seeded once every 200 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -456,65 +457,68 @@ Index : 4     used in the geometry : Yes
 ### Run 0 starts.
 
 ============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 316 tasks with 316 events/task...
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 200 events/task...
 ============================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 100000
-  User=42.630000s Real=1.102446s Sys=1.360000s [Cpu=3990.2%]
+  User=6.590000s Real=1.034007s Sys=0.070000s [Cpu=644.1%]
 @@@@ GmCountProcessesUA
  PART_COUNT: Co60 = 100000
  PART_COUNT: Ni60 = 100000
- PART_COUNT: Ni60[1332.51400] = 100000
+ PART_COUNT: Ni60[1332.51400] = 99999
  PART_COUNT: Ni60[2158.63200] = 4
- PART_COUNT: Ni60[2505.75300] = 99889
+ PART_COUNT: Ni60[2505.75300] = 99861
  PART_COUNT: anti_nu_e = 100000
- PART_COUNT: e+ = 49
- PART_COUNT: e- = 332357
- PART_COUNT: gamma = 206703
+ PART_COUNT: e+ = 42
+ PART_COUNT: e- = 333984
+ PART_COUNT: gamma = 206666
  PROC_COUNT Co60 : RadioactiveDecay = 100000
  PROC_COUNT Co60 : ALL = 100000
  PROC_COUNT Ni60 : NoProcess = 100000
  PROC_COUNT Ni60 : ionIoni_NoSeco = 100000
  PROC_COUNT Ni60 : ALL = 200000
- PROC_COUNT Ni60[1332.51400] : RadioactiveDecay = 100000
- PROC_COUNT Ni60[1332.51400] : ALL = 100000
+ PROC_COUNT Ni60[1332.51400] : RadioactiveDecay = 99999
+ PROC_COUNT Ni60[1332.51400] : ALL = 99999
  PROC_COUNT Ni60[2158.63200] : RadioactiveDecay = 4
  PROC_COUNT Ni60[2158.63200] : ALL = 4
- PROC_COUNT Ni60[2505.75300] : RadioactiveDecay = 99889
- PROC_COUNT Ni60[2505.75300] : ALL = 99889
- PROC_COUNT anti_nu_e : Transportation = 357101
- PROC_COUNT anti_nu_e : ALL = 357101
- PROC_COUNT e+ : annihil = 49
- PROC_COUNT e+ : eIoni_NoSeco = 51
- PROC_COUNT e+ : ALL = 100
- PROC_COUNT e- : Transportation = 7764
- PROC_COUNT e- : eBrem = 6249
- PROC_COUNT e- : eBrem_NoSeco = 127
- PROC_COUNT e- : eIoni = 26900
- PROC_COUNT e- : eIoni_NoSeco = 392892
- PROC_COUNT e- : msc = 93863
- PROC_COUNT e- : ALL = 527795
- PROC_COUNT gamma : Rayl = 3509
- PROC_COUNT gamma : Transportation = 728783
- PROC_COUNT gamma : compt = 166918
- PROC_COUNT gamma : conv = 49
- PROC_COUNT gamma : phot = 9574
-PROC_COUNT gamma : ALL = 908833
+ PROC_COUNT Ni60[2505.75300] : RadioactiveDecay = 99861
+ PROC_COUNT Ni60[2505.75300] : ALL = 99861
+ PROC_COUNT anti_nu_e : Transportation = 356862
+ PROC_COUNT anti_nu_e : ALL = 356862
+ PROC_COUNT e+ : Transportation = 2
+ PROC_COUNT e+ : annihil = 41
+ PROC_COUNT e+ : eIoni = 14
+ PROC_COUNT e+ : eIoni_NoSeco = 47
+ PROC_COUNT e+ : msc = 12
+ PROC_COUNT e+ : ALL = 116
+ PROC_COUNT e- : Transportation = 7657
+ PROC_COUNT e- : eBrem = 6230
+ PROC_COUNT e- : eBrem_NoSeco = 134
+ PROC_COUNT e- : eIoni = 26972
+ PROC_COUNT e- : eIoni_NoSeco = 394286
+ PROC_COUNT e- : msc = 92563
+ PROC_COUNT e- : ALL = 527842
+ PROC_COUNT gamma : Rayl = 3492
+ PROC_COUNT gamma : Transportation = 727846
+ PROC_COUNT gamma : compt = 167336
+ PROC_COUNT gamma : conv = 42
+ PROC_COUNT gamma : phot = 9757
+PROC_COUNT gamma : ALL = 908473
 PROC_CREATOR_COUNT Co60 : Primary = 100000
 PROC_CREATOR_COUNT Ni60 : RadioactiveDecay = 100000
-PROC_CREATOR_COUNT Ni60[1332.51400] : RadioactiveDecay = 100000
+PROC_CREATOR_COUNT Ni60[1332.51400] : RadioactiveDecay = 99999
 PROC_CREATOR_COUNT Ni60[2158.63200] : RadioactiveDecay = 4
-PROC_CREATOR_COUNT Ni60[2505.75300] : RadioactiveDecay = 99889
+PROC_CREATOR_COUNT Ni60[2505.75300] : RadioactiveDecay = 99861
 PROC_CREATOR_COUNT anti_nu_e : RadioactiveDecay = 100000
-PROC_CREATOR_COUNT e+ : conv = 49
-PROC_CREATOR_COUNT e- : RadioactiveDecay = 100158
-PROC_CREATOR_COUNT e- : compt = 166678
-PROC_CREATOR_COUNT e- : conv = 49
-PROC_CREATOR_COUNT e- : eIoni = 26900
-PROC_CREATOR_COUNT e- : phot = 38572
-PROC_CREATOR_COUNT gamma : RadioactiveDecay = 199877
-PROC_CREATOR_COUNT gamma : annihil = 98
-PROC_CREATOR_COUNT gamma : eBrem = 6249
-PROC_CREATOR_COUNT gamma : phot = 479
+PROC_CREATOR_COUNT e+ : conv = 42
+PROC_CREATOR_COUNT e- : RadioactiveDecay = 100182
+PROC_CREATOR_COUNT e- : compt = 167140
+PROC_CREATOR_COUNT e- : conv = 42
+PROC_CREATOR_COUNT e- : eIoni = 26986
+PROC_CREATOR_COUNT e- : phot = 39634
+PROC_CREATOR_COUNT gamma : RadioactiveDecay = 199844
+PROC_CREATOR_COUNT gamma : annihil = 82
+PROC_CREATOR_COUNT gamma : eBrem = 6230
+PROC_CREATOR_COUNT gamma : phot = 510

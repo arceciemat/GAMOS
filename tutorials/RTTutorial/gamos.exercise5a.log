@@ -403,17 +403,10 @@ hIoni:  for pi-  XStype:3  SubType=2
 /gamos/scoring/addScorer2MFD PDDscorer GmG4PSDoseDeposit PDDdet
  GmVPrimitiveScorer::SetParameters: no parameters 
 /gamos/scoring/addPrinter2Scorer RTPSPDoseHistos PDDscorer
- RTPSPDoseHistos nvoxel 100 100 100
- RTPSPDoseHistos half dim 0.5 0.5 0.5
- RTPSPDoseHistos translation (0,0,0)
- RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
 /gamos/userAction GmCountProcessesUA
 /gamos/userAction GmCountTracksUA
 /run/beamOn 10000
+GmRunMessenger: random engine seeded once every 20 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -435,70 +428,50 @@ Index : 1     used in the geometry : Yes
 
 ### Run 0 starts.
 
-============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 100 tasks with 100 events/task...
-============================================================================================
+===========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 20 events/task...
+===========================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=22.470000s Real=3.164557s Sys=0.090000s [Cpu=712.9%]
- CreateHisto1D RTPSPDoseHistos: Dose = 36201
- CreateHisto1D RTPSPDoseHistos: Dose-volume = 36202
- CreateHisto1D RTPSPDoseHistos: Dose Error REL = 36203
- CreateHisto1D RTPSPDoseHistos: log10(Dose Error REL) = 36204
- CreateHisto1D RTPSPDoseHistos: Dose Error = 36205
- CreateHisto1D RTPSPDoseHistos: log10(Dose Error) = 36206
- CreateHisto2D RTPSPDoseHistos: log10(Dose) .vs. log10(Dose Error) = 36207
- CreateHisto2D RTPSPDoseHistos: log10(Dose) .vs. log10(Dose Error REL) = 36208
-RTPSPDoseHistos MINIMUM DOSE 7.96438e-18 Gy 
-RTPSPDoseHistos MAXIMUM DOSE 8.00757e-10 Gy 
-RTPSPDoseHistos AVERAGE ERROR 20% = 0.0217998
-RTPSPDoseHistos AVERAGE ERROR 50% = 0.0197072
-RTPSPDoseHistos AVERAGE ERROR 90% = 0.0117697
-RTPSPDoseHistos TOTAL DOSE = 8.27384e-09 +-(REL) 0.00620427
- CreateHisto1D RTPSPDoseHistos: Dose Profile X_merged = 66301
- CreateHisto1D RTPSPDoseHistos: Dose Profile Y_merged = 66302
- CreateHisto1D RTPSPDoseHistos: Dose Profile Z_merged = 66303
- CreateHisto2D RTPSPDoseHistos: Dose XY_merged = 66304
- CreateHisto2D RTPSPDoseHistos: Dose XZ_merged = 66305
- CreateHisto2D RTPSPDoseHistos: Dose YZ_merged = 66306
+  User=9.590000s Real=1.228211s Sys=0.030000s [Cpu=783.3%]
 @@@@ GmCountProcessesUA
  PART_COUNT: I125 = 10000
- PART_COUNT: Te125 = 9865
- PART_COUNT: Te125[35.49250] = 9865
- PART_COUNT: e- = 290162
- PART_COUNT: gamma = 15948
+ PART_COUNT: Te125 = 9872
+ PART_COUNT: Te125[35.49250] = 9872
+ PART_COUNT: e- = 288797
+ PART_COUNT: gamma = 15958
  PROC_COUNT I125 : RadioactiveDecay = 10000
- PROC_COUNT I125 : Transportation = 8738
- PROC_COUNT I125 : ionIoni_NoSeco = 1262
+ PROC_COUNT I125 : Transportation = 8767
+ PROC_COUNT I125 : ionIoni_NoSeco = 1233
  PROC_COUNT I125 : ALL = 20000
- PROC_COUNT Te125 : NoProcess = 9865
- PROC_COUNT Te125 : Transportation = 6998
- PROC_COUNT Te125 : ionIoni_NoSeco = 2867
- PROC_COUNT Te125 : ALL = 19730
- PROC_COUNT Te125[35.49250] : RadioactiveDecay = 9865
- PROC_COUNT Te125[35.49250] : Transportation = 7578
- PROC_COUNT Te125[35.49250] : ionIoni_NoSeco = 2282
- PROC_COUNT Te125[35.49250] : ALL = 19725
- PROC_COUNT e- : Transportation = 623416
- PROC_COUNT e- : eBrem = 12
- PROC_COUNT e- : eIoni = 156
- PROC_COUNT e- : eIoni_NoSeco = 62709
- PROC_COUNT e- : msc = 613333
- PROC_COUNT e- : ALL = 1.29963e+06
- PROC_COUNT gamma : Rayl = 3382
- PROC_COUNT gamma : Transportation = 5669233
- PROC_COUNT gamma : compt = 10708
- PROC_COUNT gamma : phot = 12705
-PROC_COUNT gamma : ALL = 5.69603e+06
+ PROC_COUNT Te125 : NoProcess = 9872
+ PROC_COUNT Te125 : Transportation = 7053
+ PROC_COUNT Te125 : ionIoni_NoSeco = 2819
+ PROC_COUNT Te125 : ALL = 19744
+ PROC_COUNT Te125[35.49250] : RadioactiveDecay = 9872
+ PROC_COUNT Te125[35.49250] : Transportation = 7618
+ PROC_COUNT Te125[35.49250] : ionIoni_NoSeco = 2254
+ PROC_COUNT Te125[35.49250] : ALL = 19744
+ PROC_COUNT e- : Transportation = 621224
+ PROC_COUNT e- : eBrem = 16
+ PROC_COUNT e- : eIoni = 187
+ PROC_COUNT e- : eIoni_NoSeco = 61712
+ PROC_COUNT e- : msc = 609269
+ PROC_COUNT e- : ALL = 1.29241e+06
+ PROC_COUNT gamma : Rayl = 3270
+ PROC_COUNT gamma : Transportation = 5762259
+ PROC_COUNT gamma : compt = 10650
+ PROC_COUNT gamma : phot = 12693
+PROC_COUNT gamma : ALL = 5.78887e+06
 PROC_CREATOR_COUNT I125 : Primary = 10000
-PROC_CREATOR_COUNT Te125 : RadioactiveDecay = 9865
-PROC_CREATOR_COUNT Te125[35.49250] : RadioactiveDecay = 9865
-PROC_CREATOR_COUNT e- : RadioactiveDecay = 254643
-PROC_CREATOR_COUNT e- : compt = 10140
-PROC_CREATOR_COUNT e- : eIoni = 156
-PROC_CREATOR_COUNT e- : phot = 25223
-PROC_CREATOR_COUNT gamma : RadioactiveDecay = 15850
-PROC_CREATOR_COUNT gamma : eBrem = 12
-PROC_CREATOR_COUNT gamma : phot = 86
+PROC_CREATOR_COUNT Te125 : RadioactiveDecay = 9872
+PROC_CREATOR_COUNT Te125[35.49250] : RadioactiveDecay = 9872
+PROC_CREATOR_COUNT e- : RadioactiveDecay = 253285
+PROC_CREATOR_COUNT e- : compt = 10068
+PROC_CREATOR_COUNT e- : eIoni = 187
+PROC_CREATOR_COUNT e- : phot = 25257
+PROC_CREATOR_COUNT gamma : RadioactiveDecay = 15864
+PROC_CREATOR_COUNT gamma : eBrem = 16
+PROC_CREATOR_COUNT gamma : phot = 78

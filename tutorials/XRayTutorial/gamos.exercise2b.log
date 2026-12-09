@@ -275,11 +275,12 @@ Gamos Random: First random number is 0.830738
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : 
       issued by : GmAnalysisMgr::AddFileFormat
-Histo type is not supported, as GAMOS is compiled with GAMOS_NO_ROOT: root
+Histo type is not supported, as GAMOS is compiled without GAMOS_ROOT: root
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
 /run/beamOn 1000000
+GmRunMessenger: random engine seeded once every 1000 events (GmRunManager:EventModulo)
 /run/physicsModified
 
 ### ===  Deexcitation model UAtomDeexcitation is activated for 1 region:
@@ -336,26 +337,26 @@ boper : starting run with brem. splitting factor = 100, biasing only primaries ,
  Run terminated.
 Run Summary
   Number of events processed : 1000000
-  User=214.300000s Real=12.494950s Sys=0.750000s [Cpu=1721.1%]
+  User=57.750000s Real=7.491932s Sys=0.090000s [Cpu=772.0%]
 @@@@ GmCountProcessesUA
- PART_COUNT: e- = 1060665
- PART_COUNT: gamma = 35976
- PROC_COUNT e- : Transportation = 3475755
- PROC_COUNT e- : biasWrapper(eBrem) = 15316
- PROC_COUNT e- : biasWrapper(eBrem)_NoSeco = 4669
- PROC_COUNT e- : eIoni = 23188
- PROC_COUNT e- : eIoni_NoSeco = 1061911
- PROC_COUNT e- : msc = 22846910
- PROC_COUNT e- : ALL = 2.74277e+07
- PROC_COUNT gamma : Rayl = 3048
- PROC_COUNT gamma : Transportation = 26284
- PROC_COUNT gamma : compt = 1710
- PROC_COUNT gamma : phot = 35798
-PROC_COUNT gamma : ALL = 66840
+ PART_COUNT: e- = 1060161
+ PART_COUNT: gamma = 35445
+ PROC_COUNT e- : Transportation = 3479110
+ PROC_COUNT e- : biasWrapper(eBrem) = 15026
+ PROC_COUNT e- : biasWrapper(eBrem)_NoSeco = 4738
+ PROC_COUNT e- : eIoni = 23304
+ PROC_COUNT e- : eIoni_NoSeco = 1061622
+ PROC_COUNT e- : msc = 22863469
+ PROC_COUNT e- : ALL = 2.74473e+07
+ PROC_COUNT gamma : Rayl = 2991
+ PROC_COUNT gamma : Transportation = 26506
+ PROC_COUNT gamma : compt = 1654
+ PROC_COUNT gamma : phot = 35230
+PROC_COUNT gamma : ALL = 66381
 PROC_CREATOR_COUNT e- : Primary = 1000000
-PROC_CREATOR_COUNT e- : compt = 1680
-PROC_CREATOR_COUNT e- : eIoni = 23188
-PROC_CREATOR_COUNT e- : phot = 35797
-PROC_CREATOR_COUNT gamma : biasWrapper(eBrem) = 29015
-PROC_CREATOR_COUNT gamma : phot = 6961
-RTPhaseSpaceUA: phase space files of 48 threads merged into xrayZBS.IAEAphsp/.IAEAheader: 8029 particles, 1000000 original histories
+PROC_CREATOR_COUNT e- : compt = 1629
+PROC_CREATOR_COUNT e- : eIoni = 23304
+PROC_CREATOR_COUNT e- : phot = 35228
+PROC_CREATOR_COUNT gamma : biasWrapper(eBrem) = 28686
+PROC_CREATOR_COUNT gamma : phot = 6759
+RTPhaseSpaceUA: phase space files of 8 threads merged into xrayZBS.IAEAphsp/.IAEAheader: 7858 particles, 1000000 original histories

@@ -139,7 +139,7 @@ Parameters:
  G4tgbMaterialMgr::FindOrBuildG4Material() - Material: G4_WATER
  G4tgbMaterialMgr::FindOrBuildG4Material() - Material: G4_LUNG_ICRP
  G4tgbMaterialMgr::FindOrBuildG4Material() - Material: G4_BONE_COMPACT_ICRU
- G4tgbMaterialMgr::FindBuiltG4Material() - Material: G4_AIR = 0x5d2cd9e4dcf0
+ G4tgbMaterialMgr::FindBuiltG4Material() - Material: G4_AIR = 0x611274d99270
  G4tgbMaterialMgr::FindOrBuildG4Material() - G4Material already built: G4_AIR
 /run/physicsModified
 =======================================================================
@@ -359,8 +359,11 @@ G4VDecayChannel::FillDaughters() - [ mu- ]2:nu_mu is not defined !!
 --> G4TaskRunManager::CreateAndStartWorkers() --> Initializing workers...
 =========================================================================
 
-/gamos/verbosity RTVerbosity debug
 /run/beamOn 100
+G4tgrUtils::GetDouble() - Processing: 100 default unit 1
+   Loop to find word between -1 3
+   Processing word: 100
+ G4tgrUtils::GetDouble() - RESULT= 100   from string: 100 converted to: 100 with unit val: 1
 
 ========= Table of registered couples ============================
 
@@ -396,27 +399,11 @@ Index : 3     used in the geometry : Yes
 
 ### Run 0 starts.
 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 2 (was 10) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 2 (was 10) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
-=========================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 50 tasks with 2 events/task...
-=========================================================================================
+==========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 10 tasks with 10 events/task...
+==========================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 100
-  User=5.060000s Real=2.868635s Sys=1.070000s [Cpu=213.7%]
+  User=2.880000s Real=113.840208s Sys=0.620000s [Cpu=3.1%]

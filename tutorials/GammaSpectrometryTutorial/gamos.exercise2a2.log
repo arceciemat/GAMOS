@@ -402,11 +402,12 @@ hIoni:  for pi-  XStype:3  SubType=2
 /gamos/userAction GmHitsHistosUA
 /gamos/userAction GmCountTracksUA
 /gamos/filter radF GmCreatorProcessFilter RadioactiveDecay
-GenericIon GetG4Process RadioactiveDecay RadioactiveDecay 0x5b1aecc76080
+GenericIon GetG4Process RadioactiveDecay RadioactiveDecay 0x5a35facd5af0
 /gamos/analysis/histo1Max *Time* 1.E9
 /gamos/setParam GmTrackDataHistosUA:DataList InitialTime/second
 /gamos/userAction GmTrackDataHistosUA
 /run/beamOn 100000
+GmRunMessenger: random engine seeded once every 200 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -450,10 +451,10 @@ Index : 4     used in the geometry : Yes
 ### Run 0 starts.
 
 ============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 316 tasks with 316 events/task...
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 200 events/task...
 ============================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 100000
-  User=107.370000s Real=31.690631s Sys=12.570000s [Cpu=378.5%]
+  User=29.390000s Real=7.015244s Sys=6.030000s [Cpu=504.9%]

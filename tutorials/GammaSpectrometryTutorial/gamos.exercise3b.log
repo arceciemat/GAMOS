@@ -412,6 +412,7 @@ hIoni:  for pi-  XStype:3  SubType=2
 /gamos/userAction GmTrackDataHistosUA GmPrimaryFilter GmClassifierByParticle
 /gamos/userAction GmCountProcessesUA
 /run/beamOn 10000
+GmRunMessenger: random engine seeded once every 20 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -440,23 +441,23 @@ Index : 2     used in the geometry : Yes
 
 ### Run 0 starts.
 
-============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 100 tasks with 100 events/task...
-============================================================================================
+===========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 20 events/task...
+===========================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=5.590000s Real=0.564588s Sys=2.530000s [Cpu=1438.2%]
+  User=1.830000s Real=0.251728s Sys=0.100000s [Cpu=766.7%]
 @@@@ GmCountProcessesUA
  PART_COUNT: Co60 = 10000
  PART_COUNT: Ni60 = 10000
  PART_COUNT: Ni60[1332.51400] = 10000
  PART_COUNT: Ni60[2505.75300] = 9989
  PART_COUNT: anti_nu_e = 10000
- PART_COUNT: e+ = 19
- PART_COUNT: e- = 100247
- PART_COUNT: gamma = 22925
+ PART_COUNT: e+ = 16
+ PART_COUNT: e- = 98988
+ PART_COUNT: gamma = 22868
  PROC_COUNT Co60 : RadioactiveDecay = 10000
  PROC_COUNT Co60 : ALL = 10000
  PROC_COUNT Ni60 : NoProcess = 10000
@@ -466,36 +467,36 @@ Run Summary
  PROC_COUNT Ni60[1332.51400] : ALL = 10000
  PROC_COUNT Ni60[2505.75300] : RadioactiveDecay = 9989
  PROC_COUNT Ni60[2505.75300] : ALL = 9989
- PROC_COUNT anti_nu_e : Transportation = 24478
- PROC_COUNT anti_nu_e : ALL = 24478
- PROC_COUNT e+ : annihil = 19
- PROC_COUNT e+ : eIoni_NoSeco = 19
- PROC_COUNT e+ : ALL = 38
- PROC_COUNT e- : Transportation = 7183
- PROC_COUNT e- : eBrem = 1002
- PROC_COUNT e- : eBrem_NoSeco = 26
- PROC_COUNT e- : eIoni = 32065
- PROC_COUNT e- : eIoni_NoSeco = 137166
- PROC_COUNT e- : msc = 37402
- PROC_COUNT e- : ALL = 214844
- PROC_COUNT gamma : Rayl = 440
- PROC_COUNT gamma : Transportation = 45191
- PROC_COUNT gamma : compt = 5971
- PROC_COUNT gamma : conv = 19
- PROC_COUNT gamma : phot = 4201
-PROC_COUNT gamma : ALL = 55822
+ PROC_COUNT anti_nu_e : Transportation = 24194
+ PROC_COUNT anti_nu_e : ALL = 24194
+ PROC_COUNT e+ : annihil = 16
+ PROC_COUNT e+ : eIoni_NoSeco = 15
+ PROC_COUNT e+ : ALL = 31
+ PROC_COUNT e- : Transportation = 7278
+ PROC_COUNT e- : eBrem = 1003
+ PROC_COUNT e- : eBrem_NoSeco = 22
+ PROC_COUNT e- : eIoni = 32674
+ PROC_COUNT e- : eIoni_NoSeco = 136092
+ PROC_COUNT e- : msc = 37941
+ PROC_COUNT e- : ALL = 215010
+ PROC_COUNT gamma : Rayl = 409
+ PROC_COUNT gamma : Transportation = 45331
+ PROC_COUNT gamma : compt = 5797
+ PROC_COUNT gamma : conv = 16
+ PROC_COUNT gamma : phot = 4097
+PROC_COUNT gamma : ALL = 55650
 PROC_CREATOR_COUNT Co60 : Primary = 10000
 PROC_CREATOR_COUNT Ni60 : RadioactiveDecay = 10000
 PROC_CREATOR_COUNT Ni60[1332.51400] : RadioactiveDecay = 10000
 PROC_CREATOR_COUNT Ni60[2505.75300] : RadioactiveDecay = 9989
 PROC_CREATOR_COUNT anti_nu_e : RadioactiveDecay = 10000
-PROC_CREATOR_COUNT e+ : conv = 19
-PROC_CREATOR_COUNT e- : RadioactiveDecay = 10013
-PROC_CREATOR_COUNT e- : compt = 5968
-PROC_CREATOR_COUNT e- : conv = 19
-PROC_CREATOR_COUNT e- : eIoni = 32065
-PROC_CREATOR_COUNT e- : phot = 52182
-PROC_CREATOR_COUNT gamma : RadioactiveDecay = 19987
-PROC_CREATOR_COUNT gamma : annihil = 38
-PROC_CREATOR_COUNT gamma : eBrem = 1002
-PROC_CREATOR_COUNT gamma : phot = 1898
+PROC_CREATOR_COUNT e+ : conv = 16
+PROC_CREATOR_COUNT e- : RadioactiveDecay = 10007
+PROC_CREATOR_COUNT e- : compt = 5796
+PROC_CREATOR_COUNT e- : conv = 16
+PROC_CREATOR_COUNT e- : eIoni = 32674
+PROC_CREATOR_COUNT e- : phot = 50495
+PROC_CREATOR_COUNT gamma : RadioactiveDecay = 19988
+PROC_CREATOR_COUNT gamma : annihil = 32
+PROC_CREATOR_COUNT gamma : eBrem = 1003
+PROC_CREATOR_COUNT gamma : phot = 1845

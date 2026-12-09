@@ -304,12 +304,12 @@ WARNING: The vis manager will keep up to 100 events.
 /vis/viewer/flush
 /vis/viewer/refresh viewer-0
 ===========================================
-Output VRML 2.0 file: g4_52.wrl
+Output VRML 2.0 file: g4_18.wrl
 Maximum number of files in the destination directory: 100
   (Customizable with the environment variable: G4VRMLFILE_MAX_FILE_NUM) 
 ===========================================
 /vis/viewer/update viewer-0
-*** VRML 2.0 File  g4_52.wrl  is generated.
+*** VRML 2.0 File  g4_18.wrl  is generated.
 MESSAGE from VRML2FILE driver:
     Set an environmental variable  G4VRMLFILE_VIEWER
     if you want to visualize the generated VRML file
@@ -318,6 +318,7 @@ MESSAGE from VRML2FILE driver:
 ALSO you may change the file header with G4VRMLFILE_HEADER
     or the whole filename with G4VRMLFILE_FILE_NAME
 /run/beamOn 10000
+GmRunMessenger: random engine seeded once every 20 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -356,14 +357,14 @@ G4VisManager: Using G4TrajectoryDrawByCharge as fallback trajectory model.
 See commands in /vis/modeling/trajectories/ for other options.
 ### Run 0 starts.
 
-============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 100 tasks with 100 events/task...
-============================================================================================
+===========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 20 events/task...
+===========================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=1.920000s Real=10.908319s Sys=0.030000s [Cpu=17.9%]
+  User=0.560000s Real=10.063735s Sys=0.020000s [Cpu=5.8%]
 100 events have been kept for refreshing and/or reviewing.
   "/vis/reviewKeptEvents" to review one by one.
   To see accumulated, "/vis/enable", then "/vis/viewer/flush" or "/vis/viewer/rebuild".
@@ -373,7 +374,7 @@ WARNING: G4VisManager::EndOfRun: Automatic event keeping was suspended.
   The number of events kept by the vis manager can be changed with
   "/vis/scene/endOfEventAction accumulate <N>", where N is the
   maximum number you wish to allow.  N < 0 means "unlimited".
-*** VRML 2.0 File  g4_53.wrl  is generated.
+*** VRML 2.0 File  g4_19.wrl  is generated.
 MESSAGE from VRML2FILE driver:
     Set an environmental variable  G4VRMLFILE_VIEWER
     if you want to visualize the generated VRML file

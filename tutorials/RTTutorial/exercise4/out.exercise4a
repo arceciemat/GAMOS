@@ -1,5 +1,5 @@
 @@@@@ Running GAMOS with script: exercise4a.in
-GAMOS starts RUN at : Fri Nov 20 18:15:56 CET 2026
+GAMOS starts RUN at : Tue Dec  8 12:11:27 CET 2026
 
 **************************************************************
  Geant4 version Name: geant4-11-04-patch-03 [MT]   (01-October-2026)
@@ -377,440 +377,69 @@ Index : 3     used in the geometry : Yes
 
 ### Run 0 starts.
 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 4 (was 14) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
+==========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 14 tasks with 14 events/task...
+==========================================================================================
 
-
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 4 (was 14) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
-=========================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 50 tasks with 4 events/task...
-=========================================================================================
-
-G4WT4 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT4 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT16 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT16 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT30 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT30 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT33 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT24 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT33 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT24 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT11 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT13 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT11 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT15 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT13 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT15 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT19 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT19 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT2 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT2 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT22 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT22 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT14 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT38 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT14 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT38 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT17 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT12 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT17 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT7 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT7 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT41 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT41 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT5 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT12 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT5 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT18 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT20 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT45 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT45 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT20 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT23 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT18 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT23 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT29 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT29 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT46 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT8 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT8 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT10 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT46 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT1 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT10 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT1 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT42 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT42 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT43 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT37 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT43 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT44 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT37 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT36 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT32 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT44 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT36 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT32 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT28 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT28 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT26 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT26 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT0 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT0 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT40 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT40 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT25 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT25 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT35 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT35 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT4 >  %%% EVENT 0 NTRACKS 46 TOTAL NTRACKS 46
-G4WT15 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: eBrem:  log10(Range) = 1020011
-G4WT15 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: eBrem:  log10(Energy) = 1020012
-G4WT15 >  CreateHisto2D GmProdCutsStudyUA: targetReg: gamma: eBrem:  Safety-Range vs Range) = 1020013
-G4WT38 >  CreateHisto1D GmProdCutsStudyUA: targetReg: e-: eIoni:  log10(Range) = 1020011
-G4WT38 >  CreateHisto1D GmProdCutsStudyUA: targetReg: e-: eIoni:  log10(Energy) = 1020012
-G4WT38 >  CreateHisto2D GmProdCutsStudyUA: targetReg: e-: eIoni:  Safety-Range vs Range) = 1020013
-G4WT38 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: eBrem:  log10(Range) = 1020021
-G4WT38 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: eBrem:  log10(Energy) = 1020022
-G4WT39 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT39 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT38 >  CreateHisto2D GmProdCutsStudyUA: targetReg: gamma: eBrem:  Safety-Range vs Range) = 1020023
-G4WT3 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT3 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT20 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: eBrem:  log10(Range) = 1020011
-G4WT20 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: eBrem:  log10(Energy) = 1020012
-G4WT20 >  CreateHisto2D GmProdCutsStudyUA: targetReg: gamma: eBrem:  Safety-Range vs Range) = 1020013
-G4WT13 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: eBrem:  log10(Range) = 1020011
-G4WT13 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: eBrem:  log10(Energy) = 1020012
-G4WT13 >  CreateHisto2D GmProdCutsStudyUA: targetReg: gamma: eBrem:  Safety-Range vs Range) = 1020013
-G4WT31 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT31 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT5 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: eBrem:  log10(Range) = 1020011
-G4WT5 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: eBrem:  log10(Energy) = 1020012
-G4WT5 >  CreateHisto2D GmProdCutsStudyUA: targetReg: gamma: eBrem:  Safety-Range vs Range) = 1020013
-G4WT27 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT27 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT6 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT6 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT21 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT21 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT9 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT9 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT34 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT34 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT47 >  CreateHisto1D N trackInfos per Track in target = 980091
-G4WT47 >  CreateHisto2D trackInfo Region vs trackInfo Region = 980092
-G4WT34 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: eBrem:  log10(Range) = 1020011
-G4WT34 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: eBrem:  log10(Energy) = 1020012
-G4WT34 >  CreateHisto2D GmProdCutsStudyUA: targetReg: gamma: eBrem:  Safety-Range vs Range) = 1020013
-G4WT15 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: ALL:  log10(Range) = 1020021
-G4WT2 > 
-G4WT25 > 
-G4WT29 > 
-G4WT36 > 
-G4WT25 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT25 > 
-G4WT16 > 
-G4WT18 > 
-G4WT8 > 
-G4WT3 > 
-G4WT26 > 
-G4WT9 > 
-G4WT27 > 
-G4WT38 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: ALL:  log10(Range) = 1020031
-G4WT27 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT45 > 
-G4WT19 > 
-G4WT19 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT2 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT2 > 
-G4WT44 > 
-G4WT44 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT29 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT31 > 
-G4WT5 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: ALL:  log10(Range) = 1020021
-G4WT5 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: ALL:  log10(Energy) = 1020022
-G4WT31 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT47 > 
-G4WT36 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT36 > 
-G4WT36 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT36 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT6 > 
-G4WT5 >  CreateHisto2D GmProdCutsStudyUA: targetReg: gamma: ALL:  Safety-Range vs Range) = 1020023
-G4WT13 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: ALL:  log10(Range) = 1020021
-G4WT6 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT21 > 
-G4WT13 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: ALL:  log10(Energy) = 1020022
-G4WT42 > 
-G4WT21 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT15 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: ALL:  log10(Energy) = 1020022
-G4WT25 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT33 > 
-G4WT12 > 
-G4WT33 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT33 > 
-G4WT12 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT12 > 
-G4WT16 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT37 > 
-G4WT16 > 
-G4WT37 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT28 > 
-G4WT24 > 
-G4WT30 > 
-G4WT17 > 
-G4WT8 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT3 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT3 > 
-G4WT3 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT10 > 
-G4WT10 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT35 > 
-G4WT10 > 
+G4WT2 >  %%% EVENT 0 NTRACKS 46 TOTAL NTRACKS 46
 G4WT0 > 
-G4WT40 > 
-G4WT35 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT7 > 
-G4WT34 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: ALL:  log10(Range) = 1020021
-G4WT14 > 
-G4WT34 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: ALL:  log10(Energy) = 1020022
-G4WT9 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT9 > 
-G4WT27 > 
-G4WT39 > 
-G4WT38 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: ALL:  log10(Energy) = 1020032
-G4WT45 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT27 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT45 > 
-G4WT41 > 
-G4WT27 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT45 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT4 > 
-G4WT44 > 
-G4WT29 > 
-G4WT44 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT44 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT29 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT47 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT29 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT42 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT42 > 
-G4WT25 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT46 > 
-G4WT46 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT13 >  CreateHisto2D GmProdCutsStudyUA: targetReg: gamma: ALL:  Safety-Range vs Range) = 1020023
-G4WT46 > 
-G4WT33 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT33 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT12 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT18 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT12 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT37 > 
-G4WT28 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT11 > 
-G4WT24 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT30 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT11 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT24 > 
-G4WT15 >  CreateHisto2D GmProdCutsStudyUA: targetReg: gamma: ALL:  Safety-Range vs Range) = 1020023
-G4WT30 > 
-G4WT43 > 
-G4WT30 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT10 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT30 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT40 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT10 > NUMBER OF TRACKS ACCEPTED 1 N ANCESTORS 0
 G4WT0 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT35 > 
-G4WT1 > 
 G4WT0 > 
-G4WT7 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT1 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
 G4WT0 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT14 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT9 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
 G4WT0 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT19 > 
-G4WT38 >  CreateHisto2D GmProdCutsStudyUA: targetReg: gamma: ALL:  Safety-Range vs Range) = 1020033
-G4WT2 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT31 > 
-G4WT2 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT4 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT31 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT21 > 
-G4WT31 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT6 > 
-G4WT47 > 
-G4WT42 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT46 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT20 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: ALL:  log10(Range) = 1020021
-G4WT46 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT42 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT37 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT28 > 
-G4WT8 > 
-G4WT28 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT8 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT28 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT24 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT8 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT3 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT43 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT43 > 
-G4WT26 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT43 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT40 > 
-G4WT35 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT26 > 
-G4WT40 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT26 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT39 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT34 >  CreateHisto2D GmProdCutsStudyUA: targetReg: gamma: ALL:  Safety-Range vs Range) = 1020023
-G4WT39 > 
-G4WT39 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT14 > 
-G4WT39 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT14 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT32 > 
-G4WT45 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT19 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT4 > 
-G4WT23 > 
-G4WT21 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT21 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT23 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT47 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT23 > 
-G4WT6 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT23 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT37 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT20 >  CreateHisto1D GmProdCutsStudyUA: targetReg: gamma: ALL:  log10(Energy) = 1020022
-G4WT23 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT11 > 
-G4WT24 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT15 > 
-G4WT11 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT15 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT43 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT15 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= gamma PROCESS= ALL MIN RANGE= 37.7041
-G4WT15 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= gamma PROCESS= eBrem MIN RANGE= 37.7041
-G4WT1 > 
-G4WT35 > NUMBER OF TRACKS ACCEPTED 1 N ANCESTORS 0
-G4WT1 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT40 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT26 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT41 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
+G4WT3 > 
 G4WT7 > 
-G4WT9 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
+G4WT6 > 
+G4WT7 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
+G4WT7 > 
+G4WT3 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
+G4WT1 > 
+G4WT6 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
+G4WT6 > 
+G4WT1 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
+G4WT4 > 
+G4WT6 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
+G4WT1 > 
+G4WT1 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
+G4WT3 > 
+G4WT1 > NUMBER OF TRACKS ACCEPTED 1 N ANCESTORS 0
+G4WT3 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
 G4WT7 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT14 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
+G4WT3 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
 G4WT7 > NUMBER OF TRACKS ACCEPTED 1 N ANCESTORS 0
-G4WT32 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT32 > 
+G4WT4 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
+G4WT4 > 
 G4WT4 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT32 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT18 > 
-G4WT16 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT32 > NUMBER OF TRACKS ACCEPTED 1 N ANCESTORS 0
-G4WT16 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT17 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT47 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT22 > 
-G4WT5 > 
-G4WT15 > 
-G4WT1 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT22 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT41 > 
-G4WT22 > 
-G4WT13 > 
+G4WT6 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
 G4WT4 > NUMBER OF TRACKS ACCEPTED 1 N ANCESTORS 0
-G4WT13 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT6 > NUMBER OF TRACKS ACCEPTED 1 N ANCESTORS 0
-G4WT13 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= gamma PROCESS= ALL MIN RANGE= 67.4068
-G4WT5 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT13 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= gamma PROCESS= eBrem MIN RANGE= 67.4068
-G4WT5 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= gamma PROCESS= ALL MIN RANGE= 66.6921
-G4WT13 > 
-G4WT5 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= gamma PROCESS= eBrem MIN RANGE= 66.6921
+G4WT2 > 
+G4WT2 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
+G4WT2 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= gamma PROCESS= ALL MIN RANGE= 1.89574
+G4WT2 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= gamma PROCESS= eBrem MIN RANGE= 1.89574
+G4WT2 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= e- PROCESS= ALL MIN RANGE= 1.56524
+G4WT2 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= e- PROCESS= eIoni MIN RANGE= 1.56524
+G4WT2 > 
+G4WT2 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
 G4WT5 > 
-G4WT13 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT22 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT22 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT41 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT17 > 
-G4WT41 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT17 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT11 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT17 > NUMBER OF TRACKS ACCEPTED 1 N ANCESTORS 0
-G4WT18 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
+G4WT5 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
+G4WT5 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= gamma PROCESS= ALL MIN RANGE= 76.3337
+G4WT5 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= gamma PROCESS= eBrem MIN RANGE= 76.3337
+G4WT5 > 
 G4WT5 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT18 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT15 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT19 > NUMBER OF TRACKS ACCEPTED 0 N ANCESTORS 0
-G4WT38 >  CreateHisto1D GmProdCutsStudyUA: targetReg: e-: ALL:  log10(Range) = 1020041
-G4WT38 >  CreateHisto1D GmProdCutsStudyUA: targetReg: e-: ALL:  log10(Energy) = 1020042
-G4WT20 >  CreateHisto2D GmProdCutsStudyUA: targetReg: gamma: ALL:  Safety-Range vs Range) = 1020023
-G4WT38 >  CreateHisto2D GmProdCutsStudyUA: targetReg: e-: ALL:  Safety-Range vs Range) = 1020043
+G4WT2 > RangeRejection: REGION= targetReg PARTICLE= gamma PROCESS= ALL NTRACKS= 0
+G4WT2 > RangeRejection: REGION= targetReg PARTICLE= gamma PROCESS= eBrem NTRACKS= 0
 G4WT5 > RangeRejection: REGION= targetReg PARTICLE= gamma PROCESS= ALL NTRACKS= 0
-G4WT15 > RangeRejection: REGION= targetReg PARTICLE= gamma PROCESS= ALL NTRACKS= 0
-G4WT13 > RangeRejection: REGION= targetReg PARTICLE= gamma PROCESS= ALL NTRACKS= 0
+G4WT2 > RangeRejection: REGION= targetReg PARTICLE= e- PROCESS= ALL NTRACKS= 0
 G4WT5 > RangeRejection: REGION= targetReg PARTICLE= gamma PROCESS= eBrem NTRACKS= 0
 G4WT5 > NUMBER OF TRACKS ACCEPTED 1 N ANCESTORS 1
-G4WT34 > 
-G4WT34 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT34 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= gamma PROCESS= ALL MIN RANGE= 76.3337
-G4WT34 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= gamma PROCESS= eBrem MIN RANGE= 76.3337
-G4WT34 > 
-G4WT34 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT15 > RangeRejection: REGION= targetReg PARTICLE= gamma PROCESS= eBrem NTRACKS= 0
-G4WT15 > NUMBER OF TRACKS ACCEPTED 1 N ANCESTORS 1
-G4WT13 > RangeRejection: REGION= targetReg PARTICLE= gamma PROCESS= eBrem NTRACKS= 0
-G4WT13 > NUMBER OF TRACKS ACCEPTED 1 N ANCESTORS 1
-G4WT34 > RangeRejection: REGION= targetReg PARTICLE= gamma PROCESS= ALL NTRACKS= 0
-G4WT38 > 
-G4WT38 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT38 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= gamma PROCESS= ALL MIN RANGE= 1.89574
-G4WT38 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= gamma PROCESS= eBrem MIN RANGE= 1.89574
-G4WT38 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= e- PROCESS= ALL MIN RANGE= 1.56524
-G4WT38 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= e- PROCESS= eIoni MIN RANGE= 1.56524
-G4WT38 > 
-G4WT38 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT20 > 
-G4WT20 >  %%%%% PRODUCTION CUTS STUDY RESULTS 
-G4WT20 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= gamma PROCESS= ALL MIN RANGE= 129.155
-G4WT20 > GmProdCutsStudyUA: REGION= targetReg PARTICLE= gamma PROCESS= eBrem MIN RANGE= 129.155
-G4WT20 > 
-G4WT20 >  %%%%% RANGE REJECTION STUDY RESULTS (NUMBER OF TRACKS WITH safety > range) 
-G4WT38 > RangeRejection: REGION= targetReg PARTICLE= gamma PROCESS= ALL NTRACKS= 0
-G4WT34 > RangeRejection: REGION= targetReg PARTICLE= gamma PROCESS= eBrem NTRACKS= 0
-G4WT34 > NUMBER OF TRACKS ACCEPTED 1 N ANCESTORS 1
-G4WT20 > RangeRejection: REGION= targetReg PARTICLE= gamma PROCESS= ALL NTRACKS= 0
-G4WT38 > RangeRejection: REGION= targetReg PARTICLE= gamma PROCESS= eBrem NTRACKS= 0
-G4WT20 > RangeRejection: REGION= targetReg PARTICLE= gamma PROCESS= eBrem NTRACKS= 0
-G4WT20 > NUMBER OF TRACKS ACCEPTED 1 N ANCESTORS 1
-G4WT38 > RangeRejection: REGION= targetReg PARTICLE= e- PROCESS= ALL NTRACKS= 0
-G4WT38 > RangeRejection: REGION= targetReg PARTICLE= e- PROCESS= eIoni NTRACKS= 0
-G4WT38 > NUMBER OF TRACKS ACCEPTED 2 N ANCESTORS 3
+G4WT2 > RangeRejection: REGION= targetReg PARTICLE= e- PROCESS= eIoni NTRACKS= 0
+G4WT2 > NUMBER OF TRACKS ACCEPTED 10 N ANCESTORS 7
  Run terminated.
 Run Summary
   Number of events processed : 200
-  User=0.970000s Real=0.287863s Sys=0.070000s [Cpu=361.3%]
+  User=0.340000s Real=0.304727s Sys=0.010000s [Cpu=114.9%]
 Graphics systems deleted.
 Visualization Manager deleting...
  GmAnalysisMgr::~GmAnalysisMgr( bNormalizeToNEvents 1 prodcuts.exercise4a:NormalizeToNEvents
-=== saving histograms in file === prodcuts.exercise4a.csv
-GAMOS ends RUN at : Fri Nov 20 18:15:57 CET 2026
+GAMOS ends RUN at : Tue Dec  8 12:11:28 CET 2026
 %%%%% Compound classifier using indices from 2

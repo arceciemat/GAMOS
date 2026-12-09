@@ -5,7 +5,6 @@
 /gamos/physicsList G4QGSP_BIC_HP
 <<< Geant4 Physics List simulation engine: QGSP_BIC_HP
 
-/gamos/verbosity GmSDVerbosity 5
 /gamos/generator GmGenerator
 /gamos/userAction GmCountProcessesUA
 /run/initialize
@@ -483,7 +482,7 @@ NeutronHP: /Elastic file for Z = 18, A = 38 is not found and NeutronHP will use 
  Use WendtFissionModel           0
  Use NRESP71Model                0
  Use DBRC                        0
- PHP use Poisson                 0
+ PHP use Poisson                 1
  PHP check                       1
  CHECK HP NAMES                  0
  Enable DEBUG                    0
@@ -846,29 +845,11 @@ Max 2J for sampling of angular correlations         10
 /gamos/generator/directionDist source GmGenerDistDirectionConst 1. 0. 0.
 /gamos/setParam SD:DetUnitID:NAncestors 2
 /gamos/SD/assocSD2LogVol GmSDSimple CalorSD Crystal
- GmSDMessenger::AssociateSD2LogVol: associat sdclass GmSDSimple
-GmVSD CalorSD/Crystal path name /CalorSD/ SensitiveDetectorName: Crystal
-GmHitsEventMgr::CreateHitList of type /CalorSD/
  DeadTimeDUListByBlock: NShift 100
-GmHitList sdtype CalorSD theMeasuringTime 0
-GmHitList sdtype CalorSD theDeadTime 0
-GmHitList sdtype CalorSD Paralyzable 0
-CalorSD/CrystalGmSDSimple: SD type ->CalorSD SD name Crystal
  GmDetUnitIDBuilderFromAncestors sdType CalorSD
-GmDetUnitIDFromAncestors theNAncestors= 2 theNShift100
- adding new SD CalorSD/Crystal
 /gamos/SD/assocSD2LogVol GmSDSimple TrackerSD Tracker
- GmSDMessenger::AssociateSD2LogVol: associat sdclass GmSDSimple
-GmVSD TrackerSD/Tracker path name /TrackerSD/ SensitiveDetectorName: Tracker
-GmHitsEventMgr::CreateHitList of type /TrackerSD/
  DeadTimeDUListByBlock: NShift 100
-GmHitList sdtype TrackerSD theMeasuringTime 0
-GmHitList sdtype TrackerSD theDeadTime 0
-GmHitList sdtype TrackerSD Paralyzable 0
-TrackerSD/TrackerGmSDSimple: SD type ->TrackerSD SD name Tracker
  GmDetUnitIDBuilderFromAncestors sdType TrackerSD
-GmDetUnitIDFromAncestors theNAncestors= 2 theNShift100
- adding new SD TrackerSD/Tracker
 /gamos/userAction GmHitsHistosUA
 /gamos/setParam hits.bin:FileName myhits.out
 /gamos/userAction GmHitsWriteUA
@@ -924,64 +905,67 @@ Event modulo is reduced to 1 (was 3) to distribute events to all threads.
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.670000s Real=0.612410s Sys=0.040000s [Cpu=115.9%]
+  User=0.110000s Real=0.216346s Sys=0.020000s [Cpu=60.1%]
 @@@@ GmCountProcessesUA
- PART_COUNT: Lu175 = 9
+ PART_COUNT: C13 = 1
+ PART_COUNT: Lu175 = 8
  PART_COUNT: O16 = 5
- PART_COUNT: Si28 = 1
  PART_COUNT: Si29 = 1
+ PART_COUNT: alpha = 1
  PART_COUNT: e+ = 1
- PART_COUNT: e- = 397
- PART_COUNT: gamma = 48
- PART_COUNT: neutron = 16
- PROC_COUNT Lu175 : NoProcess = 9
- PROC_COUNT Lu175 : ionIoni_NoSeco = 9
- PROC_COUNT Lu175 : ALL = 18
+ PART_COUNT: e- = 299
+ PART_COUNT: gamma = 36
+ PART_COUNT: neutron = 15
+ PROC_COUNT C13 : NoProcess = 1
+ PROC_COUNT C13 : ionIoni_NoSeco = 2
+ PROC_COUNT C13 : ALL = 3
+ PROC_COUNT Lu175 : NoProcess = 8
+ PROC_COUNT Lu175 : ionIoni_NoSeco = 8
+ PROC_COUNT Lu175 : ALL = 16
  PROC_COUNT O16 : NoProcess = 5
  PROC_COUNT O16 : ionIoni_NoSeco = 5
  PROC_COUNT O16 : ALL = 10
- PROC_COUNT Si28 : NoProcess = 1
- PROC_COUNT Si28 : ionIoni_NoSeco = 1
- PROC_COUNT Si28 : ALL = 2
  PROC_COUNT Si29 : NoProcess = 1
  PROC_COUNT Si29 : ionIoni_NoSeco = 1
  PROC_COUNT Si29 : ALL = 2
+ PROC_COUNT alpha : ionIoni_NoSeco = 1
+ PROC_COUNT alpha : ALL = 1
  PROC_COUNT e+ : annihil = 1
  PROC_COUNT e+ : eBrem = 2
  PROC_COUNT e+ : eIoni_NoSeco = 12
  PROC_COUNT e+ : msc = 4
  PROC_COUNT e+ : ALL = 19
- PROC_COUNT e- : Transportation = 1
- PROC_COUNT e- : eBrem = 3
+ PROC_COUNT e- : eBrem = 4
  PROC_COUNT e- : eIoni = 1
- PROC_COUNT e- : eIoni_NoSeco = 484
- PROC_COUNT e- : msc = 97
- PROC_COUNT e- : ALL = 586
- PROC_COUNT gamma : Rayl = 3
- PROC_COUNT gamma : Transportation = 23
+ PROC_COUNT e- : eIoni_NoSeco = 362
+ PROC_COUNT e- : msc = 10
+ PROC_COUNT e- : ALL = 377
+ PROC_COUNT gamma : Rayl = 2
+ PROC_COUNT gamma : Transportation = 18
  PROC_COUNT gamma : compt = 10
  PROC_COUNT gamma : conv = 1
- PROC_COUNT gamma : phot = 45
- PROC_COUNT gamma : ALL = 82
- PROC_COUNT neutron : Transportation = 70
- PROC_COUNT neutron : hadElastic = 11
+ PROC_COUNT gamma : phot = 32
+ PROC_COUNT gamma : ALL = 63
+ PROC_COUNT neutron : Transportation = 57
+ PROC_COUNT neutron : hadElastic = 10
  PROC_COUNT neutron : neutronInelastic = 5
-PROC_COUNT neutron : ALL = 86
+PROC_COUNT neutron : ALL = 72
+PROC_CREATOR_COUNT C13 : neutronInelastic = 1
 PROC_CREATOR_COUNT Lu175 : conv = 1
 PROC_CREATOR_COUNT Lu175 : hadElastic = 5
-PROC_CREATOR_COUNT Lu175 : neutronInelastic = 3
+PROC_CREATOR_COUNT Lu175 : neutronInelastic = 2
 PROC_CREATOR_COUNT O16 : hadElastic = 4
 PROC_CREATOR_COUNT O16 : neutronInelastic = 1
-PROC_CREATOR_COUNT Si28 : hadElastic = 1
 PROC_CREATOR_COUNT Si29 : hadElastic = 1
+PROC_CREATOR_COUNT alpha : neutronInelastic = 1
 PROC_CREATOR_COUNT e+ : conv = 1
-PROC_CREATOR_COUNT e- : compt = 36
+PROC_CREATOR_COUNT e- : compt = 47
 PROC_CREATOR_COUNT e- : conv = 1
 PROC_CREATOR_COUNT e- : eIoni = 1
-PROC_CREATOR_COUNT e- : phot = 359
+PROC_CREATOR_COUNT e- : phot = 250
 PROC_CREATOR_COUNT gamma : annihil = 2
-PROC_CREATOR_COUNT gamma : eBrem = 5
-PROC_CREATOR_COUNT gamma : neutronInelastic = 18
-PROC_CREATOR_COUNT gamma : phot = 23
+PROC_CREATOR_COUNT gamma : eBrem = 6
+PROC_CREATOR_COUNT gamma : neutronInelastic = 12
+PROC_CREATOR_COUNT gamma : phot = 16
 PROC_CREATOR_COUNT neutron : Primary = 10
-PROC_CREATOR_COUNT neutron : neutronInelastic = 6
+PROC_CREATOR_COUNT neutron : neutronInelastic = 5

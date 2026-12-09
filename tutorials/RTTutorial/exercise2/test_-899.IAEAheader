@@ -8,7 +8,7 @@ $FILE_TYPE:
 0
 
 $CHECKSUM:
-2850 
+3000 
 
 $RECORD_CONTENTS:
     1     // X is stored ?
@@ -34,13 +34,13 @@ $ORIG_HISTORIES:
 10000
 
 $PARTICLES:
-114
+120
 
 $PHOTONS:
-112
+119
 
 $ELECTRONS:
-2
+1
 
 $TRANSPORT_PARAMETERS:
 
@@ -82,9 +82,9 @@ report IAEA(NDS)-0484, Vienna, 2006
 
 $STATISTICAL_INFORMATION_PARTICLES:
 //        Weight        Wmin       Wmax       <E>         Emin         Emax    Particle
-              112          1          1      1.112       0.07155       5.802   PHOTONS
-                2          1          1     0.4255        0.2893      0.5617   ELECTRONS
+              119          1          1      1.126         0.119       5.744   PHOTONS
+                1          1          1     0.5617        0.5617      0.5617   ELECTRONS
 
 $STATISTICAL_INFORMATION_GEOMETRY:
- -99.7855  73.0839
- -97.0895  98.4803
+ -87.5215  73.0839
+ -99.6398  97.5532

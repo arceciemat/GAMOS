@@ -1,5 +1,5 @@
 @@@@@ Running GAMOS with script: exercise2b.in
-GAMOS starts RUN at : Fri Nov 20 18:15:55 CET 2026
+GAMOS starts RUN at : Tue Dec  8 12:09:31 CET 2026
 
 **************************************************************
  Geant4 version Name: geant4-11-04-patch-03 [MT]   (01-October-2026)
@@ -98,7 +98,6 @@ NeutronHP: /Inelastic file for Z = 18, A = 36 is not found and NeutronHP will us
 NeutronHP: /Capture file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Capture/CrossSection/18_39_Argon
 NeutronHP: /Elastic file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Elastic/CrossSection/18_39_Argon
 NeutronHP: /Inelastic file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Inelastic/CrossSection/18_39_Argon
-@@@ G4ParticleHPInelasticData instantiated for particle proton data directory variable is G4PROTONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Proton
 @@@ G4ParticleHPInelasticData instantiated for particle proton data directory variable is G4PROTONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Proton
 @@@ G4ParticleHPInelasticData instantiated for particle deuteron data directory variable is G4DEUTERONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Deuteron
 @@@ G4ParticleHPInelasticData instantiated for particle triton data directory variable is G4TRITONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Triton
@@ -340,7 +339,7 @@ nuclearStopping:  for proton SubType=8 BuildTable=0
  Use WendtFissionModel           0
  Use NRESP71Model                0
  Use DBRC                        0
- PHP use Poisson                 0
+ PHP use Poisson                 1
  PHP check                       1
  CHECK HP NAMES                  0
  Enable DEBUG                    0
@@ -864,7 +863,6 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
         Model:            Binary Cascade: 190 MeV ---> 1.5 GeV
         Model:         ProtonHPInelastic: 0 eV  ---> 200 MeV
      Cr_sctns:       ProtonHPInelasticXS: 0 eV  ---> 200 MeV
-     Cr_sctns:       ProtonHPInelasticXS: 0 eV  ---> 20 MeV
      Cr_sctns:          protonParticleXS: 0 eV  ---> 100 TeV
 -----------------------------------------------------------------------
                            Hadronic Processes for sigma-
@@ -971,6 +969,7 @@ GmEquivalentCommandMgr::ChangeCommandPath Replace SUBSTRING NeutronFilter GmNeut
 GmEquivalentCommandMgr::ChangeCommandPath Replace SUBSTRING NeutronFilter GmNeutronFilter
 /gamos/userAction GmStepDataHistosUA exitGmNeutronFilter GmClassifierByCreatorProcess
 /run/beamOn 100000
+GmRunMessenger: random engine seeded once every 200 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -991,249 +990,9 @@ Index : 1     used in the geometry : Yes
 ==================================================================
 
 ### Run 0 starts.
-G4WT40 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT40 > It will not be added !!
-G4WT40 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT13 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT13 > It will not be added !!
-G4WT13 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT15 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT15 > It will not be added !!
-G4WT15 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT26 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT26 > It will not be added !!
-G4WT11 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT11 > It will not be added !!
-G4WT11 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT26 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT2 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT2 > It will not be added !!
 G4WT1 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
 G4WT1 > It will not be added !!
-G4WT2 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
 G4WT1 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT6 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT6 > It will not be added !!
-G4WT6 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT16 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT16 > It will not be added !!
-G4WT16 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT45 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT45 > It will not be added !!
-G4WT28 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT28 > It will not be added !!
-G4WT45 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT42 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT28 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT42 > It will not be added !!
-G4WT7 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT42 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT7 > It will not be added !!
-G4WT7 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT47 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT47 > It will not be added !!
-G4WT47 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT38 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT38 > It will not be added !!
-G4WT38 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT35 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT35 > It will not be added !!
-G4WT35 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT36 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT36 > It will not be added !!
-G4WT36 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT44 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT44 > It will not be added !!
-G4WT44 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT14 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT14 > It will not be added !!
-G4WT14 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT29 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT29 > It will not be added !!
-G4WT29 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT34 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT34 > It will not be added !!
-G4WT34 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT20 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT20 > It will not be added !!
-G4WT20 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT46 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT46 > It will not be added !!
-G4WT46 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT8 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT8 > It will not be added !!
-G4WT22 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT22 > It will not be added !!
-G4WT8 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT22 > 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : Run0111
       issued by : G4PhysicsListHelper::RegisterProcess
@@ -1251,80 +1010,10 @@ Duplication of processes
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
-G4WT9 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT19 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT30 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT18 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT18 > It will not be added !!
-G4WT30 > It will not be added !!
-G4WT19 > It will not be added !!
-G4WT9 > It will not be added !!
-G4WT18 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT33 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT30 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT12 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT19 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT9 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT12 > It will not be added !!
-G4WT10 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT10 > It will not be added !!
-G4WT12 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT31 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT10 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT31 > It will not be added !!
-G4WT31 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
+G4WT7 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
 G4WT4 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
 G4WT4 > It will not be added !!
-G4WT32 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
+G4WT7 > It will not be added !!
 G4WT4 > 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : Run0111
@@ -1333,8 +1022,7 @@ Duplication of processes
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
-G4WT32 > It will not be added !!
-G4WT32 > 
+G4WT7 > 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : Run0111
       issued by : G4PhysicsListHelper::RegisterProcess
@@ -1342,51 +1030,13 @@ Duplication of processes
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
-G4WT25 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT25 > It will not be added !!
-G4WT25 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT21 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT21 > It will not be added !!
-G4WT24 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT24 > It will not be added !!
-G4WT21 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT24 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT27 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT27 > It will not be added !!
-G4WT27 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT37 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT37 > It will not be added !!
+G4WT6 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
+G4WT6 > It will not be added !!
 G4WT3 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
 G4WT3 > It will not be added !!
-G4WT37 > 
+G4WT2 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
+G4WT2 > It will not be added !!
+G4WT6 > 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : Run0111
       issued by : G4PhysicsListHelper::RegisterProcess
@@ -1402,28 +1052,7 @@ Duplication of processes
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
-G4WT39 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT23 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT23 > It will not be added !!
-G4WT39 > It will not be added !!
-G4WT39 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT33 > It will not be added !!
-G4WT23 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT33 > 
+G4WT2 > 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : Run0111
       issued by : G4PhysicsListHelper::RegisterProcess
@@ -1433,8 +1062,6 @@ Duplication of processes
 
 G4WT0 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
 G4WT0 > It will not be added !!
-G4WT43 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT43 > It will not be added !!
 G4WT0 > 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : Run0111
@@ -1443,553 +1070,117 @@ Duplication of processes
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
-G4WT43 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT17 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT17 > It will not be added !!
-G4WT17 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT41 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT41 > It will not be added !!
-G4WT41 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
 
 ============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 316 tasks with 316 events/task...
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 200 events/task...
 ============================================================================================
 
-G4WT29 >  %%% EVENT 0 NTRACKS 12 TOTAL NTRACKS 12
-G4WT31 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 718000101
-G4WT32 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 605000201
-G4WT5 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 283000301
-G4WT31 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 840000301
-G4WT31 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 718000301
-G4WT2 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 583000101
-G4WT2 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 105000301
-G4WT21 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 459000301
-G4WT14 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 394000201
-G4WT28 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 71000301
-G4WT28 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 71000201
-G4WT42 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 867000201
-G4WT4 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 503000201
-G4WT14 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 266000201
-G4WT33 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 557000201
-G4WT33 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 557000101
-G4WT33 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 557000401
-G4WT33 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 820000201
-G4WT16 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 711000201
-G4WT18 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 529000201
-G4WT18 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 529000501
-G4WT18 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 529000101
-G4WT18 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 82000201
-G4WT26 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 259000601
-G4WT20 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 147000601
-G4WT25 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 993000301
-G4WT20 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 881000201
-G4WT25 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 840000301
-G4WT45 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 239000301
-G4WT14 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 394000301
-G4WT10 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 504000201
-G4WT35 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 29000301
-G4WT27 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 862000601
-G4WT7 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 722000201
-G4WT35 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 260000301
-G4WT47 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 130000201
-G4WT6 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 538000201
-G4WT25 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 840000601
-G4WT14 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 394000601
-G4WT1 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 317000201
-G4WT34 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 499000201
-G4WT45 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 94000301
-G4WT35 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 260000201
-G4WT2 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 105000201
-G4WT44 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 173000201
-G4WT9 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 523000601
-G4WT40 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 659000201
-G4WT10 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 280000301
-G4WT41 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 747000601
-G4WT10 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 504000301
-G4WT15 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 935000501
-G4WT44 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 160000301
-G4WT1 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 571000201
-G4WT5 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 283000201
-G4WT2 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 583000201
-G4WT35 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 29000601
-G4WT26 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 577000201
-G4WT44 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 160000101
-G4WT44 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 173000301
-G4WT3 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 696000201
-G4WT23 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 998000201
-G4WT47 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 64000301
-G4WT38 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 965000301
-G4WT39 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 840000601
-G4WT22 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 301000301
-G4WT16 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 711000601
-G4WT1 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 317000301
-G4WT12 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 530000301
-G4WT42 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 867000301
-G4WT21 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 964000301
-G4WT19 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 198000301
-G4WT38 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 319000201
-G4WT0 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 351000201
-G4WT41 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 186000201
-G4WT2 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 583000301
-G4WT45 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 239000501
-G4WT37 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 377000201
-G4WT47 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 64000601
-G4WT46 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 678000301
-G4WT42 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 762000301
-G4WT46 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 214000501
-G4WT28 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 269000201
-G4WT38 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 965000201
-G4WT9 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 948000201
-G4WT44 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 160000601
-G4WT29 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 607000301
-G4WT30 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 73000201
-G4WT29 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 607000101
-G4WT29 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 823000301
-G4WT26 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 259000101
-G4WT15 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 221000201
-G4WT36 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 760000201
-G4WT7 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 722000601
-G4WT16 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 711000501
-G4WT36 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 332000201
-G4WT32 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 623000601
-G4WT25 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 993000201
-G4WT34 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 449000301
-G4WT34 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 499000301
-G4WT13 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 698000201
-G4WT16 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 597000201
-G4WT21 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 964000601
-G4WT6 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 3000601
-G4WT0 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 351000601
-G4WT6 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 3000301
-G4WT22 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 8000301
-G4WT45 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 94000201
-G4WT3 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 996000201
-G4WT46 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 214000601
-G4WT19 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 257000601
-G4WT18 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 529000601
-G4WT29 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 823000201
-G4WT1 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 571000601
-G4WT30 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 651000301
-G4WT22 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 8000201
-G4WT23 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 107000601
-G4WT3 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 696000501
-G4WT11 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 679000601
-G4WT40 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 659000601
-G4WT0 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 79000201
-G4WT19 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 257000201
-G4WT46 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 214000301
-G4WT34 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 449000601
-G4WT24 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 366000601
-G4WT20 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 147000201
-G4WT20 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 147000101
-G4WT42 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 762000601
-G4WT39 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 904000301
-G4WT15 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 935000601
-G4WT7 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 898000201
-G4WT23 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 107000301
-G4WT19 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 198000201
-G4WT43 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 251000601
-G4WT40 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 659000501
-G4WT31 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 718000601
-G4WT17 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 605000601
-G4WT12 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 790000301
-G4WT10 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 280000601
-G4WT4 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 473000601
-G4WT7 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 722000301
-G4WT11 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 679000301
-G4WT37 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 704000601
-G4WT28 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 269000601
-G4WT30 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 73000301
-G4WT43 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 162000201
-G4WT28 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 269000301
-G4WT0 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 351000301
-G4WT0 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 79000301
-G4WT5 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 214000301
-G4WT34 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 449000201
-G4WT38 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 319000301
-G4WT7 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 898000301
-G4WT22 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 301000101
-G4WT42 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 762000201
-G4WT42 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 762000101
-G4WT8 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 837000601
-G4WT40 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 869000301
-G4WT24 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 17000201
-G4WT21 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 964000201
-G4WT6 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 538000301
-G4WT17 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 993000201
-G4WT12 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 530000101
-G4WT3 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 696000301
-G4WT39 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 904000201
-G4WT23 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 998000301
-G4WT31 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 840000201
-G4WT19 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 257000501
-G4WT3 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 696000601
-G4WT37 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 377000301
-G4WT17 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 605000101
-G4WT46 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 678000201
-G4WT17 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 605000401
-G4WT43 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 251000101
-G4WT22 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 301000601
-G4WT17 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 993000301
-G4WT2 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 583000601
-G4WT11 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 584000301
-G4WT40 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 869000201
-G4WT30 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 651000601
-G4WT17 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 605000301
-G4WT36 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 332000601
-G4WT14 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 394000101
-G4WT14 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 266000301
-G4WT13 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 595000601
-G4WT18 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 529000301
-G4WT43 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 251000201
-G4WT9 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 523000201
-G4WT41 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 186000301
-G4WT9 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 523000101
-G4WT38 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 965000601
-G4WT29 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 607000201
-G4WT21 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 964000501
-G4WT23 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 107000501
-G4WT17 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 605000501
-G4WT39 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 840000301
-G4WT31 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 718000201
-G4WT5 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 214000601
-G4WT12 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 530000601
-G4WT32 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 623000301
-G4WT39 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 840000501
-G4WT24 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 366000201
-G4WT24 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 366000501
-G4WT1 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 571000501
-G4WT34 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 449000101
-G4WT12 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 530000501
-G4WT8 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 405000201
-G4WT13 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 595000101
-G4WT13 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 595000301
-G4WT18 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 529000401
-G4WT29 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 607000601
-G4WT39 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 840000101
-G4WT43 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 251000301
-G4WT21 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 459000201
-G4WT21 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 964000101
-G4WT19 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 257000301
-G4WT1 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 571000101
-G4WT33 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 557000601
-G4WT34 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 449000501
-G4WT20 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 147000301
-G4WT20 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 881000301
-G4WT11 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 584000201
-G4WT37 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 704000201
-G4WT43 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 162000301
-G4WT35 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 29000101
-G4WT35 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 29000401
-G4WT20 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 147000401
-G4WT24 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 366000301
-G4WT11 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 679000101
-G4WT24 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 17000301
-G4WT46 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 214000101
-G4WT25 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 840000501
-G4WT32 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 605000301
-G4WT12 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 790000201
-G4WT37 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 704000501
-G4WT17 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 605000201
-G4WT30 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 651000201
-G4WT30 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 651000501
-G4WT22 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 301000201
-G4WT15 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 935000101
-G4WT47 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 130000301
-G4WT36 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 332000101
-G4WT36 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 332000401
-G4WT37 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 704000301
-G4WT18 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 82000301
-G4WT8 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 837000301
-G4WT11 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 679000501
-G4WT6 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 3000201
-G4WT8 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 405000301
-G4WT39 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 840000201
-G4WT4 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 473000501
-G4WT15 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 935000201
-G4WT15 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 935000401
-G4WT37 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 704000101
-G4WT4 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 473000201
-G4WT47 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 64000201
-G4WT4 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 473000301
-G4WT4 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 503000301
-G4WT22 >  %%% EVENT 7000 NTRACKS 15 TOTAL NTRACKS 1095
-G4WT11 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 679000201
-G4WT32 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 623000201
-G4WT45 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy = 239000601
-G4WT36 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 760000301
-G4WT35 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 29000201
-G4WT11 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 679000401
-G4WT36 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 332000301
-G4WT46 >  %%% EVENT 13000 NTRACKS 59 TOTAL NTRACKS 1118
-G4WT13 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 698000301
-G4WT23 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 107000201
-G4WT9 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 523000301
-G4WT9 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 948000301
-G4WT23 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 107000101
-G4WT13 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 595000401
-G4WT33 >  %%% EVENT 1000 NTRACKS 14 TOTAL NTRACKS 1426
-G4WT29 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 607000401
-G4WT33 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 557000301
-G4WT33 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 820000301
-G4WT2 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 583000501
-G4WT25 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 840000201
-G4WT25 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 840000101
-G4WT15 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 221000301
-G4WT5 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 214000101
-G4WT5 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 214000401
-G4WT7 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 722000501
-G4WT29 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 607000501
-G4WT4 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 473000101
-G4WT40 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 659000301
-G4WT5 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 214000501
-G4WT32 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 623000101
-G4WT7 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 722000101
-G4WT8 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 837000501
-G4WT41 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 747000201
-G4WT41 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 747000401
-G4WT12 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 530000201
-G4WT8 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 837000201
-G4WT8 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 837000101
-G4WT16 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 711000301
-G4WT16 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 597000301
-G4WT42 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 762000501
-G4WT30 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 651000101
-G4WT30 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 651000401
-G4WT41 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 747000101
-G4WT41 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 747000301
-G4WT19 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 257000101
-G4WT15 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 935000301
-G4WT9 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 523000501
-G4WT46 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 214000201
-G4WT47 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 64000101
-G4WT36 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 332000501
-G4WT25 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 840000401
-G4WT10 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 280000201
-G4WT3 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 696000401
-G4WT14 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 394000501
-G4WT43 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 251000501
-G4WT3 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 996000301
-G4WT46 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 214000401
-G4WT45 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 239000201
-G4WT45 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 239000101
-G4WT45 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 239000401
-G4WT8 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 837000401
-G4WT3 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 696000101
-G4WT1 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 571000301
-G4WT40 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 659000101
-G4WT12 >  %%% EVENT 4000 NTRACKS 12 TOTAL NTRACKS 5665
-G4WT12 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 530000401
-G4WT19 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 257000401
-G4WT21 >  %%% EVENT 9000 NTRACKS 17 TOTAL NTRACKS 4236
-G4WT13 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 595000201
-G4WT32 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 623000501
-G4WT1 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 571000401
-G4WT6 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 3000501
-G4WT23 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 107000401
-G4WT47 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 64000501
-G4WT6 >  %%% EVENT 8000 NTRACKS 11 TOTAL NTRACKS 4039
-G4WT4 >  %%% EVENT 15000 NTRACKS 18 TOTAL NTRACKS 4302
-G4WT27 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 862000201
-G4WT27 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 862000301
-G4WT27 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 164000301
-G4WT27 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 164000201
-G4WT41 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 747000501
-G4WT27 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 862000101
-G4WT4 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 473000401
-G4WT10 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 280000501
-G4WT42 >  %%% EVENT 3000 NTRACKS 13 TOTAL NTRACKS 4752
-G4WT47 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 64000401
-G4WT13 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 595000501
-G4WT31 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 718000501
-G4WT27 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 862000501
-G4WT27 >  %%% EVENT 2000 NTRACKS 11 TOTAL NTRACKS 2942
-G4WT26 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 259000301
-G4WT26 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 259000201
-G4WT26 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 259000401
-G4WT26 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy = 577000301
-G4WT8 >  %%% EVENT 14000 NTRACKS 9 TOTAL NTRACKS 3552
-G4WT5 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 214000201
-G4WT38 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 965000101
-G4WT38 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 965000401
-G4WT40 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 659000401
-G4WT26 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 259000501
-G4WT39 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 840000401
-G4WT38 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 965000501
-G4WT37 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 704000401
-G4WT20 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 147000501
-G4WT38 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:dInelastic:FinalKineticEnergy = 965000701
-G4WT38 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:dInelastic:FinalKineticEnergy = 319000701
-G4WT37 >  %%% EVENT 19000 NTRACKS 21 TOTAL NTRACKS 9546
-G4WT19 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:dInelastic:FinalKineticEnergy = 198000701
-G4WT31 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 718000401
-G4WT7 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 722000401
-G4WT12 >  %%% EVENT 16000 NTRACKS 13 TOTAL NTRACKS 13565
-G4WT10 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 280000101
-G4WT35 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 29000501
-G4WT21 >  %%% EVENT 20000 NTRACKS 23 TOTAL NTRACKS 12040
-G4WT10 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 280000401
-G4WT14 >  %%% EVENT 25000 NTRACKS 15 TOTAL NTRACKS 10475
-G4WT20 >  %%% EVENT 10000 NTRACKS 12 TOTAL NTRACKS 7751
-G4WT21 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 964000401
-G4WT42 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 762000401
-G4WT16 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 711000101
-G4WT9 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:dInelastic:FinalKineticEnergy = 948000701
-G4WT42 >  %%% EVENT 22000 NTRACKS 6 TOTAL NTRACKS 13780
-G4WT9 >  %%% EVENT 21000 NTRACKS 11 TOTAL NTRACKS 12817
-G4WT16 >  %%% EVENT 5000 NTRACKS 9 TOTAL NTRACKS 5841
-G4WT43 >  %%% EVENT 18000 NTRACKS 19 TOTAL NTRACKS 16113
-G4WT21 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:dInelastic:FinalKineticEnergy = 964000701
-G4WT35 >  %%% EVENT 6000 NTRACKS 17 TOTAL NTRACKS 8862
-G4WT2 >  %%% EVENT 27000 NTRACKS 15 TOTAL NTRACKS 19323
-G4WT20 >  %%% EVENT 31000 NTRACKS 10 TOTAL NTRACKS 17196
-G4WT29 >  %%% EVENT 26000 NTRACKS 14 TOTAL NTRACKS 21488
-G4WT12 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:dInelastic:FinalKineticEnergy = 530000701
-G4WT12 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:dInelastic:FinalKineticEnergy = 790000701
-G4WT3 >  %%% EVENT 29000 NTRACKS 12 TOTAL NTRACKS 27721
-G4WT43 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 251000401
-G4WT9 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 523000401
-G4WT39 >  %%% EVENT 32000 NTRACKS 10 TOTAL NTRACKS 21005
-G4WT44 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy = 160000201
-G4WT21 >  %%% EVENT 28000 NTRACKS 25 TOTAL NTRACKS 22987
-G4WT32 >  %%% EVENT 33000 NTRACKS 15 TOTAL NTRACKS 20076
-G4WT44 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 160000401
-G4WT21 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:dInelastic:FinalKineticEnergy = 459000701
-G4WT44 >  %%% EVENT 11000 NTRACKS 19 TOTAL NTRACKS 7927
-G4WT44 >  %%% EVENT 37000 NTRACKS 8 TOTAL NTRACKS 10044
-G4WT43 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:tInelastic:FinalKineticEnergy = 162000801
-G4WT19 >  %%% EVENT 17000 NTRACKS 19 TOTAL NTRACKS 15923
-G4WT13 >  %%% EVENT 30000 NTRACKS 16 TOTAL NTRACKS 24651
-G4WT36 >  %%% EVENT 34000 NTRACKS 6 TOTAL NTRACKS 22326
-G4WT32 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 623000401
-G4WT29 >  %%% EVENT 38000 NTRACKS 14 TOTAL NTRACKS 36482
-G4WT6 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 3000101
-G4WT3 >  %%% EVENT 35000 NTRACKS 11 TOTAL NTRACKS 36424
-G4WT2 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 583000401
-G4WT16 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 711000401
-G4WT23 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:dInelastic:FinalKineticEnergy = 107000701
-G4WT19 >  %%% EVENT 39000 NTRACKS 13 TOTAL NTRACKS 20837
-G4WT41 >  %%% EVENT 43000 NTRACKS 11 TOTAL NTRACKS 34430
-G4WT27 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 862000401
-G4WT3 >  %%% EVENT 41000 NTRACKS 17 TOTAL NTRACKS 44690
-G4WT8 >  %%% EVENT 24000 NTRACKS 7 TOTAL NTRACKS 16074
-G4WT6 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 538000401
-G4WT44 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 160000501
-G4WT27 >  %%% EVENT 40000 NTRACKS 16 TOTAL NTRACKS 23287
-G4WT8 >  %%% EVENT 44000 NTRACKS 29 TOTAL NTRACKS 18756
-G4WT41 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:alphaInelastic:FinalKineticEnergy = 747000901
-G4WT39 >  %%% EVENT 45000 NTRACKS 58 TOTAL NTRACKS 40184
-G4WT42 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:ionInelastic:FinalKineticEnergy = 762001001
-G4WT41 >  %%% EVENT 49000 NTRACKS 15 TOTAL NTRACKS 41607
-G4WT14 >  %%% EVENT 50000 NTRACKS 12 TOTAL NTRACKS 25848
-G4WT40 >  %%% EVENT 46000 NTRACKS 11 TOTAL NTRACKS 12145
-G4WT2 >  %%% EVENT 42000 NTRACKS 12 TOTAL NTRACKS 32230
-G4WT25 >  %%% EVENT 51000 NTRACKS 4 TOTAL NTRACKS 36977
-G4WT9 >  %%% EVENT 47000 NTRACKS 5 TOTAL NTRACKS 34459
-G4WT20 >  %%% EVENT 52000 NTRACKS 12 TOTAL NTRACKS 39032
-G4WT21 >  %%% EVENT 55000 NTRACKS 15 TOTAL NTRACKS 35055
-G4WT13 >  %%% EVENT 53000 NTRACKS 18 TOTAL NTRACKS 47942
-G4WT18 >  %%% EVENT 48000 NTRACKS 20 TOTAL NTRACKS 25066
-G4WT0 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 351000501
-G4WT0 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 351000101
-G4WT6 >  %%% EVENT 54000 NTRACKS 21 TOTAL NTRACKS 34629
-G4WT9 >  %%% EVENT 56000 NTRACKS 8 TOTAL NTRACKS 38676
-G4WT19 >  %%% EVENT 58000 NTRACKS 22 TOTAL NTRACKS 50739
-G4WT1 >  %%% EVENT 61000 NTRACKS 14 TOTAL NTRACKS 26347
-G4WT19 >  %%% EVENT 62000 NTRACKS 4 TOTAL NTRACKS 56950
-G4WT47 >  %%% EVENT 59000 NTRACKS 59 TOTAL NTRACKS 42911
-G4WT6 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 3000401
-G4WT0 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 351000401
-G4WT34 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 449000401
-G4WT0 >  %%% EVENT 12000 NTRACKS 19 TOTAL NTRACKS 9422
-G4WT19 >  %%% EVENT 65000 NTRACKS 284 TOTAL NTRACKS 71800
-G4WT25 >  %%% EVENT 67000 NTRACKS 8 TOTAL NTRACKS 50157
-G4WT27 >  %%% EVENT 68000 NTRACKS 18 TOTAL NTRACKS 54015
-G4WT4 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:dInelastic:FinalKineticEnergy = 473000701
-G4WT4 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:dInelastic:FinalKineticEnergy = 503000701
-G4WT6 >  %%% EVENT 66000 NTRACKS 104 TOTAL NTRACKS 53726
-G4WT45 >  %%% EVENT 60000 NTRACKS 7 TOTAL NTRACKS 17891
-G4WT16 >  %%% EVENT 73000 NTRACKS 119 TOTAL NTRACKS 41325
-G4WT19 >  %%% EVENT 69000 NTRACKS 19 TOTAL NTRACKS 77353
-G4WT1 >  %%% EVENT 72000 NTRACKS 13 TOTAL NTRACKS 64571
-G4WT41 >  %%% EVENT 71000 NTRACKS 23 TOTAL NTRACKS 97943
-G4WT39 >  %%% EVENT 70000 NTRACKS 151 TOTAL NTRACKS 50382
-G4WT7 >  %%% EVENT 36000 NTRACKS 90 TOTAL NTRACKS 35376
-G4WT4 >  %%% EVENT 74000 NTRACKS 11 TOTAL NTRACKS 25829
-G4WT7 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:alphaInelastic:FinalKineticEnergy = 898000901
-G4WT42 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:alphaInelastic:FinalKineticEnergy = 762000901
-G4WT22 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 301000501
-G4WT0 >  %%% EVENT 75000 NTRACKS 10 TOTAL NTRACKS 21393
-G4WT38 >  %%% EVENT 63000 NTRACKS 10 TOTAL NTRACKS 19374
-G4WT32 >  %%% EVENT 79000 NTRACKS 10 TOTAL NTRACKS 34286
-G4WT7 >  %%% EVENT 76000 NTRACKS 11 TOTAL NTRACKS 40696
-G4WT22 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 301000401
-G4WT39 >  %%% EVENT 80000 NTRACKS 9 TOTAL NTRACKS 56979
-G4WT27 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:dInelastic:FinalKineticEnergy = 862000701
-G4WT27 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:dInelastic:FinalKineticEnergy = 164000701
-G4WT23 >  %%% EVENT 64000 NTRACKS 13 TOTAL NTRACKS 47530
-G4WT19 >  %%% EVENT 78000 NTRACKS 14 TOTAL NTRACKS 90262
-G4WT41 >  %%% EVENT 77000 NTRACKS 26 TOTAL NTRACKS 107291
-G4WT38 >  %%% EVENT 82000 NTRACKS 8 TOTAL NTRACKS 27285
-G4WT28 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 269000501
-G4WT28 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 269000101
-G4WT8 >  %%% EVENT 86000 NTRACKS 15 TOTAL NTRACKS 52347
-G4WT39 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:alphaInelastic:FinalKineticEnergy = 840000901
-G4WT28 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 269000401
-G4WT28 >  %%% EVENT 88000 NTRACKS 9 TOTAL NTRACKS 11840
-G4WT41 >  %%% EVENT 87000 NTRACKS 10 TOTAL NTRACKS 113791
-G4WT24 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy = 366000101
-G4WT34 >  %%% EVENT 84000 NTRACKS 12 TOTAL NTRACKS 55121
-G4WT33 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy = 557000501
-G4WT21 >  %%% EVENT 92000 NTRACKS 11 TOTAL NTRACKS 97273
-G4WT23 >  CreateHisto1D GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:dInelastic:FinalKineticEnergy = 998000701
-G4WT42 >  %%% EVENT 89000 NTRACKS 13 TOTAL NTRACKS 49611
-G4WT37 >  %%% EVENT 93000 NTRACKS 153 TOTAL NTRACKS 46562
-G4WT0 >  %%% EVENT 83000 NTRACKS 5 TOTAL NTRACKS 32488
-G4WT28 >  %%% EVENT 94000 NTRACKS 35 TOTAL NTRACKS 22392
-G4WT6 >  %%% EVENT 98000 NTRACKS 45 TOTAL NTRACKS 90623
-G4WT24 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 366000401
-G4WT39 >  %%% EVENT 91000 NTRACKS 4 TOTAL NTRACKS 80945
-G4WT16 >  %%% EVENT 96000 NTRACKS 26 TOTAL NTRACKS 68293
-G4WT29 >  %%% EVENT 95000 NTRACKS 19 TOTAL NTRACKS 59875
-G4WT32 >  %%% EVENT 97000 NTRACKS 6 TOTAL NTRACKS 67005
-G4WT24 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:alphaInelastic:FinalKineticEnergy = 366000901
-G4WT30 >  %%% EVENT 99000 NTRACKS 121 TOTAL NTRACKS 41014
-G4WT14 >  CreateHisto1D GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy = 394000401
-G4WT36 >  %%% EVENT 90000 NTRACKS 16 TOTAL NTRACKS 64772
-G4WT22 >  %%% EVENT 81000 NTRACKS 7 TOTAL NTRACKS 10454
-G4WT9 >  %%% EVENT 85000 NTRACKS 19 TOTAL NTRACKS 71544
-G4WT46 >  %%% EVENT 23000 NTRACKS 20 TOTAL NTRACKS 16917
-G4WT44 >  %%% EVENT 57000 NTRACKS 34 TOTAL NTRACKS 37937
+G4WT4 >  %%% EVENT 0 NTRACKS 12 TOTAL NTRACKS 12
+G4WT3 >  %%% EVENT 1000 NTRACKS 16 TOTAL NTRACKS 16
+G4WT3 >  %%% EVENT 2000 NTRACKS 10 TOTAL NTRACKS 4565
+G4WT3 >  %%% EVENT 3000 NTRACKS 12 TOTAL NTRACKS 9357
+G4WT2 >  %%% EVENT 4000 NTRACKS 24 TOTAL NTRACKS 11072
+G4WT3 >  %%% EVENT 5000 NTRACKS 11 TOTAL NTRACKS 20135
+G4WT2 >  %%% EVENT 6000 NTRACKS 13 TOTAL NTRACKS 22719
+G4WT2 >  %%% EVENT 7000 NTRACKS 42 TOTAL NTRACKS 28274
+G4WT4 >  %%% EVENT 8000 NTRACKS 10 TOTAL NTRACKS 46789
+G4WT6 >  %%% EVENT 9000 NTRACKS 14 TOTAL NTRACKS 11689
+G4WT3 >  %%% EVENT 10000 NTRACKS 75 TOTAL NTRACKS 47804
+G4WT0 >  %%% EVENT 11000 NTRACKS 10 TOTAL NTRACKS 38339
+G4WT3 >  %%% EVENT 12000 NTRACKS 21 TOTAL NTRACKS 60273
+G4WT2 >  %%% EVENT 13000 NTRACKS 185 TOTAL NTRACKS 57047
+G4WT5 >  %%% EVENT 14000 NTRACKS 24 TOTAL NTRACKS 67925
+G4WT5 >  %%% EVENT 15000 NTRACKS 15 TOTAL NTRACKS 78372
+G4WT0 >  %%% EVENT 16000 NTRACKS 14 TOTAL NTRACKS 64209
+G4WT3 >  %%% EVENT 17000 NTRACKS 14 TOTAL NTRACKS 80464
+G4WT0 >  %%% EVENT 18000 NTRACKS 14 TOTAL NTRACKS 75444
+G4WT2 >  %%% EVENT 19000 NTRACKS 30 TOTAL NTRACKS 92653
+G4WT1 >  %%% EVENT 20000 NTRACKS 95 TOTAL NTRACKS 58610
+G4WT6 >  %%% EVENT 21000 NTRACKS 14 TOTAL NTRACKS 17248
+G4WT0 >  %%% EVENT 22000 NTRACKS 38 TOTAL NTRACKS 105754
+G4WT3 >  %%% EVENT 23000 NTRACKS 9 TOTAL NTRACKS 111442
+G4WT3 >  %%% EVENT 24000 NTRACKS 6 TOTAL NTRACKS 116997
+G4WT2 >  %%% EVENT 25000 NTRACKS 8 TOTAL NTRACKS 118245
+G4WT4 >  %%% EVENT 26000 NTRACKS 20 TOTAL NTRACKS 114075
+G4WT0 >  %%% EVENT 27000 NTRACKS 10 TOTAL NTRACKS 136731
+G4WT5 >  %%% EVENT 28000 NTRACKS 10 TOTAL NTRACKS 136890
+G4WT0 >  %%% EVENT 29000 NTRACKS 16 TOTAL NTRACKS 151681
+G4WT2 >  %%% EVENT 30000 NTRACKS 8 TOTAL NTRACKS 153220
+G4WT2 >  %%% EVENT 31000 NTRACKS 20 TOTAL NTRACKS 159304
+G4WT1 >  %%% EVENT 32000 NTRACKS 12 TOTAL NTRACKS 95798
+G4WT0 >  %%% EVENT 33000 NTRACKS 14 TOTAL NTRACKS 179558
+G4WT0 >  %%% EVENT 34000 NTRACKS 8 TOTAL NTRACKS 194076
+G4WT0 >  %%% EVENT 35000 NTRACKS 10 TOTAL NTRACKS 206682
+G4WT2 >  %%% EVENT 36000 NTRACKS 79 TOTAL NTRACKS 171491
+G4WT5 >  %%% EVENT 37000 NTRACKS 11 TOTAL NTRACKS 222459
+G4WT0 >  %%% EVENT 38000 NTRACKS 15 TOTAL NTRACKS 219055
+G4WT1 >  %%% EVENT 39000 NTRACKS 12 TOTAL NTRACKS 130232
+G4WT4 >  %%% EVENT 40000 NTRACKS 16 TOTAL NTRACKS 164439
+G4WT4 >  %%% EVENT 41000 NTRACKS 66 TOTAL NTRACKS 170736
+G4WT1 >  %%% EVENT 42000 NTRACKS 26 TOTAL NTRACKS 150289
+G4WT1 >  %%% EVENT 43000 NTRACKS 22 TOTAL NTRACKS 157916
+G4WT2 >  %%% EVENT 44000 NTRACKS 17 TOTAL NTRACKS 227087
+G4WT3 >  %%% EVENT 45000 NTRACKS 9 TOTAL NTRACKS 139432
+G4WT3 >  %%% EVENT 46000 NTRACKS 12 TOTAL NTRACKS 159628
+G4WT3 >  %%% EVENT 47000 NTRACKS 154 TOTAL NTRACKS 167243
+G4WT3 >  %%% EVENT 48000 NTRACKS 18 TOTAL NTRACKS 179969
+G4WT7 >  %%% EVENT 49000 NTRACKS 22 TOTAL NTRACKS 58171
+G4WT3 >  %%% EVENT 50000 NTRACKS 9 TOTAL NTRACKS 196474
+G4WT6 >  %%% EVENT 51000 NTRACKS 261 TOTAL NTRACKS 93934
+G4WT6 >  %%% EVENT 52000 NTRACKS 10 TOTAL NTRACKS 104537
+G4WT2 >  %%% EVENT 53000 NTRACKS 6 TOTAL NTRACKS 263666
+G4WT6 >  %%% EVENT 54000 NTRACKS 15 TOTAL NTRACKS 121601
+G4WT6 >  %%% EVENT 55000 NTRACKS 19 TOTAL NTRACKS 133297
+G4WT6 >  %%% EVENT 56000 NTRACKS 17 TOTAL NTRACKS 137999
+G4WT4 >  %%% EVENT 57000 NTRACKS 272 TOTAL NTRACKS 224759
+G4WT6 >  %%% EVENT 58000 NTRACKS 22 TOTAL NTRACKS 150459
+G4WT4 >  %%% EVENT 59000 NTRACKS 618 TOTAL NTRACKS 238060
+G4WT0 >  %%% EVENT 60000 NTRACKS 9 TOTAL NTRACKS 236138
+G4WT3 >  %%% EVENT 61000 NTRACKS 12 TOTAL NTRACKS 237620
+G4WT6 >  %%% EVENT 62000 NTRACKS 10 TOTAL NTRACKS 172916
+G4WT7 >  %%% EVENT 63000 NTRACKS 14 TOTAL NTRACKS 109993
+G4WT6 >  %%% EVENT 64000 NTRACKS 17 TOTAL NTRACKS 184324
+G4WT4 >  %%% EVENT 65000 NTRACKS 11 TOTAL NTRACKS 263102
+G4WT5 >  %%% EVENT 66000 NTRACKS 4 TOTAL NTRACKS 299763
+G4WT7 >  %%% EVENT 67000 NTRACKS 9 TOTAL NTRACKS 125730
+G4WT2 >  %%% EVENT 68000 NTRACKS 12 TOTAL NTRACKS 320459
+G4WT5 >  %%% EVENT 69000 NTRACKS 16 TOTAL NTRACKS 309457
+G4WT0 >  %%% EVENT 70000 NTRACKS 6 TOTAL NTRACKS 276647
+G4WT6 >  %%% EVENT 71000 NTRACKS 51 TOTAL NTRACKS 214707
+G4WT6 >  %%% EVENT 72000 NTRACKS 17 TOTAL NTRACKS 221559
+G4WT2 >  %%% EVENT 73000 NTRACKS 10 TOTAL NTRACKS 363309
+G4WT4 >  %%% EVENT 74000 NTRACKS 5 TOTAL NTRACKS 283588
+G4WT3 >  %%% EVENT 75000 NTRACKS 8 TOTAL NTRACKS 280323
+G4WT3 >  %%% EVENT 76000 NTRACKS 7 TOTAL NTRACKS 287136
+G4WT7 >  %%% EVENT 77000 NTRACKS 6 TOTAL NTRACKS 167095
+G4WT6 >  %%% EVENT 78000 NTRACKS 12 TOTAL NTRACKS 244749
+G4WT6 >  %%% EVENT 79000 NTRACKS 10 TOTAL NTRACKS 252496
+G4WT7 >  %%% EVENT 80000 NTRACKS 11 TOTAL NTRACKS 190280
+G4WT0 >  %%% EVENT 81000 NTRACKS 16 TOTAL NTRACKS 304346
+G4WT2 >  %%% EVENT 82000 NTRACKS 212 TOTAL NTRACKS 391313
+G4WT6 >  %%% EVENT 83000 NTRACKS 10 TOTAL NTRACKS 263273
+G4WT3 >  %%% EVENT 84000 NTRACKS 15 TOTAL NTRACKS 326731
+G4WT0 >  %%% EVENT 85000 NTRACKS 10 TOTAL NTRACKS 337154
+G4WT0 >  %%% EVENT 86000 NTRACKS 9 TOTAL NTRACKS 342509
+G4WT6 >  %%% EVENT 87000 NTRACKS 7 TOTAL NTRACKS 278724
+G4WT2 >  %%% EVENT 88000 NTRACKS 10 TOTAL NTRACKS 417275
+G4WT2 >  %%% EVENT 89000 NTRACKS 59 TOTAL NTRACKS 422506
+G4WT3 >  %%% EVENT 90000 NTRACKS 7 TOTAL NTRACKS 353154
+G4WT7 >  %%% EVENT 91000 NTRACKS 10 TOTAL NTRACKS 224463
+G4WT1 >  %%% EVENT 92000 NTRACKS 8 TOTAL NTRACKS 269187
+G4WT7 >  %%% EVENT 93000 NTRACKS 9 TOTAL NTRACKS 234293
+G4WT2 >  %%% EVENT 94000 NTRACKS 11 TOTAL NTRACKS 461188
+G4WT0 >  %%% EVENT 95000 NTRACKS 10 TOTAL NTRACKS 352992
+G4WT0 >  %%% EVENT 96000 NTRACKS 9 TOTAL NTRACKS 364988
+G4WT4 >  %%% EVENT 97000 NTRACKS 16 TOTAL NTRACKS 302195
+G4WT2 >  %%% EVENT 98000 NTRACKS 13 TOTAL NTRACKS 499080
+G4WT2 >  %%% EVENT 99000 NTRACKS 10 TOTAL NTRACKS 509666
  Run terminated.
 Run Summary
   Number of events processed : 100000
-  User=807.310000s Real=75.879382s Sys=1.130000s [Cpu=1065.4%]
+  User=454.800000s Real=62.935059s Sys=0.060000s [Cpu=722.7%]
 Graphics systems deleted.
 Visualization Manager deleting...
  GmAnalysisMgr::~GmAnalysisMgr( bNormalizeToNEvents 1 Ekin_exitGamma:NormalizeToNEvents
-=== saving histograms in file === Ekin_exitGamma.csv
  GmAnalysisMgr::~GmAnalysisMgr( bNormalizeToNEvents 1 Ekin_exitNeutron:NormalizeToNEvents
-=== saving histograms in file === Ekin_exitNeutron.csv
-GAMOS ends RUN at : Fri Nov 20 18:17:18 CET 2026
+GAMOS ends RUN at : Tue Dec  8 12:10:39 CET 2026

@@ -260,6 +260,11 @@ G4VDecayChannel::FillDaughters() - [ mu- ]2:nu_mu is not defined !!
 /gamos/generator/directionDist source GmGenerDistDirectionConst 0. 0. -1.
 /geometry/textInput/verbose 5
 /run/beamOn 100000
+G4tgrUtils::GetDouble() - Processing: 100000 default unit 1
+   Loop to find word between -1 6
+   Processing word: 100000
+ G4tgrUtils::GetDouble() - RESULT= 100000   from string: 100000 converted to: 100000 with unit val: 1
+GmRunMessenger: random engine seeded once every 200 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -318,11 +323,11 @@ boper : starting run with brem. splitting factor = 100, biasing primary and seco
 ### Run 0 starts.
 
 ============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 316 tasks with 316 events/task...
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 200 events/task...
 ============================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 100000
-  User=1340.190000s Real=99.230501s Sys=2.080000s [Cpu=1352.7%]
-RTPhaseSpaceUA: phase space files of 48 threads merged into testEWBS.IAEAphsp/.IAEAheader: 5062 particles, 100000 original histories
+  User=370.570000s Real=47.083845s Sys=0.120000s [Cpu=787.3%]
+RTPhaseSpaceUA: phase space files of 8 threads merged into testEWBS.IAEAphsp/.IAEAheader: 4892 particles, 100000 original histories

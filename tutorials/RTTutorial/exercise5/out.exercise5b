@@ -1,5 +1,5 @@
 @@@@@ Running GAMOS with script: exercise5b.in
-GAMOS starts RUN at : Fri Nov 20 18:26:55 CET 2026
+GAMOS starts RUN at : Tue Dec  8 12:16:23 CET 2026
 
 **************************************************************
  Geant4 version Name: geant4-11-04-patch-03 [MT]   (01-October-2026)
@@ -89,7 +89,6 @@ G4TaskRunManager :: Using G4ThreadPool...
 ==========================================================================================
 
 GmReadPhantomG4Geometry::ReadPhantomData nVoxel X/Y/Z 64 64 39
- ReadVoxelDensities 
 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : 
@@ -494,6 +493,7 @@ hIoni:  for pi-  XStype:3  SubType=2
 /gamos/analysis/histo1Max *fromI125* 0.1*MeV
 /gamos/userAction GmTrackDataHistosUA fromI125F GmClassifierByParticle
 /run/beamOn 1000
+GmRunMessenger: random engine seeded once every 2 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -2033,234 +2033,33 @@ Index : 218     used in the geometry : Yes
 ==================================================================
 
 ### Run 0 starts.
-
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 20 (was 31) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 20 (was 31) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT0 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT3 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT45 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT19 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT46 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT47 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT34 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT20 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT36 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT35 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT26 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT37 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT24 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT8 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT21 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT22 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT17 >  GmVPrimitiveScorer::SetParameters: no parameters 
 G4WT6 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT43 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT12 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT7 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT40 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT23 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT38 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT29 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT16 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT4 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT42 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT27 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT14 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT18 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT2 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT41 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT25 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT33 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT15 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT31 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT39 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT10 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT13 >  GmVPrimitiveScorer::SetParameters: no parameters 
+G4WT3 >  GmVPrimitiveScorer::SetParameters: no parameters 
 G4WT1 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT44 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT30 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT9 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT28 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT32 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT11 >  GmVPrimitiveScorer::SetParameters: no parameters 
+G4WT2 >  GmVPrimitiveScorer::SetParameters: no parameters 
 G4WT5 >  GmVPrimitiveScorer::SetParameters: no parameters 
+G4WT7 >  GmVPrimitiveScorer::SetParameters: no parameters 
+G4WT0 >  GmVPrimitiveScorer::SetParameters: no parameters 
+G4WT4 >  GmVPrimitiveScorer::SetParameters: no parameters 
 
 ==========================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 50 tasks with 20 events/task...
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 2 events/task...
 ==========================================================================================
 
-G4WT26 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 257000101
-G4WT8 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 718000101
-G4WT26 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 257000201
-G4WT26 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 257000301
-G4WT8 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 718000301
-G4WT8 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 718000201
-G4WT18 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 696000101
-G4WT18 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 696000201
-G4WT2 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 623000101
-G4WT2 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 623000301
-G4WT38 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 747000101
-G4WT38 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 747000201
-G4WT18 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 696000301
-G4WT38 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 747000301
-G4WT46 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 259000101
-G4WT46 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 259000201
-G4WT46 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 259000301
-G4WT30 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 107000101
-G4WT30 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 107000201
-G4WT5 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 679000101
-G4WT5 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 679000201
-G4WT5 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 679000301
-G4WT31 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 862000101
-G4WT30 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 107000301
-G4WT10 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 722000101
-G4WT16 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 351000101
-G4WT23 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 530000101
-G4WT23 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 530000301
-G4WT23 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 530000201
-G4WT10 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 722000201
-G4WT27 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 147000101
-G4WT41 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 301000101
-G4WT41 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 301000301
-G4WT41 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 301000201
-G4WT47 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 704000101
-G4WT6 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 64000101
-G4WT17 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 762000101
-G4WT6 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 64000201
-G4WT20 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 366000101
-G4WT17 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 762000201
-G4WT6 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 64000301
-G4WT40 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 251000101
-G4WT25 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 651000101
-G4WT17 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 762000301
-G4WT40 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 251000301
-G4WT40 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 251000201
-G4WT32 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 659000101
-G4WT25 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 651000301
-G4WT25 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 651000201
-G4WT1 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 840000101
-G4WT20 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 366000301
-G4WT1 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 840000201
-G4WT24 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 840000101
-G4WT7 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 595000101
-G4WT24 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 840000301
-G4WT45 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 583000101
-G4WT24 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 840000201
-G4WT43 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 394000101
-G4WT45 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 583000301
-G4WT45 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 583000201
-G4WT43 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 394000201
-G4WT43 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 394000301
-G4WT1 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 840000301
-G4WT21 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 605000101
-G4WT21 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 605000201
-G4WT28 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 711000101
-G4WT28 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 711000301
-G4WT28 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 711000201
-G4WT3 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 523000101
-G4WT32 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 659000301
-G4WT32 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 659000201
-G4WT33 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 607000101
-G4WT35 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 449000101
-G4WT35 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 449000201
-G4WT0 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 529000101
-G4WT12 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 3000101
-G4WT19 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 837000101
-G4WT37 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 280000101
-G4WT4 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 269000101
-G4WT19 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 837000301
-G4WT4 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 269000201
-G4WT19 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 837000201
-G4WT4 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 269000301
-G4WT34 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 571000101
-G4WT34 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 571000301
-G4WT34 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 571000201
-G4WT37 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 280000301
-G4WT37 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 280000201
-G4WT9 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 965000101
-G4WT29 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 935000101
-G4WT9 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 965000301
-G4WT9 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 965000201
-G4WT29 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 935000201
-G4WT29 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 935000301
-G4WT15 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 214000101
-G4WT15 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 214000301
-G4WT15 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 214000201
-G4WT36 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 964000101
-G4WT11 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 160000101
-G4WT36 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 964000301
-G4WT36 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 964000201
-G4WT42 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 29000101
-G4WT14 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 239000101
-G4WT42 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 29000301
-G4WT14 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 239000301
-G4WT14 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 239000201
-G4WT42 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 29000201
-G4WT22 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 332000101
-G4WT22 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 332000301
-G4WT22 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 332000201
-G4WT13 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 473000101
-G4WT13 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 473000301
-G4WT44 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 557000101
-G4WT44 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 557000301
-G4WT44 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 557000201
-G4WT39 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:Te125[35.49250]:InitialKineticEnergy = 214000101
-G4WT39 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 214000301
-G4WT39 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 214000201
-G4WT2 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 623000201
-G4WT31 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 862000201
-G4WT16 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 351000201
-G4WT16 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 351000301
-G4WT31 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 862000301
-G4WT10 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 722000301
-G4WT27 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 147000201
-G4WT27 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 147000301
-G4WT47 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 704000201
-G4WT47 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 704000301
-G4WT20 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 366000201
-G4WT7 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 595000201
-G4WT7 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 595000301
-G4WT21 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 605000301
-G4WT3 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 523000301
-G4WT3 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 523000201
-G4WT33 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 607000301
-G4WT35 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 449000301
-G4WT33 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 607000201
-G4WT0 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 529000301
-G4WT0 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 529000201
-G4WT12 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 3000301
-G4WT12 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 3000201
-G4WT11 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:gamma:InitialKineticEnergy = 160000301
-G4WT11 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 160000201
-G4WT13 >  CreateHisto1D GmTrackDataHistosUA_fromI125F_GmClassifierByParticle:e-:InitialKineticEnergy = 473000201
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=17.310000s Real=7.065553s Sys=61.590000s [Cpu=1116.7%]
+  User=1.810000s Real=0.616517s Sys=2.740000s [Cpu=738.0%]
 
  MultiFunctionalDet: PDDdet
  PrimitiveScorer: PDDscorer
  Number of entries= 4
-  index: 1  = 2.34929e-12 +-(REL) 0.103354 Gy sumV2= 6.44159e-26
-  index: 2  = 1.92537e-12 +-(REL) 0.120582 Gy sumV2= 5.75541e-26
-  index: 3  = 1.61749e-12 +-(REL) 0.128429 Gy sumV2= 4.57258e-26
-  index: 4  = 2.54373e-12 +-(REL) 0.104536 Gy sumV2= 7.71094e-26
-PDDscorer SUM_ALL: 8.43588e-12 +-(REL) 0.0564435 Gy
+  index: 1  = 2.16563e-12 +-(REL) 0.114284 Gy sumV2= 6.5883e-26
+  index: 2  = 1.95951e-12 +-(REL) 0.118286 Gy sumV2= 5.7509e-26
+  index: 3  = 2.01939e-12 +-(REL) 0.119251 Gy sumV2= 6.20118e-26
+  index: 4  = 2.19059e-12 +-(REL) 0.110116 Gy sumV2= 6.29272e-26
+PDDscorer SUM_ALL: 8.33511e-12 +-(REL) 0.0576821 Gy
 Graphics systems deleted.
 Visualization Manager deleting...
  GmAnalysisMgr::~GmAnalysisMgr( bNormalizeToNEvents 1 GmTrackDataHistosUA_fromI125F_GmClassifierByParticle.exercise5b:NormalizeToNEvents
-=== saving histograms in file === GmTrackDataHistosUA_fromI125F_GmClassifierByParticle.exercise5b.csv
-GAMOS ends RUN at : Fri Nov 20 18:27:26 CET 2026
+GAMOS ends RUN at : Tue Dec  8 12:16:33 CET 2026

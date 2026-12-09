@@ -1,0 +1,264 @@
+Text = {
+    'DefaultTestName' : 'NormalCDF',
+    'DefaultThresholds' : [ 0.05, 0.3 ],
+
+    'Lines' : [
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'anti_nu_e', 3 : ':', 4 : 'Transportation', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'anti_nu_e', 3 : ':', 4 : 'ALL', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'e+', 3 : ':', 4 : 'Transportation', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'e+', 3 : ':', 4 : 'annihil', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'e+', 3 : ':', 4 : 'eBrem', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'e+', 3 : ':', 4 : 'eIoni', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'e+', 3 : ':', 4 : 'eIoni_NoSeco', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'e+', 3 : ':', 4 : 'msc', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'e+', 3 : ':', 4 : 'ALL', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'e-', 3 : ':', 4 : 'Transportation', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'e-', 3 : ':', 4 : 'eBrem', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'e-', 3 : ':', 4 : 'eBrem_NoSeco', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'e-', 3 : ':', 4 : 'eIoni', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'e-', 3 : ':', 4 : 'eIoni_NoSeco', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'e-', 3 : ':', 4 : 'msc', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'e-', 3 : ':', 4 : 'ALL', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'gamma', 3 : ':', 4 : 'Transportation', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'gamma', 3 : ':', 4 : 'compt', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'gamma', 3 : ':', 4 : 'phot', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'gamma', 3 : ':', 4 : 'ALL', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'nu_e', 3 : ':', 4 : 'Transportation', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        {
+            'Words' : { 1 : 'PROC_COUNT', 2 : 'nu_e', 3 : ':', 4 : 'ALL', 5 : '=' },
+            'ValueCol' : 6,
+            'ErrorCol' : 8,
+            'ErrorType' : 'ABS'
+        },
+
+        ] #End of Lines definition
+    } #End of configuration
+Binned = {
+    'DefaultTestName' : 'BinnedKolmogorovSmirnovTest',
+    'DefaultThresholds' : [ 0.05, 0.3 ],
+
+    'Histos' : [
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:Primary:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:Primary:log10(FinalKineticEnergy+1e-20)'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:protonInelastic:log10(FinalKineticEnergy+1e-20)'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:hIoni:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:hIoni:log10(FinalKineticEnergy+1e-20)'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:annihil:log10(FinalKineticEnergy+1e-20)'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:RadioactiveDecay:log10(FinalKineticEnergy+1e-20)'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:eBrem:log10(FinalKineticEnergy+1e-20)'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:nCaptureHP:log10(FinalKineticEnergy+1e-20)'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:neutronInelastic:log10(FinalKineticEnergy+1e-20)'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:hadElastic:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:hadElastic:log10(FinalKineticEnergy+1e-20)'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:conv:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:conv:log10(FinalKineticEnergy+1e-20)'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:eIoni:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:eIoni:log10(FinalKineticEnergy+1e-20)'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:compt:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:compt:log10(FinalKineticEnergy+1e-20)'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:dInelastic:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:dInelastic:log10(FinalKineticEnergy+1e-20)'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:ionIoni:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:ionIoni:log10(FinalKineticEnergy+1e-20)'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:CoulombScat:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:CoulombScat:log10(FinalKineticEnergy+1e-20)'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:ionInelastic:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitPhantomFilter_GmClassifierByCreatorProcess:ionInelastic:log10(FinalKineticEnergy+1e-20)'
+        },
+        ] #End of Histos definition
+    } #End of configuration

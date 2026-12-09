@@ -1,5 +1,5 @@
 @@@@@ Running GAMOS with script: exercise3b.in
-GAMOS starts RUN at : Fri Nov 20 18:14:42 CET 2026
+GAMOS starts RUN at : Tue Dec  8 12:08:40 CET 2026
 
 **************************************************************
  Geant4 version Name: geant4-11-04-patch-03 [MT]   (01-October-2026)
@@ -314,6 +314,7 @@ G4VDecayChannel::FillDaughters() - [ mu- ]2:nu_mu is not defined !!
 /gamos/classifier processAndVolumeClassifier GmCompoundClassifier GmClassifierByLogicalVolume GmClassifierByProcess
 /gamos/scoring/assignClassifier2Scorer processAndVolumeClassifier collisionScorer
 /run/beamOn 10000
+GmRunMessenger: random engine seeded once every 20 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -349,81 +350,41 @@ Index : 3     used in the geometry : Yes
 
 ### Run 0 starts.
 G4WT7 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT4 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT6 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT10 >  GmVPrimitiveScorer::SetParameters: no parameters 
 G4WT3 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT41 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT26 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT2 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT33 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT17 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT14 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT23 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT11 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT21 >  GmVPrimitiveScorer::SetParameters: no parameters 
+G4WT6 >  GmVPrimitiveScorer::SetParameters: no parameters 
+G4WT4 >  GmVPrimitiveScorer::SetParameters: no parameters 
 G4WT5 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT44 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT24 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT42 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT29 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT30 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT27 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT37 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT19 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT12 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT9 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT36 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT20 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT32 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT13 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT39 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT18 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT46 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT38 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT22 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT31 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT40 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT34 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT0 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT8 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT45 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT47 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT43 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT25 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT35 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT16 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT28 >  GmVPrimitiveScorer::SetParameters: no parameters 
+G4WT2 >  GmVPrimitiveScorer::SetParameters: no parameters 
 G4WT1 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT15 >  GmVPrimitiveScorer::SetParameters: no parameters 
+G4WT0 >  GmVPrimitiveScorer::SetParameters: no parameters 
 
-============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 100 tasks with 100 events/task...
-============================================================================================
+===========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 20 events/task...
+===========================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=1.780000s Real=0.364372s Sys=0.010000s [Cpu=491.3%]
+  User=0.150000s Real=0.255406s Sys=0.000000s [Cpu=58.7%]
 
  MultiFunctionalDet: collisionDet
  PrimitiveScorer: collisionScorer
  Number of entries= 13
-  index: "detector compt"  = 0.0297 +-(REL) 0.0756062  sumV2= 5.13e-06
-  index: "source compt"  = 0.0071 +-(REL) 0.118262  sumV2= 7.1e-07
-  index: "container compt"  = 0.0199 +-(REL) 0.078666  sumV2= 2.49e-06
+  index: "detector compt"  = 0.0279 +-(REL) 0.0721541  sumV2= 4.13e-06
+  index: "container compt"  = 0.019 +-(REL) 0.0816068  sumV2= 2.44e-06
+  index: "source compt"  = 0.006 +-(REL) 0.128718  sumV2= 6e-07
   index: "world compt"  = 0.0006 +-(REL) 0.408146  sumV2= 6e-08
-  index: "detector eBrem"  = 0.0011 +-(REL) 0.327641  sumV2= 1.3e-07
-  index: "source eBrem"  = 0.0001 +-(REL) 1  sumV2= 1e-08
-  index: "container eBrem"  = 0.0006 +-(REL) 0.408146  sumV2= 6e-08
-  index: "detector phot"  = 0.001 +-(REL) 0.346283  sumV2= 1.2e-07
-  index: "container phot"  = 0.0004 +-(REL) 0.499925  sumV2= 4e-08
   index: "detector eIoni"  = 0.0009 +-(REL) 0.3332  sumV2= 9e-08
-  index: "source eIoni"  = 0.0004 +-(REL) 0.499925  sumV2= 4e-08
-  index: "container eIoni"  = 0.0004 +-(REL) 0.499925  sumV2= 4e-08
-  index: "world eIoni"  = 0.0062 +-(REL) 0.208827  sumV2= 1.68e-06
-collisionScorer SUM_ALL: 0.0684 +-(REL) 0.0472924 
+  index: "container eIoni"  = 0.0003 +-(REL) 0.577293  sumV2= 3e-08
+  index: "source eIoni"  = 0.0006 +-(REL) 0.408146  sumV2= 6e-08
+  index: "world eIoni"  = 0.0062 +-(REL) 0.225596  sumV2= 1.96e-06
+  index: "detector eBrem"  = 0.0016 +-(REL) 0.26499  sumV2= 1.8e-07
+  index: "container eBrem"  = 0.0007 +-(REL) 0.377851  sumV2= 7e-08
+  index: "source eBrem"  = 0.0002 +-(REL) 0.707071  sumV2= 2e-08
+  index: "detector phot"  = 0.0011 +-(REL) 0.327641  sumV2= 1.3e-07
+  index: "container phot"  = 0.0003 +-(REL) 0.577293  sumV2= 3e-08
+collisionScorer SUM_ALL: 0.0654 +-(REL) 0.0475704 
 Graphics systems deleted.
 Visualization Manager deleting...
-GAMOS ends RUN at : Fri Nov 20 18:14:43 CET 2026
+GAMOS ends RUN at : Tue Dec  8 12:08:40 CET 2026
 %%%%% Compound classifier using indices from 2

@@ -24,7 +24,6 @@ Checking overlaps for volume WindowHole_Glass1:1 (G4Tubs) ... OK!
 Checking overlaps for volume WindowHole_Glass2:1 (G4Tubs) ... OK! 
 Checking overlaps for volume WindowHole_Shield:1 (G4Tubs) ... OK! 
 GmReadPhantomG4Geometry::ReadPhantomData nVoxel X/Y/Z 64 64 39
- ReadVoxelDensities 
 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : 
@@ -271,6 +270,7 @@ Gamos Random: initializing seeds from table at position 2142 and throwing 22211+
 Gamos Random: First random number is 0.830738
 
 /run/beamOn 100000
+GmRunMessenger: random engine seeded once every 200 events (GmRunManager:EventModulo)
 /run/physicsModified
 
 ### ===  Deexcitation model UAtomDeexcitation is activated for 1 region:
@@ -1832,53 +1832,53 @@ Index : 220     used in the geometry : Yes
 ### Run 0 starts.
 
 ============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 316 tasks with 316 events/task...
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 200 events/task...
 ============================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 100000
-  User=34.550000s Real=3.346077s Sys=0.520000s [Cpu=1048.1%]
+  User=7.890000s Real=1.068989s Sys=0.040000s [Cpu=741.8%]
 @@@@ GmCountProcessesUA
- PART_COUNT: e- = 110406
- PART_COUNT: gamma = 2171
- PART_COUNT: geantino = 7543
- PROC_COUNT e- : NoProcess = 110406
- PROC_COUNT e- : Transportation = 347739
- PROC_COUNT e- : eBrem = 1815
- PROC_COUNT e- : eBrem_NoSeco = 170
- PROC_COUNT e- : eIoni = 8092
- PROC_COUNT e- : eIoni_NoSeco = 117819
- PROC_COUNT e- : msc = 2288652
- PROC_COUNT e- : ALL = 2.87469e+06
- PROC_COUNT gamma : Rayl = 202
- PROC_COUNT gamma : Transportation = 2552
- PROC_COUNT gamma : compt = 151
- PROC_COUNT gamma : phot = 2163
- PROC_COUNT gamma : ALL = 5068
- PROC_COUNT geantino : Transportation = 47024
-PROC_COUNT geantino : ALL = 47024
+ PART_COUNT: e- = 110070
+ PART_COUNT: gamma = 2212
+ PART_COUNT: geantino = 7614
+ PROC_COUNT e- : NoProcess = 110070
+ PROC_COUNT e- : Transportation = 347099
+ PROC_COUNT e- : eBrem = 1863
+ PROC_COUNT e- : eBrem_NoSeco = 168
+ PROC_COUNT e- : eIoni = 7730
+ PROC_COUNT e- : eIoni_NoSeco = 117299
+ PROC_COUNT e- : msc = 2286477
+ PROC_COUNT e- : ALL = 2.87071e+06
+ PROC_COUNT gamma : Rayl = 196
+ PROC_COUNT gamma : Transportation = 2920
+ PROC_COUNT gamma : compt = 142
+ PROC_COUNT gamma : phot = 2202
+ PROC_COUNT gamma : ALL = 5460
+ PROC_COUNT geantino : Transportation = 48794
+PROC_COUNT geantino : ALL = 48794
 PROC_CREATOR_COUNT e- : Primary = 100000
-PROC_CREATOR_COUNT e- : compt = 150
-PROC_CREATOR_COUNT e- : eIoni = 8092
-PROC_CREATOR_COUNT e- : phot = 2164
-PROC_CREATOR_COUNT gamma : eBrem = 1815
-PROC_CREATOR_COUNT gamma : phot = 356
-PROC_CREATOR_COUNT geantino : GmPDSGammaProcess = 7543
+PROC_CREATOR_COUNT e- : compt = 138
+PROC_CREATOR_COUNT e- : eIoni = 7730
+PROC_CREATOR_COUNT e- : phot = 2202
+PROC_CREATOR_COUNT gamma : eBrem = 1863
+PROC_CREATOR_COUNT gamma : phot = 349
+PROC_CREATOR_COUNT geantino : GmPDSGammaProcess = 7614
 %%%%%% SCORE IN POINT DETECTOR FOR set ALL: ALL: gamma: PD1: ALL: at (0,251,0) NEVENTS= 100000
  MultiFunctionalDet: PDS_detector
  PrimitiveScorer: PointDetector ALL: ALL: gamma: PD1: ALL:
  Number of entries= 25
- index:  0-0.0122474 = 1.85678e-09 +-(REL) 0.866107 sumW2 2.58623e-08 sumW3 4.10938e-12 sumW4 6.57749e-16  N 337
- index: 0.0122474-0.0173205 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 48
- index: 0.0173205-0.0244949 = 7.69303e-275 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 34
- index: 0.0244949-0.034641 = 5.25118e-12 +-(REL) 1 sumW2 2.75749e-13 sumW3 1.44801e-19 sumW4 7.60376e-26  N 64
- index: 0.034641-0.0447214 = 1.35405e-10 +-(REL) 0.772326 sumW2 1.09363e-10 sumW3 1.08621e-15 sumW4 1.10993e-20  N 413
- index: 0.0447214-0.0547723 = 1.82591e-10 +-(REL) 0.483983 sumW2 7.8097e-11 sumW3 3.74274e-16 sumW4 1.91792e-21  N 331
- index: 0.0547723-0.069282 = 4.04069e-10 +-(REL) 0.442213 sumW2 3.19296e-10 sumW3 2.76347e-15 sumW4 2.53209e-20  N 664
- index: 0.069282-0.0894427 = 2.67415e-11 +-(REL) 1 sumW2 7.15107e-12 sumW3 1.9123e-17 sumW4 5.11377e-23  N 401
- index: 0.0894427-0.122474 = 1.46289e-11 +-(REL) 1 sumW2 2.14004e-12 sumW3 3.13063e-18 sumW4 4.57975e-24  N 181
- index: 0.122474-0.173205 = 3.73657e-22 +-(REL) 0.87364 sumW2 1.06565e-33 sumW3 3.44256e-50 sumW4 1.11918e-66  N 41
+ index:  0-0.0122474 = 1.00709e-10 +-(REL) 0.857966 sumW2 7.46585e-11 sumW3 6.17107e-16 sumW4 5.21572e-21  N 312
+ index: 0.0122474-0.0173205 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 53
+ index: 0.0173205-0.0244949 = 7.92107e-282 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 45
+ index: 0.0244949-0.034641 = 6.20921e-11 +-(REL) 1 sumW2 3.85543e-11 sumW3 2.39392e-16 sumW4 1.48643e-21  N 65
+ index: 0.034641-0.0447214 = 6.15745e-11 +-(REL) 0.853494 sumW2 2.76187e-11 sumW3 1.3869e-16 sumW4 7.1247e-22  N 481
+ index: 0.0447214-0.0547723 = 2.82475e-10 +-(REL) 0.556524 sumW2 2.47138e-10 sumW3 2.53249e-15 sumW4 2.69619e-20  N 351
+ index: 0.0547723-0.069282 = 2.85186e-10 +-(REL) 0.435799 sumW2 1.54471e-10 sumW3 9.63669e-16 sumW4 6.49554e-21  N 622
+ index: 0.069282-0.0894427 = 2.36378e-11 +-(REL) 0.710547 sumW2 2.82101e-12 sumW3 3.39859e-18 sumW4 4.13144e-24  N 352
+ index: 0.0894427-0.122474 = 1.46289e-11 +-(REL) 1 sumW2 2.14004e-12 sumW3 3.13063e-18 sumW4 4.57975e-24  N 203
+ index: 0.122474-0.173205 = 8.09899e-21 +-(REL) 0.97902 sumW2 6.28703e-31 sumW3 4.98339e-46 sumW4 3.95092e-61  N 55
  index: 0.173205-0.244949 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 0
  index: 0.244949-0.34641 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 0
  index: 0.34641-0.447214 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 0
@@ -1894,22 +1894,22 @@ PROC_CREATOR_COUNT geantino : GmPDSGammaProcess = 7543
  index: 5.47723-6.9282 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 0
  index: 6.9282-8.94427 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 0
  index: 8.94427-10 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 0
-ALL: ALL: gamma: PD1: ALL: SUM_ALL: 2.62547e-09 +-(REL) 0.618612 cm-2   N 2514
-ALL: ALL: gamma: PD1: ALL: Hstar= 5.26426e-10 pSv/particle 
+ALL: ALL: gamma: PD1: ALL: SUM_ALL: 8.30304e-10 +-(REL) 0.281781 cm-2   N 2539
+ALL: ALL: gamma: PD1: ALL: Hstar= 4.75316e-10 pSv/particle 
 %%%%%% SCORE IN POINT DETECTOR FOR set ALL: ALL: gamma: PD2: ALL: at (0,251,1000) NEVENTS= 100000
  MultiFunctionalDet: PDS_detector
  PrimitiveScorer: PointDetector ALL: ALL: gamma: PD2: ALL:
  Number of entries= 25
- index:  0-0.0122474 = 3.41497e-11 +-(REL) 0.632741 sumW2 4.66909e-12 sumW3 7.3561e-18 sumW4 1.22628e-23  N 335
- index: 0.0122474-0.0173205 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 48
- index: 0.0173205-0.0244949 = 4.9535e-320 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 34
- index: 0.0244949-0.034641 = 1.4679e-12 +-(REL) 1 sumW2 2.15472e-14 sumW3 3.1629e-21 sumW4 4.6428e-28  N 65
- index: 0.034641-0.0447214 = 3.62783e-11 +-(REL) 0.761463 sumW2 7.63123e-12 sumW3 1.98569e-17 sumW4 5.3369e-23  N 414
- index: 0.0447214-0.0547723 = 4.10346e-11 +-(REL) 0.537288 sumW2 4.861e-12 sumW3 6.31608e-18 sumW4 8.63037e-24  N 331
- index: 0.0547723-0.069282 = 8.89222e-11 +-(REL) 0.440759 sumW2 1.53617e-11 sumW3 2.97916e-17 sumW4 6.28104e-23  N 664
- index: 0.069282-0.0894427 = 2.74473e-12 +-(REL) 1 sumW2 7.53355e-14 sumW3 2.06776e-20 sumW4 5.67544e-27  N 401
- index: 0.0894427-0.122474 = 1.99831e-32 +-(REL) 0.959121 sumW2 3.67343e-54 sumW3 7.0358e-81 sumW4 1.34818e-107  N 181
- index: 0.122474-0.173205 = 2.43236e-22 +-(REL) 0.992737 sumW2 5.83075e-34 sumW3 1.40788e-50 sumW4 3.39954e-67  N 41
+ index:  0-0.0122474 = 1.72629e-11 +-(REL) 1 sumW2 2.98007e-12 sumW3 5.14445e-18 sumW4 8.8808e-24  N 309
+ index: 0.0122474-0.0173205 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 53
+ index: 0.0173205-0.0244949 = 1.60536e-298 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 45
+ index: 0.0244949-0.034641 = 1.83117e-11 +-(REL) 1 sumW2 3.35319e-12 sumW3 6.14028e-18 sumW4 1.12439e-23  N 65
+ index: 0.034641-0.0447214 = 1.63602e-11 +-(REL) 0.829793 sumW2 1.84298e-12 sumW3 2.33415e-18 sumW4 3.05105e-24  N 482
+ index: 0.0447214-0.0547723 = 5.49311e-11 +-(REL) 0.592701 sumW2 1.06002e-11 sumW3 2.67709e-17 sumW4 7.4653e-23  N 350
+ index: 0.0547723-0.069282 = 4.80899e-11 +-(REL) 0.481244 sumW2 5.35616e-12 sumW3 6.65994e-18 sumW4 8.86952e-24  N 622
+ index: 0.069282-0.0894427 = 2.23472e-19 +-(REL) 0.640577 sumW2 2.04924e-28 sumW3 2.71233e-42 sumW4 3.74257e-56  N 352
+ index: 0.0894427-0.122474 = 1.4974e-30 +-(REL) 0.922882 sumW2 1.90972e-50 sumW3 2.62761e-75 sumW4 3.62529e-100  N 203
+ index: 0.122474-0.173205 = 1.00463e-23 +-(REL) 0.985889 sumW2 9.81005e-37 sumW3 9.71407e-55 sumW4 9.62057e-73  N 55
  index: 0.173205-0.244949 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 0
  index: 0.244949-0.34641 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 0
  index: 0.34641-0.447214 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 0
@@ -1925,22 +1925,22 @@ ALL: ALL: gamma: PD1: ALL: Hstar= 5.26426e-10 pSv/particle
  index: 5.47723-6.9282 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 0
  index: 6.9282-8.94427 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 0
  index: 8.94427-10 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 0
-ALL: ALL: gamma: PD2: ALL: SUM_ALL: 2.04597e-10 +-(REL) 0.279149 cm-2   N 2514
-ALL: ALL: gamma: PD2: ALL: Hstar= 9.27553e-11 pSv/particle 
+ALL: ALL: gamma: PD2: ALL: SUM_ALL: 1.54956e-10 +-(REL) 0.317023 cm-2   N 2536
+ALL: ALL: gamma: PD2: ALL: Hstar= 9.03981e-11 pSv/particle 
 %%%%%% SCORE IN POINT DETECTOR FOR set ALL: ALL: gamma: PD3: ALL: at (0,251,-1000) NEVENTS= 100000
  MultiFunctionalDet: PDS_detector
  PrimitiveScorer: PointDetector ALL: ALL: gamma: PD3: ALL:
  Number of entries= 25
- index:  0-0.0122474 = 7.1525e-10 +-(REL) 0.886823 sumW2 4.02337e-09 sumW3 2.52637e-13 sumW4 1.59623e-17  N 336
- index: 0.0122474-0.0173205 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 48
- index: 0.0173205-0.0244949 = 2.80967e-14 +-(REL) 1 sumW2 7.89422e-18 sumW3 2.21801e-26 sumW4 6.23187e-35  N 34
- index: 0.0244949-0.034641 = 1.73988e-11 +-(REL) 0.994003 sumW2 2.99097e-12 sumW3 5.17243e-18 sumW4 8.94526e-24  N 65
- index: 0.034641-0.0447214 = 1.8818e-10 +-(REL) 0.469325 sumW2 7.80028e-11 sumW3 3.95867e-16 sumW4 2.24279e-21  N 414
- index: 0.0447214-0.0547723 = 2.41406e-10 +-(REL) 0.48597 sumW2 1.37635e-10 sumW3 1.045e-15 sumW4 9.02714e-21  N 331
- index: 0.0547723-0.069282 = 1.25064e-09 +-(REL) 0.789375 sumW2 9.74623e-09 sumW3 9.50364e-13 sumW4 9.33992e-17  N 664
- index: 0.069282-0.0894427 = 3.67037e-10 +-(REL) 0.495502 sumW2 3.30768e-10 sumW3 3.68017e-15 sumW4 4.36364e-20  N 401
- index: 0.0894427-0.122474 = 5.81385e-11 +-(REL) 0.705141 sumW2 1.68068e-11 sumW3 4.87256e-17 sumW4 1.41278e-22  N 181
- index: 0.122474-0.173205 = 4.56401e-11 +-(REL) 1 sumW2 2.08302e-11 sumW3 9.50693e-17 sumW4 4.33897e-22  N 41
+ index:  0-0.0122474 = 1.47715e-10 +-(REL) 0.84982 sumW2 1.57581e-10 sumW3 1.88021e-15 sumW4 2.29985e-20  N 311
+ index: 0.0122474-0.0173205 = 9.934e-52 +-(REL) 0.988428 sumW2 9.64137e-93 sumW3 9.46496e-139 sumW4 9.29303e-185  N 53
+ index: 0.0173205-0.0244949 = 1.10801e-300 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 45
+ index: 0.0244949-0.034641 = 5.18806e-12 +-(REL) 0.999964 sumW2 2.6914e-13 sumW3 1.39626e-19 sumW4 7.24364e-26  N 65
+ index: 0.034641-0.0447214 = 1.05153e-10 +-(REL) 0.706925 sumW2 5.52583e-11 sumW3 3.47212e-16 sumW4 2.31234e-21  N 482
+ index: 0.0447214-0.0547723 = 1.95518e-10 +-(REL) 0.516998 sumW2 1.0218e-10 sumW3 5.84298e-16 sumW4 3.41579e-21  N 351
+ index: 0.0547723-0.069282 = 3.00474e-10 +-(REL) 0.453777 sumW2 1.85916e-10 sumW3 1.30483e-15 sumW4 9.59317e-21  N 622
+ index: 0.069282-0.0894427 = 3.5687e-10 +-(REL) 0.378229 sumW2 1.82203e-10 sumW3 1.07756e-15 sumW4 6.88602e-21  N 352
+ index: 0.0894427-0.122474 = 2.22119e-10 +-(REL) 0.527998 sumW2 1.37546e-10 sumW3 9.41007e-16 sumW4 6.78929e-21  N 203
+ index: 0.122474-0.173205 = 6.64298e-11 +-(REL) 1 sumW2 4.41292e-11 sumW3 2.9315e-16 sumW4 1.94739e-21  N 55
  index: 0.173205-0.244949 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 0
  index: 0.244949-0.34641 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 0
  index: 0.34641-0.447214 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 0
@@ -1956,5 +1956,5 @@ ALL: ALL: gamma: PD2: ALL: Hstar= 9.27553e-11 pSv/particle
  index: 5.47723-6.9282 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 0
  index: 6.9282-8.94427 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 0
  index: 8.94427-10 = 0 +-(REL) 0 sumW2 0 sumW3 0 sumW4 0  N 0
-ALL: ALL: gamma: PD3: ALL: SUM_ALL: 2.88372e-09 +-(REL) 0.415501 cm-2   N 2515
-ALL: ALL: gamma: PD3: ALL: Hstar= 1.2327e-09 pSv/particle 
+ALL: ALL: gamma: PD3: ALL: SUM_ALL: 1.39947e-09 +-(REL) 0.210164 cm-2   N 2539
+ALL: ALL: gamma: PD3: ALL: Hstar= 8.8429e-10 pSv/particle 

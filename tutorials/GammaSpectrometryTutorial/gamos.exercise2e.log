@@ -414,6 +414,7 @@ hIoni:  for pi-  XStype:3  SubType=2
 /gamos/userAction GmTrackDataHistosUA GmPrimaryFilter GmClassifierByParticle
 /gamos/userAction GmCountProcessesUA
 /run/beamOn 100000
+GmRunMessenger: random engine seeded once every 200 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -457,90 +458,90 @@ Index : 4     used in the geometry : Yes
 ### Run 0 starts.
 
 ============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 316 tasks with 316 events/task...
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 200 events/task...
 ============================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 100000
-  User=1047.060000s Real=24.006707s Sys=2.640000s [Cpu=4372.5%]
+  User=9.100000s Real=1.242295s Sys=0.600000s [Cpu=780.8%]
 @@@@ GmCountProcessesUA
- PART_COUNT: Ag109[88.03370] = 50108
- PART_COUNT: Ba137 = 1719
- PART_COUNT: Ba137[661.65900] = 31576
- PART_COUNT: Cd109 = 50108
- PART_COUNT: Co57 = 16597
- PART_COUNT: Cs137 = 33295
- PART_COUNT: Fe57 = 16574
- PART_COUNT: Fe57[136.47430] = 16565
- PART_COUNT: Fe57[14.41290] = 14655
- PART_COUNT: Fe57[366.75900] = 1
- PART_COUNT: Fe57[706.41600] = 35
- PART_COUNT: anti_nu_e = 33295
- PART_COUNT: e- = 781311
- PART_COUNT: gamma = 64759
- PART_COUNT: nu_e = 66705
- PROC_COUNT Ag109[88.03370] : RadioactiveDecay = 50108
- PROC_COUNT Ag109[88.03370] : ionIoni_NoSeco = 50108
- PROC_COUNT Ag109[88.03370] : ALL = 100216
- PROC_COUNT Ba137 : NoProcess = 1719
- PROC_COUNT Ba137 : ionIoni_NoSeco = 1719
- PROC_COUNT Ba137 : ALL = 3438
- PROC_COUNT Ba137[661.65900] : RadioactiveDecay = 31576
- PROC_COUNT Ba137[661.65900] : ionIoni_NoSeco = 31574
- PROC_COUNT Ba137[661.65900] : ALL = 63150
- PROC_COUNT Cd109 : RadioactiveDecay = 50108
- PROC_COUNT Cd109 : ALL = 50108
- PROC_COUNT Co57 : RadioactiveDecay = 16597
- PROC_COUNT Co57 : ALL = 16597
- PROC_COUNT Cs137 : RadioactiveDecay = 33295
- PROC_COUNT Cs137 : ALL = 33295
- PROC_COUNT Fe57 : NoProcess = 16574
- PROC_COUNT Fe57 : ionIoni_NoSeco = 16574
- PROC_COUNT Fe57 : ALL = 33148
- PROC_COUNT Fe57[136.47430] : RadioactiveDecay = 16565
- PROC_COUNT Fe57[136.47430] : ionIoni_NoSeco = 16564
- PROC_COUNT Fe57[136.47430] : ALL = 33129
- PROC_COUNT Fe57[14.41290] : RadioactiveDecay = 14655
- PROC_COUNT Fe57[14.41290] : ionIoni_NoSeco = 14655
- PROC_COUNT Fe57[14.41290] : ALL = 29310
- PROC_COUNT Fe57[366.75900] : RadioactiveDecay = 1
- PROC_COUNT Fe57[366.75900] : ALL = 1
- PROC_COUNT Fe57[706.41600] : RadioactiveDecay = 35
- PROC_COUNT Fe57[706.41600] : ALL = 35
- PROC_COUNT anti_nu_e : Transportation = 118400
- PROC_COUNT anti_nu_e : ALL = 118400
- PROC_COUNT e- : Transportation = 529
- PROC_COUNT e- : eBrem = 404
- PROC_COUNT e- : eBrem_NoSeco = 14
- PROC_COUNT e- : eIoni = 613
- PROC_COUNT e- : eIoni_NoSeco = 785412
- PROC_COUNT e- : msc = 9950
- PROC_COUNT e- : ALL = 796922
- PROC_COUNT gamma : Rayl = 7731
- PROC_COUNT gamma : Transportation = 72491
- PROC_COUNT gamma : compt = 35333
- PROC_COUNT gamma : phot = 50239
- PROC_COUNT gamma : ALL = 165794
- PROC_COUNT nu_e : Transportation = 238374
-PROC_COUNT nu_e : ALL = 238374
-PROC_CREATOR_COUNT Ag109[88.03370] : RadioactiveDecay = 50108
-PROC_CREATOR_COUNT Ba137 : RadioactiveDecay = 1719
-PROC_CREATOR_COUNT Ba137[661.65900] : RadioactiveDecay = 31576
-PROC_CREATOR_COUNT Cd109 : Primary = 50108
-PROC_CREATOR_COUNT Co57 : Primary = 16597
-PROC_CREATOR_COUNT Cs137 : Primary = 33295
-PROC_CREATOR_COUNT Fe57 : RadioactiveDecay = 16574
-PROC_CREATOR_COUNT Fe57[136.47430] : RadioactiveDecay = 16565
-PROC_CREATOR_COUNT Fe57[14.41290] : RadioactiveDecay = 14655
-PROC_CREATOR_COUNT Fe57[366.75900] : RadioactiveDecay = 1
-PROC_CREATOR_COUNT Fe57[706.41600] : RadioactiveDecay = 35
-PROC_CREATOR_COUNT anti_nu_e : RadioactiveDecay = 33295
-PROC_CREATOR_COUNT e- : RadioactiveDecay = 609742
-PROC_CREATOR_COUNT e- : compt = 34322
-PROC_CREATOR_COUNT e- : eIoni = 613
-PROC_CREATOR_COUNT e- : phot = 136634
-PROC_CREATOR_COUNT gamma : RadioactiveDecay = 63588
-PROC_CREATOR_COUNT gamma : eBrem = 404
-PROC_CREATOR_COUNT gamma : phot = 767
-PROC_CREATOR_COUNT nu_e : RadioactiveDecay = 66705
+ PART_COUNT: Ag109[88.03370] = 50043
+ PART_COUNT: Ba137 = 1886
+ PART_COUNT: Ba137[283.54000] = 1
+ PART_COUNT: Ba137[661.65900] = 31249
+ PART_COUNT: Cd109 = 50043
+ PART_COUNT: Co57 = 16822
+ PART_COUNT: Cs137 = 33135
+ PART_COUNT: Fe57 = 16819
+ PART_COUNT: Fe57[136.47430] = 16806
+ PART_COUNT: Fe57[14.41290] = 14842
+ PART_COUNT: Fe57[706.41600] = 19
+ PART_COUNT: anti_nu_e = 33135
+ PART_COUNT: e- = 783383
+ PART_COUNT: gamma = 65040
+ PART_COUNT: nu_e = 66865
+ PROC_COUNT Ag109[88.03370] : RadioactiveDecay = 50043
+ PROC_COUNT Ag109[88.03370] : ionIoni_NoSeco = 50043
+ PROC_COUNT Ag109[88.03370] : ALL = 100086
+ PROC_COUNT Ba137 : NoProcess = 1886
+ PROC_COUNT Ba137 : ionIoni_NoSeco = 1886
+ PROC_COUNT Ba137 : ALL = 3772
+ PROC_COUNT Ba137[283.54000] : RadioactiveDecay = 1
+ PROC_COUNT Ba137[283.54000] : ALL = 1
+ PROC_COUNT Ba137[661.65900] : RadioactiveDecay = 31249
+ PROC_COUNT Ba137[661.65900] : ionIoni_NoSeco = 31248
+ PROC_COUNT Ba137[661.65900] : ALL = 62497
+ PROC_COUNT Cd109 : RadioactiveDecay = 50043
+ PROC_COUNT Cd109 : ALL = 50043
+ PROC_COUNT Co57 : RadioactiveDecay = 16822
+ PROC_COUNT Co57 : ALL = 16822
+ PROC_COUNT Cs137 : RadioactiveDecay = 33135
+ PROC_COUNT Cs137 : ALL = 33135
+ PROC_COUNT Fe57 : NoProcess = 16819
+ PROC_COUNT Fe57 : ionIoni_NoSeco = 16819
+ PROC_COUNT Fe57 : ALL = 33638
+ PROC_COUNT Fe57[136.47430] : RadioactiveDecay = 16806
+ PROC_COUNT Fe57[136.47430] : ionIoni_NoSeco = 16805
+ PROC_COUNT Fe57[136.47430] : ALL = 33611
+ PROC_COUNT Fe57[14.41290] : RadioactiveDecay = 14842
+ PROC_COUNT Fe57[14.41290] : ionIoni_NoSeco = 14842
+ PROC_COUNT Fe57[14.41290] : ALL = 29684
+ PROC_COUNT Fe57[706.41600] : RadioactiveDecay = 19
+ PROC_COUNT Fe57[706.41600] : ALL = 19
+ PROC_COUNT anti_nu_e : Transportation = 118420
+ PROC_COUNT anti_nu_e : ALL = 118420
+ PROC_COUNT e- : Transportation = 549
+ PROC_COUNT e- : eBrem = 391
+ PROC_COUNT e- : eBrem_NoSeco = 21
+ PROC_COUNT e- : eIoni = 605
+ PROC_COUNT e- : eIoni_NoSeco = 787478
+ PROC_COUNT e- : msc = 10512
+ PROC_COUNT e- : ALL = 799556
+ PROC_COUNT gamma : Rayl = 7689
+ PROC_COUNT gamma : Transportation = 72738
+ PROC_COUNT gamma : compt = 35439
+ PROC_COUNT gamma : phot = 50430
+ PROC_COUNT gamma : ALL = 166296
+ PROC_COUNT nu_e : Transportation = 238623
+PROC_COUNT nu_e : ALL = 238623
+PROC_CREATOR_COUNT Ag109[88.03370] : RadioactiveDecay = 50043
+PROC_CREATOR_COUNT Ba137 : RadioactiveDecay = 1886
+PROC_CREATOR_COUNT Ba137[283.54000] : RadioactiveDecay = 1
+PROC_CREATOR_COUNT Ba137[661.65900] : RadioactiveDecay = 31249
+PROC_CREATOR_COUNT Cd109 : Primary = 50043
+PROC_CREATOR_COUNT Co57 : Primary = 16822
+PROC_CREATOR_COUNT Cs137 : Primary = 33135
+PROC_CREATOR_COUNT Fe57 : RadioactiveDecay = 16819
+PROC_CREATOR_COUNT Fe57[136.47430] : RadioactiveDecay = 16806
+PROC_CREATOR_COUNT Fe57[14.41290] : RadioactiveDecay = 14842
+PROC_CREATOR_COUNT Fe57[706.41600] : RadioactiveDecay = 19
+PROC_CREATOR_COUNT anti_nu_e : RadioactiveDecay = 33135
+PROC_CREATOR_COUNT e- : RadioactiveDecay = 611534
+PROC_CREATOR_COUNT e- : compt = 34371
+PROC_CREATOR_COUNT e- : eIoni = 605
+PROC_CREATOR_COUNT e- : phot = 136873
+PROC_CREATOR_COUNT gamma : RadioactiveDecay = 63883
+PROC_CREATOR_COUNT gamma : eBrem = 391
+PROC_CREATOR_COUNT gamma : phot = 766
+PROC_CREATOR_COUNT nu_e : RadioactiveDecay = 66865

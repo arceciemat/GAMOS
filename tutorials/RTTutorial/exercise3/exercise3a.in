@@ -11,6 +11,8 @@
 
 /gamos/geometry GmSimplePhantomGeometry
 
+/geometry/textInput/verbose 5
+
 /gamos/physicsList GmEMPhysics
 
 /gamos/setParam RTGeneratorPhaseSpace:FileName test_-450
@@ -24,5 +26,5 @@
 
 /run/initialize
 
-/run/beamOn 1
+/run/beamOn 100
 

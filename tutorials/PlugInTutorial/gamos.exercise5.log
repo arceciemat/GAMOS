@@ -482,7 +482,7 @@ NeutronHP: /Elastic file for Z = 18, A = 38 is not found and NeutronHP will use 
  Use WendtFissionModel           0
  Use NRESP71Model                0
  Use DBRC                        0
- PHP use Poisson                 0
+ PHP use Poisson                 1
  PHP check                       1
  CHECK HP NAMES                  0
  Enable DEBUG                    0
@@ -879,200 +879,139 @@ Index : 2     used in the geometry : Yes
 
 ### Run 0 starts.
 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 2 (was 10) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 2 (was 10) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
-=========================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 50 tasks with 2 events/task...
-=========================================================================================
+==========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 10 tasks with 10 events/task...
+==========================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 100
-  User=1.330000s Real=1.958104s Sys=0.210000s [Cpu=78.6%]
+  User=0.600000s Real=33.100906s Sys=0.180000s [Cpu=2.4%]
 
  MultiFunctionalDet: detCrystal
  PrimitiveScorer: EdepositScorer
  Number of entries= 16
-  index: 0  = 0.00610838 +-(REL) 0.75126 MeV sumV2= 2.12213e-05
-  index: 1  = 0.0529765 +-(REL) 0.37632 MeV sumV2= 0.00042154
-  index: 2  = 0.108215 +-(REL) 0.640348 MeV sumV2= 0.00487092
-  index: 3  = 0.0135765 +-(REL) 0.792375 MeV sumV2= 0.000116414
-  index: 4  = 0.0210194 +-(REL) 0.623744 MeV sumV2= 0.00017459
-  index: 5  = 0.0995517 +-(REL) 0.625817 MeV sumV2= 0.00394173
-  index: 6  = 0.329866 +-(REL) 0.318129 MeV sumV2= 0.0119904
-  index: 7  = 0.0746674 +-(REL) 0.576078 MeV sumV2= 0.00188747
-  index: 8  = 0.0325091 +-(REL) 0.743982 MeV sumV2= 0.000589691
-  index: 9  = 0.136824 +-(REL) 0.578457 MeV sumV2= 0.00638874
-  index: 10  = 0.413242 +-(REL) 0.267589 MeV sumV2= 0.0138131
-  index: 11  = 0.096613 +-(REL) 0.334646 MeV sumV2= 0.00112819
-  index: 12  = 0.0151622 +-(REL) 0.667702 MeV sumV2= 0.000103766
-  index: 13  = 0.0252318 +-(REL) 0.440788 MeV sumV2= 0.000128826
-  index: 14  = 0.209962 +-(REL) 0.438628 MeV sumV2= 0.00883751
-  index: 15  = 0.0187737 +-(REL) 0.82754 MeV sumV2= 0.000242478
-EdepositScorer SUM_ALL: 1.6543 +-(REL) 0.136944 MeV
+  index: 0  = 0.00261212 +-(REL) 0.70859 MeV sumV2= 3.45988e-06
+  index: 1  = 0.0652539 +-(REL) 0.332524 MeV sumV2= 0.000508698
+  index: 2  = 0.12272 +-(REL) 0.600245 MeV sumV2= 0.00552244
+  index: 3  = 0.00848808 +-(REL) 0.943275 MeV sumV2= 6.41849e-05
+  index: 4  = 0.00953821 +-(REL) 0.57597 MeV sumV2= 3.0789e-05
+  index: 5  = 0.0899381 +-(REL) 0.679244 MeV sumV2= 0.00377554
+  index: 6  = 0.45161 +-(REL) 0.291005 MeV sumV2= 0.0191382
+  index: 7  = 0.0688814 +-(REL) 0.649569 MeV sumV2= 0.00202938
+  index: 8  = 0.00898927 +-(REL) 0.720642 MeV sumV2= 4.23535e-05
+  index: 9  = 0.123146 +-(REL) 0.638852 MeV sumV2= 0.00627909
+  index: 10  = 0.441501 +-(REL) 0.269737 MeV sumV2= 0.0159896
+  index: 11  = 0.0815971 +-(REL) 0.331258 MeV sumV2= 0.000789881
+  index: 12  = 0.0278178 +-(REL) 0.592832 MeV sumV2= 0.000276981
+  index: 13  = 0.0166102 +-(REL) 0.470893 MeV sumV2= 6.33254e-05
+  index: 14  = 0.0961888 +-(REL) 0.64116 MeV sumV2= 0.00385797
+  index: 15  = 0.00614999 +-(REL) 0.617249 MeV sumV2= 1.46443e-05
+EdepositScorer SUM_ALL: 1.62104 +-(REL) 0.143743 MeV
 
  MultiFunctionalDet: detCrystal
  PrimitiveScorer: nsecoScorer
  Number of entries= 16
-  index: 0  = 0.02 +-(REL) 0.703526  sumV2= 0.0002
-  index: 1  = 0.19 +-(REL) 0.364143  sumV2= 0.0051
-  index: 2  = 0.17 +-(REL) 0.434883  sumV2= 0.0057
-  index: 3  = 0.02 +-(REL) 0.703526  sumV2= 0.0002
-  index: 4  = 0.07 +-(REL) 0.546913  sumV2= 0.0015
-  index: 5  = 0.38 +-(REL) 0.568215  sumV2= 0.0476
-  index: 6  = 1.16 +-(REL) 0.251325  sumV2= 0.0976
-  index: 7  = 0.18 +-(REL) 0.413182  sumV2= 0.0058
-  index: 8  = 0.12 +-(REL) 0.67295  sumV2= 0.0066
-  index: 9  = 0.19 +-(REL) 0.400725  sumV2= 0.0061
-  index: 10  = 1.52 +-(REL) 0.241043  sumV2= 0.156
-  index: 11  = 0.37 +-(REL) 0.452338  sumV2= 0.0291
-  index: 12  = 0.04 +-(REL) 0.607196  sumV2= 0.0006
-  index: 13  = 0.13 +-(REL) 0.624783  sumV2= 0.0067
-  index: 14  = 0.42 +-(REL) 0.394916  sumV2= 0.029
-  index: 15  = 0.04 +-(REL) 0.78817  sumV2= 0.001
-nsecoScorer SUM_ALL: 5.02 +-(REL) 0.119442 
+  index: 0  = 0.07 +-(REL) 0.867542  sumV2= 0.0037
+  index: 1  = 0.24 +-(REL) 0.36082  sumV2= 0.008
+  index: 2  = 0.17 +-(REL) 0.487909  sumV2= 0.0071
+  index: 3  = 0.02 +-(REL) 1  sumV2= 0.0004
+  index: 4  = 0.04 +-(REL) 0.607196  sumV2= 0.0006
+  index: 5  = 0.32 +-(REL) 0.558099  sumV2= 0.0326
+  index: 6  = 1.18 +-(REL) 0.258448  sumV2= 0.106
+  index: 7  = 0.12 +-(REL) 0.571489  sumV2= 0.0048
+  index: 8  = 0.07 +-(REL) 0.867542  sumV2= 0.0037
+  index: 9  = 0.15 +-(REL) 0.486634  sumV2= 0.0055
+  index: 10  = 1.45 +-(REL) 0.241777  sumV2= 0.1427
+  index: 11  = 0.3 +-(REL) 0.462997  sumV2= 0.02
+  index: 12  = 0.05 +-(REL) 0.594588  sumV2= 0.0009
+  index: 13  = 0.07 +-(REL) 0.507824  sumV2= 0.0013
+  index: 14  = 0.17 +-(REL) 0.410064  sumV2= 0.0051
+  index: 15  = 0.02 +-(REL) 0.703526  sumV2= 0.0002
+nsecoScorer SUM_ALL: 4.44 +-(REL) 0.124808 
 @@@@ GmCountProcessesUA
- PART_COUNT: C13 = 5
- PART_COUNT: Hf176 = 1
- PART_COUNT: Hf176[88.34900] = 1
- PART_COUNT: Lu175 = 54
- PART_COUNT: Lu176 = 3
- PART_COUNT: Lu176[122.84500] = 1
- PART_COUNT: Lu176[194.35800] = 1
- PART_COUNT: Lu176[233.10000] = 1
- PART_COUNT: Lu176[299.34900] = 1
- PART_COUNT: Lu176[372.49200] = 1
- PART_COUNT: Lu176[487.63500] = 1
- PART_COUNT: Lu176[635.19600] = 1
+ PART_COUNT: C13 = 6
+ PART_COUNT: C14 = 1
+ PART_COUNT: Lu175 = 58
+ PART_COUNT: Lu176 = 2
+ PART_COUNT: N14 = 1
  PART_COUNT: O16 = 50
- PART_COUNT: Si28 = 14
- PART_COUNT: Si29 = 1
- PART_COUNT: Si30 = 1
- PART_COUNT: alpha = 5
- PART_COUNT: anti_nu_e = 1
- PART_COUNT: e+ = 6
- PART_COUNT: e- = 4566
- PART_COUNT: gamma = 530
- PART_COUNT: neutron = 161
- PROC_COUNT C13 : NoProcess = 5
- PROC_COUNT C13 : ionIoni_NoSeco = 9
- PROC_COUNT C13 : ALL = 14
- PROC_COUNT Hf176 : NoProcess = 1
- PROC_COUNT Hf176 : ionIoni_NoSeco = 1
- PROC_COUNT Hf176 : ALL = 2
- PROC_COUNT Hf176[88.34900] : RadioactiveDecay = 1
- PROC_COUNT Hf176[88.34900] : ionIoni_NoSeco = 1
- PROC_COUNT Hf176[88.34900] : ALL = 2
- PROC_COUNT Lu175 : NoProcess = 54
- PROC_COUNT Lu175 : ionIoni_NoSeco = 54
- PROC_COUNT Lu175 : ALL = 108
- PROC_COUNT Lu176 : NoProcess = 3
- PROC_COUNT Lu176 : ionIoni_NoSeco = 3
- PROC_COUNT Lu176 : ALL = 6
- PROC_COUNT Lu176[122.84500] : RadioactiveDecay = 1
- PROC_COUNT Lu176[122.84500] : ionIoni_NoSeco = 1
- PROC_COUNT Lu176[122.84500] : ALL = 2
- PROC_COUNT Lu176[194.35800] : RadioactiveDecay = 1
- PROC_COUNT Lu176[194.35800] : ionIoni_NoSeco = 1
- PROC_COUNT Lu176[194.35800] : ALL = 2
- PROC_COUNT Lu176[233.10000] : RadioactiveDecay = 1
- PROC_COUNT Lu176[233.10000] : ALL = 1
- PROC_COUNT Lu176[299.34900] : RadioactiveDecay = 1
- PROC_COUNT Lu176[299.34900] : ALL = 1
- PROC_COUNT Lu176[372.49200] : RadioactiveDecay = 1
- PROC_COUNT Lu176[372.49200] : ALL = 1
- PROC_COUNT Lu176[487.63500] : RadioactiveDecay = 1
- PROC_COUNT Lu176[487.63500] : ALL = 1
- PROC_COUNT Lu176[635.19600] : RadioactiveDecay = 1
- PROC_COUNT Lu176[635.19600] : ionIoni_NoSeco = 1
- PROC_COUNT Lu176[635.19600] : ALL = 2
+ PART_COUNT: Si28 = 11
+ PART_COUNT: Si29 = 3
+ PART_COUNT: alpha = 7
+ PART_COUNT: e+ = 4
+ PART_COUNT: e- = 3794
+ PART_COUNT: gamma = 451
+ PART_COUNT: neutron = 157
+ PROC_COUNT C13 : NoProcess = 6
+ PROC_COUNT C13 : ionIoni_NoSeco = 10
+ PROC_COUNT C13 : ALL = 16
+ PROC_COUNT C14 : NoProcess = 1
+ PROC_COUNT C14 : ionIoni_NoSeco = 1
+ PROC_COUNT C14 : ALL = 2
+ PROC_COUNT Lu175 : NoProcess = 58
+ PROC_COUNT Lu175 : ionIoni_NoSeco = 58
+ PROC_COUNT Lu175 : ALL = 116
+ PROC_COUNT Lu176 : NoProcess = 2
+ PROC_COUNT Lu176 : ionIoni_NoSeco = 2
+ PROC_COUNT Lu176 : ALL = 4
+ PROC_COUNT N14 : NoProcess = 1
+ PROC_COUNT N14 : ionIoni_NoSeco = 1
+ PROC_COUNT N14 : ALL = 2
  PROC_COUNT O16 : NoProcess = 50
  PROC_COUNT O16 : ionIoni_NoSeco = 54
  PROC_COUNT O16 : ALL = 104
- PROC_COUNT Si28 : NoProcess = 14
- PROC_COUNT Si28 : ionIoni_NoSeco = 14
- PROC_COUNT Si28 : ALL = 28
- PROC_COUNT Si29 : NoProcess = 1
- PROC_COUNT Si29 : ionIoni_NoSeco = 1
- PROC_COUNT Si29 : ALL = 2
- PROC_COUNT Si30 : NoProcess = 1
- PROC_COUNT Si30 : ionIoni_NoSeco = 1
- PROC_COUNT Si30 : ALL = 2
- PROC_COUNT alpha : ionIoni_NoSeco = 5
- PROC_COUNT alpha : ALL = 5
- PROC_COUNT anti_nu_e : Transportation = 2
- PROC_COUNT anti_nu_e : ALL = 2
- PROC_COUNT e+ : annihil = 6
- PROC_COUNT e+ : eBrem = 5
+ PROC_COUNT Si28 : NoProcess = 11
+ PROC_COUNT Si28 : ionIoni_NoSeco = 11
+ PROC_COUNT Si28 : ALL = 22
+ PROC_COUNT Si29 : NoProcess = 3
+ PROC_COUNT Si29 : ionIoni_NoSeco = 3
+ PROC_COUNT Si29 : ALL = 6
+ PROC_COUNT alpha : ionIoni_NoSeco = 7
+ PROC_COUNT alpha : ALL = 7
+ PROC_COUNT e+ : annihil = 4
+ PROC_COUNT e+ : eBrem = 2
  PROC_COUNT e+ : eIoni = 1
- PROC_COUNT e+ : eIoni_NoSeco = 78
- PROC_COUNT e+ : msc = 29
- PROC_COUNT e+ : ALL = 119
- PROC_COUNT e- : Transportation = 8
- PROC_COUNT e- : eBrem = 27
- PROC_COUNT e- : eIoni = 13
- PROC_COUNT e- : eIoni_NoSeco = 5586
- PROC_COUNT e- : msc = 599
- PROC_COUNT e- : ALL = 6233
- PROC_COUNT gamma : Rayl = 37
- PROC_COUNT gamma : Transportation = 320
- PROC_COUNT gamma : compt = 124
- PROC_COUNT gamma : conv = 6
- PROC_COUNT gamma : phot = 480
- PROC_COUNT gamma : ALL = 967
- PROC_COUNT neutron : Transportation = 668
- PROC_COUNT neutron : hadElastic = 92
- PROC_COUNT neutron : nCaptureHP = 1
- PROC_COUNT neutron : neutronInelastic = 48
-PROC_COUNT neutron : ALL = 809
-PROC_CREATOR_COUNT C13 : neutronInelastic = 5
-PROC_CREATOR_COUNT Hf176 : RadioactiveDecay = 1
-PROC_CREATOR_COUNT Hf176[88.34900] : RadioactiveDecay = 1
-PROC_CREATOR_COUNT Lu175 : conv = 6
-PROC_CREATOR_COUNT Lu175 : hadElastic = 34
-PROC_CREATOR_COUNT Lu175 : neutronInelastic = 14
-PROC_CREATOR_COUNT Lu176 : hadElastic = 3
-PROC_CREATOR_COUNT Lu176[122.84500] : RadioactiveDecay = 1
-PROC_CREATOR_COUNT Lu176[194.35800] : RadioactiveDecay = 1
-PROC_CREATOR_COUNT Lu176[233.10000] : RadioactiveDecay = 1
-PROC_CREATOR_COUNT Lu176[299.34900] : RadioactiveDecay = 1
-PROC_CREATOR_COUNT Lu176[372.49200] : RadioactiveDecay = 1
-PROC_CREATOR_COUNT Lu176[487.63500] : RadioactiveDecay = 1
-PROC_CREATOR_COUNT Lu176[635.19600] : nCaptureHP = 1
+ PROC_COUNT e+ : eIoni_NoSeco = 53
+ PROC_COUNT e+ : msc = 25
+ PROC_COUNT e+ : ALL = 85
+ PROC_COUNT e- : eBrem = 25
+ PROC_COUNT e- : eIoni = 2
+ PROC_COUNT e- : eIoni_NoSeco = 4643
+ PROC_COUNT e- : msc = 246
+ PROC_COUNT e- : ALL = 4916
+ PROC_COUNT gamma : Rayl = 32
+ PROC_COUNT gamma : Transportation = 273
+ PROC_COUNT gamma : compt = 88
+ PROC_COUNT gamma : conv = 4
+ PROC_COUNT gamma : phot = 405
+ PROC_COUNT gamma : ALL = 802
+ PROC_COUNT neutron : Transportation = 647
+ PROC_COUNT neutron : hadElastic = 98
+ PROC_COUNT neutron : neutronInelastic = 47
+PROC_COUNT neutron : ALL = 792
+PROC_CREATOR_COUNT C13 : neutronInelastic = 6
+PROC_CREATOR_COUNT C14 : neutronInelastic = 1
+PROC_CREATOR_COUNT Lu175 : conv = 4
+PROC_CREATOR_COUNT Lu175 : hadElastic = 42
+PROC_CREATOR_COUNT Lu175 : neutronInelastic = 12
+PROC_CREATOR_COUNT Lu176 : hadElastic = 2
+PROC_CREATOR_COUNT N14 : hadElastic = 1
 PROC_CREATOR_COUNT O16 : hadElastic = 43
 PROC_CREATOR_COUNT O16 : neutronInelastic = 7
-PROC_CREATOR_COUNT Si28 : hadElastic = 10
+PROC_CREATOR_COUNT Si28 : hadElastic = 7
 PROC_CREATOR_COUNT Si28 : neutronInelastic = 4
-PROC_CREATOR_COUNT Si29 : hadElastic = 1
-PROC_CREATOR_COUNT Si30 : hadElastic = 1
-PROC_CREATOR_COUNT alpha : neutronInelastic = 5
-PROC_CREATOR_COUNT anti_nu_e : RadioactiveDecay = 1
-PROC_CREATOR_COUNT e+ : conv = 6
-PROC_CREATOR_COUNT e- : RadioactiveDecay = 21
-PROC_CREATOR_COUNT e- : compt = 439
-PROC_CREATOR_COUNT e- : conv = 6
-PROC_CREATOR_COUNT e- : eIoni = 14
-PROC_CREATOR_COUNT e- : phot = 4086
-PROC_CREATOR_COUNT gamma : RadioactiveDecay = 6
-PROC_CREATOR_COUNT gamma : annihil = 12
-PROC_CREATOR_COUNT gamma : compt = 6
-PROC_CREATOR_COUNT gamma : eBrem = 32
-PROC_CREATOR_COUNT gamma : nCaptureHP = 6
-PROC_CREATOR_COUNT gamma : neutronInelastic = 243
-PROC_CREATOR_COUNT gamma : phot = 225
+PROC_CREATOR_COUNT Si29 : hadElastic = 3
+PROC_CREATOR_COUNT alpha : neutronInelastic = 7
+PROC_CREATOR_COUNT e+ : conv = 4
+PROC_CREATOR_COUNT e- : compt = 306
+PROC_CREATOR_COUNT e- : conv = 4
+PROC_CREATOR_COUNT e- : eIoni = 3
+PROC_CREATOR_COUNT e- : phot = 3481
+PROC_CREATOR_COUNT gamma : annihil = 8
+PROC_CREATOR_COUNT gamma : compt = 1
+PROC_CREATOR_COUNT gamma : eBrem = 27
+PROC_CREATOR_COUNT gamma : neutronInelastic = 221
+PROC_CREATOR_COUNT gamma : phot = 194
 PROC_CREATOR_COUNT neutron : Primary = 100
-PROC_CREATOR_COUNT neutron : neutronInelastic = 61
+PROC_CREATOR_COUNT neutron : neutronInelastic = 57

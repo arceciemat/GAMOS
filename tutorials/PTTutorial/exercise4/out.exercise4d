@@ -1,5 +1,5 @@
 @@@@@ Running GAMOS with script: exercise4d.in
-GAMOS starts RUN at : Fri Nov 20 18:25:57 CET 2026
+GAMOS starts RUN at : Tue Dec  8 12:13:54 CET 2026
 
 **************************************************************
  Geant4 version Name: geant4-11-04-patch-03 [MT]   (01-October-2026)
@@ -100,7 +100,6 @@ NeutronHP: /Inelastic file for Z = 18, A = 36 is not found and NeutronHP will us
 NeutronHP: /Capture file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Capture/CrossSection/18_39_Argon
 NeutronHP: /Elastic file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Elastic/CrossSection/18_39_Argon
 NeutronHP: /Inelastic file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Inelastic/CrossSection/18_39_Argon
-@@@ G4ParticleHPInelasticData instantiated for particle proton data directory variable is G4PROTONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Proton
 @@@ G4ParticleHPInelasticData instantiated for particle proton data directory variable is G4PROTONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Proton
 @@@ G4ParticleHPInelasticData instantiated for particle deuteron data directory variable is G4DEUTERONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Deuteron
 @@@ G4ParticleHPInelasticData instantiated for particle triton data directory variable is G4TRITONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Triton
@@ -342,7 +341,7 @@ nuclearStopping:  for proton SubType=8 BuildTable=0
  Use WendtFissionModel           0
  Use NRESP71Model                0
  Use DBRC                        0
- PHP use Poisson                 0
+ PHP use Poisson                 1
  PHP check                       1
  CHECK HP NAMES                  0
  Enable DEBUG                    0
@@ -866,7 +865,6 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
         Model:            Binary Cascade: 190 MeV ---> 1.5 GeV
         Model:         ProtonHPInelastic: 0 eV  ---> 200 MeV
      Cr_sctns:       ProtonHPInelasticXS: 0 eV  ---> 200 MeV
-     Cr_sctns:       ProtonHPInelasticXS: 0 eV  ---> 20 MeV
      Cr_sctns:          protonParticleXS: 0 eV  ---> 100 TeV
 -----------------------------------------------------------------------
                            Hadronic Processes for sigma-
@@ -954,6 +952,7 @@ Duplication of processes
 /gamos/userAction GmCountTracksAndStepsUA enterDetectorFilter GmClassifierByParticle
 /gamos/userAction GmCountTracksAndStepsUA NoInteractDetectorFilter GmClassifierByParticle
 /run/beamOn 100000
+GmRunMessenger: random engine seeded once every 200 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -981,109 +980,9 @@ Index : 2     used in the geometry : Yes
 ==================================================================
 
 ### Run 0 starts.
-G4WT20 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT20 > It will not be added !!
-G4WT20 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT44 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT44 > It will not be added !!
-G4WT44 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT7 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT7 > It will not be added !!
-G4WT7 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT16 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT16 > It will not be added !!
-G4WT16 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT3 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT3 > It will not be added !!
-G4WT3 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT21 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT21 > It will not be added !!
-G4WT21 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT24 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT24 > It will not be added !!
-G4WT24 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT34 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT34 > It will not be added !!
-G4WT34 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT22 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT22 > It will not be added !!
-G4WT22 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT2 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT2 > It will not be added !!
-G4WT2 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT29 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT29 > It will not be added !!
-G4WT29 > 
+G4WT1 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
+G4WT1 > It will not be added !!
+G4WT1 > 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : Run0111
       issued by : G4PhysicsListHelper::RegisterProcess
@@ -1093,6 +992,8 @@ Duplication of processes
 
 G4WT5 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
 G4WT5 > It will not be added !!
+G4WT6 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
+G4WT6 > It will not be added !!
 G4WT5 > 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : Run0111
@@ -1101,10 +1002,9 @@ Duplication of processes
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
-G4WT1 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT1 > It will not be added !!
-G4WT14 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT1 > 
+G4WT3 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
+G4WT3 > It will not be added !!
+G4WT6 > 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : Run0111
       issued by : G4PhysicsListHelper::RegisterProcess
@@ -1112,9 +1012,7 @@ Duplication of processes
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
-G4WT14 > It will not be added !!
-G4WT47 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT14 > 
+G4WT3 > 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : Run0111
       issued by : G4PhysicsListHelper::RegisterProcess
@@ -1122,8 +1020,11 @@ Duplication of processes
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
-G4WT47 > It will not be added !!
-G4WT47 > 
+G4WT2 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
+G4WT2 > It will not be added !!
+G4WT7 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
+G4WT4 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
+G4WT2 > 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : Run0111
       issued by : G4PhysicsListHelper::RegisterProcess
@@ -1131,9 +1032,9 @@ Duplication of processes
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
-G4WT27 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT27 > It will not be added !!
-G4WT27 > 
+G4WT4 > It will not be added !!
+G4WT7 > It will not be added !!
+G4WT4 > 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : Run0111
       issued by : G4PhysicsListHelper::RegisterProcess
@@ -1141,10 +1042,7 @@ Duplication of processes
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
-G4WT41 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT41 > It will not be added !!
-G4WT10 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT41 > 
+G4WT7 > 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : Run0111
       issued by : G4PhysicsListHelper::RegisterProcess
@@ -1152,28 +1050,6 @@ Duplication of processes
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
-G4WT36 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT36 > It will not be added !!
-G4WT36 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT38 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT38 > It will not be added !!
-G4WT38 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT39 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT9 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
 G4WT0 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
 G4WT0 > It will not be added !!
 G4WT0 > 
@@ -1184,404 +1060,133 @@ Duplication of processes
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
-G4WT10 > It will not be added !!
-G4WT10 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT31 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT31 > It will not be added !!
-G4WT33 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT31 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT33 > It will not be added !!
-G4WT33 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT46 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT46 > It will not be added !!
-G4WT46 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT9 > It will not be added !!
-G4WT9 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT17 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT37 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT37 > It will not be added !!
-G4WT37 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT4 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT15 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT17 > It will not be added !!
-G4WT42 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT17 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT42 > It will not be added !!
-G4WT42 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT30 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT30 > It will not be added !!
-G4WT30 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT6 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT6 > It will not be added !!
-G4WT6 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT40 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT40 > It will not be added !!
-G4WT40 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT45 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT45 > It will not be added !!
-G4WT12 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT12 > It will not be added !!
-G4WT45 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT12 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT25 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT25 > It will not be added !!
-G4WT25 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT32 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT32 > It will not be added !!
-G4WT32 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT13 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT13 > It will not be added !!
-G4WT13 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT23 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT23 > It will not be added !!
-G4WT23 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT8 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT8 > It will not be added !!
-G4WT8 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT19 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT19 > It will not be added !!
-G4WT19 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT35 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT35 > It will not be added !!
-G4WT35 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT18 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT18 > It will not be added !!
-G4WT18 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT43 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT43 > It will not be added !!
-G4WT26 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT43 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT39 > It will not be added !!
-G4WT39 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT11 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT11 > It will not be added !!
-G4WT11 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT15 > It will not be added !!
-G4WT15 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT4 > It will not be added !!
-G4WT4 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT28 > G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
-G4WT28 > It will not be added !!
-G4WT28 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-G4WT26 > It will not be added !!
-G4WT26 > 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run0111
-      issued by : G4PhysicsListHelper::RegisterProcess
-Duplication of processes
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
 
 ============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 316 tasks with 316 events/task...
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 200 events/task...
 ============================================================================================
 
-G4WT42 >  %%% EVENT 0 NTRACKS 15 TOTAL NTRACKS 15
-G4WT32 >  %%% EVENT 1000 NTRACKS 16 TOTAL NTRACKS 934
-G4WT34 >  %%% EVENT 13000 NTRACKS 21 TOTAL NTRACKS 1197
-G4WT35 >  %%% EVENT 2000 NTRACKS 22 TOTAL NTRACKS 3173
-G4WT4 >  %%% EVENT 14000 NTRACKS 12 TOTAL NTRACKS 2543
-G4WT24 >  %%% EVENT 7000 NTRACKS 31 TOTAL NTRACKS 1609
-G4WT12 >  %%% EVENT 9000 NTRACKS 5 TOTAL NTRACKS 3676
-G4WT40 >  %%% EVENT 8000 NTRACKS 9 TOTAL NTRACKS 2886
-G4WT10 >  %%% EVENT 3000 NTRACKS 9 TOTAL NTRACKS 3444
-G4WT20 >  %%% EVENT 15000 NTRACKS 15 TOTAL NTRACKS 4330
-G4WT16 >  %%% EVENT 4000 NTRACKS 15 TOTAL NTRACKS 5266
-G4WT17 >  %%% EVENT 12000 NTRACKS 12 TOTAL NTRACKS 7896
-G4WT33 >  %%% EVENT 11000 NTRACKS 11 TOTAL NTRACKS 7468
-G4WT41 >  %%% EVENT 16000 NTRACKS 9 TOTAL NTRACKS 13041
-G4WT17 >  %%% EVENT 19000 NTRACKS 93 TOTAL NTRACKS 9173
-G4WT32 >  %%% EVENT 20000 NTRACKS 14 TOTAL NTRACKS 17484
-G4WT20 >  %%% EVENT 25000 NTRACKS 173 TOTAL NTRACKS 11813
-G4WT2 >  %%% EVENT 17000 NTRACKS 11 TOTAL NTRACKS 13706
-G4WT30 >  %%% EVENT 18000 NTRACKS 7 TOTAL NTRACKS 14472
-G4WT6 >  %%% EVENT 26000 NTRACKS 17 TOTAL NTRACKS 21543
-G4WT13 >  %%% EVENT 22000 NTRACKS 7 TOTAL NTRACKS 14173
-G4WT11 >  %%% EVENT 21000 NTRACKS 25 TOTAL NTRACKS 12014
-G4WT10 >  %%% EVENT 23000 NTRACKS 13 TOTAL NTRACKS 14446
-G4WT45 >  %%% EVENT 10000 NTRACKS 16 TOTAL NTRACKS 5301
-G4WT44 >  %%% EVENT 24000 NTRACKS 20 TOTAL NTRACKS 16172
-G4WT47 >  %%% EVENT 6000 NTRACKS 291 TOTAL NTRACKS 9593
-G4WT42 >  %%% EVENT 31000 NTRACKS 6 TOTAL NTRACKS 17460
-G4WT22 >  %%% EVENT 28000 NTRACKS 99 TOTAL NTRACKS 13285
-G4WT17 >  %%% EVENT 33000 NTRACKS 5 TOTAL NTRACKS 28951
-G4WT31 >  %%% EVENT 32000 NTRACKS 9 TOTAL NTRACKS 11779
-G4WT20 >  %%% EVENT 37000 NTRACKS 71 TOTAL NTRACKS 19362
-G4WT2 >  %%% EVENT 29000 NTRACKS 12 TOTAL NTRACKS 22684
-G4WT47 >  %%% EVENT 34000 NTRACKS 9 TOTAL NTRACKS 15517
-G4WT19 >  %%% EVENT 30000 NTRACKS 19 TOTAL NTRACKS 24035
-G4WT19 >  %%% EVENT 38000 NTRACKS 9 TOTAL NTRACKS 26567
-G4WT9 >  %%% EVENT 27000 NTRACKS 7 TOTAL NTRACKS 11567
-G4WT6 >  %%% EVENT 36000 NTRACKS 16 TOTAL NTRACKS 34710
-G4WT11 >  %%% EVENT 43000 NTRACKS 21 TOTAL NTRACKS 25261
-G4WT15 >  %%% EVENT 40000 NTRACKS 12 TOTAL NTRACKS 24107
-G4WT6 >  %%% EVENT 44000 NTRACKS 25 TOTAL NTRACKS 37266
-G4WT35 >  %%% EVENT 41000 NTRACKS 82 TOTAL NTRACKS 30081
-G4WT8 >  %%% EVENT 35000 NTRACKS 16 TOTAL NTRACKS 14986
-G4WT16 >  %%% EVENT 45000 NTRACKS 4 TOTAL NTRACKS 28041
-G4WT40 >  %%% EVENT 49000 NTRACKS 7 TOTAL NTRACKS 43091
-G4WT19 >  %%% EVENT 46000 NTRACKS 56 TOTAL NTRACKS 39151
-G4WT0 >  %%% EVENT 50000 NTRACKS 16 TOTAL NTRACKS 29806
-G4WT29 >  %%% EVENT 47000 NTRACKS 21 TOTAL NTRACKS 15137
-G4WT6 >  %%% EVENT 51000 NTRACKS 27 TOTAL NTRACKS 48419
-G4WT9 >  %%% EVENT 52000 NTRACKS 9 TOTAL NTRACKS 27008
-G4WT1 >  %%% EVENT 55000 NTRACKS 10 TOTAL NTRACKS 18841
-G4WT4 >  %%% EVENT 56000 NTRACKS 100 TOTAL NTRACKS 51686
-G4WT41 >  %%% EVENT 42000 NTRACKS 13 TOTAL NTRACKS 39493
-G4WT43 >  %%% EVENT 54000 NTRACKS 11 TOTAL NTRACKS 42391
-G4WT18 >  %%% EVENT 57000 NTRACKS 21 TOTAL NTRACKS 36273
-G4WT41 >  %%% EVENT 58000 NTRACKS 11 TOTAL NTRACKS 44418
-G4WT15 >  %%% EVENT 48000 NTRACKS 4 TOTAL NTRACKS 37164
-G4WT1 >  %%% EVENT 61000 NTRACKS 25 TOTAL NTRACKS 26771
-G4WT36 >  %%% EVENT 59000 NTRACKS 28 TOTAL NTRACKS 50207
-G4WT33 >  %%% EVENT 60000 NTRACKS 12 TOTAL NTRACKS 24769
-G4WT35 >  %%% EVENT 62000 NTRACKS 183 TOTAL NTRACKS 42328
-G4WT0 >  %%% EVENT 63000 NTRACKS 5 TOTAL NTRACKS 48060
-G4WT33 >  %%% EVENT 67000 NTRACKS 14 TOTAL NTRACKS 33271
-G4WT36 >  %%% EVENT 64000 NTRACKS 13 TOTAL NTRACKS 57572
-G4WT18 >  %%% EVENT 65000 NTRACKS 11 TOTAL NTRACKS 47714
-G4WT1 >  %%% EVENT 68000 NTRACKS 17 TOTAL NTRACKS 36091
-G4WT15 >  %%% EVENT 69000 NTRACKS 14 TOTAL NTRACKS 48634
-G4WT42 >  %%% EVENT 73000 NTRACKS 9 TOTAL NTRACKS 34762
-G4WT44 >  %%% EVENT 70000 NTRACKS 15 TOTAL NTRACKS 28752
-G4WT17 >  %%% EVENT 66000 NTRACKS 13 TOTAL NTRACKS 72224
-G4WT34 >  %%% EVENT 39000 NTRACKS 25 TOTAL NTRACKS 27427
-G4WT11 >  %%% EVENT 74000 NTRACKS 17 TOTAL NTRACKS 35041
-G4WT0 >  %%% EVENT 71000 NTRACKS 12 TOTAL NTRACKS 60456
-G4WT2 >  %%% EVENT 75000 NTRACKS 15 TOTAL NTRACKS 52649
-G4WT26 >  %%% EVENT 5000 NTRACKS 8 TOTAL NTRACKS 6492
-G4WT26 >  %%% EVENT 79000 NTRACKS 9 TOTAL NTRACKS 7751
-G4WT11 >  %%% EVENT 80000 NTRACKS 8 TOTAL NTRACKS 43405
-G4WT13 >  %%% EVENT 77000 NTRACKS 16 TOTAL NTRACKS 40075
-G4WT14 >  %%% EVENT 76000 NTRACKS 13 TOTAL NTRACKS 28031
-G4WT23 >  %%% EVENT 72000 NTRACKS 11 TOTAL NTRACKS 27304
-G4WT17 >  %%% EVENT 81000 NTRACKS 12 TOTAL NTRACKS 86454
-G4WT0 >  %%% EVENT 78000 NTRACKS 13 TOTAL NTRACKS 69968
-G4WT34 >  %%% EVENT 86000 NTRACKS 14 TOTAL NTRACKS 43019
-G4WT13 >  %%% EVENT 82000 NTRACKS 211 TOTAL NTRACKS 47652
-G4WT29 >  %%% EVENT 83000 NTRACKS 16 TOTAL NTRACKS 47063
-G4WT4 >  %%% EVENT 84000 NTRACKS 10 TOTAL NTRACKS 90473
-G4WT17 >  %%% EVENT 87000 NTRACKS 13 TOTAL NTRACKS 94457
-G4WT40 >  %%% EVENT 88000 NTRACKS 20 TOTAL NTRACKS 87610
-G4WT25 >  %%% EVENT 92000 NTRACKS 8 TOTAL NTRACKS 41153
-G4WT19 >  %%% EVENT 89000 NTRACKS 73 TOTAL NTRACKS 65910
-G4WT7 >  %%% EVENT 93000 NTRACKS 7 TOTAL NTRACKS 62884
-G4WT29 >  %%% EVENT 91000 NTRACKS 9 TOTAL NTRACKS 57270
-G4WT1 >  %%% EVENT 85000 NTRACKS 10 TOTAL NTRACKS 52617
-G4WT3 >  %%% EVENT 94000 NTRACKS 86 TOTAL NTRACKS 51851
-G4WT1 >  %%% EVENT 98000 NTRACKS 12 TOTAL NTRACKS 53558
-G4WT31 >  %%% EVENT 90000 NTRACKS 16 TOTAL NTRACKS 40460
-G4WT36 >  %%% EVENT 95000 NTRACKS 25 TOTAL NTRACKS 98041
-G4WT26 >  %%% EVENT 97000 NTRACKS 84 TOTAL NTRACKS 24514
-G4WT25 >  %%% EVENT 99000 NTRACKS 15 TOTAL NTRACKS 50848
-G4WT17 >  %%% EVENT 96000 NTRACKS 23 TOTAL NTRACKS 106277
-G4WT37 >  %%% EVENT 53000 NTRACKS 10 TOTAL NTRACKS 23152
+G4WT1 >  %%% EVENT 0 NTRACKS 15 TOTAL NTRACKS 15
+G4WT3 >  %%% EVENT 1000 NTRACKS 11 TOTAL NTRACKS 11
+G4WT7 >  %%% EVENT 2000 NTRACKS 11 TOTAL NTRACKS 6213
+G4WT4 >  %%% EVENT 3000 NTRACKS 13 TOTAL NTRACKS 10493
+G4WT2 >  %%% EVENT 4000 NTRACKS 13 TOTAL NTRACKS 11190
+G4WT3 >  %%% EVENT 5000 NTRACKS 15 TOTAL NTRACKS 23726
+G4WT1 >  %%% EVENT 6000 NTRACKS 9 TOTAL NTRACKS 12327
+G4WT7 >  %%% EVENT 7000 NTRACKS 14 TOTAL NTRACKS 22796
+G4WT7 >  %%% EVENT 8000 NTRACKS 10 TOTAL NTRACKS 28845
+G4WT6 >  %%% EVENT 9000 NTRACKS 12 TOTAL NTRACKS 34154
+G4WT2 >  %%% EVENT 10000 NTRACKS 6 TOTAL NTRACKS 42869
+G4WT3 >  %%% EVENT 11000 NTRACKS 8 TOTAL NTRACKS 40221
+G4WT2 >  %%% EVENT 12000 NTRACKS 432 TOTAL NTRACKS 60504
+G4WT1 >  %%% EVENT 13000 NTRACKS 13 TOTAL NTRACKS 58304
+G4WT0 >  %%% EVENT 14000 NTRACKS 29 TOTAL NTRACKS 46831
+G4WT3 >  %%% EVENT 15000 NTRACKS 13 TOTAL NTRACKS 55158
+G4WT7 >  %%% EVENT 16000 NTRACKS 15 TOTAL NTRACKS 60667
+G4WT4 >  %%% EVENT 17000 NTRACKS 10 TOTAL NTRACKS 40240
+G4WT6 >  %%% EVENT 18000 NTRACKS 6 TOTAL NTRACKS 111429
+G4WT7 >  %%% EVENT 19000 NTRACKS 35 TOTAL NTRACKS 77683
+G4WT7 >  %%% EVENT 20000 NTRACKS 9 TOTAL NTRACKS 87788
+G4WT6 >  %%% EVENT 21000 NTRACKS 13 TOTAL NTRACKS 122283
+G4WT2 >  %%% EVENT 22000 NTRACKS 129 TOTAL NTRACKS 73326
+G4WT7 >  %%% EVENT 23000 NTRACKS 9 TOTAL NTRACKS 99580
+G4WT5 >  %%% EVENT 24000 NTRACKS 10 TOTAL NTRACKS 41102
+G4WT6 >  %%% EVENT 25000 NTRACKS 17 TOTAL NTRACKS 144508
+G4WT0 >  %%% EVENT 26000 NTRACKS 8 TOTAL NTRACKS 69032
+G4WT0 >  %%% EVENT 27000 NTRACKS 9 TOTAL NTRACKS 74721
+G4WT6 >  %%% EVENT 28000 NTRACKS 10 TOTAL NTRACKS 170212
+G4WT0 >  %%% EVENT 29000 NTRACKS 21 TOTAL NTRACKS 92978
+G4WT5 >  %%% EVENT 30000 NTRACKS 64 TOTAL NTRACKS 63061
+G4WT6 >  %%% EVENT 31000 NTRACKS 15 TOTAL NTRACKS 182122
+G4WT0 >  %%% EVENT 32000 NTRACKS 13 TOTAL NTRACKS 121398
+G4WT6 >  %%% EVENT 33000 NTRACKS 5 TOTAL NTRACKS 207979
+G4WT4 >  %%% EVENT 34000 NTRACKS 15 TOTAL NTRACKS 84483
+G4WT0 >  %%% EVENT 35000 NTRACKS 7 TOTAL NTRACKS 145371
+G4WT6 >  %%% EVENT 36000 NTRACKS 11 TOTAL NTRACKS 233114
+G4WT6 >  %%% EVENT 37000 NTRACKS 13 TOTAL NTRACKS 245293
+G4WT2 >  %%% EVENT 38000 NTRACKS 11 TOTAL NTRACKS 128076
+G4WT6 >  %%% EVENT 39000 NTRACKS 14 TOTAL NTRACKS 258473
+G4WT3 >  %%% EVENT 40000 NTRACKS 20 TOTAL NTRACKS 127718
+G4WT2 >  %%% EVENT 41000 NTRACKS 34 TOTAL NTRACKS 163123
+G4WT6 >  %%% EVENT 42000 NTRACKS 6 TOTAL NTRACKS 266322
+G4WT1 >  %%% EVENT 43000 NTRACKS 11 TOTAL NTRACKS 81525
+G4WT3 >  %%% EVENT 44000 NTRACKS 77 TOTAL NTRACKS 145626
+G4WT0 >  %%% EVENT 45000 NTRACKS 13 TOTAL NTRACKS 176219
+G4WT3 >  %%% EVENT 46000 NTRACKS 12 TOTAL NTRACKS 164942
+G4WT0 >  %%% EVENT 47000 NTRACKS 14 TOTAL NTRACKS 193217
+G4WT1 >  %%% EVENT 48000 NTRACKS 18 TOTAL NTRACKS 105018
+G4WT6 >  %%% EVENT 49000 NTRACKS 13 TOTAL NTRACKS 298747
+G4WT5 >  %%% EVENT 50000 NTRACKS 186 TOTAL NTRACKS 91299
+G4WT4 >  %%% EVENT 51000 NTRACKS 10 TOTAL NTRACKS 129629
+G4WT4 >  %%% EVENT 52000 NTRACKS 15 TOTAL NTRACKS 143894
+G4WT0 >  %%% EVENT 53000 NTRACKS 8 TOTAL NTRACKS 205703
+G4WT5 >  %%% EVENT 54000 NTRACKS 24 TOTAL NTRACKS 95714
+G4WT5 >  %%% EVENT 55000 NTRACKS 45 TOTAL NTRACKS 106158
+G4WT3 >  %%% EVENT 56000 NTRACKS 10 TOTAL NTRACKS 190583
+G4WT3 >  %%% EVENT 57000 NTRACKS 325 TOTAL NTRACKS 195742
+G4WT6 >  %%% EVENT 58000 NTRACKS 12 TOTAL NTRACKS 331125
+G4WT0 >  %%% EVENT 59000 NTRACKS 22 TOTAL NTRACKS 243155
+G4WT1 >  %%% EVENT 60000 NTRACKS 18 TOTAL NTRACKS 119019
+G4WT1 >  %%% EVENT 61000 NTRACKS 7 TOTAL NTRACKS 124853
+G4WT4 >  %%% EVENT 62000 NTRACKS 86 TOTAL NTRACKS 179476
+G4WT5 >  %%% EVENT 63000 NTRACKS 7 TOTAL NTRACKS 156220
+G4WT5 >  %%% EVENT 64000 NTRACKS 10 TOTAL NTRACKS 168741
+G4WT6 >  %%% EVENT 65000 NTRACKS 20 TOTAL NTRACKS 359314
+G4WT4 >  %%% EVENT 66000 NTRACKS 13 TOTAL NTRACKS 194411
+G4WT0 >  %%% EVENT 67000 NTRACKS 9 TOTAL NTRACKS 258362
+G4WT4 >  %%% EVENT 68000 NTRACKS 14 TOTAL NTRACKS 210086
+G4WT7 >  %%% EVENT 69000 NTRACKS 10 TOTAL NTRACKS 325747
+G4WT5 >  %%% EVENT 70000 NTRACKS 20 TOTAL NTRACKS 216082
+G4WT3 >  %%% EVENT 71000 NTRACKS 39 TOTAL NTRACKS 236501
+G4WT7 >  %%% EVENT 72000 NTRACKS 22 TOTAL NTRACKS 343099
+G4WT5 >  %%% EVENT 73000 NTRACKS 12 TOTAL NTRACKS 246600
+G4WT1 >  %%% EVENT 74000 NTRACKS 10 TOTAL NTRACKS 148250
+G4WT7 >  %%% EVENT 75000 NTRACKS 7 TOTAL NTRACKS 379735
+G4WT5 >  %%% EVENT 76000 NTRACKS 10 TOTAL NTRACKS 254763
+G4WT3 >  %%% EVENT 77000 NTRACKS 12 TOTAL NTRACKS 258542
+G4WT7 >  %%% EVENT 78000 NTRACKS 21 TOTAL NTRACKS 412191
+G4WT0 >  %%% EVENT 79000 NTRACKS 11 TOTAL NTRACKS 288593
+G4WT1 >  %%% EVENT 80000 NTRACKS 10 TOTAL NTRACKS 171130
+G4WT3 >  %%% EVENT 81000 NTRACKS 12 TOTAL NTRACKS 264497
+G4WT0 >  %%% EVENT 82000 NTRACKS 18 TOTAL NTRACKS 317497
+G4WT1 >  %%% EVENT 83000 NTRACKS 12 TOTAL NTRACKS 195938
+G4WT1 >  %%% EVENT 84000 NTRACKS 14 TOTAL NTRACKS 208132
+G4WT1 >  %%% EVENT 85000 NTRACKS 15 TOTAL NTRACKS 221757
+G4WT2 >  %%% EVENT 86000 NTRACKS 9 TOTAL NTRACKS 212100
+G4WT1 >  %%% EVENT 87000 NTRACKS 11 TOTAL NTRACKS 239339
+G4WT1 >  %%% EVENT 88000 NTRACKS 15 TOTAL NTRACKS 249038
+G4WT1 >  %%% EVENT 89000 NTRACKS 18 TOTAL NTRACKS 254818
+G4WT4 >  %%% EVENT 90000 NTRACKS 15 TOTAL NTRACKS 267083
+G4WT2 >  %%% EVENT 91000 NTRACKS 15 TOTAL NTRACKS 248684
+G4WT1 >  %%% EVENT 92000 NTRACKS 72 TOTAL NTRACKS 272835
+G4WT7 >  %%% EVENT 93000 NTRACKS 15 TOTAL NTRACKS 465751
+G4WT1 >  %%% EVENT 94000 NTRACKS 29 TOTAL NTRACKS 290154
+G4WT1 >  %%% EVENT 95000 NTRACKS 19 TOTAL NTRACKS 295235
+G4WT0 >  %%% EVENT 96000 NTRACKS 16 TOTAL NTRACKS 360899
+G4WT2 >  %%% EVENT 97000 NTRACKS 8 TOTAL NTRACKS 286851
+G4WT4 >  %%% EVENT 98000 NTRACKS 21 TOTAL NTRACKS 314319
+G4WT7 >  %%% EVENT 99000 NTRACKS 43 TOTAL NTRACKS 507751
  Run terminated.
 Run Summary
   Number of events processed : 100000
-  User=821.100000s Real=90.740682s Sys=0.650000s [Cpu=905.6%]
+  User=525.060000s Real=74.141304s Sys=0.070000s [Cpu=708.3%]
 %%% COUNT_TRACKS_AND_STEPS: enterDetectorFilter_GmClassifierByParticle
 %%% COUNT_TRACKS: ALL = 0
-%%% COUNT_STEPS: neutron = 21
-%%% COUNT_STEPS: gamma = 18
-%%% COUNT_STEPS: e- = 1
-%%% COUNT_STEPS: ALL = 40
+%%% COUNT_STEPS: neutron = 20
+%%% COUNT_STEPS: gamma = 41
+%%% COUNT_STEPS: nu_e = 8
+%%% COUNT_STEPS: anti_nu_e = 1
+%%% COUNT_STEPS: ALL = 70
 %%% COUNT_TRACKS_AND_STEPS: NoInteractDetectorFilter_GmClassifierByParticle
-%%% COUNT_TRACKS: gamma = 5
-%%% COUNT_TRACKS: ALL = 5
-%%% COUNT_STEPS: neutron = 21
-%%% COUNT_STEPS: gamma = 13
-%%% COUNT_STEPS: ALL = 34
+%%% COUNT_TRACKS: neutron = 9
+%%% COUNT_TRACKS: gamma = 9
+%%% COUNT_TRACKS: nu_e = 2
+%%% COUNT_TRACKS: ALL = 20
+%%% COUNT_STEPS: neutron = 30
+%%% COUNT_STEPS: gamma = 27
+%%% COUNT_STEPS: nu_e = 10
+%%% COUNT_STEPS: anti_nu_e = 1
+%%% COUNT_STEPS: e- = 3
+%%% COUNT_STEPS: ALL = 71
 Graphics systems deleted.
 Visualization Manager deleting...
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
@@ -1594,4 +1199,4 @@ PARAMETER: GmAnalysisMgr:FileNameSuffix
 %%%   /gamos/base/printParametersUsage 2 
 %%%   AND LOOK FOR A SIMILAR PARAMETER 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-GAMOS ends RUN at : Fri Nov 20 18:27:46 CET 2026
+GAMOS ends RUN at : Tue Dec  8 12:15:17 CET 2026

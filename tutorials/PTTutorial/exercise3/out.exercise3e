@@ -1,5 +1,5 @@
 @@@@@ Running GAMOS with script: exercise3e.in
-GAMOS starts RUN at : Fri Nov 20 18:24:18 CET 2026
+GAMOS starts RUN at : Tue Dec  8 12:13:00 CET 2026
 
 **************************************************************
  Geant4 version Name: geant4-11-04-patch-03 [MT]   (01-October-2026)
@@ -104,7 +104,6 @@ NeutronHP: /Inelastic file for Z = 18, A = 36 is not found and NeutronHP will us
 NeutronHP: /Capture file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Capture/CrossSection/18_39_Argon
 NeutronHP: /Elastic file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Elastic/CrossSection/18_39_Argon
 NeutronHP: /Inelastic file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Inelastic/CrossSection/18_39_Argon
-@@@ G4ParticleHPInelasticData instantiated for particle proton data directory variable is G4PROTONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Proton
 @@@ G4ParticleHPInelasticData instantiated for particle proton data directory variable is G4PROTONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Proton
 @@@ G4ParticleHPInelasticData instantiated for particle deuteron data directory variable is G4DEUTERONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Deuteron
 @@@ G4ParticleHPInelasticData instantiated for particle triton data directory variable is G4TRITONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Triton
@@ -346,7 +345,7 @@ nuclearStopping:  for proton SubType=8 BuildTable=0
  Use WendtFissionModel           0
  Use NRESP71Model                0
  Use DBRC                        0
- PHP use Poisson                 0
+ PHP use Poisson                 1
  PHP check                       1
  CHECK HP NAMES                  0
  Enable DEBUG                    0
@@ -870,7 +869,6 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
         Model:            Binary Cascade: 190 MeV ---> 1.5 GeV
         Model:         ProtonHPInelastic: 0 eV  ---> 200 MeV
      Cr_sctns:       ProtonHPInelasticXS: 0 eV  ---> 200 MeV
-     Cr_sctns:       ProtonHPInelasticXS: 0 eV  ---> 20 MeV
      Cr_sctns:          protonParticleXS: 0 eV  ---> 100 TeV
 -----------------------------------------------------------------------
                            Hadronic Processes for sigma-
@@ -953,15 +951,8 @@ Max 2J for sampling of angular correlations         10
 /gamos/setParam RTPSPDoseHistos:FileName doseHistos.e
 /gamos/setParam RTPSPDoseHistos:HistosFileName ./doseHistos.lis
 /gamos/scoring/addPrinter2Scorer RTPSPDoseHistos doseScorer
- RTPSPDoseHistos nvoxel 400 400 300
- RTPSPDoseHistos half dim 0.5 0.5 0.5
- RTPSPDoseHistos translation (0,0,0)
- RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
 /run/beamOn 10000
+GmRunMessenger: random engine seeded once every 20 events (GmRunManager:EventModulo)
 /run/physicsModified
 
 ### ===  Deexcitation model UAtomDeexcitation is activated for 1 region:
@@ -988,875 +979,518 @@ Index : 1     used in the geometry : Yes
 ==================================================================
 
 ### Run 0 starts.
-G4WT16 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT16 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT16 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT16 >  RTPSPDoseHistos translation (0,0,0)
-G4WT16 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT37 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT37 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT37 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT37 >  RTPSPDoseHistos translation (0,0,0)
-G4WT37 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT20 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT20 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT20 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT20 >  RTPSPDoseHistos translation (0,0,0)
-G4WT20 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT0 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT0 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT0 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT0 >  RTPSPDoseHistos translation (0,0,0)
-G4WT0 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT12 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT12 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT12 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT12 >  RTPSPDoseHistos translation (0,0,0)
-G4WT12 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT28 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT28 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT28 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT28 >  RTPSPDoseHistos translation (0,0,0)
-G4WT28 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT4 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT41 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT4 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT4 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT4 >  RTPSPDoseHistos translation (0,0,0)
-G4WT4 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT41 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT41 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT41 >  RTPSPDoseHistos translation (0,0,0)
-G4WT41 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT36 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT36 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT36 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT36 >  RTPSPDoseHistos translation (0,0,0)
-G4WT36 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT21 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT21 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT21 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT21 >  RTPSPDoseHistos translation (0,0,0)
-G4WT21 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT27 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT27 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT27 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT27 >  RTPSPDoseHistos translation (0,0,0)
-G4WT27 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT46 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT46 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT46 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT46 >  RTPSPDoseHistos translation (0,0,0)
-G4WT46 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT18 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT18 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT18 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT18 >  RTPSPDoseHistos translation (0,0,0)
-G4WT18 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT6 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT6 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT6 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT6 >  RTPSPDoseHistos translation (0,0,0)
-G4WT6 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT23 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT23 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT23 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT23 >  RTPSPDoseHistos translation (0,0,0)
-G4WT23 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT34 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT31 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT31 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT31 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT31 >  RTPSPDoseHistos translation (0,0,0)
-G4WT31 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT15 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT15 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT15 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT15 >  RTPSPDoseHistos translation (0,0,0)
-G4WT15 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT11 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT11 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT11 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT11 >  RTPSPDoseHistos translation (0,0,0)
-G4WT11 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT33 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT43 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT33 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT33 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT33 >  RTPSPDoseHistos translation (0,0,0)
-G4WT33 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT43 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT43 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT43 >  RTPSPDoseHistos translation (0,0,0)
-G4WT43 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT44 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT44 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT44 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT44 >  RTPSPDoseHistos translation (0,0,0)
-G4WT44 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT17 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT17 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT17 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT17 >  RTPSPDoseHistos translation (0,0,0)
-G4WT17 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT32 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT32 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT32 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT32 >  RTPSPDoseHistos translation (0,0,0)
-G4WT32 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT10 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT10 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT10 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT10 >  RTPSPDoseHistos translation (0,0,0)
-G4WT10 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT29 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT29 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT29 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT29 >  RTPSPDoseHistos translation (0,0,0)
-G4WT29 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT22 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT22 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT22 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT22 >  RTPSPDoseHistos translation (0,0,0)
-G4WT22 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT19 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT19 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT19 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT19 >  RTPSPDoseHistos translation (0,0,0)
-G4WT19 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT24 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT24 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT24 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT24 >  RTPSPDoseHistos translation (0,0,0)
-G4WT24 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT39 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT39 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT39 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT39 >  RTPSPDoseHistos translation (0,0,0)
-G4WT39 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT8 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT8 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT8 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT8 >  RTPSPDoseHistos translation (0,0,0)
-G4WT8 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT2 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT13 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT2 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT2 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT2 >  RTPSPDoseHistos translation (0,0,0)
-G4WT2 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT13 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT13 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT13 >  RTPSPDoseHistos translation (0,0,0)
-G4WT13 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT38 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT38 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT38 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT38 >  RTPSPDoseHistos translation (0,0,0)
-G4WT38 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT1 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT1 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT1 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT1 >  RTPSPDoseHistos translation (0,0,0)
-G4WT1 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT42 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT47 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT42 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT42 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT42 >  RTPSPDoseHistos translation (0,0,0)
-G4WT42 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT34 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT34 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT34 >  RTPSPDoseHistos translation (0,0,0)
-G4WT34 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT3 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT3 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT3 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT3 >  RTPSPDoseHistos translation (0,0,0)
-G4WT3 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT47 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT47 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT47 >  RTPSPDoseHistos translation (0,0,0)
-G4WT47 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
 G4WT5 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT30 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT5 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT5 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT5 >  RTPSPDoseHistos translation (0,0,0)
-G4WT5 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT30 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT30 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT30 >  RTPSPDoseHistos translation (0,0,0)
-G4WT30 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT14 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT14 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT14 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT14 >  RTPSPDoseHistos translation (0,0,0)
-G4WT14 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT45 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT35 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT9 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT45 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT45 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT45 >  RTPSPDoseHistos translation (0,0,0)
-G4WT45 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT35 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT35 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT35 >  RTPSPDoseHistos translation (0,0,0)
-G4WT35 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT26 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT26 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT26 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT26 >  RTPSPDoseHistos translation (0,0,0)
-G4WT26 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT40 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT40 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT40 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT40 >  RTPSPDoseHistos translation (0,0,0)
-G4WT40 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT9 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT9 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT9 >  RTPSPDoseHistos translation (0,0,0)
-G4WT9 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT25 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT25 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT25 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT25 >  RTPSPDoseHistos translation (0,0,0)
-G4WT25 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
+G4WT3 >  GmVPrimitiveScorer::SetParameters: no parameters 
+G4WT4 >  GmVPrimitiveScorer::SetParameters: no parameters 
+G4WT6 >  GmVPrimitiveScorer::SetParameters: no parameters 
+G4WT1 >  GmVPrimitiveScorer::SetParameters: no parameters 
+G4WT2 >  GmVPrimitiveScorer::SetParameters: no parameters 
 G4WT7 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT7 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT7 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT7 >  RTPSPDoseHistos translation (0,0,0)
-G4WT7 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
+G4WT0 >  GmVPrimitiveScorer::SetParameters: no parameters 
 
+===========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 20 events/task...
+===========================================================================================
 
-============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 100 tasks with 100 events/task...
-============================================================================================
-
-G4WT1 >  %%% EVENT 1000 NTRACKS 2 TOTAL NTRACKS 2
-G4WT27 >  %%% EVENT 2000 NTRACKS 1 TOTAL NTRACKS 1
-G4WT24 >  %%% EVENT 3000 NTRACKS 2 TOTAL NTRACKS 2
-G4WT4 >  %%% EVENT 0 NTRACKS 110 TOTAL NTRACKS 110
-G4WT14 >  %%% EVENT 4000 NTRACKS 1 TOTAL NTRACKS 1
-G4WT26 >  %%% EVENT 5000 NTRACKS 83 TOTAL NTRACKS 810
-G4WT43 >  %%% EVENT 6000 NTRACKS 1 TOTAL NTRACKS 1311
-G4WT27 >  %%% EVENT 7000 NTRACKS 2 TOTAL NTRACKS 1786
-G4WT10 >  %%% EVENT 8000 NTRACKS 1 TOTAL NTRACKS 1771
-G4WT40 >  %%% EVENT 9000 NTRACKS 3 TOTAL NTRACKS 2367
+G4WT5 >  %%% EVENT 0 NTRACKS 12 TOTAL NTRACKS 12
+G4WT4 >  %%% EVENT 1000 NTRACKS 16 TOTAL NTRACKS 2080
+G4WT1 >  %%% EVENT 2000 NTRACKS 7 TOTAL NTRACKS 5603
+G4WT2 >  %%% EVENT 3000 NTRACKS 2 TOTAL NTRACKS 6706
+G4WT1 >  %%% EVENT 4000 NTRACKS 1 TOTAL NTRACKS 13262
+G4WT5 >  %%% EVENT 5000 NTRACKS 1 TOTAL NTRACKS 15788
+G4WT5 >  %%% EVENT 6000 NTRACKS 6 TOTAL NTRACKS 18164
+G4WT2 >  %%% EVENT 7000 NTRACKS 1 TOTAL NTRACKS 17580
+G4WT7 >  %%% EVENT 8000 NTRACKS 1 TOTAL NTRACKS 17039
+G4WT7 >  %%% EVENT 9000 NTRACKS 1 TOTAL NTRACKS 19385
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=133.160000s Real=10.928877s Sys=0.350000s [Cpu=1221.6%]
- CreateHisto1D RTPSPDoseHistos: Dose = 36201
- CreateHisto1D RTPSPDoseHistos: Dose-volume = 36202
- CreateHisto1D RTPSPDoseHistos: Dose Error REL = 36203
- CreateHisto1D RTPSPDoseHistos: log10(Dose Error REL) = 36204
- CreateHisto1D RTPSPDoseHistos: Dose Error = 36205
- CreateHisto1D RTPSPDoseHistos: log10(Dose Error) = 36206
- CreateHisto2D RTPSPDoseHistos: log10(Dose) .vs. log10(Dose Error) = 36207
- CreateHisto2D RTPSPDoseHistos: log10(Dose) .vs. log10(Dose Error REL) = 36208
-RTPSPDoseHistos MINIMUM DOSE 5.23196e-23 Gy 
-RTPSPDoseHistos MAXIMUM DOSE 1.90813e-09 Gy 
-RTPSPDoseHistos AVERAGE ERROR 20% = 0.838874
-RTPSPDoseHistos AVERAGE ERROR 50% = 0.673004
-RTPSPDoseHistos AVERAGE ERROR 90% = 0.559075
-RTPSPDoseHistos TOTAL DOSE = 9.78658e-07 +-(REL) 0.0143035
- CreateHisto1D X_Merged = 66301
- CreateHisto1D Y_Merged = 66302
- CreateHisto1D Z_Merged = 66303
- CreateHisto1D BraggPeak_1cm = 66304
- CreateHisto1D BraggPeak_2cm = 66305
- CreateHisto1D BraggPeak_out = 66306
- CreateHisto1D BraggPeak_2mm = 66307
+  User=55.440000s Real=7.178779s Sys=0.060000s [Cpu=773.1%]
 @@@@ GmCountProcessesUA
- PART_COUNT: Ar40 = 2
- PART_COUNT: B10 = 262
- PART_COUNT: B10[718.38000] = 70
- PART_COUNT: B11 = 516
- PART_COUNT: B12 = 11
- PART_COUNT: B13 = 1
- PART_COUNT: B8 = 14
- PART_COUNT: B9 = 8
- PART_COUNT: B9[1500.00000] = 1
- PART_COUNT: B9[2345.00000] = 4
+ PART_COUNT: Al27 = 1
+ PART_COUNT: Ar40 = 1
+ PART_COUNT: B10 = 279
+ PART_COUNT: B10[1740.05000] = 2
+ PART_COUNT: B10[718.38000] = 77
+ PART_COUNT: B11 = 674
+ PART_COUNT: B12 = 12
+ PART_COUNT: B13 = 3
+ PART_COUNT: B6 = 2
+ PART_COUNT: B7 = 1
+ PART_COUNT: B8 = 16
+ PART_COUNT: B9 = 34
+ PART_COUNT: B9[2345.00000] = 1
  PART_COUNT: B9[2780.00000] = 1
- PART_COUNT: Be10 = 27
- PART_COUNT: Be6 = 3
- PART_COUNT: Be7 = 98
- PART_COUNT: Be8 = 61
- PART_COUNT: Be8[16626.00000] = 2
- PART_COUNT: Be8[3030.00000] = 21
- PART_COUNT: Be9 = 57
- PART_COUNT: C10 = 70
- PART_COUNT: C11 = 287
- PART_COUNT: C12 = 18807
- PART_COUNT: C12[4439.82000] = 1
- PART_COUNT: C13 = 334
- PART_COUNT: C13[3684.50700] = 1
- PART_COUNT: C14 = 17
+ PART_COUNT: Be10 = 38
+ PART_COUNT: Be12 = 1
+ PART_COUNT: Be5 = 1
+ PART_COUNT: Be6 = 7
+ PART_COUNT: Be7 = 152
+ PART_COUNT: Be8 = 59
+ PART_COUNT: Be8[16626.00000] = 1
+ PART_COUNT: Be8[3030.00000] = 25
+ PART_COUNT: Be9 = 60
+ PART_COUNT: Be9[11810.00000] = 1
+ PART_COUNT: C10 = 77
+ PART_COUNT: C11 = 390
+ PART_COUNT: C12 = 17901
+ PART_COUNT: C13 = 346
+ PART_COUNT: C14 = 27
  PART_COUNT: C15 = 1
- PART_COUNT: C9 = 9
- PART_COUNT: He3 = 115
- PART_COUNT: He6 = 3
- PART_COUNT: Li6 = 153
- PART_COUNT: Li7 = 189
- PART_COUNT: Li7[477.61200] = 6
- PART_COUNT: Li8 = 9
- PART_COUNT: Li9 = 1
- PART_COUNT: N12 = 10
- PART_COUNT: N13 = 18
- PART_COUNT: N14 = 278
- PART_COUNT: N14[2312.79800] = 9
- PART_COUNT: N15 = 351
+ PART_COUNT: C9 = 10
+ PART_COUNT: H4 = 3
+ PART_COUNT: H5 = 7
+ PART_COUNT: H6 = 2
+ PART_COUNT: H7 = 1
+ PART_COUNT: He3 = 155
+ PART_COUNT: He5 = 5
+ PART_COUNT: He6 = 17
+ PART_COUNT: He7 = 2
+ PART_COUNT: He8 = 1
+ PART_COUNT: Li4 = 5
+ PART_COUNT: Li5 = 24
+ PART_COUNT: Li6 = 181
+ PART_COUNT: Li7 = 255
+ PART_COUNT: Li7[477.61200] = 19
+ PART_COUNT: Li8 = 10
+ PART_COUNT: Li8[980.80000] = 1
+ PART_COUNT: Li9 = 2
+ PART_COUNT: N10 = 1
+ PART_COUNT: N11 = 1
+ PART_COUNT: N12 = 12
+ PART_COUNT: N13 = 43
+ PART_COUNT: N14 = 262
+ PART_COUNT: N14[2312.79800] = 14
+ PART_COUNT: N15 = 398
  PART_COUNT: N15[5298.82200] = 1
- PART_COUNT: N16 = 1
+ PART_COUNT: N16 = 3
  PART_COUNT: O13 = 1
- PART_COUNT: O14 = 9
- PART_COUNT: O15 = 185
- PART_COUNT: O16 = 7130
- PART_COUNT: O16[6129.89000] = 1
- PART_COUNT: O17 = 8
- PART_COUNT: O18 = 20
- PART_COUNT: alpha = 6043
- PART_COUNT: anti_nu_e = 27
- PART_COUNT: deuteron = 1003
- PART_COUNT: e+ = 656
- PART_COUNT: e- = 53938
- PART_COUNT: gamma = 5416
- PART_COUNT: neutron = 4328
- PART_COUNT: nu_e = 700
- PART_COUNT: proton = 104834
- PART_COUNT: triton = 71
- PROC_COUNT Ar40 : NoProcess = 2
- PROC_COUNT Ar40 : ionIoni_NoSeco = 9
- PROC_COUNT Ar40 : ALL = 11
- PROC_COUNT B10 : NoProcess = 262
- PROC_COUNT B10 : Transportation = 26
- PROC_COUNT B10 : ionIoni_NoSeco = 1170
- PROC_COUNT B10 : ALL = 1458
- PROC_COUNT B10[718.38000] : RadioactiveDecay = 70
- PROC_COUNT B10[718.38000] : ionIoni_NoSeco = 69
- PROC_COUNT B10[718.38000] : ALL = 139
- PROC_COUNT B11 : NoProcess = 516
- PROC_COUNT B11 : Transportation = 1
- PROC_COUNT B11 : ionIoni = 1495
- PROC_COUNT B11 : ionIoni_NoSeco = 1389
- PROC_COUNT B11 : ALL = 3401
- PROC_COUNT B12 : RadioactiveDecay = 11
- PROC_COUNT B12 : ionIoni_NoSeco = 29
- PROC_COUNT B12 : ALL = 40
- PROC_COUNT B13 : RadioactiveDecay = 1
- PROC_COUNT B13 : ionIoni_NoSeco = 2
- PROC_COUNT B13 : ALL = 3
- PROC_COUNT B8 : RadioactiveDecay = 14
- PROC_COUNT B8 : Transportation = 1
- PROC_COUNT B8 : ionIoni_NoSeco = 109
- PROC_COUNT B8 : ALL = 124
- PROC_COUNT B9 : RadioactiveDecay = 8
- PROC_COUNT B9 : ALL = 8
- PROC_COUNT B9[1500.00000] : RadioactiveDecay = 1
- PROC_COUNT B9[1500.00000] : ALL = 1
- PROC_COUNT B9[2345.00000] : RadioactiveDecay = 4
- PROC_COUNT B9[2345.00000] : ALL = 4
+ PART_COUNT: O14 = 14
+ PART_COUNT: O15 = 201
+ PART_COUNT: O16 = 6745
+ PART_COUNT: O16[6129.89000] = 3
+ PART_COUNT: O17 = 4
+ PART_COUNT: O18 = 18
+ PART_COUNT: alpha = 6134
+ PART_COUNT: anti_nu_e = 50
+ PART_COUNT: deuteron = 1313
+ PART_COUNT: e+ = 833
+ PART_COUNT: e- = 54601
+ PART_COUNT: gamma = 5910
+ PART_COUNT: neutron = 4356
+ PART_COUNT: nu_e = 914
+ PART_COUNT: proton = 96949
+ PART_COUNT: triton = 94
+ PROC_COUNT Al27 : NoProcess = 1
+ PROC_COUNT Al27 : ionIoni_NoSeco = 15
+ PROC_COUNT Al27 : ALL = 16
+ PROC_COUNT Ar40 : NoProcess = 1
+ PROC_COUNT Ar40 : ionIoni_NoSeco = 4
+ PROC_COUNT Ar40 : ALL = 5
+ PROC_COUNT B10 : NoProcess = 279
+ PROC_COUNT B10 : Transportation = 25
+ PROC_COUNT B10 : ionIoni = 58
+ PROC_COUNT B10 : ionIoni_NoSeco = 1177
+ PROC_COUNT B10 : ALL = 1539
+ PROC_COUNT B10[1740.05000] : RadioactiveDecay = 2
+ PROC_COUNT B10[1740.05000] : ALL = 2
+ PROC_COUNT B10[718.38000] : RadioactiveDecay = 77
+ PROC_COUNT B10[718.38000] : ionIoni_NoSeco = 77
+ PROC_COUNT B10[718.38000] : ALL = 154
+ PROC_COUNT B11 : NoProcess = 674
+ PROC_COUNT B11 : Transportation = 3
+ PROC_COUNT B11 : ionIoni_NoSeco = 1569
+ PROC_COUNT B11 : ALL = 2246
+ PROC_COUNT B12 : RadioactiveDecay = 12
+ PROC_COUNT B12 : ionIoni_NoSeco = 41
+ PROC_COUNT B12 : ALL = 53
+ PROC_COUNT B13 : RadioactiveDecay = 3
+ PROC_COUNT B13 : ionIoni_NoSeco = 6
+ PROC_COUNT B13 : ALL = 9
+ PROC_COUNT B6 : RadioactiveDecay = 2
+ PROC_COUNT B6 : ALL = 2
+ PROC_COUNT B7 : RadioactiveDecay = 1
+ PROC_COUNT B7 : ALL = 1
+ PROC_COUNT B8 : RadioactiveDecay = 16
+ PROC_COUNT B8 : ionIoni_NoSeco = 89
+ PROC_COUNT B8 : ALL = 105
+ PROC_COUNT B9 : RadioactiveDecay = 34
+ PROC_COUNT B9 : ALL = 34
+ PROC_COUNT B9[2345.00000] : RadioactiveDecay = 1
+ PROC_COUNT B9[2345.00000] : ALL = 1
  PROC_COUNT B9[2780.00000] : RadioactiveDecay = 1
  PROC_COUNT B9[2780.00000] : ALL = 1
- PROC_COUNT Be10 : NoProcess = 27
- PROC_COUNT Be10 : ionIoni_NoSeco = 198
- PROC_COUNT Be10 : ALL = 225
- PROC_COUNT Be6 : RadioactiveDecay = 3
- PROC_COUNT Be6 : ALL = 3
- PROC_COUNT Be7 : RadioactiveDecay = 98
- PROC_COUNT Be7 : Transportation = 4
- PROC_COUNT Be7 : ionIoni_NoSeco = 521
- PROC_COUNT Be7 : msc = 1
- PROC_COUNT Be7 : ALL = 624
- PROC_COUNT Be8 : RadioactiveDecay = 61
- PROC_COUNT Be8 : ALL = 61
- PROC_COUNT Be8[16626.00000] : RadioactiveDecay = 2
- PROC_COUNT Be8[16626.00000] : ALL = 2
- PROC_COUNT Be8[3030.00000] : RadioactiveDecay = 21
- PROC_COUNT Be8[3030.00000] : ALL = 21
- PROC_COUNT Be9 : NoProcess = 57
- PROC_COUNT Be9 : Transportation = 1
- PROC_COUNT Be9 : ionIoni_NoSeco = 251
- PROC_COUNT Be9 : ALL = 309
- PROC_COUNT C10 : RadioactiveDecay = 70
- PROC_COUNT C10 : Transportation = 1
- PROC_COUNT C10 : ionIoni = 3469
- PROC_COUNT C10 : ionIoni_NoSeco = 1011
- PROC_COUNT C10 : ALL = 4551
- PROC_COUNT C11 : RadioactiveDecay = 287
- PROC_COUNT C11 : Transportation = 11
- PROC_COUNT C11 : ionIoni_NoSeco = 932
- PROC_COUNT C11 : ALL = 1230
- PROC_COUNT C12 : NoProcess = 18807
- PROC_COUNT C12 : Transportation = 40
- PROC_COUNT C12 : ionIoni = 192
- PROC_COUNT C12 : ionIoni_NoSeco = 21449
- PROC_COUNT C12 : msc = 3
- PROC_COUNT C12 : ALL = 40491
- PROC_COUNT C12[4439.82000] : RadioactiveDecay = 1
- PROC_COUNT C12[4439.82000] : ALL = 1
- PROC_COUNT C13 : NoProcess = 334
- PROC_COUNT C13 : Transportation = 11
- PROC_COUNT C13 : ionIoni_NoSeco = 709
- PROC_COUNT C13 : msc = 2
- PROC_COUNT C13 : ALL = 1056
- PROC_COUNT C13[3684.50700] : RadioactiveDecay = 1
- PROC_COUNT C13[3684.50700] : ALL = 1
- PROC_COUNT C14 : NoProcess = 17
- PROC_COUNT C14 : ionIoni_NoSeco = 80
- PROC_COUNT C14 : ALL = 97
+ PROC_COUNT Be10 : NoProcess = 38
+ PROC_COUNT Be10 : Transportation = 1
+ PROC_COUNT Be10 : ionIoni_NoSeco = 283
+ PROC_COUNT Be10 : ALL = 322
+ PROC_COUNT Be12 : RadioactiveDecay = 1
+ PROC_COUNT Be12 : ionIoni_NoSeco = 5
+ PROC_COUNT Be12 : ALL = 6
+ PROC_COUNT Be5 : RadioactiveDecay = 1
+ PROC_COUNT Be5 : ALL = 1
+ PROC_COUNT Be6 : RadioactiveDecay = 7
+ PROC_COUNT Be6 : ALL = 7
+ PROC_COUNT Be7 : RadioactiveDecay = 152
+ PROC_COUNT Be7 : Transportation = 12
+ PROC_COUNT Be7 : ionIoni_NoSeco = 883
+ PROC_COUNT Be7 : ALL = 1047
+ PROC_COUNT Be8 : RadioactiveDecay = 59
+ PROC_COUNT Be8 : ALL = 59
+ PROC_COUNT Be8[16626.00000] : RadioactiveDecay = 1
+ PROC_COUNT Be8[16626.00000] : ALL = 1
+ PROC_COUNT Be8[3030.00000] : RadioactiveDecay = 25
+ PROC_COUNT Be8[3030.00000] : ALL = 25
+ PROC_COUNT Be9 : NoProcess = 60
+ PROC_COUNT Be9 : Transportation = 2
+ PROC_COUNT Be9 : ionIoni_NoSeco = 345
+ PROC_COUNT Be9 : ALL = 407
+ PROC_COUNT Be9[11810.00000] : RadioactiveDecay = 1
+ PROC_COUNT Be9[11810.00000] : ALL = 1
+ PROC_COUNT C10 : RadioactiveDecay = 77
+ PROC_COUNT C10 : ionIoni_NoSeco = 409
+ PROC_COUNT C10 : ALL = 486
+ PROC_COUNT C11 : RadioactiveDecay = 390
+ PROC_COUNT C11 : Transportation = 1
+ PROC_COUNT C11 : ionIoni_NoSeco = 1257
+ PROC_COUNT C11 : ALL = 1648
+ PROC_COUNT C12 : NoProcess = 17901
+ PROC_COUNT C12 : Transportation = 63
+ PROC_COUNT C12 : ionIoni = 556
+ PROC_COUNT C12 : ionIoni_NoSeco = 20778
+ PROC_COUNT C12 : msc = 5
+ PROC_COUNT C12 : ALL = 39303
+ PROC_COUNT C13 : NoProcess = 346
+ PROC_COUNT C13 : Transportation = 1
+ PROC_COUNT C13 : ionIoni_NoSeco = 696
+ PROC_COUNT C13 : ALL = 1043
+ PROC_COUNT C14 : NoProcess = 27
+ PROC_COUNT C14 : ionIoni_NoSeco = 84
+ PROC_COUNT C14 : ALL = 111
  PROC_COUNT C15 : RadioactiveDecay = 1
- PROC_COUNT C15 : ionIoni_NoSeco = 7
- PROC_COUNT C15 : ALL = 8
- PROC_COUNT C9 : RadioactiveDecay = 9
- PROC_COUNT C9 : ionIoni_NoSeco = 96
- PROC_COUNT C9 : ALL = 105
- PROC_COUNT He3 : Transportation = 386
- PROC_COUNT He3 : ionIoni = 2316
- PROC_COUNT He3 : ionIoni_NoSeco = 1169
- PROC_COUNT He3 : ALL = 3871
- PROC_COUNT He6 : RadioactiveDecay = 3
- PROC_COUNT He6 : Transportation = 1
- PROC_COUNT He6 : ionIoni_NoSeco = 52
- PROC_COUNT He6 : ALL = 56
- PROC_COUNT Li6 : NoProcess = 153
- PROC_COUNT Li6 : Transportation = 43
- PROC_COUNT Li6 : ionIoni_NoSeco = 1493
- PROC_COUNT Li6 : ALL = 1689
- PROC_COUNT Li7 : NoProcess = 189
- PROC_COUNT Li7 : Transportation = 12
- PROC_COUNT Li7 : ionIoni_NoSeco = 816
- PROC_COUNT Li7 : ALL = 1017
- PROC_COUNT Li7[477.61200] : RadioactiveDecay = 6
- PROC_COUNT Li7[477.61200] : ALL = 6
- PROC_COUNT Li8 : RadioactiveDecay = 9
- PROC_COUNT Li8 : ionIoni_NoSeco = 65
- PROC_COUNT Li8 : ALL = 74
- PROC_COUNT Li9 : RadioactiveDecay = 1
- PROC_COUNT Li9 : ionIoni_NoSeco = 19
- PROC_COUNT Li9 : ALL = 20
- PROC_COUNT N12 : RadioactiveDecay = 10
- PROC_COUNT N12 : ionIoni_NoSeco = 45
- PROC_COUNT N12 : ALL = 55
- PROC_COUNT N13 : RadioactiveDecay = 18
- PROC_COUNT N13 : Transportation = 1
- PROC_COUNT N13 : ionIoni_NoSeco = 47
- PROC_COUNT N13 : ALL = 66
- PROC_COUNT N14 : NoProcess = 278
- PROC_COUNT N14 : ionIoni = 92
- PROC_COUNT N14 : ionIoni_NoSeco = 1862
- PROC_COUNT N14 : ALL = 2232
- PROC_COUNT N14[2312.79800] : RadioactiveDecay = 9
- PROC_COUNT N14[2312.79800] : ALL = 9
- PROC_COUNT N15 : NoProcess = 351
- PROC_COUNT N15 : ionIoni_NoSeco = 560
- PROC_COUNT N15 : ALL = 911
+ PROC_COUNT C15 : ionIoni_NoSeco = 11
+ PROC_COUNT C15 : ALL = 12
+ PROC_COUNT C9 : RadioactiveDecay = 10
+ PROC_COUNT C9 : Transportation = 2
+ PROC_COUNT C9 : ionIoni_NoSeco = 69
+ PROC_COUNT C9 : ALL = 81
+ PROC_COUNT H4 : RadioactiveDecay = 3
+ PROC_COUNT H4 : ALL = 3
+ PROC_COUNT H5 : RadioactiveDecay = 7
+ PROC_COUNT H5 : ALL = 7
+ PROC_COUNT H6 : RadioactiveDecay = 2
+ PROC_COUNT H6 : ALL = 2
+ PROC_COUNT H7 : RadioactiveDecay = 1
+ PROC_COUNT H7 : ALL = 1
+ PROC_COUNT He3 : Transportation = 532
+ PROC_COUNT He3 : hadElastic = 1
+ PROC_COUNT He3 : ionIoni_NoSeco = 890
+ PROC_COUNT He3 : ALL = 1423
+ PROC_COUNT He5 : RadioactiveDecay = 5
+ PROC_COUNT He5 : ALL = 5
+ PROC_COUNT He6 : RadioactiveDecay = 17
+ PROC_COUNT He6 : Transportation = 2
+ PROC_COUNT He6 : ionIoni_NoSeco = 234
+ PROC_COUNT He6 : ALL = 253
+ PROC_COUNT He7 : RadioactiveDecay = 2
+ PROC_COUNT He7 : ALL = 2
+ PROC_COUNT He8 : RadioactiveDecay = 1
+ PROC_COUNT He8 : ionIoni_NoSeco = 1
+ PROC_COUNT He8 : ALL = 2
+ PROC_COUNT Li4 : RadioactiveDecay = 5
+ PROC_COUNT Li4 : ALL = 5
+ PROC_COUNT Li5 : RadioactiveDecay = 24
+ PROC_COUNT Li5 : ALL = 24
+ PROC_COUNT Li6 : NoProcess = 181
+ PROC_COUNT Li6 : Transportation = 40
+ PROC_COUNT Li6 : ionIoni_NoSeco = 1495
+ PROC_COUNT Li6 : msc = 3
+ PROC_COUNT Li6 : ALL = 1719
+ PROC_COUNT Li7 : NoProcess = 255
+ PROC_COUNT Li7 : Transportation = 38
+ PROC_COUNT Li7 : ionIoni = 1358
+ PROC_COUNT Li7 : ionIoni_NoSeco = 1261
+ PROC_COUNT Li7 : ALL = 2912
+ PROC_COUNT Li7[477.61200] : RadioactiveDecay = 19
+ PROC_COUNT Li7[477.61200] : ALL = 19
+ PROC_COUNT Li8 : RadioactiveDecay = 10
+ PROC_COUNT Li8 : Transportation = 12
+ PROC_COUNT Li8 : ionIoni_NoSeco = 139
+ PROC_COUNT Li8 : ALL = 161
+ PROC_COUNT Li8[980.80000] : RadioactiveDecay = 1
+ PROC_COUNT Li8[980.80000] : ALL = 1
+ PROC_COUNT Li9 : RadioactiveDecay = 2
+ PROC_COUNT Li9 : ionIoni_NoSeco = 12
+ PROC_COUNT Li9 : ALL = 14
+ PROC_COUNT N10 : RadioactiveDecay = 1
+ PROC_COUNT N10 : ALL = 1
+ PROC_COUNT N11 : RadioactiveDecay = 1
+ PROC_COUNT N11 : ALL = 1
+ PROC_COUNT N12 : RadioactiveDecay = 12
+ PROC_COUNT N12 : ionIoni_NoSeco = 50
+ PROC_COUNT N12 : ALL = 62
+ PROC_COUNT N13 : RadioactiveDecay = 43
+ PROC_COUNT N13 : ionIoni_NoSeco = 125
+ PROC_COUNT N13 : ALL = 168
+ PROC_COUNT N14 : NoProcess = 262
+ PROC_COUNT N14 : ionIoni_NoSeco = 1743
+ PROC_COUNT N14 : ALL = 2005
+ PROC_COUNT N14[2312.79800] : RadioactiveDecay = 14
+ PROC_COUNT N14[2312.79800] : ALL = 14
+ PROC_COUNT N15 : NoProcess = 398
+ PROC_COUNT N15 : ionIoni_NoSeco = 599
+ PROC_COUNT N15 : ALL = 997
  PROC_COUNT N15[5298.82200] : RadioactiveDecay = 1
  PROC_COUNT N15[5298.82200] : ALL = 1
- PROC_COUNT N16 : RadioactiveDecay = 1
- PROC_COUNT N16 : ionIoni_NoSeco = 33
- PROC_COUNT N16 : ALL = 34
+ PROC_COUNT N16 : RadioactiveDecay = 3
+ PROC_COUNT N16 : ionIoni_NoSeco = 5
+ PROC_COUNT N16 : ALL = 8
  PROC_COUNT O13 : RadioactiveDecay = 1
  PROC_COUNT O13 : ionIoni_NoSeco = 1
  PROC_COUNT O13 : ALL = 2
- PROC_COUNT O14 : RadioactiveDecay = 9
- PROC_COUNT O14 : ionIoni_NoSeco = 33
- PROC_COUNT O14 : ALL = 42
- PROC_COUNT O15 : RadioactiveDecay = 185
+ PROC_COUNT O14 : RadioactiveDecay = 14
+ PROC_COUNT O14 : ionIoni_NoSeco = 42
+ PROC_COUNT O14 : ALL = 56
+ PROC_COUNT O15 : RadioactiveDecay = 201
  PROC_COUNT O15 : Transportation = 1
- PROC_COUNT O15 : ionIoni_NoSeco = 385
- PROC_COUNT O15 : ALL = 571
- PROC_COUNT O16 : NoProcess = 7130
- PROC_COUNT O16 : Transportation = 13
- PROC_COUNT O16 : ionIoni_NoSeco = 7759
- PROC_COUNT O16 : ALL = 14902
- PROC_COUNT O16[6129.89000] : RadioactiveDecay = 1
- PROC_COUNT O16[6129.89000] : ALL = 1
- PROC_COUNT O17 : NoProcess = 8
- PROC_COUNT O17 : ionIoni_NoSeco = 8
- PROC_COUNT O17 : ALL = 16
- PROC_COUNT O18 : NoProcess = 20
+ PROC_COUNT O15 : ionIoni_NoSeco = 383
+ PROC_COUNT O15 : ALL = 585
+ PROC_COUNT O16 : NoProcess = 6745
+ PROC_COUNT O16 : Transportation = 3
+ PROC_COUNT O16 : ionIoni_NoSeco = 7551
+ PROC_COUNT O16 : msc = 2
+ PROC_COUNT O16 : ALL = 14301
+ PROC_COUNT O16[6129.89000] : RadioactiveDecay = 3
+ PROC_COUNT O16[6129.89000] : ALL = 3
+ PROC_COUNT O17 : NoProcess = 4
+ PROC_COUNT O17 : ionIoni_NoSeco = 7
+ PROC_COUNT O17 : ALL = 11
+ PROC_COUNT O18 : NoProcess = 18
  PROC_COUNT O18 : ionIoni_NoSeco = 20
- PROC_COUNT O18 : ALL = 40
- PROC_COUNT alpha : Transportation = 4528
- PROC_COUNT alpha : alphaInelastic = 1
- PROC_COUNT alpha : hadElastic = 2
- PROC_COUNT alpha : ionIoni = 17471
- PROC_COUNT alpha : ionIoni_NoSeco = 18560
- PROC_COUNT alpha : msc = 1
- PROC_COUNT alpha : ALL = 40563
- PROC_COUNT anti_nu_e : Transportation = 46305
- PROC_COUNT anti_nu_e : ALL = 46305
- PROC_COUNT deuteron : Transportation = 5799
- PROC_COUNT deuteron : dInelastic = 2
- PROC_COUNT deuteron : hIoni = 2029
- PROC_COUNT deuteron : hIoni_NoSeco = 4384
- PROC_COUNT deuteron : hadElastic = 5
- PROC_COUNT deuteron : ALL = 12219
- PROC_COUNT e+ : Transportation = 21944
- PROC_COUNT e+ : annihil = 651
- PROC_COUNT e+ : eBrem = 42
- PROC_COUNT e+ : eIoni = 360
- PROC_COUNT e+ : eIoni_NoSeco = 2885
- PROC_COUNT e+ : msc = 105259
- PROC_COUNT e+ : ALL = 131141
- PROC_COUNT e- : Transportation = 153266
- PROC_COUNT e- : eBrem = 353
- PROC_COUNT e- : eBrem_NoSeco = 9
- PROC_COUNT e- : eIoni = 4159
- PROC_COUNT e- : eIoni_NoSeco = 225377
- PROC_COUNT e- : msc = 734583
- PROC_COUNT e- : ALL = 1.11775e+06
- PROC_COUNT gamma : Rayl = 520
- PROC_COUNT gamma : Transportation = 12715774
- PROC_COUNT gamma : compt = 16108
- PROC_COUNT gamma : conv = 53
- PROC_COUNT gamma : phot = 939
- PROC_COUNT gamma : ALL = 1.27334e+07
- PROC_COUNT neutron : Transportation = 10013462
- PROC_COUNT neutron : hadElastic = 102148
- PROC_COUNT neutron : nCaptureHP = 707
- PROC_COUNT neutron : neutronInelastic = 870
- PROC_COUNT neutron : ALL = 1.01172e+07
- PROC_COUNT nu_e : Transportation = 1331274
- PROC_COUNT nu_e : ALL = 1.33127e+06
- PROC_COUNT proton : CoulombScat = 83
- PROC_COUNT proton : Transportation = 18370155
- PROC_COUNT proton : hadElastic = 10869
- PROC_COUNT proton : protonInelastic = 4680
- PROC_COUNT proton : ALL = 1.83858e+07
- PROC_COUNT triton : Decay = 71
- PROC_COUNT triton : Transportation = 357
- PROC_COUNT triton : hIoni_NoSeco = 511
- PROC_COUNT triton : hadElastic = 1
-PROC_COUNT triton : ALL = 940
-PROC_CREATOR_COUNT Ar40 : CoulombScat = 2
-PROC_CREATOR_COUNT B10 : RadioactiveDecay = 70
-PROC_CREATOR_COUNT B10 : neutronInelastic = 15
-PROC_CREATOR_COUNT B10 : protonInelastic = 177
-PROC_CREATOR_COUNT B10[718.38000] : RadioactiveDecay = 70
-PROC_CREATOR_COUNT B11 : RadioactiveDecay = 287
-PROC_CREATOR_COUNT B11 : neutronInelastic = 57
-PROC_CREATOR_COUNT B11 : protonInelastic = 172
-PROC_CREATOR_COUNT B12 : neutronInelastic = 9
-PROC_CREATOR_COUNT B12 : protonInelastic = 2
-PROC_CREATOR_COUNT B13 : neutronInelastic = 1
-PROC_CREATOR_COUNT B8 : protonInelastic = 14
-PROC_CREATOR_COUNT B9 : RadioactiveDecay = 8
-PROC_CREATOR_COUNT B9[1500.00000] : RadioactiveDecay = 1
-PROC_CREATOR_COUNT B9[2345.00000] : RadioactiveDecay = 4
+ PROC_COUNT O18 : ALL = 38
+ PROC_COUNT alpha : Transportation = 4930
+ PROC_COUNT alpha : hadElastic = 5
+ PROC_COUNT alpha : ionIoni = 14019
+ PROC_COUNT alpha : ionIoni_NoSeco = 18113
+ PROC_COUNT alpha : msc = 5
+ PROC_COUNT alpha : ALL = 37072
+ PROC_COUNT anti_nu_e : Transportation = 94287
+ PROC_COUNT anti_nu_e : ALL = 94287
+ PROC_COUNT deuteron : Transportation = 19453
+ PROC_COUNT deuteron : dInelastic = 13
+ PROC_COUNT deuteron : hIoni = 8420
+ PROC_COUNT deuteron : hIoni_NoSeco = 9528
+ PROC_COUNT deuteron : hadElastic = 12
+ PROC_COUNT deuteron : ALL = 37426
+ PROC_COUNT e+ : Transportation = 26357
+ PROC_COUNT e+ : annihil = 833
+ PROC_COUNT e+ : eBrem = 74
+ PROC_COUNT e+ : eBrem_NoSeco = 2
+ PROC_COUNT e+ : eIoni = 110
+ PROC_COUNT e+ : eIoni_NoSeco = 3648
+ PROC_COUNT e+ : msc = 129372
+ PROC_COUNT e+ : ALL = 160396
+ PROC_COUNT e- : Transportation = 166479
+ PROC_COUNT e- : eBrem = 343
+ PROC_COUNT e- : eBrem_NoSeco = 13
+ PROC_COUNT e- : eIoni = 4175
+ PROC_COUNT e- : eIoni_NoSeco = 221647
+ PROC_COUNT e- : msc = 787925
+ PROC_COUNT e- : ALL = 1.18058e+06
+ PROC_COUNT gamma : Rayl = 657
+ PROC_COUNT gamma : Transportation = 14034727
+ PROC_COUNT gamma : compt = 18578
+ PROC_COUNT gamma : conv = 70
+ PROC_COUNT gamma : phot = 1080
+ PROC_COUNT gamma : ALL = 1.40551e+07
+ PROC_COUNT neutron : Transportation = 9548586
+ PROC_COUNT neutron : hadElastic = 92669
+ PROC_COUNT neutron : nCaptureHP = 709
+ PROC_COUNT neutron : neutronInelastic = 823
+ PROC_COUNT neutron : ALL = 9.64279e+06
+ PROC_COUNT nu_e : Transportation = 1662969
+ PROC_COUNT nu_e : ALL = 1.66297e+06
+ PROC_COUNT proton : CoulombScat = 90
+ PROC_COUNT proton : Transportation = 18374803
+ PROC_COUNT proton : hadElastic = 10898
+ PROC_COUNT proton : protonInelastic = 4656
+ PROC_COUNT proton : ALL = 1.83904e+07
+ PROC_COUNT triton : Decay = 94
+ PROC_COUNT triton : Transportation = 629
+ PROC_COUNT triton : hIoni_NoSeco = 656
+PROC_COUNT triton : ALL = 1379
+PROC_CREATOR_COUNT Al27 : protonInelastic = 1
+PROC_CREATOR_COUNT Ar40 : CoulombScat = 1
+PROC_CREATOR_COUNT B10 : RadioactiveDecay = 77
+PROC_CREATOR_COUNT B10 : dInelastic = 2
+PROC_CREATOR_COUNT B10 : neutronInelastic = 7
+PROC_CREATOR_COUNT B10 : protonInelastic = 193
+PROC_CREATOR_COUNT B10[1740.05000] : RadioactiveDecay = 2
+PROC_CREATOR_COUNT B10[718.38000] : RadioactiveDecay = 77
+PROC_CREATOR_COUNT B11 : RadioactiveDecay = 390
+PROC_CREATOR_COUNT B11 : neutronInelastic = 48
+PROC_CREATOR_COUNT B11 : protonInelastic = 236
+PROC_CREATOR_COUNT B12 : RadioactiveDecay = 1
+PROC_CREATOR_COUNT B12 : neutronInelastic = 5
+PROC_CREATOR_COUNT B12 : protonInelastic = 6
+PROC_CREATOR_COUNT B13 : protonInelastic = 3
+PROC_CREATOR_COUNT B6 : protonInelastic = 2
+PROC_CREATOR_COUNT B7 : protonInelastic = 1
+PROC_CREATOR_COUNT B8 : protonInelastic = 16
+PROC_CREATOR_COUNT B9 : RadioactiveDecay = 10
+PROC_CREATOR_COUNT B9 : protonInelastic = 24
+PROC_CREATOR_COUNT B9[2345.00000] : RadioactiveDecay = 1
 PROC_CREATOR_COUNT B9[2780.00000] : RadioactiveDecay = 1
-PROC_CREATOR_COUNT Be10 : neutronInelastic = 5
-PROC_CREATOR_COUNT Be10 : protonInelastic = 22
-PROC_CREATOR_COUNT Be6 : protonInelastic = 3
-PROC_CREATOR_COUNT Be7 : neutronInelastic = 3
-PROC_CREATOR_COUNT Be7 : protonInelastic = 95
-PROC_CREATOR_COUNT Be8 : RadioactiveDecay = 8
-PROC_CREATOR_COUNT Be8 : protonInelastic = 53
-PROC_CREATOR_COUNT Be8[16626.00000] : RadioactiveDecay = 2
-PROC_CREATOR_COUNT Be8[3030.00000] : RadioactiveDecay = 21
+PROC_CREATOR_COUNT Be10 : neutronInelastic = 10
+PROC_CREATOR_COUNT Be10 : protonInelastic = 28
+PROC_CREATOR_COUNT Be12 : protonInelastic = 1
+PROC_CREATOR_COUNT Be5 : protonInelastic = 1
+PROC_CREATOR_COUNT Be6 : protonInelastic = 7
+PROC_CREATOR_COUNT Be7 : neutronInelastic = 2
+PROC_CREATOR_COUNT Be7 : protonInelastic = 150
+PROC_CREATOR_COUNT Be8 : RadioactiveDecay = 34
+PROC_CREATOR_COUNT Be8 : dInelastic = 1
+PROC_CREATOR_COUNT Be8 : protonInelastic = 24
+PROC_CREATOR_COUNT Be8[16626.00000] : RadioactiveDecay = 1
+PROC_CREATOR_COUNT Be8[3030.00000] : RadioactiveDecay = 25
 PROC_CREATOR_COUNT Be9 : RadioactiveDecay = 1
-PROC_CREATOR_COUNT Be9 : neutronInelastic = 44
-PROC_CREATOR_COUNT Be9 : protonInelastic = 12
-PROC_CREATOR_COUNT C10 : protonInelastic = 70
-PROC_CREATOR_COUNT C11 : neutronInelastic = 11
-PROC_CREATOR_COUNT C11 : protonInelastic = 276
-PROC_CREATOR_COUNT C12 : CoulombScat = 16
-PROC_CREATOR_COUNT C12 : RadioactiveDecay = 21
-PROC_CREATOR_COUNT C12 : conv = 24
-PROC_CREATOR_COUNT C12 : hadElastic = 18214
-PROC_CREATOR_COUNT C12 : neutronInelastic = 216
-PROC_CREATOR_COUNT C12 : protonInelastic = 316
-PROC_CREATOR_COUNT C12[4439.82000] : RadioactiveDecay = 1
-PROC_CREATOR_COUNT C13 : RadioactiveDecay = 19
-PROC_CREATOR_COUNT C13 : hadElastic = 172
-PROC_CREATOR_COUNT C13 : nCaptureHP = 4
-PROC_CREATOR_COUNT C13 : neutronInelastic = 33
-PROC_CREATOR_COUNT C13 : protonInelastic = 106
-PROC_CREATOR_COUNT C13[3684.50700] : RadioactiveDecay = 1
-PROC_CREATOR_COUNT C14 : neutronInelastic = 10
-PROC_CREATOR_COUNT C14 : protonInelastic = 7
-PROC_CREATOR_COUNT C15 : neutronInelastic = 1
+PROC_CREATOR_COUNT Be9 : neutronInelastic = 40
+PROC_CREATOR_COUNT Be9 : protonInelastic = 19
+PROC_CREATOR_COUNT Be9[11810.00000] : RadioactiveDecay = 1
+PROC_CREATOR_COUNT C10 : RadioactiveDecay = 1
+PROC_CREATOR_COUNT C10 : neutronInelastic = 1
+PROC_CREATOR_COUNT C10 : protonInelastic = 75
+PROC_CREATOR_COUNT C11 : neutronInelastic = 6
+PROC_CREATOR_COUNT C11 : protonInelastic = 384
+PROC_CREATOR_COUNT C12 : CoulombScat = 17
+PROC_CREATOR_COUNT C12 : RadioactiveDecay = 24
+PROC_CREATOR_COUNT C12 : conv = 34
+PROC_CREATOR_COUNT C12 : dInelastic = 2
+PROC_CREATOR_COUNT C12 : hadElastic = 17096
+PROC_CREATOR_COUNT C12 : neutronInelastic = 228
+PROC_CREATOR_COUNT C12 : protonInelastic = 500
+PROC_CREATOR_COUNT C13 : RadioactiveDecay = 46
+PROC_CREATOR_COUNT C13 : conv = 1
+PROC_CREATOR_COUNT C13 : hadElastic = 174
+PROC_CREATOR_COUNT C13 : nCaptureHP = 3
+PROC_CREATOR_COUNT C13 : neutronInelastic = 37
+PROC_CREATOR_COUNT C13 : protonInelastic = 85
+PROC_CREATOR_COUNT C14 : neutronInelastic = 5
+PROC_CREATOR_COUNT C14 : protonInelastic = 22
+PROC_CREATOR_COUNT C15 : protonInelastic = 1
+PROC_CREATOR_COUNT C9 : RadioactiveDecay = 1
 PROC_CREATOR_COUNT C9 : protonInelastic = 9
-PROC_CREATOR_COUNT He3 : neutronInelastic = 2
-PROC_CREATOR_COUNT He3 : protonInelastic = 113
-PROC_CREATOR_COUNT He6 : protonInelastic = 3
-PROC_CREATOR_COUNT Li6 : RadioactiveDecay = 3
-PROC_CREATOR_COUNT Li6 : neutronInelastic = 11
-PROC_CREATOR_COUNT Li6 : protonInelastic = 139
-PROC_CREATOR_COUNT Li7 : RadioactiveDecay = 97
-PROC_CREATOR_COUNT Li7 : neutronInelastic = 26
-PROC_CREATOR_COUNT Li7 : protonInelastic = 66
-PROC_CREATOR_COUNT Li7[477.61200] : RadioactiveDecay = 6
-PROC_CREATOR_COUNT Li8 : neutronInelastic = 3
-PROC_CREATOR_COUNT Li8 : protonInelastic = 6
-PROC_CREATOR_COUNT Li9 : protonInelastic = 1
-PROC_CREATOR_COUNT N12 : protonInelastic = 10
+PROC_CREATOR_COUNT H4 : protonInelastic = 3
+PROC_CREATOR_COUNT H5 : RadioactiveDecay = 2
+PROC_CREATOR_COUNT H5 : protonInelastic = 5
+PROC_CREATOR_COUNT H6 : protonInelastic = 2
+PROC_CREATOR_COUNT H7 : protonInelastic = 1
+PROC_CREATOR_COUNT He3 : RadioactiveDecay = 5
+PROC_CREATOR_COUNT He3 : neutronInelastic = 5
+PROC_CREATOR_COUNT He3 : protonInelastic = 145
+PROC_CREATOR_COUNT He5 : RadioactiveDecay = 1
+PROC_CREATOR_COUNT He5 : protonInelastic = 4
+PROC_CREATOR_COUNT He6 : RadioactiveDecay = 2
+PROC_CREATOR_COUNT He6 : neutronInelastic = 2
+PROC_CREATOR_COUNT He6 : protonInelastic = 13
+PROC_CREATOR_COUNT He7 : protonInelastic = 2
+PROC_CREATOR_COUNT He8 : protonInelastic = 1
+PROC_CREATOR_COUNT Li4 : protonInelastic = 5
+PROC_CREATOR_COUNT Li5 : dInelastic = 1
+PROC_CREATOR_COUNT Li5 : protonInelastic = 23
+PROC_CREATOR_COUNT Li6 : RadioactiveDecay = 17
+PROC_CREATOR_COUNT Li6 : neutronInelastic = 9
+PROC_CREATOR_COUNT Li6 : protonInelastic = 155
+PROC_CREATOR_COUNT Li7 : RadioactiveDecay = 150
+PROC_CREATOR_COUNT Li7 : neutronInelastic = 13
+PROC_CREATOR_COUNT Li7 : protonInelastic = 92
+PROC_CREATOR_COUNT Li7[477.61200] : RadioactiveDecay = 19
+PROC_CREATOR_COUNT Li8 : RadioactiveDecay = 1
+PROC_CREATOR_COUNT Li8 : dInelastic = 1
+PROC_CREATOR_COUNT Li8 : neutronInelastic = 1
+PROC_CREATOR_COUNT Li8 : protonInelastic = 7
+PROC_CREATOR_COUNT Li8[980.80000] : RadioactiveDecay = 1
+PROC_CREATOR_COUNT Li9 : protonInelastic = 2
+PROC_CREATOR_COUNT N10 : protonInelastic = 1
+PROC_CREATOR_COUNT N11 : protonInelastic = 1
+PROC_CREATOR_COUNT N12 : protonInelastic = 12
 PROC_CREATOR_COUNT N13 : RadioactiveDecay = 1
-PROC_CREATOR_COUNT N13 : protonInelastic = 17
-PROC_CREATOR_COUNT N14 : CoulombScat = 9
-PROC_CREATOR_COUNT N14 : RadioactiveDecay = 9
-PROC_CREATOR_COUNT N14 : hadElastic = 114
-PROC_CREATOR_COUNT N14 : neutronInelastic = 22
-PROC_CREATOR_COUNT N14 : protonInelastic = 124
-PROC_CREATOR_COUNT N14[2312.79800] : RadioactiveDecay = 9
-PROC_CREATOR_COUNT N15 : RadioactiveDecay = 186
-PROC_CREATOR_COUNT N15 : neutronInelastic = 45
-PROC_CREATOR_COUNT N15 : protonInelastic = 120
+PROC_CREATOR_COUNT N13 : protonInelastic = 42
+PROC_CREATOR_COUNT N14 : CoulombScat = 4
+PROC_CREATOR_COUNT N14 : RadioactiveDecay = 14
+PROC_CREATOR_COUNT N14 : hadElastic = 92
+PROC_CREATOR_COUNT N14 : neutronInelastic = 23
+PROC_CREATOR_COUNT N14 : protonInelastic = 129
+PROC_CREATOR_COUNT N14[2312.79800] : RadioactiveDecay = 14
+PROC_CREATOR_COUNT N15 : RadioactiveDecay = 202
+PROC_CREATOR_COUNT N15 : dInelastic = 1
+PROC_CREATOR_COUNT N15 : neutronInelastic = 57
+PROC_CREATOR_COUNT N15 : protonInelastic = 138
 PROC_CREATOR_COUNT N15[5298.82200] : RadioactiveDecay = 1
-PROC_CREATOR_COUNT N16 : neutronInelastic = 1
+PROC_CREATOR_COUNT N16 : neutronInelastic = 3
 PROC_CREATOR_COUNT O13 : protonInelastic = 1
-PROC_CREATOR_COUNT O14 : protonInelastic = 9
-PROC_CREATOR_COUNT O15 : neutronInelastic = 11
-PROC_CREATOR_COUNT O15 : protonInelastic = 174
-PROC_CREATOR_COUNT O16 : CoulombScat = 16
-PROC_CREATOR_COUNT O16 : RadioactiveDecay = 1
-PROC_CREATOR_COUNT O16 : conv = 20
-PROC_CREATOR_COUNT O16 : hadElastic = 6855
-PROC_CREATOR_COUNT O16 : neutronInelastic = 71
-PROC_CREATOR_COUNT O16 : protonInelastic = 167
-PROC_CREATOR_COUNT O16[6129.89000] : RadioactiveDecay = 1
-PROC_CREATOR_COUNT O17 : hadElastic = 7
+PROC_CREATOR_COUNT O14 : protonInelastic = 14
+PROC_CREATOR_COUNT O15 : neutronInelastic = 3
+PROC_CREATOR_COUNT O15 : protonInelastic = 198
+PROC_CREATOR_COUNT O16 : CoulombScat = 19
+PROC_CREATOR_COUNT O16 : RadioactiveDecay = 3
+PROC_CREATOR_COUNT O16 : conv = 21
+PROC_CREATOR_COUNT O16 : dInelastic = 1
+PROC_CREATOR_COUNT O16 : hadElastic = 6507
+PROC_CREATOR_COUNT O16 : neutronInelastic = 64
+PROC_CREATOR_COUNT O16 : protonInelastic = 130
+PROC_CREATOR_COUNT O16[6129.89000] : RadioactiveDecay = 3
+PROC_CREATOR_COUNT O17 : hadElastic = 1
 PROC_CREATOR_COUNT O17 : nCaptureHP = 1
-PROC_CREATOR_COUNT O18 : hadElastic = 20
-PROC_CREATOR_COUNT alpha : RadioactiveDecay = 168
-PROC_CREATOR_COUNT alpha : alphaInelastic = 1
-PROC_CREATOR_COUNT alpha : neutronInelastic = 955
-PROC_CREATOR_COUNT alpha : protonInelastic = 4919
-PROC_CREATOR_COUNT anti_nu_e : RadioactiveDecay = 27
+PROC_CREATOR_COUNT O17 : protonInelastic = 2
+PROC_CREATOR_COUNT O18 : hadElastic = 18
+PROC_CREATOR_COUNT alpha : RadioactiveDecay = 200
+PROC_CREATOR_COUNT alpha : dInelastic = 6
+PROC_CREATOR_COUNT alpha : neutronInelastic = 864
+PROC_CREATOR_COUNT alpha : protonInelastic = 5064
+PROC_CREATOR_COUNT anti_nu_e : RadioactiveDecay = 50
+PROC_CREATOR_COUNT deuteron : dInelastic = 1
 PROC_CREATOR_COUNT deuteron : hadElastic = 2
-PROC_CREATOR_COUNT deuteron : nCaptureHP = 702
-PROC_CREATOR_COUNT deuteron : neutronInelastic = 41
-PROC_CREATOR_COUNT deuteron : protonInelastic = 258
-PROC_CREATOR_COUNT e+ : RadioactiveDecay = 603
-PROC_CREATOR_COUNT e+ : conv = 53
-PROC_CREATOR_COUNT e- : RadioactiveDecay = 124
-PROC_CREATOR_COUNT e- : compt = 20084
-PROC_CREATOR_COUNT e- : conv = 61
-PROC_CREATOR_COUNT e- : eIoni = 4778
-PROC_CREATOR_COUNT e- : hIoni = 2029
-PROC_CREATOR_COUNT e- : ionIoni = 25035
-PROC_CREATOR_COUNT e- : phot = 1827
-PROC_CREATOR_COUNT gamma : RadioactiveDecay = 94
-PROC_CREATOR_COUNT gamma : alphaInelastic = 1
-PROC_CREATOR_COUNT gamma : annihil = 1302
-PROC_CREATOR_COUNT gamma : compt = 11
-PROC_CREATOR_COUNT gamma : dInelastic = 1
-PROC_CREATOR_COUNT gamma : eBrem = 395
+PROC_CREATOR_COUNT deuteron : nCaptureHP = 705
+PROC_CREATOR_COUNT deuteron : neutronInelastic = 43
+PROC_CREATOR_COUNT deuteron : protonInelastic = 562
+PROC_CREATOR_COUNT e+ : RadioactiveDecay = 763
+PROC_CREATOR_COUNT e+ : conv = 70
+PROC_CREATOR_COUNT e- : RadioactiveDecay = 201
+PROC_CREATOR_COUNT e- : compt = 23254
+PROC_CREATOR_COUNT e- : conv = 81
+PROC_CREATOR_COUNT e- : eIoni = 4566
+PROC_CREATOR_COUNT e- : hIoni = 8420
+PROC_CREATOR_COUNT e- : ionIoni = 15991
+PROC_CREATOR_COUNT e- : phot = 2088
+PROC_CREATOR_COUNT gamma : RadioactiveDecay = 119
+PROC_CREATOR_COUNT gamma : annihil = 1662
+PROC_CREATOR_COUNT gamma : compt = 10
+PROC_CREATOR_COUNT gamma : dInelastic = 9
+PROC_CREATOR_COUNT gamma : eBrem = 417
 PROC_CREATOR_COUNT gamma : eIoni = 3
-PROC_CREATOR_COUNT gamma : nCaptureHP = 710
-PROC_CREATOR_COUNT gamma : neutronInelastic = 835
-PROC_CREATOR_COUNT gamma : phot = 1
-PROC_CREATOR_COUNT gamma : protonInelastic = 2063
-PROC_CREATOR_COUNT neutron : dInelastic = 1
-PROC_CREATOR_COUNT neutron : neutronInelastic = 881
-PROC_CREATOR_COUNT neutron : protonInelastic = 3446
-PROC_CREATOR_COUNT nu_e : RadioactiveDecay = 700
+PROC_CREATOR_COUNT gamma : nCaptureHP = 712
+PROC_CREATOR_COUNT gamma : neutronInelastic = 802
+PROC_CREATOR_COUNT gamma : phot = 5
+PROC_CREATOR_COUNT gamma : protonInelastic = 2171
+PROC_CREATOR_COUNT neutron : RadioactiveDecay = 12
+PROC_CREATOR_COUNT neutron : dInelastic = 11
+PROC_CREATOR_COUNT neutron : neutronInelastic = 825
+PROC_CREATOR_COUNT neutron : protonInelastic = 3508
+PROC_CREATOR_COUNT nu_e : RadioactiveDecay = 914
+PROC_CREATOR_COUNT proton : CoulombScat = 1
 PROC_CREATOR_COUNT proton : Primary = 10000
-PROC_CREATOR_COUNT proton : RadioactiveDecay = 8
-PROC_CREATOR_COUNT proton : alphaInelastic = 1
-PROC_CREATOR_COUNT proton : conv = 1
-PROC_CREATOR_COUNT proton : hadElastic = 86916
-PROC_CREATOR_COUNT proton : neutronInelastic = 263
-PROC_CREATOR_COUNT proton : protonInelastic = 7645
-PROC_CREATOR_COUNT triton : neutronInelastic = 15
-PROC_CREATOR_COUNT triton : protonInelastic = 56
+PROC_CREATOR_COUNT proton : RadioactiveDecay = 65
+PROC_CREATOR_COUNT proton : conv = 3
+PROC_CREATOR_COUNT proton : dInelastic = 17
+PROC_CREATOR_COUNT proton : hadElastic = 79005
+PROC_CREATOR_COUNT proton : neutronInelastic = 239
+PROC_CREATOR_COUNT proton : protonInelastic = 7619
+PROC_CREATOR_COUNT triton : RadioactiveDecay = 3
+PROC_CREATOR_COUNT triton : dInelastic = 2
+PROC_CREATOR_COUNT triton : neutronInelastic = 13
+PROC_CREATOR_COUNT triton : protonInelastic = 76
 Graphics systems deleted.
 Visualization Manager deleting...
  GmAnalysisMgr::~GmAnalysisMgr( bNormalizeToNEvents 1 doseHistos.e:NormalizeToNEvents
-=== saving histograms in file === doseHistos.e.csv
-GAMOS ends RUN at : Fri Nov 20 18:24:47 CET 2026
+GAMOS ends RUN at : Tue Dec  8 12:13:15 CET 2026

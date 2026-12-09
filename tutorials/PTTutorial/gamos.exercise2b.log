@@ -1,6 +1,6 @@
 /control/execute exercise2b.in
 /tracking/verbose 0
-/gamos/setParam GmGeometryFromText:FileName ../exercise1/phantomBox.geom
+/gamos/setParam GmGeometryFromText:FileName ../exercise0/phantom.geom
 /gamos/geometry GmGeometryFromText
 /gamos/physicsList G4QGSP_BIC_AllHP
 <<< Geant4 Physics List simulation engine: QGSP_BIC_AllHP
@@ -12,7 +12,7 @@
 G4TaskRunManager :: Using G4ThreadPool...
 ==========================================================================================
 
-Checking overlaps for volume phantomBox:1 (G4Box) ... OK! 
+Checking overlaps for volume phantom:1 (G4Tubs) ... OK! 
 
  hInelastic QGSP_BIC_AllHP  Thresholds: 
     0) between BIC and BERT for p, n over the interval 1 to 1.5 GeV. 
@@ -853,12 +853,25 @@ Max 2J for sampling of angular correlations         10
 --> G4TaskRunManager::CreateAndStartWorkers() --> Initializing workers...
 =========================================================================
 
-/control/execute ../exercise1/pbsSource.in
+/gamos/physics/addPhysics radioactiveDecay
+G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
+It will not be added !!
+
+-------- WWWW ------- G4Exception-START -------- WWWW -------
+*** G4Exception : Run0111
+      issued by : G4PhysicsListHelper::RegisterProcess
+Duplication of processes
+*** This is just a warning message. ***
+-------- WWWW -------- G4Exception-END --------- WWWW -------
+
+/control/execute ../exercise0/pbsSource.in
 /gamos/generator/addSingleParticleSource source proton 226.62*MeV
+/gamos/generator/energyDist source GmGenerDistEnergyConstant 226.62*MeV
+/gamos/generator/timeDist source GmGenerDistTimeConstantChange 32.*ps
 /gamos/generator/positionDist source GmGenerDistPositionDisc 1.5*mm 0. 0. -400.*mm
 /gamos/generator/directionDist source GmGenerDistDirectionCone 0. 0. 1. 3.6*mrad
 /gamos/userAction GmCountTracksUA
-/gamos/filter exitPhantomFilter GmExitLogicalVolumeFilter phantomBox
+/gamos/filter exitPhantomFilter GmExitLogicalVolumeFilter phantom
 GmEquivalentCommandMgr::ChangeCommandPath Replace SUBSTRING GammaFilter GmGammaFilter
 /gamos/filter exitGmGammaFilter GmANDFilter exitPhantomFilter GmGammaFilter
 GmEquivalentCommandMgr::ChangeCommandPath Replace SUBSTRING NeutronFilter GmNeutronFilter
@@ -868,28 +881,23 @@ GmEquivalentCommandMgr::ChangeCommandPath Replace SUBSTRING GammaFilter GmGammaF
 GmEquivalentCommandMgr::ChangeCommandPath Replace SUBSTRING GammaFilter GmGammaFilter
 /gamos/setParam GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:DataList FinalKineticEnergy
 GmEquivalentCommandMgr::ChangeCommandPath Replace SUBSTRING GammaFilter GmGammaFilter
-/gamos/analysis/histo1Max GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:*:FinalKineticEnergy 250
+/gamos/analysis/histo1Max GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:*:FinalKineticEnergy 20
 GmEquivalentCommandMgr::ChangeCommandPath Replace SUBSTRING GammaFilter GmGammaFilter
-/gamos/analysis/histo1NBins GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:*:FinalKineticEnergy 125
+/gamos/analysis/histo1NBins GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:*:FinalKineticEnergy 200
 GmEquivalentCommandMgr::ChangeCommandPath Replace SUBSTRING GammaFilter GmGammaFilter
 /gamos/userAction GmStepDataHistosUA exitGmGammaFilter GmClassifierByCreatorProcess
 GmEquivalentCommandMgr::ChangeCommandPath Replace SUBSTRING NeutronFilter GmNeutronFilter
 /gamos/setParam GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:FileName Ekin_exitNeutron
 GmEquivalentCommandMgr::ChangeCommandPath Replace SUBSTRING NeutronFilter GmNeutronFilter
-/gamos/setParam GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:DataList FinalKineticEnergy log10(FinalKineticEnergy)
+/gamos/setParam GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:DataList FinalKineticEnergy
 GmEquivalentCommandMgr::ChangeCommandPath Replace SUBSTRING NeutronFilter GmNeutronFilter
-/gamos/analysis/histo1Max GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:*:FinalKineticEnergy 250
+/gamos/analysis/histo1Max GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:*:FinalKineticEnergy 20
 GmEquivalentCommandMgr::ChangeCommandPath Replace SUBSTRING NeutronFilter GmNeutronFilter
-/gamos/analysis/histo1NBins GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:*:FinalKineticEnergy 125
-GmEquivalentCommandMgr::ChangeCommandPath Replace SUBSTRING NeutronFilter GmNeutronFilter
-/gamos/analysis/histo1Min GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:*:log10(FinalKineticEnergy) -9
-GmEquivalentCommandMgr::ChangeCommandPath Replace SUBSTRING NeutronFilter GmNeutronFilter
-/gamos/analysis/histo1Max GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:*:log10(FinalKineticEnergy) 3
-GmEquivalentCommandMgr::ChangeCommandPath Replace SUBSTRING NeutronFilter GmNeutronFilter
-/gamos/analysis/histo1NBins GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:*:log10(FinalKineticEnergy) 120
+/gamos/analysis/histo1NBins GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:*:FinalKineticEnergy 200
 GmEquivalentCommandMgr::ChangeCommandPath Replace SUBSTRING NeutronFilter GmNeutronFilter
 /gamos/userAction GmStepDataHistosUA exitGmNeutronFilter GmClassifierByCreatorProcess
 /run/beamOn 100000
+GmRunMessenger: random engine seeded once every 200 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -901,9 +909,9 @@ Index : 0     used in the geometry : Yes
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
- Material : G4_WATER
+ Material : NIST_PMMA
  Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.52521 keV    e-  277.633 keV    e+  270.823 keV proton 0 eV 
+ Energy thresholds :  gamma  2.41092 keV    e-  306.404 keV    e+  298.561 keV proton 0 eV 
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
@@ -912,10 +920,10 @@ Index : 1     used in the geometry : Yes
 ### Run 0 starts.
 
 ============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 316 tasks with 316 events/task...
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 200 events/task...
 ============================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 100000
-  User=469.270000s Real=247.369864s Sys=0.320000s [Cpu=189.8%]
+  User=454.800000s Real=62.935059s Sys=0.060000s [Cpu=722.7%]

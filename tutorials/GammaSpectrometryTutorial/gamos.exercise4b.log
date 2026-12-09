@@ -404,6 +404,7 @@ hIoni:  for pi-  XStype:3  SubType=2
 /gamos/userAction GmKillAtStackingActionUA anti_nu_eF
 /gamos/physics/userLimits/setMinEKin UL1 DETECTOR_Ge e- 1000.
 /run/beamOn 100000
+GmRunMessenger: random engine seeded once every 200 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -447,10 +448,10 @@ Index : 4     used in the geometry : Yes
 ### Run 0 starts.
 
 ============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 316 tasks with 316 events/task...
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 200 events/task...
 ============================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 100000
-  User=21.580000s Real=0.564459s Sys=1.580000s [Cpu=4103.0%]
+  User=5.250000s Real=0.742734s Sys=0.070000s [Cpu=716.3%]

@@ -1,7 +1,7 @@
+/P GmAnalysisMgr:FileNameSuffix .exercise3f
 # VERBOSITY 
 /tracking/verbose 0
 
-#---------- exercise 3a ----------
 # GEOMETRY
 /gamos/setParam GmReadPhantomGeometry:FileName ./world.geom
 /gamos/setParam GmSimplePhantomGeometry:MaterialNames G4_TISSUE_SOFT_ICRP
@@ -38,7 +38,7 @@
 /gamos/scoring/addScorer2MFD doseScorer GmG4PSDoseDeposit doseDet
 
 # DOSE HISTOGRAMS
-/gamos/setParam RTPSPDoseHistos:FileName doseHistos.3f
+/gamos/setParam RTPSPDoseHistos:FileName doseHistos
 /gamos/setParam RTPSPDoseHistos:HistosFileName ./doseHistos.lis
 /gamos/scoring/addPrinter2Scorer RTPSPDoseHistos doseScorer
 

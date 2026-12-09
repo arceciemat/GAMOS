@@ -226,8 +226,8 @@ void SHPrintPHPChannelThickYieldUA::BeginOfEventAction(const G4Event* evt)
 			       << " nAtomsPermm3 " << nAtomsPermm3
 			       << " THICK_YIELD/isotFraction= " << thickYield/isotFraction
 			       << G4endl;
-		  }
 #endif
+		  }
 		  //		  thickYield *= nAtomsPermm3 * isotFraction;
 		  G4String productName = SHUtils::GetProductName( G4int(product->theMassCode) );
 		  (*thickYields)[modelName+"_"+channelName+"_"+productName] = thickYield;

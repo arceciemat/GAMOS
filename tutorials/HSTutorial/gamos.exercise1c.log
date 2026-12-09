@@ -237,7 +237,7 @@ G4VDecayChannel::FillDaughters() - [ mu- ]2:nu_mu is not defined !!
 /gamos/setParam GmTrackDataHistosUA_GmPrimaryFilter:DataList AccumulatedEnergyLost
 /gamos/userAction GmTrackDataHistosUA GmPrimaryFilter
 /gamos/filter comptonFilter GmProcessFilter compt
-gamma GetG4Process compt compt 0x623d026b3720
+gamma GetG4Process compt compt 0x629eeb2bc1d0
 GmEquivalentCommandMgr::ChangeCommandPath Replace SUBSTRING HistoryFilter GmHistoryFilter
 /gamos/filter comptonInGmHistoryFilter GmHistoryFilter comptonFilter
 /gamos/filter detectorEnterFilter GmEnterLogicalVolumeFilter detector
@@ -260,6 +260,7 @@ GmEquivalentCommandMgr::ChangeCommandPath Replace SUBSTRING HistoryFilter GmHist
 /gamos/setParam GmStepDataHistosUA_comptonFilter_GmPrimaryFilter:DataList AngleChange
 /gamos/userAction GmStepDataHistosUA comptonFilter GmPrimaryFilter
 /run/beamOn 10000
+GmRunMessenger: random engine seeded once every 20 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -295,30 +296,30 @@ Index : 3     used in the geometry : Yes
 
 ### Run 0 starts.
 
-============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 100 tasks with 100 events/task...
-============================================================================================
+===========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 20 events/task...
+===========================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=2.190000s Real=0.418177s Sys=0.010000s [Cpu=526.1%]
+  User=0.240000s Real=0.256952s Sys=0.010000s [Cpu=97.3%]
 @@@@ GmCountProcessesUA
- PART_COUNT: e- = 499
- PART_COUNT: gamma = 10012
- PROC_COUNT e- : Transportation = 128
- PROC_COUNT e- : eBrem = 12
- PROC_COUNT e- : eIoni = 71
- PROC_COUNT e- : eIoni_NoSeco = 521
- PROC_COUNT e- : msc = 789
- PROC_COUNT e- : ALL = 1521
+ PART_COUNT: e- = 459
+ PART_COUNT: gamma = 10017
+ PROC_COUNT e- : Transportation = 130
+ PROC_COUNT e- : eBrem = 17
+ PROC_COUNT e- : eIoni = 64
+ PROC_COUNT e- : eIoni_NoSeco = 501
+ PROC_COUNT e- : msc = 771
+ PROC_COUNT e- : ALL = 1483
  PROC_COUNT gamma : Rayl = 1
- PROC_COUNT gamma : Transportation = 25200
- PROC_COUNT gamma : compt = 421
- PROC_COUNT gamma : phot = 7
-PROC_COUNT gamma : ALL = 25629
-PROC_CREATOR_COUNT e- : compt = 421
-PROC_CREATOR_COUNT e- : eIoni = 71
-PROC_CREATOR_COUNT e- : phot = 7
+ PROC_COUNT gamma : Transportation = 25120
+ PROC_COUNT gamma : compt = 386
+ PROC_COUNT gamma : phot = 9
+PROC_COUNT gamma : ALL = 25516
+PROC_CREATOR_COUNT e- : compt = 386
+PROC_CREATOR_COUNT e- : eIoni = 64
+PROC_CREATOR_COUNT e- : phot = 9
 PROC_CREATOR_COUNT gamma : Primary = 10000
-PROC_CREATOR_COUNT gamma : eBrem = 12
+PROC_CREATOR_COUNT gamma : eBrem = 17

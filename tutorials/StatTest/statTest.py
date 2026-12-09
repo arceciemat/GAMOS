@@ -628,7 +628,7 @@ def run_text(conf_file, file_name, ref_file):
             else:
                 nsig = 0. if val == vref else float('inf')
             pval = 1. + math.erf(-abs(nsig) / math.sqrt(2.)) if not math.isinf(nsig) else 0.
-            comment = "(%s= %s %s= %s sigma= %g)" % (LABELS['test'], values[idl][0], LABELS['ref'], ref_values[idl][0], errtot)
+            comment = "(%s= %s %s= %s sigma= %g) (diff= %+.2f)" % (LABELS['test'], values[idl][0], LABELS['ref'], ref_values[idl][0], errtot, nsig)
         result = result_from_pval(pval, thresholds)
         if result == FAILED:
             nfailed += 1
@@ -760,6 +760,14 @@ def run_histos(conf_file, file_name, ref_file, report=None):
             test.comment = "(histograms have different binning)"
         else:
             pval = test.pval()
+            if not normalize:
+                # difference of the integrals (bins in range) in sigmas, sigma = sqrt(sum of errors^2 of both)
+                cells = his.inrange_cells()
+                sum1, w1 = test.sums(his, cells)
+                sum2, w2 = test.sums(href, cells)
+                sig = math.sqrt(w1 + w2)
+                nsig = (sum1 - sum2) / sig if sig > 0 else (0. if sum1 == sum2 else float('inf'))
+                test.comment = (test.comment + " " if test.comment else "") + "(diff= %+.2f)" % nsig
         result = result_from_pval(pval, thresholds)
         if result == FAILED:
             nfailed += 1

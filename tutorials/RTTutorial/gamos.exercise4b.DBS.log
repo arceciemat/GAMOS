@@ -257,6 +257,7 @@ G4VDecayChannel::FillDaughters() - [ mu- ]2:nu_mu is not defined !!
 /gamos/generator/addSingleParticleSource source e- 6.*MeV
 /gamos/generator/directionDist source GmGenerDistDirectionConst 0. 0. -1.
 /run/beamOn 1000000
+GmRunMessenger: random engine seeded once every 1000 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -321,5 +322,5 @@ boper : starting run with brem. splitting factor = 100, biasing primary and seco
  Run terminated.
 Run Summary
   Number of events processed : 1000000
-  User=285.670000s Real=26.849149s Sys=0.460000s [Cpu=1065.7%]
-RTPhaseSpaceUA: phase space files of 48 threads merged into testDBS.IAEAphsp/.IAEAheader: 11964 particles, 1000000 original histories
+  User=91.670000s Real=11.735168s Sys=0.050000s [Cpu=781.6%]
+RTPhaseSpaceUA: phase space files of 8 threads merged into testDBS.IAEAphsp/.IAEAheader: 12149 particles, 1000000 original histories

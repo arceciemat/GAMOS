@@ -1,5 +1,5 @@
 @@@@@ Running GAMOS with script: exercise3c.in
-GAMOS starts RUN at : Fri Nov 20 18:23:30 CET 2026
+GAMOS starts RUN at : Tue Dec  8 12:12:38 CET 2026
 
 **************************************************************
  Geant4 version Name: geant4-11-04-patch-03 [MT]   (01-October-2026)
@@ -104,7 +104,6 @@ NeutronHP: /Inelastic file for Z = 18, A = 36 is not found and NeutronHP will us
 NeutronHP: /Capture file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Capture/CrossSection/18_39_Argon
 NeutronHP: /Elastic file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Elastic/CrossSection/18_39_Argon
 NeutronHP: /Inelastic file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Inelastic/CrossSection/18_39_Argon
-@@@ G4ParticleHPInelasticData instantiated for particle proton data directory variable is G4PROTONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Proton
 @@@ G4ParticleHPInelasticData instantiated for particle proton data directory variable is G4PROTONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Proton
 @@@ G4ParticleHPInelasticData instantiated for particle deuteron data directory variable is G4DEUTERONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Deuteron
 @@@ G4ParticleHPInelasticData instantiated for particle triton data directory variable is G4TRITONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Triton
@@ -346,7 +345,7 @@ nuclearStopping:  for proton SubType=8 BuildTable=0
  Use WendtFissionModel           0
  Use NRESP71Model                0
  Use DBRC                        0
- PHP use Poisson                 0
+ PHP use Poisson                 1
  PHP check                       1
  CHECK HP NAMES                  0
  Enable DEBUG                    0
@@ -870,7 +869,6 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
         Model:            Binary Cascade: 190 MeV ---> 1.5 GeV
         Model:         ProtonHPInelastic: 0 eV  ---> 200 MeV
      Cr_sctns:       ProtonHPInelasticXS: 0 eV  ---> 200 MeV
-     Cr_sctns:       ProtonHPInelasticXS: 0 eV  ---> 20 MeV
      Cr_sctns:          protonParticleXS: 0 eV  ---> 100 TeV
 -----------------------------------------------------------------------
                            Hadronic Processes for sigma-
@@ -945,15 +943,8 @@ Max 2J for sampling of angular correlations         10
 /gamos/setParam RTPSPDoseHistos:FileName doseHistos.c
 /gamos/setParam RTPSPDoseHistos:HistosFileName ./doseHistos.lis
 /gamos/scoring/addPrinter2Scorer RTPSPDoseHistos doseScorer
- RTPSPDoseHistos nvoxel 400 400 300
- RTPSPDoseHistos half dim 0.5 0.5 0.5
- RTPSPDoseHistos translation (0,0,0)
- RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
 /run/beamOn 10000
+GmRunMessenger: random engine seeded once every 20 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -974,480 +965,34 @@ Index : 1     used in the geometry : Yes
 ==================================================================
 
 ### Run 0 starts.
-G4WT5 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT5 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT5 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT5 >  RTPSPDoseHistos translation (0,0,0)
-G4WT5 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT17 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT17 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT17 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT17 >  RTPSPDoseHistos translation (0,0,0)
-G4WT17 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT28 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT42 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT28 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT28 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT28 >  RTPSPDoseHistos translation (0,0,0)
-G4WT28 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT42 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT42 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT42 >  RTPSPDoseHistos translation (0,0,0)
-G4WT42 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT35 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT35 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT35 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT35 >  RTPSPDoseHistos translation (0,0,0)
-G4WT35 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT40 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT40 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT40 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT40 >  RTPSPDoseHistos translation (0,0,0)
-G4WT40 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT8 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT8 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT8 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT8 >  RTPSPDoseHistos translation (0,0,0)
-G4WT8 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT0 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT0 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT0 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT0 >  RTPSPDoseHistos translation (0,0,0)
-G4WT0 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT4 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT4 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT4 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT4 >  RTPSPDoseHistos translation (0,0,0)
-G4WT4 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT39 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT39 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT39 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT39 >  RTPSPDoseHistos translation (0,0,0)
-G4WT39 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT38 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT38 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT38 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT38 >  RTPSPDoseHistos translation (0,0,0)
-G4WT38 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT44 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT44 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT44 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT44 >  RTPSPDoseHistos translation (0,0,0)
-G4WT44 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT11 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT11 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT11 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT11 >  RTPSPDoseHistos translation (0,0,0)
-G4WT11 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT23 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT23 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT23 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT23 >  RTPSPDoseHistos translation (0,0,0)
-G4WT23 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT46 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT46 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT46 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT46 >  RTPSPDoseHistos translation (0,0,0)
-G4WT46 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT12 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT12 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT12 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT12 >  RTPSPDoseHistos translation (0,0,0)
-G4WT12 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
 G4WT7 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT33 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT26 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT33 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT33 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT33 >  RTPSPDoseHistos translation (0,0,0)
-G4WT33 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT26 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT26 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT26 >  RTPSPDoseHistos translation (0,0,0)
-G4WT26 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
+G4WT4 >  GmVPrimitiveScorer::SetParameters: no parameters 
 G4WT3 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT3 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT3 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT3 >  RTPSPDoseHistos translation (0,0,0)
-G4WT3 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT43 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT45 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT43 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT43 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT43 >  RTPSPDoseHistos translation (0,0,0)
-G4WT43 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT36 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT36 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT36 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT36 >  RTPSPDoseHistos translation (0,0,0)
-G4WT36 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT30 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT30 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT30 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT30 >  RTPSPDoseHistos translation (0,0,0)
-G4WT30 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT47 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT47 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT47 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT47 >  RTPSPDoseHistos translation (0,0,0)
-G4WT47 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT32 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT32 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT32 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT32 >  RTPSPDoseHistos translation (0,0,0)
-G4WT32 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT18 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT18 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT18 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT18 >  RTPSPDoseHistos translation (0,0,0)
-G4WT18 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT34 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT9 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT22 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT34 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT34 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT34 >  RTPSPDoseHistos translation (0,0,0)
-G4WT34 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT9 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT9 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT9 >  RTPSPDoseHistos translation (0,0,0)
-G4WT9 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT24 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT24 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT24 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT24 >  RTPSPDoseHistos translation (0,0,0)
-G4WT24 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT20 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT29 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT20 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT20 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT20 >  RTPSPDoseHistos translation (0,0,0)
-G4WT20 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT29 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT29 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT29 >  RTPSPDoseHistos translation (0,0,0)
-G4WT29 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT15 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT15 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT15 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT15 >  RTPSPDoseHistos translation (0,0,0)
-G4WT15 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT22 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT22 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT22 >  RTPSPDoseHistos translation (0,0,0)
-G4WT22 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT7 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT7 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT7 >  RTPSPDoseHistos translation (0,0,0)
-G4WT7 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT2 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT2 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT2 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT2 >  RTPSPDoseHistos translation (0,0,0)
-G4WT2 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT41 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT19 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT41 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT41 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT41 >  RTPSPDoseHistos translation (0,0,0)
-G4WT41 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT19 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT19 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT19 >  RTPSPDoseHistos translation (0,0,0)
-G4WT19 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT25 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT25 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT25 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT25 >  RTPSPDoseHistos translation (0,0,0)
-G4WT25 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT45 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT45 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT45 >  RTPSPDoseHistos translation (0,0,0)
-G4WT45 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT21 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT21 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT21 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT21 >  RTPSPDoseHistos translation (0,0,0)
-G4WT21 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT13 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT13 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT13 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT13 >  RTPSPDoseHistos translation (0,0,0)
-G4WT13 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT1 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT1 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT1 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT1 >  RTPSPDoseHistos translation (0,0,0)
-G4WT1 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT14 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT14 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT14 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT14 >  RTPSPDoseHistos translation (0,0,0)
-G4WT14 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT27 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT27 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT27 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT27 >  RTPSPDoseHistos translation (0,0,0)
-G4WT27 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
 G4WT6 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT6 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT6 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT6 >  RTPSPDoseHistos translation (0,0,0)
-G4WT6 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
+G4WT0 >  GmVPrimitiveScorer::SetParameters: no parameters 
+G4WT5 >  GmVPrimitiveScorer::SetParameters: no parameters 
+G4WT1 >  GmVPrimitiveScorer::SetParameters: no parameters 
+G4WT2 >  GmVPrimitiveScorer::SetParameters: no parameters 
 
-G4WT37 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT37 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT37 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT37 >  RTPSPDoseHistos translation (0,0,0)
-G4WT37 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
+===========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 20 events/task...
+===========================================================================================
 
-G4WT31 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT31 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT31 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT31 >  RTPSPDoseHistos translation (0,0,0)
-G4WT31 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT16 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT16 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT16 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT16 >  RTPSPDoseHistos translation (0,0,0)
-G4WT16 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-G4WT10 >  GmVPrimitiveScorer::SetParameters: no parameters 
-G4WT10 >  RTPSPDoseHistos nvoxel 400 400 300
-G4WT10 >  RTPSPDoseHistos half dim 0.5 0.5 0.5
-G4WT10 >  RTPSPDoseHistos translation (0,0,0)
-G4WT10 >  RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
-
-============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 100 tasks with 100 events/task...
-============================================================================================
-
-G4WT45 >  %%% EVENT 2000 NTRACKS 16 TOTAL NTRACKS 16
-G4WT26 >  %%% EVENT 3000 NTRACKS 23 TOTAL NTRACKS 23
-G4WT14 >  %%% EVENT 0 NTRACKS 17 TOTAL NTRACKS 17
-G4WT20 >  %%% EVENT 4000 NTRACKS 27 TOTAL NTRACKS 27
-G4WT43 >  %%% EVENT 1000 NTRACKS 15 TOTAL NTRACKS 15
-G4WT10 >  %%% EVENT 5000 NTRACKS 23 TOTAL NTRACKS 1918
-G4WT39 >  %%% EVENT 6000 NTRACKS 22 TOTAL NTRACKS 1940
-G4WT33 >  %%% EVENT 7000 NTRACKS 18 TOTAL NTRACKS 1868
-G4WT47 >  %%% EVENT 8000 NTRACKS 75 TOTAL NTRACKS 2211
-G4WT31 >  %%% EVENT 9000 NTRACKS 13 TOTAL NTRACKS 2024
+G4WT7 >  %%% EVENT 0 NTRACKS 17 TOTAL NTRACKS 17
+G4WT1 >  %%% EVENT 1000 NTRACKS 29 TOTAL NTRACKS 1674
+G4WT5 >  %%% EVENT 2000 NTRACKS 18 TOTAL NTRACKS 5694
+G4WT5 >  %%% EVENT 3000 NTRACKS 23 TOTAL NTRACKS 10795
+G4WT6 >  %%% EVENT 4000 NTRACKS 18 TOTAL NTRACKS 11095
+G4WT0 >  %%% EVENT 5000 NTRACKS 10 TOTAL NTRACKS 23212
+G4WT0 >  %%% EVENT 6000 NTRACKS 32 TOTAL NTRACKS 30272
+G4WT5 >  %%% EVENT 7000 NTRACKS 20 TOTAL NTRACKS 27071
+G4WT6 >  %%% EVENT 8000 NTRACKS 25 TOTAL NTRACKS 26862
+G4WT1 >  %%% EVENT 9000 NTRACKS 28 TOTAL NTRACKS 17720
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=31.510000s Real=7.255281s Sys=0.180000s [Cpu=436.8%]
- CreateHisto1D RTPSPDoseHistos: Dose = 36201
- CreateHisto1D RTPSPDoseHistos: Dose-volume = 36202
- CreateHisto1D RTPSPDoseHistos: Dose Error REL = 36203
- CreateHisto1D RTPSPDoseHistos: log10(Dose Error REL) = 36204
- CreateHisto1D RTPSPDoseHistos: Dose Error = 36205
- CreateHisto1D RTPSPDoseHistos: log10(Dose Error) = 36206
- CreateHisto2D RTPSPDoseHistos: log10(Dose) .vs. log10(Dose Error) = 36207
- CreateHisto2D RTPSPDoseHistos: log10(Dose) .vs. log10(Dose Error REL) = 36208
-RTPSPDoseHistos MINIMUM DOSE 1.33924e-21 Gy 
-RTPSPDoseHistos MAXIMUM DOSE 4.38214e-08 Gy 
-RTPSPDoseHistos AVERAGE ERROR 20% = 0.0438275
-RTPSPDoseHistos AVERAGE ERROR 50% = 0.0495809
-RTPSPDoseHistos AVERAGE ERROR 90% = 0.0448577
-RTPSPDoseHistos TOTAL DOSE = 1.17744e-05 +-(REL) 0.00164295
- CreateHisto1D X_Merged = 66301
- CreateHisto1D Y_Merged = 66302
- CreateHisto1D Z_Merged = 66303
- CreateHisto1D BraggPeak_1cm = 66304
- CreateHisto1D BraggPeak_2cm = 66305
- CreateHisto1D BraggPeak_out = 66306
- CreateHisto1D BraggPeak_2mm = 66307
+  User=25.280000s Real=4.233207s Sys=0.040000s [Cpu=598.1%]
 Graphics systems deleted.
 Visualization Manager deleting...
  GmAnalysisMgr::~GmAnalysisMgr( bNormalizeToNEvents 1 doseHistos.c:NormalizeToNEvents
-=== saving histograms in file === doseHistos.c.csv
-GAMOS ends RUN at : Fri Nov 20 18:23:54 CET 2026
+GAMOS ends RUN at : Tue Dec  8 12:12:49 CET 2026

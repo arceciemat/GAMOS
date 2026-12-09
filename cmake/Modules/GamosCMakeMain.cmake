@@ -41,7 +41,7 @@ option(GAMOS_ROOT "Build GAMOS with ROOT (histograms in ROOT files); it defines 
 option(GAMOS_USE_DCMTK "Build the DICOM libraries and utilities (needs DCMTK)" ON)
 option(GAMOS_BUILD_ANALYSIS "Build the analysis utilities (directory analysis)" ON)
 option(GAMOS_BEAMZPOS "Define BEAMZPOS (radiotherapy beams along +Z)" OFF)
-option(GAMOS_NO_VERBOSE "Define GAMOS_NO_VERBOSE (remove the verbosity code)" OFF)
+option(GAMOS_NO_VERBOSE "Define GAMOS_NO_VERBOSE (remove the verbosity code: faster; OFF to use /gamos/verbosity info, debug or test)" ON)
 mark_as_advanced(GAMOS_BEAMZPOS GAMOS_NO_VERBOSE)
 
 #-----------------------------------------------------------------------------

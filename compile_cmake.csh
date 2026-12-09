@@ -6,7 +6,7 @@ else
   set NCPUS = `nproc`
 endif
 
-set CMAKE_OPTS = "-DCMAKE_INSTALL_PREFIX=$GAMOSINSTALL -DGeant4_DIR=$G4INSTALL/lib/cmake/Geant4"
+set CMAKE_OPTS = "-DCMAKE_INSTALL_PREFIX=$GAMOSINSTALL -DGeant4_DIR=$G4INSTALL/lib/cmake/Geant4 -DGAMOS_NO_VERBOSE=ON"
 if ( -d "$DCMTK_BASE_DIR/lib/cmake/dcmtk" ) then
   set CMAKE_OPTS = "$CMAKE_OPTS -DDCMTK_DIR=$DCMTK_BASE_DIR/lib/cmake/dcmtk"
 else

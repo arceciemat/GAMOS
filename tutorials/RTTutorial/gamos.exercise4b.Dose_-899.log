@@ -1,5 +1,4 @@
 /control/execute exercise4b.Dose.in
-/gamos/verbosity RTVerbosity test
 /gamos/setParam GmAnalysisMgr:FileNameSuffix .exercise4b.Dose
 /gamos/setParam GmReadPhantomGeometry:FileName ../exercise3/world.geom
 /gamos/setParam GmSimplePhantomGeometry:MaterialNames G4_WATER G4_LUNG_ICRP G4_BONE_COMPACT_ICRU
@@ -19,10 +18,6 @@ GmEMPhysics PhysicsList: DEFAULT = positron-standard is registered
 /gamos/setParam RTGeneratorPhaseSpace:InitialRotAngles 0. 0. 0.*deg
 /gamos/setParam RTGeneratorPhaseSpace:MaxNReuse 10
 /gamos/generator RTGeneratorPhaseSpace
- NPART 12041 11874 166 1 STAT  -99.8893 0 -99.8726 99.9781
-RTGeneratorPhaseSpace::GeneratePrimaries   SetNumberOfEventFactor 0 0 12041
- RTExtraInfoMgr::InitExtraInfo N long 0
-RTGeneratorPhaseSpace::RTGeneratorPhaseSpace  n events in file 12041
 /run/initialize
 
 ==========================================================================================
@@ -255,14 +250,6 @@ G4VDecayChannel::FillDaughters() - [ mu- ]2:nu_mu is not defined !!
 /gamos/analysis/histo1Min *volume -18
 /gamos/analysis/histo1Max *volume -9
 /gamos/scoring/addPrinter2Scorer RTPSPDoseHistos doseScorer
- RTPSPDoseHistos nvoxel 100 100 100
- RTPSPDoseHistos half dim 5 5 5
- RTPSPDoseHistos translation (0,0,-1400)
- RTPSPDoseHistos rotation 
-   [ (           1             0             0)
-     (           0             1             0)
-     (           0             0             1) ]
-
 /gamos/setParam GmPSPrinterSqdose_doseScorer:FileName sqdose_899.out
 /gamos/scoring/addPrinter2Scorer GmPSPrinterSqdose doseScorer
 /gamos/userAction GmCountTracksUA
@@ -271,11 +258,12 @@ G4VDecayChannel::FillDaughters() - [ mu- ]2:nu_mu is not defined !!
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : 
       issued by : GmAnalysisMgr::AddFileFormat
-Histo type is not supported, as GAMOS is compiled with GAMOS_NO_ROOT: ROOT
+Histo type is not supported, as GAMOS is compiled without GAMOS_ROOT: ROOT
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
 /run/beamOn 100000
+GmRunMessenger: random engine seeded once every 200 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -312,33 +300,10 @@ Index : 3     used in the geometry : Yes
 ### Run 0 starts.
 
 ============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 316 tasks with 316 events/task...
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 200 events/task...
 ============================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 100000
-  User=28.460000s Real=10.997267s Sys=0.560000s [Cpu=263.9%]
- CreateHisto1D RTPSPDoseHistos: Dose = 36201
- CreateHisto1D RTPSPDoseHistos: Dose-volume = 36202
- CreateHisto1D RTPSPDoseHistos: Dose Error REL = 36203
- CreateHisto1D RTPSPDoseHistos: log10(Dose Error REL) = 36204
- CreateHisto1D RTPSPDoseHistos: Dose Error = 36205
- CreateHisto1D RTPSPDoseHistos: log10(Dose Error) = 36206
- CreateHisto2D RTPSPDoseHistos: log10(Dose) .vs. log10(Dose Error) = 36207
- CreateHisto2D RTPSPDoseHistos: log10(Dose) .vs. log10(Dose Error REL) = 36208
-RTPSPDoseHistos MINIMUM DOSE 1.85175e-25 Gy 
-RTPSPDoseHistos MAXIMUM DOSE 3.8575e-16 Gy 
-RTPSPDoseHistos AVERAGE ERROR 20% = 0.305812
-RTPSPDoseHistos AVERAGE ERROR 50% = 0.24229
-RTPSPDoseHistos AVERAGE ERROR 90% = 0.22343
-RTPSPDoseHistos TOTAL DOSE = 1.10792e-12 +-(REL) 0.00299968
- FillHisto1N_X RTPSPDoseHistos: Dose Profile X_merged nXmin 0 nXmax 99 nYmin 0 nYmax 99 nZmin 0 nZmax 99
- CreateHisto1D RTPSPDoseHistos: Dose Profile X_merged = 66301
- FillHisto1N_Y RTPSPDoseHistos: Dose Profile Y_merged nXmin 0 nXmax 99 nYmin 0 nYmax 99 nZmin 0 nZmax 99
- CreateHisto1D RTPSPDoseHistos: Dose Profile Y_merged = 66302
- FillHisto1N_Z RTPSPDoseHistos: Dose Profile Z_merged nXmin 0 nXmax 99 nYmin 0 nYmax 99 nZmin 0 nZmax 99
- CreateHisto1D RTPSPDoseHistos: Dose Profile Z_merged = 66303
- CreateHisto2D RTPSPDoseHistos: Dose XY_merged = 66304
- CreateHisto2D RTPSPDoseHistos: Dose XZ_merged = 66305
- CreateHisto2D RTPSPDoseHistos: Dose YZ_merged = 66306
+  User=8.460000s Real=1.259738s Sys=0.070000s [Cpu=677.1%]

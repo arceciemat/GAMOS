@@ -242,6 +242,7 @@ G4VDecayChannel::FillDaughters() - [ mu- ]2:nu_mu is not defined !!
 /gamos/classifier processAndVolumeClassifier GmCompoundClassifier GmClassifierByLogicalVolume GmClassifierByProcess
 /gamos/scoring/assignClassifier2Scorer processAndVolumeClassifier collisionScorer
 /run/beamOn 10000
+GmRunMessenger: random engine seeded once every 20 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -277,29 +278,29 @@ Index : 3     used in the geometry : Yes
 
 ### Run 0 starts.
 
-============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 100 tasks with 100 events/task...
-============================================================================================
+===========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 20 events/task...
+===========================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=1.780000s Real=0.364372s Sys=0.010000s [Cpu=491.3%]
+  User=0.150000s Real=0.255406s Sys=0.000000s [Cpu=58.7%]
 
  MultiFunctionalDet: collisionDet
  PrimitiveScorer: collisionScorer
  Number of entries= 13
-  index: "detector compt"  = 0.0297 +-(REL) 0.0756062  sumV2= 5.13e-06
-  index: "source compt"  = 0.0071 +-(REL) 0.118262  sumV2= 7.1e-07
-  index: "container compt"  = 0.0199 +-(REL) 0.078666  sumV2= 2.49e-06
+  index: "detector compt"  = 0.0279 +-(REL) 0.0721541  sumV2= 4.13e-06
+  index: "container compt"  = 0.019 +-(REL) 0.0816068  sumV2= 2.44e-06
+  index: "source compt"  = 0.006 +-(REL) 0.128718  sumV2= 6e-07
   index: "world compt"  = 0.0006 +-(REL) 0.408146  sumV2= 6e-08
-  index: "detector eBrem"  = 0.0011 +-(REL) 0.327641  sumV2= 1.3e-07
-  index: "source eBrem"  = 0.0001 +-(REL) 1  sumV2= 1e-08
-  index: "container eBrem"  = 0.0006 +-(REL) 0.408146  sumV2= 6e-08
-  index: "detector phot"  = 0.001 +-(REL) 0.346283  sumV2= 1.2e-07
-  index: "container phot"  = 0.0004 +-(REL) 0.499925  sumV2= 4e-08
   index: "detector eIoni"  = 0.0009 +-(REL) 0.3332  sumV2= 9e-08
-  index: "source eIoni"  = 0.0004 +-(REL) 0.499925  sumV2= 4e-08
-  index: "container eIoni"  = 0.0004 +-(REL) 0.499925  sumV2= 4e-08
-  index: "world eIoni"  = 0.0062 +-(REL) 0.208827  sumV2= 1.68e-06
-collisionScorer SUM_ALL: 0.0684 +-(REL) 0.0472924 
+  index: "container eIoni"  = 0.0003 +-(REL) 0.577293  sumV2= 3e-08
+  index: "source eIoni"  = 0.0006 +-(REL) 0.408146  sumV2= 6e-08
+  index: "world eIoni"  = 0.0062 +-(REL) 0.225596  sumV2= 1.96e-06
+  index: "detector eBrem"  = 0.0016 +-(REL) 0.26499  sumV2= 1.8e-07
+  index: "container eBrem"  = 0.0007 +-(REL) 0.377851  sumV2= 7e-08
+  index: "source eBrem"  = 0.0002 +-(REL) 0.707071  sumV2= 2e-08
+  index: "detector phot"  = 0.0011 +-(REL) 0.327641  sumV2= 1.3e-07
+  index: "container phot"  = 0.0003 +-(REL) 0.577293  sumV2= 3e-08
+collisionScorer SUM_ALL: 0.0654 +-(REL) 0.0475704 

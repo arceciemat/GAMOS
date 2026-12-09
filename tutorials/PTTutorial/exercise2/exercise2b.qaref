@@ -1,0 +1,62 @@
+Text = {
+    'DefaultTestName' : 'NormalCDF',
+    'DefaultThresholds' : [ 0.05, 0.3 ],
+
+    'Lines' : [
+        ] #End of Lines definition
+    } #End of configuration
+Binned = {
+    'DefaultTestName' : 'BinnedKolmogorovSmirnovTest',
+    'DefaultThresholds' : [ 0.05, 0.3 ],
+
+    'Histos' : [
+        {
+            'Name' : 'GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:ionInelastic:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:annihil:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:nCaptureHP:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:eBrem:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitGmGammaFilter_GmClassifierByCreatorProcess:dInelastic:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:protonInelastic:log10(FinalKineticEnergy)'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:RadioactiveDecay:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:RadioactiveDecay:log10(FinalKineticEnergy)'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:neutronInelastic:log10(FinalKineticEnergy)'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:dInelastic:FinalKineticEnergy'
+        },
+        {
+            'Name' : 'GmStepDataHistosUA_exitGmNeutronFilter_GmClassifierByCreatorProcess:dInelastic:log10(FinalKineticEnergy)'
+        },
+        ] #End of Histos definition
+    } #End of configuration

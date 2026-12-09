@@ -14,6 +14,15 @@ GmEMPhysics PhysicsList: DEFAULT = positron-standard is registered
 /gamos/userAction RTPhaseSpaceUA
 /gamos/userAction GmCountTracksUA
 /run/numberOfThreads 4
+
+-------- WWWW ------- G4Exception-START -------- WWWW -------
+*** G4Exception : Run0132
+      issued by : G4TaskRunManager::SetNumberOfThreads(G4int)
+
+### Number of threads is forced to 8 by G4FORCENUMBEROFTHREADS environment variable. G4TaskRunManager::SetNumberOfThreads(4) ignored ###
+*** This is just a warning message. ***
+-------- WWWW -------- G4Exception-END --------- WWWW -------
+
 /run/initialize
 
 ==========================================================================================
@@ -241,6 +250,7 @@ G4VDecayChannel::FillDaughters() - [ mu- ]2:nu_mu is not defined !!
 /gamos/generator/addSingleParticleSource source e- 6.*MeV
 /gamos/generator/directionDist source GmGenerDistDirectionConst 0. 0. -1.
 /run/beamOn 10000
+GmRunMessenger: random engine seeded once every 20 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -276,17 +286,17 @@ Index : 3     used in the geometry : Yes
 
 ### Run 0 starts.
 
-============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 100 tasks with 100 events/task...
-============================================================================================
+===========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 20 events/task...
+===========================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=1.300000s Real=0.584374s Sys=0.120000s [Cpu=243.0%]
-RTPhaseSpaceUA: phase space files of 4 threads merged into test_-110.IAEAphsp/.IAEAheader: 753 particles, 10000 original histories
-RTPhaseSpaceUA: phase space files of 4 threads merged into test_-170.IAEAphsp/.IAEAheader: 697 particles, 10000 original histories
-RTPhaseSpaceUA: phase space files of 4 threads merged into test_-450.IAEAphsp/.IAEAheader: 157 particles, 10000 original histories
-RTPhaseSpaceUA: phase space files of 4 threads merged into test_-6.IAEAphsp/.IAEAheader: 5112 particles, 10000 original histories
-RTPhaseSpaceUA: phase space files of 4 threads merged into test_-78.IAEAphsp/.IAEAheader: 863 particles, 10000 original histories
-RTPhaseSpaceUA: phase space files of 4 threads merged into test_-899.IAEAphsp/.IAEAheader: 131 particles, 10000 original histories
+  User=0.880000s Real=0.452467s Sys=0.170000s [Cpu=232.1%]
+RTPhaseSpaceUA: phase space files of 8 threads merged into test_-110.IAEAphsp/.IAEAheader: 788 particles, 10000 original histories
+RTPhaseSpaceUA: phase space files of 8 threads merged into test_-170.IAEAphsp/.IAEAheader: 736 particles, 10000 original histories
+RTPhaseSpaceUA: phase space files of 8 threads merged into test_-450.IAEAphsp/.IAEAheader: 144 particles, 10000 original histories
+RTPhaseSpaceUA: phase space files of 8 threads merged into test_-6.IAEAphsp/.IAEAheader: 5121 particles, 10000 original histories
+RTPhaseSpaceUA: phase space files of 8 threads merged into test_-78.IAEAphsp/.IAEAheader: 899 particles, 10000 original histories
+RTPhaseSpaceUA: phase space files of 8 threads merged into test_-899.IAEAphsp/.IAEAheader: 116 particles, 10000 original histories

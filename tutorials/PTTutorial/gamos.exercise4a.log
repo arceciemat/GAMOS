@@ -1,13 +1,9 @@
 /control/execute exercise4a.in
-/gamos/setParam GmAnalysisMgr:FileNameSuffix _.patient
-/P GmReadPhantomGeometry:Phantom:DensityNSplit 10
-/gamos/setParam GmReadPhantomGeometry:RecalculateMaterialDensities 1
-/gamos/setParam GmReadPhantomGeometry:FileName world.geom
-/gamos/setParam GmReadPhantomGeometry:Phantom:FileName dicom/testCT.g4dcm
-/gamos/setParam GmReadPhantomGeometry:InitialRotAngles -90*deg 0. 0.
-/gamos/geometry GmReadPhantomG4Geometry
-/gamos/physicsList G4QGSP_BIC_HP
-<<< Geant4 Physics List simulation engine: QGSP_BIC_HP
+/tracking/verbose 0
+/gamos/setParam GmGeometryFromText:FileName ../exercise0/phantom.geom
+/gamos/geometry GmGeometryFromText
+/gamos/physicsList G4QGSP_BIC_AllHP
+<<< Geant4 Physics List simulation engine: QGSP_BIC_AllHP
 
 /gamos/generator GmGenerator
 /run/initialize
@@ -16,10 +12,9 @@
 G4TaskRunManager :: Using G4ThreadPool...
 ==========================================================================================
 
-GmReadPhantomG4Geometry::ReadPhantomData nVoxel X/Y/Z 128 128 64
- ReadVoxelDensities 
+Checking overlaps for volume phantom:1 (G4Tubs) ... OK! 
 
- hInelastic QGSP_BIC_HP  Thresholds: 
+ hInelastic QGSP_BIC_AllHP  Thresholds: 
     0) between BIC and BERT for p, n over the interval 1 to 1.5 GeV. 
     1) between BERT  and FTF/P over the interval 3 to 6 GeV. 
     2) between FTF/P and QGS/P over the interval 12 to 25 GeV. 
@@ -31,6 +26,11 @@ NeutronHP: /Inelastic file for Z = 18, A = 36 is not found and NeutronHP will us
 NeutronHP: /Capture file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Capture/CrossSection/18_39_Argon
 NeutronHP: /Elastic file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Elastic/CrossSection/18_39_Argon
 NeutronHP: /Inelastic file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Inelastic/CrossSection/18_39_Argon
+@@@ G4ParticleHPInelasticData instantiated for particle proton data directory variable is G4PROTONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Proton
+@@@ G4ParticleHPInelasticData instantiated for particle deuteron data directory variable is G4DEUTERONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Deuteron
+@@@ G4ParticleHPInelasticData instantiated for particle triton data directory variable is G4TRITONHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Triton
+@@@ G4ParticleHPInelasticData instantiated for particle He3 data directory variable is G4HE3HPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/He3
+@@@ G4ParticleHPInelasticData instantiated for particle alpha data directory variable is G4ALPHAHPDATA pointing to /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Alpha
 /run/physicsModified
 =======================================================================
 ======                 Electromagnetic Physics Parameters      ========
@@ -256,6 +256,26 @@ nuclearStopping:  for proton SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
 
+=======================================================
+======       ParticleHP Physics Parameters     ========
+=======================================================
+ Use only photo-evaporation      0
+ Skip missing isotopes           0
+ Neglect Doppler                 0
+ Do not adjust final state       0
+ Produce fission fragments       0
+ Use WendtFissionModel           0
+ Use NRESP71Model                0
+ Use DBRC                        0
+ PHP use Poisson                 1
+ PHP check                       1
+ CHECK HP NAMES                  0
+ Enable DEBUG                    0
+ Use probability tables from     
+=======================================================
+
+@@@ G4ParticleHPInelastic instantiated for particle proton/n    data directory is /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4TENDL1.4/Proton/Inelastic
+
 msc:  for GenericIon  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -474,26 +494,6 @@ NeutronHP: /Inelastic file for Z = 18, A = 38 is not found and NeutronHP will us
 NeutronHP: /Elastic file for Z = 18, A = 36 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Elastic/CrossSection/18_37_Argon
 NeutronHP: /Elastic file for Z = 18, A = 38 is not found and NeutronHP will use /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Elastic/CrossSection/18_39_Argon
 
-=======================================================
-======       ParticleHP Physics Parameters     ========
-=======================================================
- Use only photo-evaporation      0
- Skip missing isotopes           0
- Neglect Doppler                 0
- Do not adjust final state       0
- Produce fission fragments       0
- Use WendtFissionModel           0
- Use NRESP71Model                0
- Use DBRC                        0
- PHP use Poisson                 1
- PHP check                       1
- CHECK HP NAMES                  0
- Enable DEBUG                    0
- Use probability tables from     
-=======================================================
-
-@@@ G4ParticleHPInelastic instantiated for particle neutron/n    data directory is /home/arce/gamos/external/geant4/geant4.11.4.p03.gamos/../data/G4NDL4.7.1/Inelastic
-
 msc:  for pi+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
         WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=240 100 eV  - 100 TeV
@@ -576,8 +576,10 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
         Model:              hElasticLHEP: 0 eV /n ---> 100 TeV/n
      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
   Process: He3Inelastic
-        Model:  Binary Light Ion Cascade: 0 eV /n ---> 6 GeV/n
+        Model:       ParticleHPInelastic: 0 eV /n ---> 200 MeV/n
+        Model:  Binary Light Ion Cascade: 190 MeV/n ---> 6 GeV/n
         Model:                      FTFP: 3 GeV/n ---> 100 TeV/n
+     Cr_sctns:          He3HPInelasticXS: 0 eV  ---> 200 MeV
      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
 -----------------------------------------------------------------------
                            Hadronic Processes for alpha
@@ -585,8 +587,10 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
         Model:              hElasticLHEP: 0 eV /n ---> 100 TeV/n
      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
   Process: alphaInelastic
-        Model:  Binary Light Ion Cascade: 0 eV /n ---> 6 GeV/n
+        Model:       ParticleHPInelastic: 0 eV /n ---> 200 MeV/n
+        Model:  Binary Light Ion Cascade: 190 MeV/n ---> 6 GeV/n
         Model:                      FTFP: 3 GeV/n ---> 100 TeV/n
+     Cr_sctns:        AlphaHPInelasticXS: 0 eV  ---> 200 MeV
      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
 -----------------------------------------------------------------------
                            Hadronic Processes for anti_He3
@@ -667,8 +671,10 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
         Model:              hElasticLHEP: 0 eV /n ---> 100 TeV/n
      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
   Process: dInelastic
-        Model:  Binary Light Ion Cascade: 0 eV /n ---> 6 GeV/n
+        Model:       ParticleHPInelastic: 0 eV /n ---> 200 MeV/n
+        Model:  Binary Light Ion Cascade: 190 MeV/n ---> 6 GeV/n
         Model:                      FTFP: 3 GeV/n ---> 100 TeV/n
+     Cr_sctns:     DeuteronHPInelasticXS: 0 eV  ---> 200 MeV
      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
 -----------------------------------------------------------------------
                            Hadronic Processes for e+
@@ -782,8 +788,10 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
         Model:                      QGSP: 12 GeV ---> 100 TeV
         Model:                      FTFP: 3 GeV ---> 25 GeV
         Model:            BertiniCascade: 1 GeV ---> 6 GeV
-        Model:            Binary Cascade: 0 eV  ---> 1.5 GeV
-     Cr_sctns:  BarashenkovGlauberGribov: 0 eV  ---> 100 TeV
+        Model:            Binary Cascade: 190 MeV ---> 1.5 GeV
+        Model:         ProtonHPInelastic: 0 eV  ---> 200 MeV
+     Cr_sctns:       ProtonHPInelasticXS: 0 eV  ---> 200 MeV
+     Cr_sctns:          protonParticleXS: 0 eV  ---> 100 TeV
 -----------------------------------------------------------------------
                            Hadronic Processes for sigma-
   Process: hadElastic
@@ -801,8 +809,10 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
         Model:              hElasticLHEP: 0 eV /n ---> 100 TeV/n
      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
   Process: tInelastic
-        Model:  Binary Light Ion Cascade: 0 eV /n ---> 6 GeV/n
+        Model:       ParticleHPInelastic: 0 eV /n ---> 200 MeV/n
+        Model:  Binary Light Ion Cascade: 190 MeV/n ---> 6 GeV/n
         Model:                      FTFP: 3 GeV/n ---> 100 TeV/n
+     Cr_sctns:       TritonHPInelasticXS: 0 eV  ---> 200 MeV
      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
   Process: RadioactiveDecay
 =======================================================================
@@ -843,46 +853,34 @@ Max 2J for sampling of angular correlations         10
 --> G4TaskRunManager::CreateAndStartWorkers() --> Initializing workers...
 =========================================================================
 
-/P source:MSUnitsToRun 0.36975
-/gamos/generator/addRTIonPlanScanSpotSource source proton
+/gamos/physics/addPhysics radioactiveDecay
+G4PhysicsListHelper::RegisterProcess :RadioactiveDecay for GenericIon with  type/subtype =6/210  is has same subType as RadioactiveDecay for GenericIon
+It will not be added !!
 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : 
-      issued by : RTVPlanSource::RTVPlanSource
-source No position distribution defined, using GmGenerDistPositionDisc with radius=ScanSpotSize/2.
+*** G4Exception : Run0111
+      issued by : G4PhysicsListHelper::RegisterProcess
+Duplication of processes
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
-
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : 
-      issued by : RTVPlanSource::RTVPlanSource
-source No direction distribution defined, using GmGenerDistDirectionConst with direction (0,0,-1)
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-/gamos/generator/positionDist source GmGenerDistPositionDiscGaussian 3.0 0. 0. -510.
-/gamos/generator/directionDist source GmGenerDistDirectionCone 0. 0. 1. 4.*mrad
-/P GmCountTracksUA:EachNEvent 1000
+/control/execute ../exercise0/pbsSource.in
+/gamos/generator/addSingleParticleSource source proton 226.62*MeV
+/gamos/generator/energyDist source GmGenerDistEnergyConstant 226.62*MeV
+/gamos/generator/timeDist source GmGenerDistTimeConstantChange 32.*ps
+/gamos/generator/positionDist source GmGenerDistPositionDisc 1.5*mm 0. 0. -400.*mm
+/gamos/generator/directionDist source GmGenerDistDirectionCone 0. 0. 1. 3.6*mrad
 /gamos/userAction GmCountTracksUA
-/gamos/scoring/createMFDetector Det phantom
-/P sqdoseDose_doseScorer:FileName sqdose_dose
-/gamos/scoring/addScorer2MFD doseScorer GmPSDoseDeposit Det
- GmVPrimitiveScorer::SetParameters: no parameters 
-/gamos/scoring/printer sqdoseDose GmPSPrinterSqdose
-/gamos/scoring/addPrinter2Scorer sqdoseDose doseScorer
-/P sqdoseLETDu_LETDuScorer:FileName sqdose_LETDu
-/gamos/scoring/addScorer2MFD LETDuScorer GmPSEnergyDeposit Det
- GmVPrimitiveScorer::SetParameters: no parameters 
-/gamos/scoring/addFilter2Scorer GmProtonFilter LETDuScorer
-/gamos/scoring/printNEventsType LETDuScorer ByNFilled
-/gamos/scoring/printer sqdoseLETDu GmPSPrinterSqdose
-/gamos/scoring/addPrinter2Scorer sqdoseLETDu LETDuScorer
-/gamos/random/restoreSeeds 1138 1138
-Gamos Random: restoring seeds from file /home/arce/gamos/GAMOS.7.0/data/initialSeeds/initialSeeds.1e+11.1138 and throwing 1138+1 numbers
-Gamos Random: First random number is 0.455765
-
-/run/beamOn 100000
+/gamos/filter inPhantomFilter GmInLogicalVolumeFilter phantom
+/gamos/filter ProtonsInPhantomFilter GmANDFilter inPhantomFilter GmPrimaryFilter
+/gamos/setParam GmTrackDataHistosUA_ProtonsInPhantomFilter:FileName ProtonsFinalPos
+/gamos/analysis/histo1Min GmTrackDataHistosUA_ProtonsInPhantomFilter:FinalPosZ -200
+/gamos/analysis/histo1Max GmTrackDataHistosUA_ProtonsInPhantomFilter:FinalPosZ 200
+/gamos/analysis/histo1NBins GmTrackDataHistosUA_ProtonsInPhantomFilter:FinalPosZ 1200
+/gamos/setParam GmTrackDataHistosUA_ProtonsInPhantomFilter:DataList FinalPosZ
+/gamos/userAction GmTrackDataHistosUA ProtonsInPhantomFilter
+/run/beamOn 10000
+GmRunMessenger: random engine seeded once every 20 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -894,1353 +892,9 @@ Index : 0     used in the geometry : Yes
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
- Material : G4_AIR_0.001
+ Material : NIST_PMMA
  Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  990 eV     e-  990 eV     e+  990 eV  proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 2     used in the geometry : Yes
- Material : Sch_-1000_-950_0.01811
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  990 eV     e-  16.6227 keV    e+  16.2912 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 3     used in the geometry : Yes
- Material : Sch_-950_-120_0.07003
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  990 eV     e-  56.0793 keV    e+  55.4479 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 4     used in the geometry : Yes
- Material : Sch_-1000_-950_0.0336
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  990 eV     e-  33.8704 keV    e+  33.5269 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 5     used in the geometry : Yes
- Material : Sch_-1000_-950_0.02582
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  990 eV     e-  27.8665 keV    e+  27.2551 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 6     used in the geometry : Yes
- Material : Sch_-950_-120_0.21076
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  1.29982 keV    e-  106.183 keV    e+  104.605 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 7     used in the geometry : Yes
- Material : Sch_-950_-120_0.46975
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  1.81832 keV    e-  171.635 keV    e+  168.34 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 8     used in the geometry : Yes
- Material : Sch_-950_-120_0.72372
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.17985 keV    e-  224.469 keV    e+  219.533 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 9     used in the geometry : Yes
- Material : Sch_-950_-120_0.81188
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.28748 keV    e-  241.434 keV    e+  235.919 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 10     used in the geometry : Yes
- Material : Sch_-950_-120_0.88478
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.37193 keV    e-  255.067 keV    e+  249.094 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 11     used in the geometry : Yes
- Material : Sch_-120_-83_0.91403
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.08832 keV    e-  265.98 keV    e+  259.743 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 12     used in the geometry : Yes
- Material : Sch_-950_-120_0.55431
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  1.94886 keV    e-  190.038 keV    e+  186.19 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 13     used in the geometry : Yes
- Material : Sch_-950_-120_0.30385
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  1.51481 keV    e-  131.9 keV    e+  129.699 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 14     used in the geometry : Yes
- Material : Sch_-950_-120_0.12792
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  1.05449 keV    e-  79.3565 keV    e+  78.3227 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 15     used in the geometry : Yes
- Material : Sch_-950_-120_0.37125
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  1.64776 keV    e-  148.757 keV    e+  146.112 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 16     used in the geometry : Yes
- Material : Sch_-950_-120_0.63493
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.06355 keV    e-  206.777 keV    e+  202.4 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 17     used in the geometry : Yes
- Material : Sch_-120_-83_0.94274
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.11344 keV    e-  271.351 keV    e+  264.9 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 18     used in the geometry : Yes
- Material : Sch_-22_8_0.99886
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.3479 keV    e-  278.292 keV    e+  271.525 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 19     used in the geometry : Yes
- Material : Sch_-22_8_1.01467
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.36335 keV    e-  281.144 keV    e+  274.284 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 20     used in the geometry : Yes
- Material : Sch_19_80_1.03281
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.51149 keV    e-  282.049 keV    e+  275.087 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 21     used in the geometry : Yes
- Material : Sch_19_80_1.04721
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.52587 keV    e-  284.614 keV    e+  277.531 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 22     used in the geometry : Yes
- Material : Sch_19_80_1.04223
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.5209 keV    e-  283.727 keV    e+  276.686 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 23     used in the geometry : Yes
- Material : Sch_-22_8_1.00422
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.35314 keV    e-  279.26 keV    e+  272.465 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 24     used in the geometry : Yes
- Material : Sch_-52_-22_0.97573
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.27243 keV    e-  275.029 keV    e+  268.378 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 25     used in the geometry : Yes
- Material : Sch_-83_-52_0.95442
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.18653 keV    e-  272.341 keV    e+  265.817 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 26     used in the geometry : Yes
- Material : Sch_-83_-52_0.94909
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.18177 keV    e-  271.35 keV    e+  264.871 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 27     used in the geometry : Yes
- Material : Sch_-1000_-950_0.04553
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  990 eV     e-  40.3576 keV    e+  39.9327 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 28     used in the geometry : Yes
- Material : Sch_-120_-83_0.93957
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.11066 keV    e-  270.757 keV    e+  264.333 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 29     used in the geometry : Yes
- Material : Sch_-52_-22_0.97838
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.27485 keV    e-  275.51 keV    e+  268.845 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 30     used in the geometry : Yes
- Material : Sch_-52_-22_0.99343
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.28857 keV    e-  278.238 keV    e+  271.497 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 31     used in the geometry : Yes
- Material : Sch_-22_8_1.00693
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.35579 keV    e-  279.748 keV    e+  272.94 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 32     used in the geometry : Yes
- Material : Sch_-22_8_1.01991
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.36846 keV    e-  282.088 keV    e+  275.183 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 33     used in the geometry : Yes
- Material : Sch_-22_8_1.02259
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.37107 keV    e-  282.571 keV    e+  275.644 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 34     used in the geometry : Yes
- Material : Sch_19_80_1.05217
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.53083 keV    e-  285.499 keV    e+  278.373 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 35     used in the geometry : Yes
- Material : Sch_19_80_1.06629
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.54493 keV    e-  287.987 keV    e+  280.77 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 36     used in the geometry : Yes
- Material : Sch_19_80_1.06133
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.53998 keV    e-  287.12 keV    e+  279.928 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 37     used in the geometry : Yes
- Material : Sch_19_80_1.05687
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.53553 keV    e-  286.336 keV    e+  279.172 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 38     used in the geometry : Yes
- Material : Sch_19_80_1.07138
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.55002 keV    e-  288.878 keV    e+  281.634 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 39     used in the geometry : Yes
- Material : Sch_-83_-52_0.95177
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.18417 keV    e-  271.849 keV    e+  265.348 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 40     used in the geometry : Yes
- Material : Sch_-83_-52_0.94645
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.17942 keV    e-  270.861 keV    e+  264.404 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 41     used in the geometry : Yes
- Material : Sch_-83_-52_0.95921
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.1908 keV    e-  273.231 keV    e+  266.667 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 42     used in the geometry : Yes
- Material : Sch_-1000_-950_0.02196
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  990 eV     e-  22.1651 keV    e+  21.7037 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 43     used in the geometry : Yes
- Material : Sch_-120_-83_0.9103
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.08506 keV    e-  265.283 keV    e+  259.065 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 44     used in the geometry : Yes
- Material : Sch_-120_-83_0.9322
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.10422 keV    e-  269.38 keV    e+  263.019 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 45     used in the geometry : Yes
- Material : Sch_8_18_1.02809
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.41696 keV    e-  282.717 keV    e+  275.763 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 46     used in the geometry : Yes
- Material : Sch_19_80_1.07639
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.55502 keV    e-  289.755 keV    e+  282.485 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 47     used in the geometry : Yes
- Material : Sch_-22_8_1.00153
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.35051 keV    e-  278.773 keV    e+  271.993 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 48     used in the geometry : Yes
- Material : Sch_19_80_1.03719
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.51587 keV    e-  282.83 keV    e+  275.831 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 49     used in the geometry : Yes
- Material : Sch_-83_-52_0.96722
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.19795 keV    e-  274.699 keV    e+  268.087 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 50     used in the geometry : Yes
- Material : Sch_-52_-22_0.99616
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.29106 keV    e-  278.733 keV    e+  271.978 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 51     used in the geometry : Yes
- Material : Sch_-83_-52_0.96988
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.20033 keV    e-  275.185 keV    e+  268.559 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 52     used in the geometry : Yes
- Material : Sch_-52_-22_0.98077
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.27703 keV    e-  275.944 keV    e+  269.267 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 53     used in the geometry : Yes
- Material : Sch_-120_-83_0.93595
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.10749 keV    e-  270.08 keV    e+  263.687 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 54     used in the geometry : Yes
- Material : Sch_-83_-52_0.94486
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.178 keV    e-  270.565 keV    e+  264.122 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 55     used in the geometry : Yes
- Material : Sch_-120_-83_0.92857
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.10104 keV    e-  268.7 keV    e+  262.37 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 56     used in the geometry : Yes
- Material : Sch_-22_8_1.01729
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.3659 keV    e-  281.616 keV    e+  274.733 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 57     used in the geometry : Yes
- Material : Sch_-83_-52_0.95709
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.18891 keV    e-  272.838 keV    e+  266.291 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 58     used in the geometry : Yes
- Material : Sch_-52_-22_0.97148
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.26852 keV    e-  274.259 keV    e+  267.63 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 59     used in the geometry : Yes
- Material : Sch_-52_-22_0.98572
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.28154 keV    e-  276.84 keV    e+  270.138 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 60     used in the geometry : Yes
- Material : Sch_-120_-83_0.92474
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.09769 keV    e-  267.983 keV    e+  261.686 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 61     used in the geometry : Yes
- Material : Sch_8_18_1.02926
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.41808 keV    e-  282.927 keV    e+  275.963 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 62     used in the geometry : Yes
- Material : Sch_8_18_1.02517
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.41415 keV    e-  282.193 keV    e+  275.264 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 63     used in the geometry : Yes
- Material : Sch_-22_8_1.00956
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.35836 keV    e-  280.223 keV    e+  273.401 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 64     used in the geometry : Yes
- Material : Sch_-83_-52_0.96454
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.19556 keV    e-  274.21 keV    e+  267.611 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 65     used in the geometry : Yes
- Material : Sch_8_18_1.02985
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.41864 keV    e-  283.032 keV    e+  276.063 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 66     used in the geometry : Yes
- Material : Sch_-22_8_1.01204
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.36077 keV    e-  280.669 keV    e+  273.831 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 67     used in the geometry : Yes
- Material : Sch_-52_-22_0.99076
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.28614 keV    e-  277.753 keV    e+  271.026 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 68     used in the geometry : Yes
- Material : Sch_-83_-52_0.96184
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.19315 keV    e-  273.719 keV    e+  267.134 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 69     used in the geometry : Yes
- Material : Sch_80_120_1.0812
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.5274 keV    e-  288.855 keV    e+  281.604 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 70     used in the geometry : Yes
- Material : Sch_-1000_-950_0.03767
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  990 eV     e-  36.1864 keV    e+  35.8139 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 71     used in the geometry : Yes
- Material : Sch_-120_-83_0.91779
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.09161 keV    e-  266.684 keV    e+  260.428 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 72     used in the geometry : Yes
- Material : Sch_8_18_1.03043
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.4192 keV    e-  283.137 keV    e+  276.163 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 73     used in the geometry : Yes
- Material : Sch_80_120_1.09408
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.53979 keV    e-  291.087 keV    e+  283.769 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 74     used in the geometry : Yes
- Material : Sch_-52_-22_0.98845
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.28403 keV    e-  277.335 keV    e+  270.62 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 75     used in the geometry : Yes
- Material : Sch_-52_-22_0.98307
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.27913 keV    e-  276.36 keV    e+  269.671 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 76     used in the geometry : Yes
- Material : Sch_8_18_1.02634
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.41527 keV    e-  282.403 keV    e+  275.464 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 77     used in the geometry : Yes
- Material : Sch_80_120_1.08378
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.52988 keV    e-  289.302 keV    e+  282.038 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 78     used in the geometry : Yes
- Material : Sch_80_120_1.08743
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.53339 keV    e-  289.934 keV    e+  282.651 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 79     used in the geometry : Yes
- Material : Sch_120_200_1.12534
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.6105 keV    e-  296.992 keV    e+  289.46 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 80     used in the geometry : Yes
- Material : Sch_120_200_1.12157
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.60691 keV    e-  296.336 keV    e+  288.835 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 81     used in the geometry : Yes
- Material : Sch_120_200_1.13481
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.6195 keV    e-  298.636 keV    e+  291.025 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 82     used in the geometry : Yes
- Material : Sch_200_300_1.13988
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.72807 keV    e-  297.327 keV    e+  289.736 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 83     used in the geometry : Yes
- Material : Sch_120_200_1.13302
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.61781 keV    e-  298.327 keV    e+  290.73 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 84     used in the geometry : Yes
- Material : Sch_200_300_1.15145
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.73962 keV    e-  299.316 keV    e+  291.629 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 85     used in the geometry : Yes
- Material : Sch_19_80_1.07976
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.55838 keV    e-  290.343 keV    e+  283.055 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 86     used in the geometry : Yes
- Material : Sch_8_18_1.02576
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.41471 keV    e-  282.298 keV    e+  275.364 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 87     used in the geometry : Yes
- Material : Sch_-52_-22_0.97308
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.27002 keV    e-  274.55 keV    e+  267.912 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 88     used in the geometry : Yes
- Material : Sch_120_200_1.11618
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.60154 keV    e-  295.4 keV    e+  287.943 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 89     used in the geometry : Yes
- Material : Sch_8_18_1.02868
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.41752 keV    e-  282.822 keV    e+  275.863 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 90     used in the geometry : Yes
- Material : Sch_80_120_1.09762
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.5432 keV    e-  291.702 keV    e+  284.366 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 91     used in the geometry : Yes
- Material : Sch_80_120_1.11159
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.55663 keV    e-  294.123 keV    e+  286.711 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 92     used in the geometry : Yes
- Material : Sch_80_120_1.11442
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.55936 keV    e-  294.614 keV    e+  287.179 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 93     used in the geometry : Yes
- Material : Sch_120_200_1.13122
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.61609 keV    e-  298.013 keV    e+  290.431 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 94     used in the geometry : Yes
- Material : Sch_200_300_1.14574
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.73393 keV    e-  298.334 keV    e+  290.694 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 95     used in the geometry : Yes
- Material : Sch_200_300_1.18068
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.76876 keV    e-  304.267 keV    e+  296.413 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 96     used in the geometry : Yes
- Material : Sch_80_120_1.09073
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.53656 keV    e-  290.507 keV    e+  283.206 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 97     used in the geometry : Yes
- Material : Sch_-120_-83_0.9076
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.0827 keV    e-  264.777 keV    e+  258.572 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 98     used in the geometry : Yes
- Material : Sch_80_120_1.10828
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.55345 keV    e-  293.55 keV    e+  286.158 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 99     used in the geometry : Yes
- Material : Sch_120_200_1.12332
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.60858 keV    e-  296.641 keV    e+  289.125 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 100     used in the geometry : Yes
- Material : Sch_80_120_1.1048
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.5501 keV    e-  292.946 keV    e+  285.573 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 101     used in the geometry : Yes
- Material : Sch_200_300_1.13634
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.72433 keV    e-  296.719 keV    e+  289.157 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 102     used in the geometry : Yes
- Material : Sch_-1000_-950_0.04943
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  990 eV     e-  42.3124 keV    e+  41.8603 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 103     used in the geometry : Yes
- Material : Sch_120_200_1.12741
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.61247 keV    e-  297.351 keV    e+  289.802 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 104     used in the geometry : Yes
- Material : Sch_-1000_-950_0.04159
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  990 eV     e-  38.3086 keV    e+  37.9128 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 105     used in the geometry : Yes
- Material : Sch_8_18_1.02459
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.41359 keV    e-  282.088 keV    e+  275.164 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 106     used in the geometry : Yes
- Material : Sch_80_120_1.1011
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.54654 keV    e-  292.305 keV    e+  284.95 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 107     used in the geometry : Yes
- Material : Sch_120_200_1.11775
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.60314 keV    e-  295.673 keV    e+  288.203 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 108     used in the geometry : Yes
- Material : Sch_-120_-83_0.92152
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.09487 keV    e-  267.381 keV    e+  261.107 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 109     used in the geometry : Yes
- Material : Sch_8_18_1.02751
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.4164 keV    e-  282.612 keV    e+  275.664 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 110     used in the geometry : Yes
- Material : Sch_120_200_1.12946
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.61442 keV    e-  297.708 keV    e+  290.141 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 111     used in the geometry : Yes
- Material : Sch_-22_8_1.02401
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.37246 keV    e-  282.827 keV    e+  275.888 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 112     used in the geometry : Yes
- Material : Sch_-1000_-950_0.02982
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  990 eV     e-  31.6042 keV    e+  31.2913 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 113     used in the geometry : Yes
- Material : Sch_-1000_-950_0.01148
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  990 eV     e-  7.98784 keV    e+  7.84903 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 114     used in the geometry : Yes
- Material : Sch_-1000_-950_0.0141
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  990 eV     e-  11.1995 keV    e+  10.995 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 115     used in the geometry : Yes
- Material : G4_AIR_0.00886
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  990 eV     e-  5.14323 keV    e+  5.06085 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 116     used in the geometry : Yes
- Material : G4_AIR_0.00624
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  990 eV     e-  2.78018 keV    e+  2.73796 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 117     used in the geometry : Yes
- Material : Sch_200_300_1.15737
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.74552 keV    e-  300.329 keV    e+  292.598 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 118     used in the geometry : Yes
- Material : Sch_200_300_1.1867
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.77475 keV    e-  305.284 keV    e+  297.398 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 119     used in the geometry : Yes
- Material : Sch_200_300_1.16322
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.75135 keV    e-  301.317 keV    e+  293.556 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 120     used in the geometry : Yes
- Material : Sch_200_300_1.16906
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.75717 keV    e-  302.304 keV    e+  294.511 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 121     used in the geometry : Yes
- Material : Sch_600_700_1.39182
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.36728 keV    e-  329.89 keV    e+  320.806 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 122     used in the geometry : Yes
- Material : Sch_500_600_1.32115
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.20623 keV    e-  320.639 keV    e+  312.012 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 123     used in the geometry : Yes
- Material : Sch_300_400_1.20385
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.89795 keV    e-  305.648 keV    e+  297.701 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 124     used in the geometry : Yes
- Material : Sch_500_600_1.3273
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.21289 keV    e-  321.63 keV    e+  312.969 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 125     used in the geometry : Yes
- Material : Sch_500_600_1.3382
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.2247 keV    e-  323.384 keV    e+  314.657 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 126     used in the geometry : Yes
- Material : Sch_400_500_1.30747
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.10663 keV    e-  320.423 keV    e+  311.845 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 127     used in the geometry : Yes
- Material : Sch_600_700_1.426
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.40462 keV    e-  335.254 keV    e+  325.981 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 128     used in the geometry : Yes
- Material : Sch_800_900_1.49185
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.63439 keV    e-  341.264 keV    e+  331.646 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 129     used in the geometry : Yes
- Material : Sch_300_400_1.23931
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.93477 keV    e-  311.566 keV    e+  303.371 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 130     used in the geometry : Yes
- Material : Sch_500_600_1.35627
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.24426 keV    e-  326.293 keV    e+  317.419 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 131     used in the geometry : Yes
- Material : Sch_600_700_1.37962
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.35395 keV    e-  327.959 keV    e+  318.959 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 132     used in the geometry : Yes
- Material : Sch_600_700_1.43029
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.40932 keV    e-  335.928 keV    e+  326.632 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 133     used in the geometry : Yes
- Material : Sch_400_500_1.25529
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.05084 keV    e-  311.911 keV    e+  303.653 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 134     used in the geometry : Yes
- Material : Sch_300_400_1.25087
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.94678 keV    e-  313.497 keV    e+  305.207 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 135     used in the geometry : Yes
- Material : Sch_500_600_1.36781
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.25675 keV    e-  328.149 keV    e+  319.182 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 136     used in the geometry : Yes
- Material : Sch_600_700_1.4202
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.39828 keV    e-  334.344 keV    e+  325.103 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 137     used in the geometry : Yes
- Material : Sch_400_500_1.29576
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.09411 keV    e-  318.522 keV    e+  310.007 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 138     used in the geometry : Yes
- Material : Sch_700_800_1.46663
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.52753 keV    e-  339.506 keV    e+  330.023 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 139     used in the geometry : Yes
- Material : Sch_400_500_1.26032
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.05622 keV    e-  312.742 keV    e+  304.443 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 140     used in the geometry : Yes
- Material : Sch_300_400_1.20967
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.904 keV    e-  306.62 keV    e+  298.642 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 141     used in the geometry : Yes
- Material : Sch_700_800_1.45454
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.5143 keV    e-  337.625 keV    e+  328.226 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 142     used in the geometry : Yes
- Material : Sch_700_800_1.47898
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.54104 keV    e-  341.426 keV    e+  331.845 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 143     used in the geometry : Yes
- Material : Sch_300_400_1.22153
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.91631 keV    e-  308.599 keV    e+  300.549 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 144     used in the geometry : Yes
- Material : Sch_500_600_1.35061
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.23813 keV    e-  325.381 keV    e+  316.553 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 145     used in the geometry : Yes
- Material : Sch_600_700_1.38546
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.36033 keV    e-  328.89 keV    e+  319.843 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 146     used in the geometry : Yes
- Material : Sch_500_600_1.33264
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.21867 keV    e-  322.489 keV    e+  313.8 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 147     used in the geometry : Yes
- Material : Sch_120_200_1.11977
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.60517 keV    e-  296.023 keV    e+  288.537 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 148     used in the geometry : Yes
- Material : Sch_8_18_1.02693
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.41584 keV    e-  282.508 keV    e+  275.564 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 149     used in the geometry : Yes
- Material : Sch_400_500_1.28375
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.08127 keV    e-  316.571 keV    e+  308.121 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 150     used in the geometry : Yes
- Material : Sch_200_300_1.17497
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.76307 keV    e-  303.303 keV    e+  295.479 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 151     used in the geometry : Yes
- Material : Sch_300_400_1.24481
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.94049 keV    e-  312.485 keV    e+  304.244 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 152     used in the geometry : Yes
- Material : Sch_400_500_1.26597
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.06227 keV    e-  313.676 keV    e+  305.33 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 153     used in the geometry : Yes
- Material : Sch_300_400_1.22714
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.92214 keV    e-  309.536 keV    e+  301.441 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 154     used in the geometry : Yes
- Material : Sch_300_400_1.23311
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.92834 keV    e-  310.532 keV    e+  302.387 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 155     used in the geometry : Yes
- Material : Sch_300_400_1.19801
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.89189 keV    e-  304.673 keV    e+  296.757 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 156     used in the geometry : Yes
- Material : Sch_500_600_1.31552
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.20013 keV    e-  319.733 keV    e+  311.137 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 157     used in the geometry : Yes
- Material : Sch_300_400_1.19487
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.88863 keV    e-  304.148 keV    e+  296.249 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 158     used in the geometry : Yes
- Material : Sch_200_300_1.19217
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.7802 keV    e-  306.207 keV    e+  298.292 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 159     used in the geometry : Yes
- Material : Sch_400_500_1.27185
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.06855 keV    e-  314.639 keV    e+  306.253 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 160     used in the geometry : Yes
- Material : G4_AIR_0.00362
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  990 eV     e-  1.03124 keV    e+  1.01645 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 161     used in the geometry : Yes
- Material : Sch_300_400_1.2157
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  2.91026 keV    e-  307.626 keV    e+  299.616 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 162     used in the geometry : Yes
- Material : Sch_700_800_1.44319
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.50187 keV    e-  335.859 keV    e+  326.522 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 163     used in the geometry : Yes
- Material : Sch_700_800_1.4722
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.53362 keV    e-  340.372 keV    e+  330.844 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 164     used in the geometry : Yes
- Material : Sch_400_500_1.27763
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.07473 keV    e-  315.577 keV    e+  307.16 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 165     used in the geometry : Yes
- Material : Sch_700_800_1.43726
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.49538 keV    e-  334.937 keV    e+  325.633 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 166     used in the geometry : Yes
- Material : Sch_500_600_1.37149
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.26075 keV    e-  328.742 keV    e+  319.746 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 167     used in the geometry : Yes
- Material : Sch_500_600_1.36229
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.25077 keV    e-  327.26 keV    e+  318.338 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 168     used in the geometry : Yes
- Material : Sch_400_500_1.28958
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.0875 keV    e-  317.517 keV    e+  309.036 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 169     used in the geometry : Yes
- Material : Sch_700_800_1.44841
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.50758 keV    e-  336.671 keV    e+  327.305 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 170     used in the geometry : Yes
- Material : Sch_700_800_1.46006
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.52034 keV    e-  338.484 keV    e+  329.054 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 171     used in the geometry : Yes
- Material : Sch_400_500_1.3014
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.10015 keV    e-  319.438 keV    e+  310.893 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 172     used in the geometry : Yes
- Material : Sch_600_700_1.37393
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.34773 keV    e-  327.051 keV    e+  318.097 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 173     used in the geometry : Yes
- Material : Sch_500_600_1.34417
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.23116 keV    e-  324.345 keV    e+  315.569 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 174     used in the geometry : Yes
- Material : Sch_600_700_1.40276
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.37923 keV    e-  331.607 keV    e+  322.462 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 175     used in the geometry : Yes
- Material : Sch_800_900_1.50689
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.65084 keV    e-  343.582 keV    e+  333.845 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 176     used in the geometry : Yes
- Material : Sch_600_700_1.40902
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.38607 keV    e-  332.59 keV    e+  323.411 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 177     used in the geometry : Yes
- Material : Sch_600_700_1.414
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.39152 keV    e-  333.371 keV    e+  324.165 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 178     used in the geometry : Yes
- Material : Sch_600_700_1.39674
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.37265 keV    e-  330.662 keV    e+  321.551 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 179     used in the geometry : Yes
- Material : Sch_400_500_1.31169
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.11114 keV    e-  321.109 keV    e+  312.508 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 180     used in the geometry : Yes
- Material : Sch_700_800_1.43252
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.49019 keV    e-  334.2 keV    e+  324.922 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 181     used in the geometry : Yes
- Material : Sch_800_900_1.51027
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.65454 keV    e-  344.103 keV    e+  334.339 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 182     used in the geometry : Yes
- Material : Sch_800_900_1.54362
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.69103 keV    e-  349.171 keV    e+  339.214 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 183     used in the geometry : Yes
- Material : Sch_700_800_1.48439
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.54697 keV    e-  342.268 keV    e+  332.644 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 184     used in the geometry : Yes
- Material : Sch_900_1000_1.55443
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.76839 keV    e-  349.034 keV    e+  339.043 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 185     used in the geometry : Yes
- Material : Sch_900_1000_1.55353
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.76741 keV    e-  348.898 keV    e+  338.913 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 186     used in the geometry : Yes
- Material : Sch_800_900_1.54001
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.68708 keV    e-  348.624 keV    e+  338.687 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 187     used in the geometry : Yes
- Material : Sch_800_900_1.52769
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.67361 keV    e-  346.754 keV    e+  336.886 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 188     used in the geometry : Yes
- Material : Sch_800_900_1.51579
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.66058 keV    e-  344.947 keV    e+  335.146 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 189     used in the geometry : Yes
- Material : Sch_800_900_1.54632
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.69399 keV    e-  349.582 keV    e+  339.609 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 190     used in the geometry : Yes
- Material : Sch_900_1000_1.56074
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.77521 keV    e-  349.984 keV    e+  339.959 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 191     used in the geometry : Yes
- Material : Sch_800_900_1.49901
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.64221 keV    e-  342.367 keV    e+  332.692 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 192     used in the geometry : Yes
- Material : Sch_800_900_1.53235
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.6787 keV    e-  347.461 keV    e+  337.567 keV proton 0 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
-
-Index : 193     used in the geometry : Yes
- Material : Sch_700_800_1.49045
- Range cuts        :  gamma  700 um     e-  700 um     e+  700 um  proton 0 fm 
- Energy thresholds :  gamma  3.5536 keV    e-  343.21 keV    e+  333.537 keV proton 0 eV 
+ Energy thresholds :  gamma  2.41092 keV    e-  306.404 keV    e+  298.561 keV proton 0 eV 
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
@@ -2248,11 +902,11 @@ Index : 193     used in the geometry : Yes
 
 ### Run 0 starts.
 
-============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 316 tasks with 316 events/task...
-============================================================================================
+===========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 20 events/task...
+===========================================================================================
 
  Run terminated.
 Run Summary
-  Number of events processed : 100000
-  User=187.310000s Real=24.218217s Sys=0.340000s [Cpu=774.8%]
+  Number of events processed : 10000
+  User=72.950000s Real=15.986233s Sys=0.020000s [Cpu=456.5%]

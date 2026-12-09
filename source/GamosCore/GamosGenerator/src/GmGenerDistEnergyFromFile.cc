@@ -263,8 +263,8 @@ G4double GmGenerDistEnergyFromFile::GenerateEnergy( const GmParticleSource* )
 				      << " ener-prob D " << (*iteD).first << " " << (*iteD).second
 				      << " ener-prob U " << (*iteU).first << " " << (*iteU).second
 							     << " slope " << slope << G4endl;
-  }
 #endif
+  }
   
   return energy;
 

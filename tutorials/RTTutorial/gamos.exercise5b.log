@@ -17,7 +17,6 @@ G4TaskRunManager :: Using G4ThreadPool...
 ==========================================================================================
 
 GmReadPhantomG4Geometry::ReadPhantomData nVoxel X/Y/Z 64 64 39
- ReadVoxelDensities 
 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : 
@@ -422,6 +421,7 @@ hIoni:  for pi-  XStype:3  SubType=2
 /gamos/analysis/histo1Max *fromI125* 0.1*MeV
 /gamos/userAction GmTrackDataHistosUA fromI125F GmClassifierByParticle
 /run/beamOn 1000
+GmRunMessenger: random engine seeded once every 2 events (GmRunManager:EventModulo)
 
 ========= Table of registered couples ============================
 
@@ -1962,36 +1962,20 @@ Index : 218     used in the geometry : Yes
 
 ### Run 0 starts.
 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 20 (was 31) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : Run10035
-      issued by : G4TaskRunManager::InitializeEventLoop()
-Event modulo is reduced to 20 (was 31) to distribute events to all threads.
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-
 ==========================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 50 tasks with 20 events/task...
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 500 tasks with 2 events/task...
 ==========================================================================================
 
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=17.310000s Real=7.065553s Sys=61.590000s [Cpu=1116.7%]
+  User=1.810000s Real=0.616517s Sys=2.740000s [Cpu=738.0%]
 
  MultiFunctionalDet: PDDdet
  PrimitiveScorer: PDDscorer
  Number of entries= 4
-  index: 1  = 2.34929e-12 +-(REL) 0.103354 Gy sumV2= 6.44159e-26
-  index: 2  = 1.92537e-12 +-(REL) 0.120582 Gy sumV2= 5.75541e-26
-  index: 3  = 1.61749e-12 +-(REL) 0.128429 Gy sumV2= 4.57258e-26
-  index: 4  = 2.54373e-12 +-(REL) 0.104536 Gy sumV2= 7.71094e-26
-PDDscorer SUM_ALL: 8.43588e-12 +-(REL) 0.0564435 Gy
+  index: 1  = 2.16563e-12 +-(REL) 0.114284 Gy sumV2= 6.5883e-26
+  index: 2  = 1.95951e-12 +-(REL) 0.118286 Gy sumV2= 5.7509e-26
+  index: 3  = 2.01939e-12 +-(REL) 0.119251 Gy sumV2= 6.20118e-26
+  index: 4  = 2.19059e-12 +-(REL) 0.110116 Gy sumV2= 6.29272e-26
+PDDscorer SUM_ALL: 8.33511e-12 +-(REL) 0.0576821 Gy

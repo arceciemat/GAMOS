@@ -482,7 +482,7 @@ NeutronHP: /Elastic file for Z = 18, A = 38 is not found and NeutronHP will use 
  Use WendtFissionModel           0
  Use NRESP71Model                0
  Use DBRC                        0
- PHP use Poisson                 0
+ PHP use Poisson                 1
  PHP check                       1
  CHECK HP NAMES                  0
  Enable DEBUG                    0
@@ -896,64 +896,67 @@ Event modulo is reduced to 1 (was 3) to distribute events to all threads.
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.930000s Real=0.426060s Sys=0.010000s [Cpu=220.6%]
+  User=0.090000s Real=2.582825s Sys=0.010000s [Cpu=3.9%]
 @@@@ GmCountProcessesUA
- PART_COUNT: Lu175 = 9
+ PART_COUNT: C13 = 1
+ PART_COUNT: Lu175 = 8
  PART_COUNT: O16 = 5
- PART_COUNT: Si28 = 1
  PART_COUNT: Si29 = 1
+ PART_COUNT: alpha = 1
  PART_COUNT: e+ = 1
- PART_COUNT: e- = 397
- PART_COUNT: gamma = 48
- PART_COUNT: neutron = 16
- PROC_COUNT Lu175 : NoProcess = 9
- PROC_COUNT Lu175 : ionIoni_NoSeco = 9
- PROC_COUNT Lu175 : ALL = 18
+ PART_COUNT: e- = 301
+ PART_COUNT: gamma = 37
+ PART_COUNT: neutron = 15
+ PROC_COUNT C13 : NoProcess = 1
+ PROC_COUNT C13 : ionIoni_NoSeco = 1
+ PROC_COUNT C13 : ALL = 2
+ PROC_COUNT Lu175 : NoProcess = 8
+ PROC_COUNT Lu175 : ionIoni_NoSeco = 8
+ PROC_COUNT Lu175 : ALL = 16
  PROC_COUNT O16 : NoProcess = 5
  PROC_COUNT O16 : ionIoni_NoSeco = 5
  PROC_COUNT O16 : ALL = 10
- PROC_COUNT Si28 : NoProcess = 1
- PROC_COUNT Si28 : ionIoni_NoSeco = 1
- PROC_COUNT Si28 : ALL = 2
  PROC_COUNT Si29 : NoProcess = 1
  PROC_COUNT Si29 : ionIoni_NoSeco = 1
  PROC_COUNT Si29 : ALL = 2
+ PROC_COUNT alpha : ionIoni_NoSeco = 1
+ PROC_COUNT alpha : ALL = 1
  PROC_COUNT e+ : annihil = 1
  PROC_COUNT e+ : eBrem = 2
  PROC_COUNT e+ : eIoni_NoSeco = 12
  PROC_COUNT e+ : msc = 4
  PROC_COUNT e+ : ALL = 19
- PROC_COUNT e- : Transportation = 1
- PROC_COUNT e- : eBrem = 3
+ PROC_COUNT e- : eBrem = 4
  PROC_COUNT e- : eIoni = 1
- PROC_COUNT e- : eIoni_NoSeco = 484
- PROC_COUNT e- : msc = 97
- PROC_COUNT e- : ALL = 586
- PROC_COUNT gamma : Rayl = 3
- PROC_COUNT gamma : Transportation = 23
- PROC_COUNT gamma : compt = 10
+ PROC_COUNT e- : eIoni_NoSeco = 368
+ PROC_COUNT e- : msc = 15
+ PROC_COUNT e- : ALL = 388
+ PROC_COUNT gamma : Rayl = 2
+ PROC_COUNT gamma : Transportation = 21
+ PROC_COUNT gamma : compt = 11
  PROC_COUNT gamma : conv = 1
- PROC_COUNT gamma : phot = 45
- PROC_COUNT gamma : ALL = 82
- PROC_COUNT neutron : Transportation = 70
- PROC_COUNT neutron : hadElastic = 11
+ PROC_COUNT gamma : phot = 32
+ PROC_COUNT gamma : ALL = 67
+ PROC_COUNT neutron : Transportation = 58
+ PROC_COUNT neutron : hadElastic = 10
  PROC_COUNT neutron : neutronInelastic = 5
-PROC_COUNT neutron : ALL = 86
+PROC_COUNT neutron : ALL = 73
+PROC_CREATOR_COUNT C13 : neutronInelastic = 1
 PROC_CREATOR_COUNT Lu175 : conv = 1
 PROC_CREATOR_COUNT Lu175 : hadElastic = 5
-PROC_CREATOR_COUNT Lu175 : neutronInelastic = 3
+PROC_CREATOR_COUNT Lu175 : neutronInelastic = 2
 PROC_CREATOR_COUNT O16 : hadElastic = 4
 PROC_CREATOR_COUNT O16 : neutronInelastic = 1
-PROC_CREATOR_COUNT Si28 : hadElastic = 1
 PROC_CREATOR_COUNT Si29 : hadElastic = 1
+PROC_CREATOR_COUNT alpha : neutronInelastic = 1
 PROC_CREATOR_COUNT e+ : conv = 1
-PROC_CREATOR_COUNT e- : compt = 36
+PROC_CREATOR_COUNT e- : compt = 49
 PROC_CREATOR_COUNT e- : conv = 1
 PROC_CREATOR_COUNT e- : eIoni = 1
-PROC_CREATOR_COUNT e- : phot = 359
+PROC_CREATOR_COUNT e- : phot = 250
 PROC_CREATOR_COUNT gamma : annihil = 2
-PROC_CREATOR_COUNT gamma : eBrem = 5
-PROC_CREATOR_COUNT gamma : neutronInelastic = 18
-PROC_CREATOR_COUNT gamma : phot = 23
+PROC_CREATOR_COUNT gamma : eBrem = 6
+PROC_CREATOR_COUNT gamma : neutronInelastic = 13
+PROC_CREATOR_COUNT gamma : phot = 16
 PROC_CREATOR_COUNT neutron : Primary = 10
-PROC_CREATOR_COUNT neutron : neutronInelastic = 6
+PROC_CREATOR_COUNT neutron : neutronInelastic = 5
