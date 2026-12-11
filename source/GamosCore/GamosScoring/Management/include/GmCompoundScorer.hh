@@ -22,6 +22,7 @@ public:
   virtual void DrawAll();
   virtual G4double GetNEvents( G4int index );
   virtual std::map<G4int,size_t> GetNFilled() const;
+  virtual void ResetScores();
   
   void AddSubScorer(GmVPrimitiveScorer* data );
 

@@ -18,6 +18,7 @@
 #include "GamosCore/GamosScoring/Management/include/GmScoringRun.hh"
 
 #include "G4RunManager.hh"
+#include "G4Threading.hh"
 #include "G4Event.hh"
 #include "G4EventManager.hh"
 
@@ -89,6 +90,13 @@ void RTPlanMgr::Initialize()
   bDumpAtBeam = theParamMgr->GetNumericValue(name+":DumpAtBeam",0);
   bDumpAtCP = theParamMgr->GetNumericValue(name+":DumpAtControlPoint",0);
   bDumpAtScanSpot = theParamMgr->GetNumericValue(name+":DumpAtScanSpot",0);
+  bResetAtDump = theParamMgr->GetNumericValue(name+":ResetAtDump",1);
+  //--- Multithreading: the plan is divided in one run per beam, control point or scan spot by the master (RTVPlanSource::BeamOnPerBeam), that dumps the scorers at the end of each run
+  if( G4Threading::IsMultithreadedApplication() && !G4Threading::IsMasterThread() ) {
+    bDumpAtBeam = false;
+    bDumpAtCP = false;
+    bDumpAtScanSpot = false;
+  }
   
   /*  if( GmParameterMgr::GetInstance()->GetNumericValue(name+":PlotBeamStates",0)) {
     theRTSource->PlotBeamStates();
@@ -269,23 +277,26 @@ void RTPlanMgr::CalculateMetersetEvts()
 
 //-----------------------------------------------------------------------
 //-------------------------------------------------------------
-void RTPlanMgr::GetBeamEventRanges( std::vector<G4int>& beamIDs, std::vector<G4int>& firstEvents, std::vector<G4int>& nEvents, std::vector<G4int>& firstSubCPs ) const
+void RTPlanMgr::GetSegmentEventRanges( G4int iLevel, std::vector<G4String>& suffixes, std::vector<G4int>& firstEvents, std::vector<G4int>& nEvents, std::vector<G4int>& firstSubCPs ) const
 {
   //--- Spot ie takes the events from theMetersetEvt[ie-1] (0 for the first) to theMetersetEvt[ie]-1 (see GetRTBeamStateData)
-  beamIDs.clear(); firstEvents.clear(); nEvents.clear(); firstSubCPs.clear();
-  G4int lastBeam = -1;
+  suffixes.clear(); firstEvents.clear(); nEvents.clear(); firstSubCPs.clear();
+  G4String lastSuffix = "";
   for( size_t ie = 0; ie < theSubCPEvt.size(); ie++ ) {
     if( theSubCPEvt[ie] == 0 ) continue; // zero meterset
     G4int evtFirst = ( ie == 0 ) ? 0 : G4int(theMetersetEvt[ie-1]);
     G4int evtEnd = G4int(theMetersetEvt[ie]);
     if( evtEnd == evtFirst ) continue;   // no events (too small meterset)
-    G4int ib = theSubCPEvt[ie]->GetControlPoint()->GetBeam()->GetIndex();
-    if( ib != lastBeam ) {
-      beamIDs.push_back( ib );
+    RTVPlanControlPoint* cp = theSubCPEvt[ie]->GetControlPoint();
+    G4String suffix = ".b" + GmGenUtils::itoa(cp->GetBeam()->GetIndex());
+    if( iLevel >= 2 ) suffix += ".cp" + GmGenUtils::itoa(cp->GetIndex());
+    if( iLevel >= 3 ) suffix += ".ss" + GmGenUtils::itoa(theSubCPEvt[ie]->GetID());
+    if( suffix != lastSuffix ) {
+      suffixes.push_back( suffix );
       firstEvents.push_back( evtFirst );
       nEvents.push_back( 0 );
       firstSubCPs.push_back( G4int(ie) );
-      lastBeam = ib;
+      lastSuffix = suffix;
     }
     nEvents.back() = evtEnd - firstEvents.back();
   }
@@ -825,6 +836,8 @@ void RTPlanMgr::DumpHistosAndScorers( G4int iType )
   //  G4cout << " RTPlanMgr::DumpHistosAndScorers " << GmNumberOfEvent::GetNumberOfEvent() << std::endl;//GDEB
   GmScoringRun* scrun = (GmScoringRun*)aRun;
   scrun->DumpAllScorers();
+  //--- Each file contains only the dose of this beam / control point / scan spot, normalised to its number of events
+  if( bResetAtDump ) scrun->ResetAllScorers();
   
   std::map<G4String, GmAnalysisMgr*> analInstances = GmAnalysisMgr::GetAllInstances();
   std::set<G4String> fileFormats = GmAnalysisMgr::GetFileFormats();

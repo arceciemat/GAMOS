@@ -71,7 +71,7 @@ void GmPSPrinterXYZ::WriteHeader()
   Gm3ddoseHeader head;
 
   //----- Print number of events in origin
-  G4double nev = GmNumberOfEvent::GetNumberOfEvent();
+  G4double nev = GmVPrimitiveScorer::GetNEventsScored();
   head.SetNumberOfEvents( nev );
 
   thePhantomParam = GmGeometryUtils::GetInstance()->GetPhantomParam( TRUE );
@@ -166,7 +166,7 @@ void GmPSPrinterXYZ::WriteValues( G4THitsMap<G4double>* RunMap, GmVPrimitiveScor
   G4int nvoxels = thePhantomParam->GetNoVoxelsX() * thePhantomParam->GetNoVoxelsY() * thePhantomParam->GetNoVoxelsZ();
   
   //----- Loop to all voxels and print dose
-  G4double nev = GmNumberOfEvent::GetNumberOfEvent();
+  G4double nev = GmVPrimitiveScorer::GetNEventsScored();
   std::map<G4int,G4double*>* scorerMap = RunMap->GetMap();
   for( G4int ii = 0; ii < nvoxels; ii++ ){
     unsigned int ix = size_t(ii%nx);

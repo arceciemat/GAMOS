@@ -43,6 +43,9 @@
 #include "GamosCore/GamosGeometry/include/GmTouchable.hh"
 #include "GamosCore/GamosGeometry/include/GmReadPhantomGeometry.hh"
 #include "GamosCore/GamosUtils/include/GmNumberOfEvent.hh"
+#include "GamosCore/GamosScoring/Management/include/GmScoringMgr.hh"
+#include "GamosCore/GamosScoring/Management/include/GmScoringRun.hh"
+#include "GamosCore/GamosScoring/Management/include/GmVPrimitiveScorer.hh"
 #include "GamosCore/GamosData/Distributions/include/GmNumericDistributionLinLin.hh"
 #include "GamosCore/GamosGeometry/include/GmGeometryMessenger.hh"
 
@@ -114,6 +117,10 @@ void RTVPlanSource::Initialize( const G4String& partName)
 
   theRTPlanMgr = RTPlanMgr::GetInstance();
   theRTPlanMgr->SetRTSource(this);
+  //--- Multithreading: the scorers can only be dumped at the end of a run, /run/beamOn is changed to one run per beam, control point or scan spot (see GmRunMessenger)
+  if( G4Threading::IsMultithreadedApplication() && G4Threading::IsMasterThread() && theRTPlanMgr->GetDumpLevel() != 0 ) {
+    GmParameterMgr::GetInstance()->AddParam("RTVPlanSource:BeamOnPerBeamSource " + theName, PTstring);
+  }
 
   bRTHistoControlPoint = G4bool(theParamMgr->GetNumericValue(theName+":RTHistoControlPoint",0.));
 
@@ -429,7 +436,8 @@ void RTVPlanSource::AssociateBeamVolumes( std::vector<G4String> wl )
   }
 
   //--- Multithreading: the geometry cannot be changed by the worker threads, /run/beamOn is changed to a run beam by beam (see GmRunMessenger)
-  if( G4Threading::IsMultithreadedApplication() && G4Threading::IsMasterThread() ) {
+  if( G4Threading::IsMultithreadedApplication() && G4Threading::IsMasterThread()
+      && GmParameterMgr::GetInstance()->GetStringValue("RTVPlanSource:BeamOnPerBeamSource","") != theName ) {
     GmParameterMgr::GetInstance()->AddParam("RTVPlanSource:BeamOnPerBeamSource " + theName, PTstring);
   }
 
@@ -450,6 +458,15 @@ void RTVPlanSource::BeamOnPerBeam( std::vector<G4String> wl )
     G4Exception("RTVPlanSource::BeamOnPerBeam","",FatalErrorInArgument,"Number of events must be > 0");
   }
 
+  //--- Level at which the plan is divided: by beam (beam volumes), or at the finest level asked to dump the scorers
+  G4int dumpLevel = theRTPlanMgr->GetDumpLevel();
+  G4int level = ( dumpLevel != 0 ) ? dumpLevel : 1;
+  G4bool bReset = theRTPlanMgr->IsResetAtDump();
+  if( theRTPlanMgr->GetNDumpLevels() > 1 ) {
+    G4Exception("RTVPlanSource::BeamOnPerBeam","",JustWarning,
+		("In multithreading only one of DumpAtBeam, DumpAtControlPoint, DumpAtScanSpot is used: the finest one, " + G4String(dumpLevel == 3 ? "DumpAtScanSpot" : "DumpAtControlPoint")).c_str());
+  }
+
   //--- The volumes associated to the beam are moved by this (master) thread: keep their original position
   theGeomUtils = GmGeometryUtils::GetInstance();
   bBeamByBeam = true;
@@ -458,13 +475,27 @@ void RTVPlanSource::BeamOnPerBeam( std::vector<G4String> wl )
   GmNumberOfEvent::SetNumberOfEventTotal( -1 );
   RTPlanMgr::SetNEventsTotal( nEventsTotal );
   theRTPlanMgr->CalculateMetersetEvts();
-  std::vector<G4int> beamIDs, firstEvents, nEvents, firstSubCPs;
-  theRTPlanMgr->GetBeamEventRanges( beamIDs, firstEvents, nEvents, firstSubCPs );
+  std::vector<G4String> segSuffixes;
+  std::vector<G4int> firstEvents, nEvents, firstSubCPs;
+  theRTPlanMgr->GetSegmentEventRanges( level, segSuffixes, firstEvents, nEvents, firstSubCPs );
+  size_t nSeg = segSuffixes.size();
 
   G4String suffix = GmParameterMgr::GetInstance()->GetStringValue("GmAnalysisMgr:FileNameSuffix","");
-  G4cout << "RTVPlanSource::BeamOnPerBeam " << beamIDs.size() << " beams, " << nEventsTotal << " events in total" << G4endl;
-  for( size_t ib = 0; ib < beamIDs.size(); ib++ ) {
-    RTBeamStateData bsdata = theRTPlanMgr->GetNextBeamStateData( firstSubCPs[ib] );
+  //--- Name of the files of each segment: with dumps, as in sequential mode, the last one has no added suffix (it is written at the end of the job in sequential mode)
+  std::vector<G4String> fileSuffixes;
+  for( size_t is = 0; is < nSeg; is++ ) {
+    fileSuffixes.push_back( ( dumpLevel != 0 && is == nSeg-1 ) ? suffix : suffix + segSuffixes[is] );
+  }
+  G4cout << "RTVPlanSource::BeamOnPerBeam " << nSeg << " runs (one per " << (level == 1 ? "beam" : (level == 2 ? "control point" : "scan spot")) << "), " << nEventsTotal << " events in total" << G4endl;
+  std::map<G4String,GmVPrimitiveScorer*> scorers = GmScoringMgr::GetInstance()->GetScorers();
+  //--- Results of the whole plan (only beam volumes) or accumulated since the first run (ResetAtDump 0): the sums of the runs are accumulated in the master scorers,
+  //--- and dumped normalised to the accumulated events (summing the files is not exact for the scorers not normalised by event, e.g. ByNFilled)
+  G4bool bAccumulate = ( dumpLevel == 0 || !bReset );
+  if( bAccumulate ) GmScoringRun::ClearAccumulated();
+  G4double nEventsAcc = 0.;
+  GmScoringRun* lastRun = 0;
+  for( size_t is = 0; is < nSeg; is++ ) {
+    RTBeamStateData bsdata = theRTPlanMgr->GetNextBeamStateData( firstSubCPs[is] );
     if( theRTBeamG4PVs.size() != 0 && bsdata.RotAngleZ != 0. ) {
       G4Exception("RTVPlanSource::BeamOnPerBeam","",FatalException,
 		  "Volumes associated to the beam cannot be used with a gantry pitch/limiting device angle != 0 in a beam by beam run");
@@ -472,82 +503,60 @@ void RTVPlanSource::BeamOnPerBeam( std::vector<G4String> wl )
     MoveBeamVolumes( bsdata, G4ThreeVector(0.,0.,-1.), false ); // the run manager closes the geometry
     if( theRTBeamG4PVs.size() != 0 ) G4RunManager::GetRunManager()->GeometryHasBeenModified();
 
-    RTPlanMgr::SetEventIDOffset( firstEvents[ib] );
-    G4String suffixBeam = suffix + ".b" + GmGenUtils::itoa(beamIDs[ib]);
-    GmParameterMgr::GetInstance()->AddParam("GmAnalysisMgr:FileNameSuffix " + suffixBeam, PTstring);
-    G4cout << "RTVPlanSource::BeamOnPerBeam beam " << beamIDs[ib] << " first event " << firstEvents[ib] << " events " << nEvents[ib]
-	   << " gantry angle " << bsdata.RotAngleY/CLHEP::deg << " : files with suffix " << suffixBeam << G4endl;
-    G4String cmdBeamOn = "/run/beamOn " + GmGenUtils::itoa(nEvents[ib]);
+    //--- The scores merged from the workers in the master are accumulated in the master scorers: start each run from zero
+    for( auto ite = scorers.begin(); ite != scorers.end(); ite++ ) ite->second->ResetScores();
+
+    RTPlanMgr::SetEventIDOffset( firstEvents[is] );
+    GmParameterMgr::GetInstance()->AddParamOfDefinedType("GmAnalysisMgr:FileNameSuffix", std::vector<G4String>(1,fileSuffixes[is]), PTstring);
+    G4cout << "RTVPlanSource::BeamOnPerBeam run " << segSuffixes[is] << " first event " << firstEvents[is] << " events " << nEvents[is]
+	   << " gantry angle " << bsdata.RotAngleY/CLHEP::deg << " : files with suffix " << fileSuffixes[is] << G4endl;
+    G4String cmdBeamOn = "/run/beamOn " + GmGenUtils::itoa(nEvents[is]);
     G4UImanager::GetUIpointer()->ApplyCommand( cmdBeamOn.c_str() ); // const char* version: command names are not changed (/run/beamOn is redirected to this method)
+    if( bAccumulate ) {
+      //--- The run is deleted by the run manager at the start of the next run
+      lastRun = dynamic_cast<GmScoringRun*>( const_cast<G4Run*>( G4RunManager::GetRunManager()->GetCurrentRun() ) );
+      if( lastRun ) {
+	lastRun->AccumulateRun();
+	nEventsAcc += nEvents[is];
+	//--- ResetAtDump 0: as in sequential mode, each file contains the results accumulated since the first run (overwrite the ones of this run)
+	if( dumpLevel != 0 ) lastRun->DumpAccumulated( nEventsAcc );
+      }
+    }
   }
   //--- AddParam cannot set an empty value
   GmParameterMgr::GetInstance()->AddParamOfDefinedType("GmAnalysisMgr:FileNameSuffix", std::vector<G4String>(1,suffix), PTstring);
-  MergeBeamSqdoseFiles( suffix, beamIDs, nEvents );
-  GmNumberOfEvent::SetNumberOfEventTotal( nEventsTotal ); // histograms (accumulated in all the beam runs) are normalised at the end of the job to the total number of events
+  if( dumpLevel == 0 && lastRun ) {
+    //--- Only beam volumes: files of the whole plan, and remove the ones of each beam (unless asked to keep them)
+    lastRun->DumpAccumulated( nEventsAcc );
+    G4bool bKeep = GmParameterMgr::GetInstance()->GetNumericValue("RTVPlanSource:KeepBeamFiles",0);
+    if( !bKeep ) RemoveSegmentFiles( fileSuffixes, suffix );
+  }
+  GmNumberOfEvent::SetNumberOfEventTotal( nEventsTotal ); // histograms (accumulated in all the runs) are normalised at the end of the job to the total number of events
   RTPlanMgr::SetEventIDOffset( 0 );
   RTPlanMgr::SetNEventsTotal( -1 );
   bBeamByBeam = false;
-  G4cout << "RTVPlanSource::BeamOnPerBeam: the output of each beam is normalised to the number of events of the beam: the total is the sum of the files multiplied by (events of beam)/" << nEventsTotal << G4endl;
 }
 
 //---------------------------------------------------------------------
-void RTVPlanSource::MergeBeamSqdoseFiles( const G4String& suffix, const std::vector<G4int>& beamIDs, const std::vector<G4int>& nEvents )
+void RTVPlanSource::RemoveSegmentFiles( const std::vector<G4String>& segSuffixes, const G4String& suffix )
 {
-  //--- Sum the sqdose files of the beams (name + suffix + ".b<beam>") into one (name + suffix) exactly (dose: N_b/N_total, dose squares: (N_b/N_total)^2) and remove the per-beam files.
-  //--- A file is taken as sqdose if it is binary, its header event number is the number of events of the beam, and its size is consistent with the number of voxels
-  if( beamIDs.size() < 2 ) return;
-  G4String first = suffix + ".b" + GmGenUtils::itoa(beamIDs[0]);
-  std::vector<G4String> bases;
+  //--- Remove the files <base>+segSuffixes[i] for which the file of the whole plan, <base>+suffix, has been written
   for( const auto& ent : std::filesystem::directory_iterator(".") ) {
     std::string fn = ent.path().filename().string();
-    if( fn.size() > first.size() && fn.compare(fn.size()-first.size(), first.size(), first) == 0 ) bases.push_back( fn.substr(0, fn.size()-first.size()) );
-  }
-  G4double nTotal = 0.;
-  for( size_t ib = 0; ib < nEvents.size(); ib++ ) nTotal += nEvents[ib];
-  for( size_t ibase = 0; ibase < bases.size(); ibase++ ) {
-    std::vector<std::vector<char> > buf;
-    G4bool bOK = true;
-    size_t hsize = 0, n = 0;
-    for( size_t ib = 0; ib < beamIDs.size() && bOK; ib++ ) {
-      G4String fname = bases[ibase] + suffix + ".b" + GmGenUtils::itoa(beamIDs[ib]);
-      std::ifstream fin( fname.c_str(), std::ios::binary );
-      if( !fin.good() ) { bOK = false; break; }
-      buf.push_back( std::vector<char>( (std::istreambuf_iterator<char>(fin)), std::istreambuf_iterator<char>() ) );
-      std::vector<char>& b = buf.back();
-      if( b.size() < 28 ) { bOK = false; break; }
-      float nev; memcpy( &nev, &b[0], 4 );
-      uint64_t nv[3]; memcpy( nv, &b[4], 24 );
-      if( nev != float(nEvents[ib]) || nv[0] == 0 || nv[0] > 100000 || nv[1] > 100000 || nv[2] > 100000 ) { bOK = false; break; }
-      size_t nn = nv[0]*nv[1]*nv[2];
-      if( b.size() < 28 + 8*nn ) { bOK = false; break; }
-      if( ib == 0 ) { n = nn; hsize = b.size() - 8*nn; }
-      else if( nn != n || b.size() != buf[0].size() ) { bOK = false; break; }
-    }
-    if( !bOK ) continue;
-    std::vector<char> out = buf[0];
-    float nevTot = float(nTotal);
-    memcpy( &out[0], &nevTot, 4 );
-    float* vo = reinterpret_cast<float*>( &out[hsize] );
-    for( size_t i = 0; i < 2*n; i++ ) {
-      double v = 0.;
-      for( size_t ib = 0; ib < buf.size(); ib++ ) {
-	float f; memcpy( &f, &buf[ib][hsize + 4*i], 4 );
-	//--- doses are stored as sum(d)/N and dose squares as sum(d^2)/N^2: the exact sum of the beams is obtained with N_b and N_b^2 weights
-	if( i < n ) v += double(f) * nEvents[ib] / nTotal;
-	else v += double(f) * nEvents[ib] * nEvents[ib] / (nTotal*nTotal);
+    for( size_t is = 0; is < segSuffixes.size(); is++ ) {
+      const G4String& ss = segSuffixes[is];
+      if( ss == suffix || fn.size() <= ss.size() || fn.compare(fn.size()-ss.size(), ss.size(), ss) != 0 ) continue;
+      G4String base = fn.substr(0, fn.size()-ss.size());
+      if( std::filesystem::exists( base + suffix ) ) {
+	remove( fn.c_str() );
+	G4cout << "RTVPlanSource::BeamOnPerBeam: file of one beam removed (RTVPlanSource:KeepBeamFiles 0): " << fn << G4endl;
       }
-      float fv = float(v); memcpy( &vo[i], &fv, 4 );
+      break;
     }
-    G4String fout = bases[ibase] + suffix;
-    std::ofstream fo( fout.c_str(), std::ios::binary );
-    fo.write( &out[0], out.size() );
-    fo.close();
-    G4bool bKeep = GmParameterMgr::GetInstance()->GetNumericValue("RTVPlanSource:KeepBeamFiles",0);
-    if( !bKeep ) for( size_t ib = 0; ib < beamIDs.size(); ib++ ) remove( (bases[ibase] + suffix + ".b" + GmGenUtils::itoa(beamIDs[ib])).c_str() );
-    G4cout << "RTVPlanSource::BeamOnPerBeam: sqdose files of the beams summed into " << fout << " (per-beam files " << (bKeep ? "kept" : "removed") << ")" << G4endl;
   }
 }
 
+//---------------------------------------------------------------------
 void RTVPlanSource::AssociatePlanLimitingDeviceAngle( std::vector<G4String> wl )
 {
   // Accept both "VOLUME_NAME" and "SOURCE_NAME VOLUME_NAME". Not fatal here: it is ignored for RTIonPlan (plan type is not yet known)

@@ -482,7 +482,7 @@ G4double GmCompoundScorer::GetNEvents( G4int index )
     case SNET_ByRun:
       return 1;
     case SNET_ByEvent:
-      return GmNumberOfEvent::GetNumberOfEvent();
+      return GetNEventsScored();
     case SNET_ByNFilled:
       //      for( size_t ii = 0; ii < theSubScorers.size(); ii++ ) { //GDEB
 	// G4int nev = theSubScorers[ii]->GetNFilled(index);
@@ -505,4 +505,13 @@ G4double GmCompoundScorer::GetNEvents( G4int index )
 std::map<G4int,size_t> GmCompoundScorer::GetNFilled() const
 {
   return theSubScorers[0]->GetNFilled();
+}
+
+//--------------------------------------------------------------------
+void GmCompoundScorer::ResetScores()
+{
+  GmVPrimitiveScorer::ResetScores();
+  for( size_t ii = 0; ii < theSubScorers.size(); ii++ ) {
+    theSubScorers[ii]->ResetScores();
+  }
 }

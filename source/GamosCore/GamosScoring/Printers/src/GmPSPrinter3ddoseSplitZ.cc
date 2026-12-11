@@ -56,7 +56,7 @@ void GmPSPrinter3ddoseSplitZ::Write3ddoseHeader(unsigned int iz)
   Gm3ddoseHeader head;
 
   //----- Print number of events in origin
-  G4double nev = GmNumberOfEvent::GetNumberOfEvent();
+  G4double nev = GmVPrimitiveScorer::GetNEventsScored();
   head.SetNumberOfEvents( nev );
 
   unsigned int nx = thePhantomParam->GetNoVoxelsX();
@@ -156,7 +156,7 @@ void GmPSPrinter3ddoseSplitZ::Write3ddose( G4THitsMap<G4double>* RunMap, GmVPrim
   G4int nvoxX = thePhantomParam->GetNoVoxelsX();
   
   //----- Loop to all voxels and print dose
-  G4double nev = GmNumberOfEvent::GetNumberOfEvent();
+  G4double nev = GmVPrimitiveScorer::GetNEventsScored();
   std::map<G4int,G4double*>* scorerMap = RunMap->GetMap();
   G4int nvoxelFirst = nvoxelsXY*iz;
   G4int nvoxelLast = nvoxelsXY*(iz+1);

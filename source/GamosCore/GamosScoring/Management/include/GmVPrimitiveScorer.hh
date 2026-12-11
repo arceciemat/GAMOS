@@ -172,6 +172,19 @@ public:
   void ClearSumV_tmp();
   void ClearNFilled_tmp();
 
+  //--- Clear all the sums accumulated in this scorer (but not the run hits map, see GmScoringRun::ResetAllScorers)
+  virtual void ResetScores();
+  //--- Number of events since the scorers were last reset (GmNumberOfEvent minus the events at the last reset)
+  static G4double GetNEventsScored();
+  //--- Start counting the scored events from now (called when the scorers are reset)
+  static void ResetNEventsScored();
+  //--- Accumulation of the sums of several runs (multithreading master, see GmScoringRun::AccumulateRun)
+  void AddToAccumulated();
+  void ClearAccumulated();
+  //--- Replace the sums by the accumulated ones (to dump them), and restore them
+  void LoadAccumulated();
+  void UnloadAccumulated();
+
   virtual void PrintAll();
   void EndOfEvent(G4HCofThisEvent*);
   void DrawAll();
@@ -238,6 +251,18 @@ public:
   
 private:
   G4double GetError( G4int index, G4double sumWX, G4double nEvents );
+  static G4ThreadLocal G4double theNEventsAtReset;
+  //--- Sums accumulated in several runs, and sums of the current run while the accumulated ones are loaded
+  std::map<G4int,G4double> theAccSumV2;
+  std::map<G4int,size_t> theAccNFilled;
+  std::map<G4int, mid> theAccSpectrumSumV;
+  std::map<G4int, mid> theAccSpectrumSumV2;
+  std::map<G4int,G4double> theKeptSumV2;
+  std::map<G4int,size_t> theKeptNFilled;
+  std::map<G4int,G4double> theKeptError;
+  std::map<G4int, mid* > theKeptSpectrumSumV;
+  std::map<G4int, mid* > theKeptSpectrumSumV2;
+  std::map<G4int, mid* > theKeptSpectrumError;
 
   //## score spectrum
 public:  

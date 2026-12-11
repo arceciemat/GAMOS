@@ -36,8 +36,19 @@ class RTPlanMgr
 
   void CalculateMetersetEvts();
   //--- Beam by beam run (multithreading, see RTVPlanSource::BeamOnPerBeam): the plan is divided in one run per beam
-  //--- Fills, for each beam with events, its index, the ID of its first event, its number of events and its first sub control point
-  void GetBeamEventRanges( std::vector<G4int>& beamIDs, std::vector<G4int>& firstEvents, std::vector<G4int>& nEvents, std::vector<G4int>& firstSubCPs ) const;
+  //--- Divides the plan in segments (iLevel 1: beams, 2: control points, 3: scan spots) and fills, for each segment with events,
+  //--- its file name suffix (.b<BEAM>, .b<BEAM>.cp<CP> or .b<BEAM>.cp<CP>.ss<SPOT>), the ID of its first event, its number of events and its first sub control point
+  void GetSegmentEventRanges( G4int iLevel, std::vector<G4String>& suffixes, std::vector<G4int>& firstEvents, std::vector<G4int>& nEvents, std::vector<G4int>& firstSubCPs ) const;
+  //--- Finest level at which the scorers are dumped (DumpAtBeam: 1, DumpAtControlPoint: 2, DumpAtScanSpot: 3, none: 0)
+  G4int GetDumpLevel() const {
+    return bDumpAtScanSpot ? 3 : ( bDumpAtCP ? 2 : ( bDumpAtBeam ? 1 : 0 ) );
+  }
+  G4int GetNDumpLevels() const {
+    return G4int(bDumpAtBeam) + G4int(bDumpAtCP) + G4int(bDumpAtScanSpot);
+  }
+  G4bool IsResetAtDump() const {
+    return bResetAtDump;
+  }
   //--- Total number of events of the plan (instead of the one of the run) and ID of the first event of the run
   static void SetNEventsTotal( G4int nev ) { theNEventsTotal = nev; }
   static void SetEventIDOffset( G4int off ) { theEventIDOffset = off; }
@@ -117,6 +128,7 @@ private:
   G4bool bDumpAtBeam;
   G4bool bDumpAtCP;
   G4bool bDumpAtScanSpot;
+  G4bool bResetAtDump;
   G4double theLastBeamCHANGEDSubCPEvt;
   G4double theLastControlPointCHANGEDSubCPEvt; 
 

@@ -42,7 +42,7 @@ GmSqdoseHeader* GmPSPrinterSqdose::BuildSqdoseHeader()
   //  G4cout << " GmPSPrinterSqdose::WriteSqdoseHeader " << G4endl; //GDEB
   GmSqdoseHeader* header = new GmSqdoseHeader;
 
-  float nev = GmNumberOfEvent::GetNumberOfEvent();
+  float nev = GmVPrimitiveScorer::GetNEventsScored();
   header->SetNumberOfEvents( nev );
 
   thePhantomParams = GmGeometryUtils::GetInstance()->GetPhantomParams( TRUE );

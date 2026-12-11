@@ -29,6 +29,7 @@
 #include "GmScoringMgr.hh"
 #include "GmScoringVerbosity.hh"
 #include "GamosCore/GamosScoring/Management/include/GmVPrimitiveScorer.hh"
+#include "GamosCore/GamosUtils/include/GmNumberOfEvent.hh"
 #include "G4SDManager.hh"
 
 #include "G4MultiFunctionalDetector.hh"
@@ -291,4 +292,66 @@ void GmScoringRun::Merge(const G4Run* aRun)
   }
 
   G4Run::Merge(aRun);
+}
+
+//-----------------------------------------------------------------
+void GmScoringRun::ResetAllScorers()
+{
+  for( size_t ii = 0; ii < theRunMap.size(); ii++ ) {
+    theRunMap[ii]->clear();
+  }
+  std::map<G4String,GmVPrimitiveScorer*> scorers = theScoringMgr->GetScorers();
+  for( auto ite = scorers.begin(); ite != scorers.end(); ite++ ) {
+    ite->second->ResetScores();
+  }
+  GmVPrimitiveScorer::ResetNEventsScored();
+}
+
+//-----------------------------------------------------------------
+std::map<G4String, std::map<G4int,G4double> > GmScoringRun::theAccRunMaps;
+
+//-----------------------------------------------------------------
+void GmScoringRun::AccumulateRun()
+{
+  std::map<G4String,GmVPrimitiveScorer*> scorers = theScoringMgr->GetScorers();
+  for( size_t ii = 0; ii < theRunMap.size(); ii++ ) {
+    std::map<G4int,G4double>& acc = theAccRunMaps[theCollName[ii]];
+    std::map<G4int,G4double*>* runMap = theRunMap[ii]->GetMap();
+    for( auto ite = runMap->begin(); ite != runMap->end(); ite++ ) acc[ite->first] += *(ite->second);
+  }
+  for( auto ite = scorers.begin(); ite != scorers.end(); ite++ ) {
+    ite->second->AddToAccumulated();
+  }
+}
+
+//-----------------------------------------------------------------
+void GmScoringRun::DumpAccumulated( G4double nEvents )
+{
+  std::map<G4String,GmVPrimitiveScorer*> scorers = theScoringMgr->GetScorers();
+  if( scorers.size() == 0 ) return;
+  //--- The master normalises to the total number of events if it is set
+  GmNumberOfEvent::SetNumberOfEventTotal( nEvents );
+  for( size_t ii = 0; ii < theRunMap.size(); ii++ ) {
+    G4THitsMap<G4double>* accMap = new G4THitsMap<G4double>( theRunMap[ii]->GetSDname(), theRunMap[ii]->GetName() );
+    std::map<G4int,G4double>& acc = theAccRunMaps[theCollName[ii]];
+    for( auto ite = acc.begin(); ite != acc.end(); ite++ ) accMap->set( ite->first, ite->second );
+    GmVPrimitiveScorer* scorer = scorers[theRunMap[ii]->GetName()];
+    scorer->LoadAccumulated();
+    scorer->Normalize(accMap);
+    scorer->CalculateErrors(accMap);
+    scorer->DumpAll(accMap);
+    scorer->UnloadAccumulated();
+    delete accMap;
+  }
+  GmNumberOfEvent::SetNumberOfEventTotal( -1 );
+}
+
+//-----------------------------------------------------------------
+void GmScoringRun::ClearAccumulated()
+{
+  theAccRunMaps.clear();
+  std::map<G4String,GmVPrimitiveScorer*> scorers = GmScoringMgr::GetInstance()->GetScorers();
+  for( auto ite = scorers.begin(); ite != scorers.end(); ite++ ) {
+    ite->second->ClearAccumulated();
+  }
 }

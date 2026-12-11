@@ -48,6 +48,14 @@ public:
   // - Dump All HitsMap of this RUN.
   //   This method calls G4THisMap::PrintAll() for individual HitsMap.
   void DumpAllScorers();
+  //--- Clear the run hits maps and the sums of all scorers, and start counting the events for the normalisation from now
+  //    (used to dump the scores of a part of the run, e.g. each RTPlan control point, see RTPlanMgr::DumpHistosAndScorers)
+  void ResetAllScorers();
+  //--- Multithreading master, run divided in several runs (RTVPlanSource::BeamOnPerBeam): add the scores of this run to the ones accumulated in the previous runs,
+  //    dump the accumulated scores (normalised to nEvents, the number of events of the accumulated runs) and clear them
+  void AccumulateRun();
+  void DumpAccumulated( G4double nEvents );
+  static void ClearAccumulated();
 
   G4THitsMap<G4double>* GetRunMap(GmVPrimitiveScorer* scorer );
 
@@ -55,6 +63,7 @@ private:
   std::vector<G4String> theCollName;
   std::vector<G4int> theCollID;
   std::vector<G4THitsMap<G4double>*> theRunMap;
+  static std::map<G4String, std::map<G4int,G4double> > theAccRunMaps; // accumulated value of each index, for each collection
   GmScoringMgr* theScoringMgr;
 };
 

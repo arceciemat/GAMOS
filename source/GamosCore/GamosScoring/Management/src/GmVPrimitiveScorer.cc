@@ -323,13 +323,103 @@ void GmVPrimitiveScorer::ClearNFilled_tmp()
 }
 
 //--------------------------------------------------------------------
+G4ThreadLocal G4double GmVPrimitiveScorer::theNEventsAtReset = 0.;
+
+//--------------------------------------------------------------------
+G4double GmVPrimitiveScorer::GetNEventsScored()
+{
+  return GmNumberOfEvent::GetNumberOfEvent() - theNEventsAtReset;
+}
+
+//--------------------------------------------------------------------
+void GmVPrimitiveScorer::ResetNEventsScored()
+{
+  theNEventsAtReset = GmNumberOfEvent::GetNumberOfEvent();
+}
+
+//--------------------------------------------------------------------
+void GmVPrimitiveScorer::ResetScores()
+{
+  theSumV_tmp.clear();
+  theNFilled_tmp.clear();
+  theSumV2.clear();
+  theError.clear();
+  theNFilled.clear();
+  sumALL = 0.;
+  for( auto ite = theSpectrumSumV_tmp.begin(); ite != theSpectrumSumV_tmp.end(); ite++ ) delete ite->second;
+  theSpectrumSumV_tmp.clear();
+  for( auto ite = theSpectrumSumV.begin(); ite != theSpectrumSumV.end(); ite++ ) delete ite->second;
+  theSpectrumSumV.clear();
+  for( auto ite = theSpectrumSumV2.begin(); ite != theSpectrumSumV2.end(); ite++ ) delete ite->second;
+  theSpectrumSumV2.clear();
+  for( auto ite = theSpectrumError.begin(); ite != theSpectrumError.end(); ite++ ) delete ite->second;
+  theSpectrumError.clear();
+}
+
+//--------------------------------------------------------------------
+void GmVPrimitiveScorer::AddToAccumulated()
+{
+  for( auto ite = theSumV2.begin(); ite != theSumV2.end(); ite++ ) theAccSumV2[ite->first] += ite->second;
+  for( auto ite = theNFilled.begin(); ite != theNFilled.end(); ite++ ) theAccNFilled[ite->first] += ite->second;
+  for( auto ite = theSpectrumSumV.begin(); ite != theSpectrumSumV.end(); ite++ ) {
+    mid& acc = theAccSpectrumSumV[ite->first];
+    for( auto itb = ite->second->begin(); itb != ite->second->end(); itb++ ) acc[itb->first] += itb->second;
+  }
+  for( auto ite = theSpectrumSumV2.begin(); ite != theSpectrumSumV2.end(); ite++ ) {
+    mid& acc = theAccSpectrumSumV2[ite->first];
+    for( auto itb = ite->second->begin(); itb != ite->second->end(); itb++ ) acc[itb->first] += itb->second;
+  }
+}
+
+//--------------------------------------------------------------------
+void GmVPrimitiveScorer::ClearAccumulated()
+{
+  theAccSumV2.clear();
+  theAccNFilled.clear();
+  theAccSpectrumSumV.clear();
+  theAccSpectrumSumV2.clear();
+}
+
+//--------------------------------------------------------------------
+void GmVPrimitiveScorer::LoadAccumulated()
+{
+  //--- Keep the current sums, and put copies of the accumulated ones in their place (the dump normalises them)
+  std::swap( theSumV2, theKeptSumV2 );
+  std::swap( theNFilled, theKeptNFilled );
+  std::swap( theError, theKeptError );
+  std::swap( theSpectrumSumV, theKeptSpectrumSumV );
+  std::swap( theSpectrumSumV2, theKeptSpectrumSumV2 );
+  std::swap( theSpectrumError, theKeptSpectrumError );
+  theSumV2 = theAccSumV2;
+  theNFilled = theAccNFilled;
+  for( auto ite = theAccSpectrumSumV.begin(); ite != theAccSpectrumSumV.end(); ite++ ) theSpectrumSumV[ite->first] = new mid(ite->second);
+  for( auto ite = theAccSpectrumSumV2.begin(); ite != theAccSpectrumSumV2.end(); ite++ ) theSpectrumSumV2[ite->first] = new mid(ite->second);
+}
+
+//--------------------------------------------------------------------
+void GmVPrimitiveScorer::UnloadAccumulated()
+{
+  for( auto ite = theSpectrumSumV.begin(); ite != theSpectrumSumV.end(); ite++ ) delete ite->second;
+  for( auto ite = theSpectrumSumV2.begin(); ite != theSpectrumSumV2.end(); ite++ ) delete ite->second;
+  for( auto ite = theSpectrumError.begin(); ite != theSpectrumError.end(); ite++ ) delete ite->second;
+  theSumV2.clear(); theNFilled.clear(); theError.clear();
+  theSpectrumSumV.clear(); theSpectrumSumV2.clear(); theSpectrumError.clear();
+  std::swap( theSumV2, theKeptSumV2 );
+  std::swap( theNFilled, theKeptNFilled );
+  std::swap( theError, theKeptError );
+  std::swap( theSpectrumSumV, theKeptSpectrumSumV );
+  std::swap( theSpectrumSumV2, theKeptSpectrumSumV2 );
+  std::swap( theSpectrumError, theKeptSpectrumError );
+}
+
+//--------------------------------------------------------------------
 G4double GmVPrimitiveScorer::GetNEvents( G4int index ){
   //  G4cout << index << " GmVPrimitiveScorer::GetNEvents( " << theNEventsType << G4endl; //GDEB
   switch (theNEventsType) {
     case SNET_ByRun:
       return 1;
     case SNET_ByEvent:
-      return GmNumberOfEvent::GetNumberOfEvent();
+      return GetNEventsScored();
     case SNET_ByNFilled:
       return theNFilled[index];
   }
@@ -692,14 +782,14 @@ void GmVPrimitiveScorer::NormalizeSpectrum( G4bool bInverse )
     mid* sumV2Idx = itemm2->second;
     G4double nev = GetNEvents( index );
     G4double normFactor = nev*theUnit;
+    if ( bInverse ) {
+      normFactor = 1./normFactor; // once per index (inverting it for each bin alternated the normalisation of the bins)
+    }
     for( mid::iterator item = sumVIdx->begin(); item != sumVIdx->end(); item++ ) {
       G4int ibin = item->first;
 #ifndef GAMOS_NO_VERBOSE
       if( ScoringVerb(debugVerb) ) G4cout << GetName() << " " << index << " " << ibin << " NormalizeSpectrum SUM_bef " <<  sumVIdx->at(ibin) << " V2 " << sumV2Idx->at(ibin) << G4endl;
 #endif
-      if ( bInverse ) {
-	normFactor = 1./normFactor;
-      }
       G4double sumX = (item->second) / normFactor;
       (*sumVIdx)[ibin] = sumX;
       (*sumV2Idx)[ibin] = sumV2Idx->at(ibin) / (normFactor*normFactor);

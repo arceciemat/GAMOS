@@ -36,8 +36,10 @@ public:
   virtual void AssociatePlanLimitingDeviceAngle( std::vector<G4String> wl );
   virtual void DefineAcceleratorVolume( std::vector<G4String> wl );
   void AssociateBeamVolumes( std::vector<G4String> wl );
-  void MergeBeamSqdoseFiles( const G4String& suffix, const std::vector<G4int>& beamIDs, const std::vector<G4int>& nEvents );
+  //--- Remove the files <base>+segSuffixes[i] of the beams, if the file of the whole plan <base>+suffix exists
+  void RemoveSegmentFiles( const std::vector<G4String>& segSuffixes, const G4String& suffix );
   //--- Multithreading with volumes associated to the beam (e.g. range shifter): run the plan with one run (/run/beamOn) for each beam
+  //--- Multithreading with DumpAtBeam/DumpAtControlPoint/DumpAtScanSpot: run the plan with one run for each beam/control point/scan spot
   //--- Arguments: SOURCE_NAME TOTAL_NUMBER_OF_EVENTS
   void BeamOnPerBeam( std::vector<G4String> wl );
   
