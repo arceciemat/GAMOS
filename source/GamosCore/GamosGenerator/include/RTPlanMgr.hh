@@ -17,6 +17,7 @@ class G4Event;
 class GmParameterMgr;
 class GmNumericDistributionLinLin;
 class GmAnalysisMgr;
+class GmScoringRun;
 class G4EventManager;
 class G4RunManager;
 
@@ -59,6 +60,9 @@ class RTPlanMgr
   void FillRTIonHistoControlPoint( G4int hNum, const RTBeamStateData& spdata );
 
   void DumpHistosAndScorers( G4int iType );
+  //--- Sequential mode with dumps: at the end of the run dump the last beam / control point / scan spot with its suffix,
+  //    and the whole plan in the files without suffix (called by GmScoringUA::EndOfRunAction, see GmScoringRun::SetEndOfRunDumper)
+  void DumpAtEndOfRun( GmScoringRun* scrun );
   //-  void DumpHistosAndScorersBeam();
   void DumpHistosAndScorersControlPoint();
   void DumpHistosAndScorersSubControlPoint();

@@ -481,17 +481,16 @@ void RTVPlanSource::BeamOnPerBeam( std::vector<G4String> wl )
   size_t nSeg = segSuffixes.size();
 
   G4String suffix = GmParameterMgr::GetInstance()->GetStringValue("GmAnalysisMgr:FileNameSuffix","");
-  //--- Name of the files of each segment: with dumps, as in sequential mode, the last one has no added suffix (it is written at the end of the job in sequential mode)
+  //--- Name of the files of each segment (the files without added suffix contain the whole plan)
   std::vector<G4String> fileSuffixes;
   for( size_t is = 0; is < nSeg; is++ ) {
-    fileSuffixes.push_back( ( dumpLevel != 0 && is == nSeg-1 ) ? suffix : suffix + segSuffixes[is] );
+    fileSuffixes.push_back( suffix + segSuffixes[is] );
   }
   G4cout << "RTVPlanSource::BeamOnPerBeam " << nSeg << " runs (one per " << (level == 1 ? "beam" : (level == 2 ? "control point" : "scan spot")) << "), " << nEventsTotal << " events in total" << G4endl;
   std::map<G4String,GmVPrimitiveScorer*> scorers = GmScoringMgr::GetInstance()->GetScorers();
-  //--- Results of the whole plan (only beam volumes) or accumulated since the first run (ResetAtDump 0): the sums of the runs are accumulated in the master scorers,
+  //--- Results of the whole plan, and accumulated since the first run (ResetAtDump 0): the sums of the runs are accumulated in the master scorers,
   //--- and dumped normalised to the accumulated events (summing the files is not exact for the scorers not normalised by event, e.g. ByNFilled)
-  G4bool bAccumulate = ( dumpLevel == 0 || !bReset );
-  if( bAccumulate ) GmScoringRun::ClearAccumulated();
+  GmScoringRun::ClearAccumulated();
   G4double nEventsAcc = 0.;
   GmScoringRun* lastRun = 0;
   for( size_t is = 0; is < nSeg; is++ ) {
@@ -512,24 +511,25 @@ void RTVPlanSource::BeamOnPerBeam( std::vector<G4String> wl )
 	   << " gantry angle " << bsdata.RotAngleY/CLHEP::deg << " : files with suffix " << fileSuffixes[is] << G4endl;
     G4String cmdBeamOn = "/run/beamOn " + GmGenUtils::itoa(nEvents[is]);
     G4UImanager::GetUIpointer()->ApplyCommand( cmdBeamOn.c_str() ); // const char* version: command names are not changed (/run/beamOn is redirected to this method)
-    if( bAccumulate ) {
+    {
       //--- The run is deleted by the run manager at the start of the next run
       lastRun = dynamic_cast<GmScoringRun*>( const_cast<G4Run*>( G4RunManager::GetRunManager()->GetCurrentRun() ) );
       if( lastRun ) {
 	lastRun->AccumulateRun();
 	nEventsAcc += nEvents[is];
 	//--- ResetAtDump 0: as in sequential mode, each file contains the results accumulated since the first run (overwrite the ones of this run)
-	if( dumpLevel != 0 ) lastRun->DumpAccumulated( nEventsAcc );
+	if( dumpLevel != 0 && !bReset ) lastRun->DumpAccumulated( nEventsAcc );
       }
     }
   }
   //--- AddParam cannot set an empty value
   GmParameterMgr::GetInstance()->AddParamOfDefinedType("GmAnalysisMgr:FileNameSuffix", std::vector<G4String>(1,suffix), PTstring);
-  if( dumpLevel == 0 && lastRun ) {
-    //--- Only beam volumes: files of the whole plan, and remove the ones of each beam (unless asked to keep them)
+  if( lastRun ) {
+    //--- Files of the whole plan
     lastRun->DumpAccumulated( nEventsAcc );
+    //--- Only beam volumes: remove the files of each beam (unless asked to keep them)
     G4bool bKeep = GmParameterMgr::GetInstance()->GetNumericValue("RTVPlanSource:KeepBeamFiles",0);
-    if( !bKeep ) RemoveSegmentFiles( fileSuffixes, suffix );
+    if( dumpLevel == 0 && !bKeep ) RemoveSegmentFiles( fileSuffixes, suffix );
   }
   GmNumberOfEvent::SetNumberOfEventTotal( nEventsTotal ); // histograms (accumulated in all the runs) are normalised at the end of the job to the total number of events
   RTPlanMgr::SetEventIDOffset( 0 );

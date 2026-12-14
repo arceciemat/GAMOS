@@ -178,6 +178,8 @@ public:
   static G4double GetNEventsScored();
   //--- Start counting the scored events from now (called when the scorers are reset)
   static void ResetNEventsScored();
+  static G4double GetNEventsAtReset() { return theNEventsAtReset; }
+  static void SetNEventsAtReset( G4double nev ) { theNEventsAtReset = nev; }
   //--- Accumulation of the sums of several runs (multithreading master, see GmScoringRun::AccumulateRun)
   void AddToAccumulated();
   void ClearAccumulated();

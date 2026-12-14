@@ -309,6 +309,7 @@ void GmScoringRun::ResetAllScorers()
 
 //-----------------------------------------------------------------
 std::map<G4String, std::map<G4int,G4double> > GmScoringRun::theAccRunMaps;
+std::function<void(GmScoringRun*)> GmScoringRun::theEndOfRunDumper;
 
 //-----------------------------------------------------------------
 void GmScoringRun::AccumulateRun()
@@ -331,6 +332,9 @@ void GmScoringRun::DumpAccumulated( G4double nEvents )
   if( scorers.size() == 0 ) return;
   //--- The master normalises to the total number of events if it is set
   GmNumberOfEvent::SetNumberOfEventTotal( nEvents );
+  //--- Sequential mode: normalise to all the events of the run, not only the ones since the scorers were last reset
+  G4double nEventsAtReset = GmVPrimitiveScorer::GetNEventsAtReset();
+  GmVPrimitiveScorer::SetNEventsAtReset( 0. );
   for( size_t ii = 0; ii < theRunMap.size(); ii++ ) {
     G4THitsMap<G4double>* accMap = new G4THitsMap<G4double>( theRunMap[ii]->GetSDname(), theRunMap[ii]->GetName() );
     std::map<G4int,G4double>& acc = theAccRunMaps[theCollName[ii]];
@@ -343,6 +347,7 @@ void GmScoringRun::DumpAccumulated( G4double nEvents )
     scorer->UnloadAccumulated();
     delete accMap;
   }
+  GmVPrimitiveScorer::SetNEventsAtReset( nEventsAtReset );
   GmNumberOfEvent::SetNumberOfEventTotal( -1 );
 }
 

@@ -14,6 +14,7 @@
 #include "G4Event.hh"
 #include "G4THitsMap.hh"
 #include <vector>
+#include <functional>
 
 class GmVPrimitiveScorer;
 class GmScoringMgr;
@@ -56,6 +57,10 @@ public:
   void AccumulateRun();
   void DumpAccumulated( G4double nEvents );
   static void ClearAccumulated();
+  //--- Function that dumps the scorers at the end of the run instead of DumpAllScorers (e.g. RTPlan dumps per control point, sequential mode:
+  //    last control point and whole plan, see RTPlanMgr::DumpAtEndOfRun)
+  static void SetEndOfRunDumper( std::function<void(GmScoringRun*)> fun ) { theEndOfRunDumper = fun; }
+  static std::function<void(GmScoringRun*)> GetEndOfRunDumper() { return theEndOfRunDumper; }
 
   G4THitsMap<G4double>* GetRunMap(GmVPrimitiveScorer* scorer );
 
@@ -64,6 +69,7 @@ private:
   std::vector<G4int> theCollID;
   std::vector<G4THitsMap<G4double>*> theRunMap;
   static std::map<G4String, std::map<G4int,G4double> > theAccRunMaps; // accumulated value of each index, for each collection
+  static std::function<void(GmScoringRun*)> theEndOfRunDumper;
   GmScoringMgr* theScoringMgr;
 };
 

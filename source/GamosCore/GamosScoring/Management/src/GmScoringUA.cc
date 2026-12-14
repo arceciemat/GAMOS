@@ -33,8 +33,12 @@ void GmScoringUA::EndOfRunAction(const G4Run* aRun )
 
   //- GmScoringRun object.
   GmScoringRun* scrun = (GmScoringRun*)aRun;
-  //--- Dump all scored quantities involved in GmScoringRun.
-  scrun->DumpAllScorers();
+  //--- Dump all scored quantities involved in GmScoringRun (or let the registered dumper do it, e.g. RTPlan dumps per control point)
+  if( GmScoringRun::GetEndOfRunDumper() ) {
+    GmScoringRun::GetEndOfRunDumper()( scrun );
+  } else {
+    scrun->DumpAllScorers();
+  }
   //---
   //  GmScoringMgr::GetInstance()->PrintAllScorers();
 

@@ -16,6 +16,7 @@
 #include "GamosCore/GamosGeometry/include/GmModuleJaws.hh"
 #include "GamosCore/GamosGeometry/include/GmModuleMLC.hh"
 #include "GamosCore/GamosScoring/Management/include/GmScoringRun.hh"
+#include "GamosCore/GamosScoring/Management/include/GmVPrimitiveScorer.hh"
 
 #include "G4RunManager.hh"
 #include "G4Threading.hh"
@@ -96,6 +97,11 @@ void RTPlanMgr::Initialize()
     bDumpAtBeam = false;
     bDumpAtCP = false;
     bDumpAtScanSpot = false;
+  }
+  //--- Sequential mode: the last beam / control point / scan spot and the whole plan are dumped at the end of the run
+  if( !G4Threading::IsMultithreadedApplication() && GetDumpLevel() != 0 ) {
+    GmScoringRun::ClearAccumulated();
+    GmScoringRun::SetEndOfRunDumper( [](GmScoringRun* scrun){ RTPlanMgr::GetInstance()->DumpAtEndOfRun( scrun ); } );
   }
   
   /*  if( GmParameterMgr::GetInstance()->GetNumericValue(name+":PlotBeamStates",0)) {
@@ -814,6 +820,28 @@ void RTPlanMgr::DumpHistosAndScorersBeam( G4bool bIsBeam )
 */
 
 //------------------------------------------------------------------------
+void RTPlanMgr::DumpAtEndOfRun( GmScoringRun* scrun )
+{
+  //--- Last beam / control point / scan spot, with its suffix (unless it was already dumped, e.g. at the last scan spot when the run asks for more events than the plan has)
+  if( theLastControlPointCHANGEDSubCPEvt != -1 && theLastBeamCHANGEDSubCPEvt != -1
+      && ( !bResetAtDump || GmVPrimitiveScorer::GetNEventsScored() > 0 ) ) {
+    if( bDumpAtBeam ) DumpHistosAndScorers(1);
+    if( bDumpAtCP ) DumpHistosAndScorers(2);
+    if( bDumpAtScanSpot ) DumpHistosAndScorers(3);
+  }
+  //--- Whole plan, in the files without suffix
+  if( GenerVerb(warningVerb) ) G4cout << "@@@@  RTPlanMgr::DumpAtEndOfRun whole plan: files without beam/control point suffix" << G4endl;
+  if( bResetAtDump ) {
+    //--- sums of all the dumps, normalised to all the events of the run
+    scrun->DumpAccumulated( GmNumberOfEvent::GetNumberOfEvent() );
+  } else {
+    //--- the scorers have not been reset: they contain the whole plan
+    scrun->DumpAllScorers();
+  }
+  GmScoringRun::ClearAccumulated();
+}
+
+//------------------------------------------------------------------------
 void RTPlanMgr::DumpHistosAndScorers( G4int iType )
 {
   G4String suffix = theParamMgr->GetStringValue("GmAnalysisMgr:FileNameSuffix","");
@@ -837,7 +865,11 @@ void RTPlanMgr::DumpHistosAndScorers( G4int iType )
   GmScoringRun* scrun = (GmScoringRun*)aRun;
   scrun->DumpAllScorers();
   //--- Each file contains only the dose of this beam / control point / scan spot, normalised to its number of events
-  if( bResetAtDump ) scrun->ResetAllScorers();
+  //    (the sums are accumulated to dump the whole plan at the end of the run, see DumpAtEndOfRun)
+  if( bResetAtDump ) {
+    scrun->AccumulateRun();
+    scrun->ResetAllScorers();
+  }
   
   std::map<G4String, GmAnalysisMgr*> analInstances = GmAnalysisMgr::GetAllInstances();
   std::set<G4String> fileFormats = GmAnalysisMgr::GetFileFormats();
