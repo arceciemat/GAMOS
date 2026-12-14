@@ -85,7 +85,7 @@ int main(int argc,char** argv)
       } else if( argvstr == "-sqdoseType" ) {
 	theSqdoseType = argv[ii+1];
       } else if( argvstr == "-bNo0Dose" ) {
-	bNo0Dose = G4bool(argv[ii+1]);
+	bNo0Dose = G4bool(GmGenUtils::GetValue(argv[ii+1])); // not G4bool(argv[ii+1]): a pointer is always true, so "-bNo0Dose 0" was also true
 	GmSqdose::SetNo0Dose(bNo0Dose);
       } else if( argvstr == "-verb" ) {
 	G4String verbstr = "GmReadDICOMVerbosity " + G4String(argv[ii+1]);
@@ -134,7 +134,7 @@ int main(int argc,char** argv)
       dose2 = new GmSqdose();
       dose2->Read(wl[0]);
       if( multFactor != 1. ) *dose2 *= multFactor;
-      nevents += dose->GetHeader()->GetNumberOfEvents();
+      nevents += dose2->GetHeader()->GetNumberOfEvents();
       *dose += *dose2;
       //      G4cout << " adding doses " << nevents << G4endl;
       delete dose2;
