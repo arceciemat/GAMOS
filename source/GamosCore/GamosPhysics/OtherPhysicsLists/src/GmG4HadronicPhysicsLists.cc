@@ -267,26 +267,26 @@ void GmG4HadronicPhysicsLists::ReplacePhysicsList(const G4String& name)
 
   } else if (hadPhysName == "QGSP_INCLXX") {
 
-    SetBuilderList0(true);
+    SetBuilderList0(true, false); // ion physics is G4IonINCLXXPhysics
     fHadronPhys.push_back( new G4HadronPhysicsINCLXX(verboseLevel));
     fHadronPhys.push_back( new G4IonINCLXXPhysics(verboseLevel));
     
   } else if (hadPhysName == "QGSP_INCLXX_HP") {
     
-    SetBuilderList0(true);
+    SetBuilderList0(true, false); // ion physics is G4IonINCLXXPhysics
     //    G4HadronPhysicsINCLXX(const G4String& name, const G4bool quasiElastic=true, const G4bool neutronHP=false, const G4bool ftfp=false);
     fHadronPhys.push_back( new G4HadronPhysicsINCLXX("G4HadronPhysicsINCLXX",true,true,false));
     fHadronPhys.push_back( new G4IonINCLXXPhysics(verboseLevel));
     
   } else if (hadPhysName == "FTFP_INCLXX") {
     
-    SetBuilderList0(true);
+    SetBuilderList0(true, false); // ion physics is G4IonINCLXXPhysics
     fHadronPhys.push_back( new G4HadronPhysicsINCLXX("G4HadronPhysicsINCLXX",true,false,true));
     fHadronPhys.push_back( new G4IonINCLXXPhysics(verboseLevel));
 
   } else if (hadPhysName == "FTFP_INCLXX_HP") {
 
-    SetBuilderList0(true);
+    SetBuilderList0(true, false); // ion physics is G4IonINCLXXPhysics
     fHadronPhys.push_back( new G4HadronPhysicsINCLXX("G4HadronPhysicsINCLXX",true,true,true));
     fHadronPhys.push_back( new G4IonINCLXXPhysics(verboseLevel));
 
@@ -302,7 +302,7 @@ void GmG4HadronicPhysicsLists::ReplacePhysicsList(const G4String& name)
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-void GmG4HadronicPhysicsLists::SetBuilderList0(G4bool flagHP)
+void GmG4HadronicPhysicsLists::SetBuilderList0(G4bool flagHP, G4bool flagIonPhysics)
 {
   fHadronPhys.push_back( new G4EmExtraPhysics(verboseLevel));
   if(flagHP) {
@@ -311,7 +311,9 @@ void GmG4HadronicPhysicsLists::SetBuilderList0(G4bool flagHP)
     fHadronPhys.push_back( new G4HadronElasticPhysics(verboseLevel) );
   }
   fHadronPhys.push_back( new G4StoppingPhysics(verboseLevel));
-  fHadronPhys.push_back( new G4IonPhysics(verboseLevel));
+  if(flagIonPhysics) {
+    fHadronPhys.push_back( new G4IonPhysics(verboseLevel));
+  }
   if(!flagHP) {
     fHadronPhys.push_back( new G4NeutronTrackingCut(verboseLevel));
   }

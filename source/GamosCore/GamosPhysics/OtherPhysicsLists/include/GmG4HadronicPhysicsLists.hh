@@ -31,7 +31,7 @@ public:
   
 private:
 
-  void SetBuilderList0(G4bool flagHP = false);
+  void SetBuilderList0(G4bool flagHP = false, G4bool flagIonPhysics = true); // flagIonPhysics=false if the list adds its own ion physics
   void SetBuilderList1(G4bool flagHP = false);
   void SetBuilderList2();
 
