@@ -1133,6 +1133,7 @@ std::pair< std::map<size_t,GmHisto1*>,std::map<size_t,GmHisto1*> > DCMGetOrganIn
 {
   mh doseHistos;
   mh doseVolumeHistos;
+  std::map<size_t,G4int> nVoxelsPerSt; // all voxels of each structure (also those with dose = 0), to normalize Dose-Volume histograms
   std::set<G4int> ists;
 
   size_t nVoxelX_st = theStructIDImage->GetNoVoxelsX();
@@ -1241,6 +1242,7 @@ std::pair< std::map<size_t,GmHisto1*>,std::map<size_t,GmHisto1*> > DCMGetOrganIn
       }
       GmHisto1* hisD = theAnaMgr->GetHisto1D(90000+ist*1000+1);
       hisD->Fill(log10dose);
+      nVoxelsPerSt[ist]++;
       GmHisto1* hisDV = theAnaMgr->GetHisto1D(90000+ist*1000+2);
       for( G4int ih = 1; ih < hisDV->GetNbinsX(); ih++ ){
 	//       	if( log10dose != 0 && ih != 0) G4cout << theClassifNames[ist] << " "<< ih << " FILLDV " <<  hisDV->GetBinLowEdge(ih)<<  "  < " << log10dose << G4endl; //GDEB
@@ -1254,27 +1256,22 @@ std::pair< std::map<size_t,GmHisto1*>,std::map<size_t,GmHisto1*> > DCMGetOrganIn
     }
   }
   
-  //--- NORMALIZE Dose-Volume HISTOS TO 100
+  //--- NORMALIZE Dose-Volume HISTOS TO 100 = ALL THE VOXELS OF THE STRUCTURE
+  //    (not only those with dose > 0: their number depends on the statistics if the structure is partially irradiated)
   G4double doseTVmax = -DBL_MAX;
   std::map<size_t,GmHisto1*>::const_iterator ite;
   for( ite = doseVolumeHistos.begin(); ite != doseVolumeHistos.end(); ite++ ) {
     GmHisto1* hisDV = (*ite).second;
-    //--- no voxel with dose above the histogram minimum (e.g. a structure with no dose): all bins are 0,
-    //    they are not normalized (it would be 0/0 = nan)
-    if( hisDV->GetBinContent(1) == 0. ) {
-      if( DicomVerb(infoVerb) ) G4cout << " Dose-Volume histogram " << hisDV->GetName() << " is empty: it is not normalized " << G4endl;
-      continue;
-    }
+    G4double nVoxelsSt = nVoxelsPerSt[(*ite).first]; // > 0: histogram is created when the first voxel is found
+    //--- all voxels have dose >= 0: the histogram starts at 100 %
+    if( !bLog && hisDV->GetBinLowEdge(1) <= 0. ) hisDV->SetBinContent(1, nVoxelsSt );
     for( G4int ih = hisDV->GetNbinsX()-1; ih > 0; ih-- ){
-      //  if ( ih == 10 )  G4cout << " NORM hisDV " << hisDV->GetBinContent(ih) << " -> " << hisDV->GetBinContent(ih) * 100./ hisDV->GetBinContent(1) << G4endl;  //GDEB
-      hisDV->SetBinContent(ih, hisDV->GetBinContent(ih) * 100./ hisDV->GetBinContent(1) );
-      //      G4cout << " NORM DONE hisDV " << hisDV->GetBinContent(ih) << " " << hisDV->GetBinContent(1) << G4endl; //GDEB
+      hisDV->SetBinContent(ih, hisDV->GetBinContent(ih) * 100./ nVoxelsSt );
       //--- GET MAXIMUM OF HISTOGRAMS DOSE-VOLUMES TO DEFINE xInit
       if( hisDV->GetBinContent(ih) >= 5 ) {
 	doseTVmax = max(doseTVmax, hisDV->GetBinLowEdge(ih)+hisDV->GetBinWidth(ih));
       }
     }
-    //    (*hisDV) *= 100./ hisDV->GetBinContent(1);
   }
 
   theCanvasSizeXY = 1000;
@@ -2010,21 +2007,21 @@ std::pair<G4double,G4double> DCMGetOrganInfo::GetDosimVolume(std::map<size_t,mmd
 		  "",
 		  JustWarning,
 		  (theClassifNames[id]+": Dose requested = "+ GmGenUtils::ftoa(dose) + " is bigger than dose in any voxel = " + GmGenUtils::ftoa((*(voxelDoseErrors1.rbegin())).first)).c_str());
-      NVox = voxelDoseErrors1.size();
+      NVox = 0; // no voxel receives this dose
     } else {
       NVox = (std::distance(ite1,voxelDoseErrors1.end()));
     }
     G4double volume = float(NVox)/voxelDoseErrors1.size();
     //    G4cout << dosimVal << " " << dose << " DOSIMQ V " << volume << "= " << NVox << "/" << voxelDoseErrors1.size() << G4endl; //GDEB
     
-    G4double doseErr = (*ite1).second;
+    G4double doseErr = ( ite1 != voxelDoseErrors1.end() ) ? (*ite1).second : (*(voxelDoseErrors1.rbegin())).second; // if no voxel receives this dose, error of the maximum dose
     ite1 = voxelDoseErrors1.upper_bound(dose+doseErr); // bigger than
     if( ite1 == voxelDoseErrors1.end() ) {
       G4Exception("DCMGetOrganInfo::GetDosimVolume",
 		  "",
 		  JustWarning,
 		  (theClassifNames[id]+": Dose requested = "+ GmGenUtils::ftoa(dose) + " is bigger than dose in any voxel = " + GmGenUtils::ftoa((*(voxelDoseErrors1.rbegin())).first)).c_str());
-      NVox = voxelDoseErrors1.size();
+      NVox = 0; // no voxel receives this dose
     } else {
       NVox = (std::distance(ite1,voxelDoseErrors1.end()));
     }
@@ -2035,7 +2032,7 @@ std::pair<G4double,G4double> DCMGetOrganInfo::GetDosimVolume(std::map<size_t,mmd
 		  "",
 		  JustWarning,
 		  (theClassifNames[id]+": Dose requested = "+ GmGenUtils::ftoa(dose) + " is bigger than dose in any voxel = " + GmGenUtils::ftoa((*(voxelDoseErrors1.rbegin())).first)).c_str());
-      NVox = voxelDoseErrors1.size();
+      NVox = 0; // no voxel receives this dose
     } else {
       NVox = (std::distance(ite1,voxelDoseErrors1.end()));
     }
@@ -2087,7 +2084,7 @@ std::pair<G4double,G4double> DCMGetOrganInfo::GetDosimVolume(std::map<size_t,mmd
 		    "",
 		    JustWarning,
 		    (theClassifNames[id]+": Dose requested = "+ GmGenUtils::ftoa(dose) + " is bigger than dose in any voxel = " + GmGenUtils::ftoa((*(voxelDoseErrors1.rbegin())).first)).c_str());
-	NVox = voxelDoseErrors1.size();
+	NVox = 0; // no voxel receives this dose
       } else {
 	NVox = (std::distance(ite1,voxelDoseErrors1.end()));
       }
