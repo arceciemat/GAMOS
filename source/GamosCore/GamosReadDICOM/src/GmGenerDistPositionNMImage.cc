@@ -8,6 +8,7 @@
 #include "GamosCore/GamosBase/Base/include/GmParameterMgr.hh"
 #include "CLHEP/Random/RandFlat.h"
 #include "G4GeometryTolerance.hh"
+#include <algorithm>
 
 //------------------------------------------------------------------------
 GmGenerDistPositionNMImage::GmGenerDistPositionNMImage()
@@ -24,7 +25,8 @@ void GmGenerDistPositionNMImage::Initialise()
   G4double* activities = nmData->GetActivities();
   G4double probSUM = 0.;
   G4int nvox = nmData->GetNoVoxels();
-  std::multiset<G4double> probT;
+  theProb.clear();
+  theProb.reserve( nvox );
   G4double maxActivity = -DBL_MAX;
   for( G4int ii = 0; ii < nvox; ii++ ) {
     maxActivity = std::max(maxActivity,activities[ii]);
@@ -36,14 +38,12 @@ void GmGenerDistPositionNMImage::Initialise()
     G4double acti = activities[ii];
     if( acti < minActivity ) acti = 0.;
     probSUM += acti;
-    probT.insert(probSUM);
+    theProb.push_back(probSUM);
     //    G4cout << ii << " PROBT " << probSUM << G4endl; //GDEB
   }
 
-  std::multiset<G4double>::iterator ite ;
-  for( ite = probT.begin(); ite != probT.end(); ite++ ) {
-    theProb.insert((*ite)/probSUM); 
-    //    G4cout << std::distance(probT.begin(),ite) << " THEPROB " << (*ite)/probSUM << " " << *ite << G4endl; //GDEB
+  for( size_t ii = 0; ii < theProb.size(); ii++ ) {
+    theProb[ii] /= probSUM;
   }
   theNVoxelX = nmData->GetNoVoxelsX();
   theNVoxelY = nmData->GetNoVoxelsY();
@@ -62,11 +62,7 @@ void GmGenerDistPositionNMImage::Initialise()
     G4int nvz = copyNo/theNVoxelX/theNVoxelY % theNVoxelZ;
        G4cout << " PIXEL " << copyNo << " " << nvx << " " << nvy << " " << nvz << " " << activities[ii] << " " << G4endl; //GDEB
        } 
-  std::multiset<G4double>::iterator ite2;
-  for( ite = theProb.begin(); ite != theProb.end(); ite++ ) {
-    ite2 = ite; ite2--;
-    //    if( ite != theProb.begin() )   G4cout << "  PROBSUM " << std::distance(theProb.begin(),ite) << " " << *ite << " > " << *ite-*ite2 << G4endl;//GDEB
-    } */
+  */
 } 
 
 
@@ -129,8 +125,8 @@ G4ThreeVector GmGenerDistPositionNMImage::GeneratePosition( GmParticleSource* )
 		     -theVoxelDimZ/2. + CLHEP::RandFlat::shoot()*theVoxelDimZ );
   //----- Select randomly a voxel
   G4double randN = CLHEP::RandFlat::shoot();
-  std::multiset<G4double>::iterator ite = theProb.upper_bound( randN );
-  G4int copyNo = std::distance( theProb.begin(), ite );
+  // binary search in a sorted vector (with a std::multiset std::distance had to go through all the previous voxels at each event)
+  G4int copyNo = std::upper_bound( theProb.begin(), theProb.end(), randN ) - theProb.begin();
 
   //  G4cout << " COPY " << copyNo << " " << theProb.size() << " FROM " << randN << G4endl; //GDEB
   G4int nvx = copyNo % theNVoxelX;

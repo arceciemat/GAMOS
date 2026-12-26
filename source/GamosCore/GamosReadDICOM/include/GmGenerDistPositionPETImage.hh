@@ -6,7 +6,7 @@
 class GmParticleSource;
 class G4PhantomParameterisation;
 #include "G4AffineTransform.hh"
-#include <set>
+#include <vector>
 
 
 class GmGenerDistPositionPETImage : public GmVGenerDistPosition
@@ -27,7 +27,7 @@ private:
   G4double theMinX, theMinY, theMinZ;
   G4double theVoxelDimX, theVoxelDimY, theVoxelDimZ;
   unsigned int theNVoxelX, theNVoxelY, theNVoxelZ;
-  std::multiset<G4double> theProb;
+  std::vector<G4double> theProb; // cumulative probability of each voxel: index = voxel copy number
   G4ThreeVector theCentre;
   G4RotationMatrix theRotation;
 };
