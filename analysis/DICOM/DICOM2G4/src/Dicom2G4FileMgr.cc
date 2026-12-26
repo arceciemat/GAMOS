@@ -21,6 +21,29 @@
 #include "GamosCore/GamosUtils/include/GmFileIn.hh"
 #include "GamosCore/GamosUtils/include/GmGenUtils.hh"
 
+#include "G4RunManager.hh"
+#include "G4VUserDetectorConstruction.hh"
+#include "G4VModularPhysicsList.hh"
+#include "G4EmStandardPhysics.hh"
+#include "G4EmStandardPhysics_option1.hh"
+#include "G4EmStandardPhysics_option2.hh"
+#include "G4EmStandardPhysics_option3.hh"
+#include "G4EmStandardPhysics_option4.hh"
+#include "G4EmLivermorePhysics.hh"
+#include "G4EmPenelopePhysics.hh"
+#include "G4EmCalculator.hh"
+#include "G4NistManager.hh"
+#include "G4Material.hh"
+#include "G4Box.hh"
+#include "G4LogicalVolume.hh"
+#include "G4PVPlacement.hh"
+#include "G4ParticleTable.hh"
+#include "G4tgrFileReader.hh"
+#include "G4tgbMaterialMgr.hh"
+#include "G4Version.hh"
+#include "CLHEP/Units/SystemOfUnits.h"
+#include <iomanip>
+
 #include "dcmtk/dcmdata/dcdeftag.h"
 #include "dcmtk/dcmdata/dcuid.h"
 
@@ -84,6 +107,34 @@ void Dicom2G4FileMgr::Convert( G4String fileName )
     } else if( wl[0] == ":CT2D" ) {
       CheckNColumns(wl,3);
       DicomReaderCT::AddCT2Density(wl);
+      //----- HU -> SPR mode
+    } else if( wl[0] == ":CT2SPR" ) {
+      CheckNColumns(wl,3);
+      DicomReaderCT::AddCT2SPR(wl);
+    } else if( wl[0] == ":SPR_ENER" ) {
+      CheckNColumns(wl,2);
+      DicomReaderCT::SetSPREnergy(wl);
+    } else if( wl[0] == ":SPR_PARTICLE" ) {
+      CheckNColumns(wl,2);
+      DicomReaderCT::SetSPRParticle(wl);
+    } else if( wl[0] == ":MATE_SPRMASS" ) {
+      CheckNColumns(wl,3);
+      DicomReaderCT::AddMaterialSPRMass(wl);
+    } else if( wl[0] == ":SPRMASS_ENER" ) {
+      CheckNColumns(wl,3);
+      DicomReaderCT::SetSPRMassEnergy(wl);
+    } else if( wl[0] == ":SPR_GEOM" ) {
+      CheckNColumns(wl,2);
+      theSPRGeomFiles.push_back(wl[1]);
+    } else if( wl[0] == ":SPR_EM_PHYSICS" ) {
+      CheckNColumns(wl,2);
+      theSPREMPhysics = wl[1];
+    } else if( wl[0] == ":SPR_MIDPOINT_MAXSTEP" ) {
+      CheckNColumns(wl,2);
+      DicomReaderCT::SetSPRMidpointMaxStep(wl);
+    } else if( wl[0] == ":SPRMASS_FILE" ) {
+      CheckNColumns(wl,2);
+      ReadSPRMassFile(wl[1]);
     } else {      
       G4Exception("Dicom2G4FileMgr::Convert",
 		  "",
@@ -93,9 +144,43 @@ void Dicom2G4FileMgr::Convert( G4String fileName )
     
   }
 
+  //----- HU -> SPR mode: compute s_m of the materials
+  if( DicomReaderCT::IsSPRMode() && theSPRGeomFiles.size() != 0 ) {
+    ComputeSPRMass();
+  } else if( theSPRGeomFiles.size() != 0 ) {
+    G4Exception("Dicom2G4FileMgr::Convert",
+		"",
+		JustWarning,
+		":SPR_GEOM given without :CT2SPR lines, it is ignored");
+  }
+
   //----- Process files
   ProcessFiles();
   
+}
+
+//-----------------------------------------------------------------------------
+void Dicom2G4FileMgr::ReadSPRMassFile( G4String fileName )
+{
+  //----- File written by GmSPRMassTableUA: :SPRMASS_ENER and :MATE_SPRMASS lines
+  GmFileIn fin = GmFileIn::GetInstance(fileName, true);
+  std::vector<G4String> wl;
+  for( ;; ) {
+    if( ! fin.GetWordsInLine(wl) ) break;
+    if( wl[0] == ":MATE_SPRMASS" ) {
+      CheckNColumns(wl,3);
+      DicomReaderCT::AddMaterialSPRMass(wl);
+    } else if( wl[0] == ":SPRMASS_ENER" ) {
+      CheckNColumns(wl,3);
+      DicomReaderCT::SetSPRMassEnergy(wl);
+    } else {
+      G4Exception("Dicom2G4FileMgr::ReadSPRMassFile",
+		  "",
+		  FatalErrorInArgument,
+		  G4String("UNKNOWN TAG IN FILE " + fileName + " : " + wl[0] + " (only :MATE_SPRMASS and :SPRMASS_ENER are allowed)").c_str());
+    }
+  }
+  fin.Close();
 }
 
 //-----------------------------------------------------------------------------
@@ -260,6 +345,9 @@ void Dicom2G4FileMgr::ProcessFiles()
   
   DicomMgr::GetInstance()->OperateAll();
 
+  //----- HU -> SPR mode: the density image holds the SPR until here; convert it to density with the material of each voxel
+  if( theCTReaderAll != 0 ) theCTReaderAll->ConvertSPRToDensity();
+
   DumpToTextFile();
 
 }
@@ -420,3 +508,128 @@ void Dicom2G4FileMgr::DumpToTextFile()
 
 }
 
+
+//=============================================================================
+//----- HU -> SPR mode: s_m of each :MATE material, computed with Geant4
+namespace {
+  class SPRWorld : public G4VUserDetectorConstruction {
+  public:
+    G4VPhysicalVolume* Construct() override {
+      G4Material* vac = G4NistManager::Instance()->FindOrBuildMaterial("G4_Galactic");
+      G4Box* box = new G4Box("SPRWorld",1.*CLHEP::m,1.*CLHEP::m,1.*CLHEP::m);
+      G4LogicalVolume* lv = new G4LogicalVolume(box,vac,"SPRWorld");
+      return new G4PVPlacement(0,G4ThreeVector(),lv,"SPRWorld",0,false,0);
+    }
+  };
+  class SPRPhysics : public G4VModularPhysicsList {
+  public:
+    SPRPhysics( const G4String& opt ) {
+      SetVerboseLevel(0);
+      if( opt == "opt0" || opt == "standard" ) {
+	RegisterPhysics(new G4EmStandardPhysics(0));
+      } else if( opt == "opt1" ) {
+	RegisterPhysics(new G4EmStandardPhysics_option1(0));
+      } else if( opt == "opt2" ) {
+	RegisterPhysics(new G4EmStandardPhysics_option2(0));
+      } else if( opt == "opt3" ) {
+	RegisterPhysics(new G4EmStandardPhysics_option3(0));
+      } else if( opt == "opt4" ) {
+	RegisterPhysics(new G4EmStandardPhysics_option4(0));
+      } else if( opt == "livermore" ) {
+	RegisterPhysics(new G4EmLivermorePhysics(0));
+      } else if( opt == "penelope" ) {
+	RegisterPhysics(new G4EmPenelopePhysics(0));
+      } else {
+	G4Exception("Dicom2G4FileMgr::ComputeSPRMass",
+		    "",
+		    FatalErrorInArgument,
+		    ("Unknown :SPR_EM_PHYSICS " + opt + " , options are: opt0 (= standard), opt1, opt2, opt3, opt4, livermore, penelope").c_str());
+      }
+    }
+  };
+}
+
+//-----------------------------------------------------------------------------
+void Dicom2G4FileMgr::ComputeSPRMass()
+{
+  G4double energy = DicomReaderCT::GetSPREnergy();
+  G4String partName = DicomReaderCT::GetSPRParticle();
+  if( energy <= 0. ) {
+    G4Exception("Dicom2G4FileMgr::ComputeSPRMass",
+		"",
+		FatalErrorInArgument,
+		":SPR_GEOM needs the energy of the :CT2SPR curve, add a line :SPR_ENER, e.g. :SPR_ENER 219*MeV");
+  }
+
+  //--- read the material files (before G4tgbMaterialMgr is created, as it copies the materials when created)
+  G4tgrFileReader* tgrReader = G4tgrFileReader::GetInstance();
+  for( size_t ii = 0; ii < theSPRGeomFiles.size(); ii++ ) {
+    tgrReader->AddTextFile(theSPRGeomFiles[ii]);
+  }
+  tgrReader->ReadFiles();
+
+  //--- build the :MATE materials
+  std::map<G4double, G4String> mates = DicomReaderCT::GetMaterials();
+  std::vector<G4Material*> g4mates;
+  G4String missing;
+  for( std::map<G4double, G4String>::const_iterator ite = mates.begin(); ite != mates.end(); ite++ ) {
+    G4String name = (*ite).second;
+    if( DicomReaderCT::HasMaterialSPRMass(name) ) {
+      g4mates.push_back(0); // given explicitly with :MATE_SPRMASS
+      continue;
+    }
+    G4Material* mate = G4tgbMaterialMgr::GetInstance()->FindOrBuildG4Material(name, false);
+    if( !mate ) mate = G4NistManager::Instance()->FindOrBuildMaterial(name, false, false);
+    if( !mate ) missing += " " + name;
+    g4mates.push_back(mate);
+  }
+  if( missing != "" ) {
+    G4Exception("Dicom2G4FileMgr::ComputeSPRMass",
+		"",
+		FatalErrorInArgument,
+		("Materials of :MATE lines not found in :SPR_GEOM files nor in Geant4 NIST materials:" + missing + " (or give them with :MATE_SPRMASS)").c_str());
+  }
+  G4Material* water = G4NistManager::Instance()->FindOrBuildMaterial("G4_WATER");
+
+  //--- minimal Geant4 job to build the EM tables
+  G4RunManager* runMgr = G4RunManager::GetRunManager();
+  if( !runMgr ) runMgr = new G4RunManager;
+  runMgr->SetVerboseLevel(0);
+  runMgr->SetUserInitialization(new SPRWorld);
+  runMgr->SetUserInitialization(new SPRPhysics(theSPREMPhysics));
+  runMgr->Initialize();
+  runMgr->BeamOn(0);
+
+  G4ParticleDefinition* part = G4ParticleTable::GetParticleTable()->FindParticle(partName);
+  if( !part ) {
+    G4Exception("Dicom2G4FileMgr::ComputeSPRMass",
+		"",
+		FatalErrorInArgument,
+		("Particle not found: " + partName + " (:SPR_PARTICLE)").c_str());
+  }
+  G4EmCalculator emCalc;
+  G4double dedxW = emCalc.ComputeTotalDEDX(energy, part, water) / water->GetDensity();
+  if( dedxW <= 0. ) {
+    G4Exception("Dicom2G4FileMgr::ComputeSPRMass",
+		"",
+		FatalException,
+		"Stopping power of G4_WATER is 0");
+  }
+
+  G4cout << G4endl << "@@@ DICOM2G4: s_m = (S/rho)_mate / (S/rho)_G4_WATER at " << energy/CLHEP::MeV << " MeV " << partName
+	 << " , EM physics " << theSPREMPhysics << " , " << G4Version << G4endl
+	 << "@@@ G4_WATER S/rho= " << dedxW/(CLHEP::MeV*CLHEP::cm2/CLHEP::g) << " MeV cm2/g I= " << water->GetIonisation()->GetMeanExcitationEnergy()/CLHEP::eV << " eV" << G4endl
+	 << "@@@ MATERIAL  S_M  I(eV)" << G4endl;
+  size_t im = 0;
+  for( std::map<G4double, G4String>::const_iterator ite = mates.begin(); ite != mates.end(); ite++, im++ ) {
+    G4Material* mate = g4mates[im];
+    if( !mate ) {
+      G4cout << "@@@ " << (*ite).second << " GIVEN_WITH_:MATE_SPRMASS" << G4endl;
+      continue;
+    }
+    G4double sm = emCalc.ComputeTotalDEDX(energy, part, mate) / mate->GetDensity() / dedxW;
+    DicomReaderCT::SetMaterialSPRMass( (*ite).second, sm );
+    G4cout << "@@@ " << (*ite).second << " " << std::setprecision(7) << sm << " " << mate->GetIonisation()->GetMeanExcitationEnergy()/CLHEP::eV << G4endl;
+  }
+  DicomReaderCT::SetSPRMassEnergy( energy, partName );
+}

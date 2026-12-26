@@ -10,6 +10,7 @@
 #include "GmReadDICOMVerbosity.hh"
 #include "GmBuildPhantomStructuresUA.hh"
 #include "GmDumpMateG4dcmUA.hh"
+#include "GmSPRMassTableUA.hh"
 #include "GmGenerDistPositionInPhantomVoxels.hh"
 #include "GmGenerDistPositionInStPhantomVoxels.hh"
 #include "GmGenerDistPositionPETImage.hh"
@@ -34,6 +35,7 @@ PLUGINSVC_FACTORY(GmReadDICOMVerbosity,GmVVerbosity*())
 
 PLUGINSVC_FACTORY(GmBuildPhantomStructuresUA,GmUserAction*())
 PLUGINSVC_FACTORY(GmDumpMateG4dcmUA,GmUserAction*())
+PLUGINSVC_FACTORY(GmSPRMassTableUA,GmUserAction*())
 
 PLUGINSVC_FACTORY(GmGenerDistPositionInPhantomVoxels,GmVGenerDistPosition*())
 PLUGINSVC_FACTORY(GmGenerDistPositionInStPhantomVoxels,GmVGenerDistPosition*())
@@ -88,6 +90,7 @@ DEFINE_GAMOS_CLASSIFIER(GmClassifierByPhantomStructure);
 DEFINE_GAMOS_CLASSIFIER(GmClassifierCrossPhantom);
 
 DEFINE_GAMOS_USER_ACTION(GmDumpMateG4dcmUA);
+DEFINE_GAMOS_USER_ACTION(GmSPRMassTableUA);
 
 #include "GamosCore/GamosBase/Base/include/GmVerbosityFactory.hh"
 #include "GmReadDICOMVerbosity.hh"

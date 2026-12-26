@@ -50,6 +50,11 @@ public:
   
 private:
   void CheckNColumns(std::vector<G4String> wl, size_t vsizeTh );
+  void ReadSPRMassFile( G4String fileName );
+  // HU -> SPR mode: compute s_m = (S/rho)_mate/(S/rho)_water of each :MATE material from the :SPR_GEOM files
+  void ComputeSPRMass();
+  std::vector<G4String> theSPRGeomFiles;
+  G4String theSPREMPhysics = "opt3"; // opt3 and opt4 give the same s_m (ICRU90 water), opt3 is faster
 
 public:
   G4bool bFileOutByUser;

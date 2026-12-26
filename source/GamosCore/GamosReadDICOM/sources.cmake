@@ -10,6 +10,7 @@ gamos_add_module(GamosCore_GamosReadDICOM
     GmClassifierCrossPhantom.hh
     GmCrossPhantomGeometry.hh
     GmDumpMateG4dcmUA.hh
+    GmSPRMassTableUA.hh
     GmGenerDistPositionInMaterialPhantomVoxels.hh
     GmGenerDistPositionInPhantomVoxels.hh
     GmGenerDistPositionInStPhantomVoxels.hh
@@ -45,6 +46,7 @@ gamos_add_module(GamosCore_GamosReadDICOM
     GmClassifierCrossPhantom.cc
     GmCrossPhantomGeometry.cc
     GmDumpMateG4dcmUA.cc
+    GmSPRMassTableUA.cc
     GmGenerDistPositionInMaterialPhantomVoxels.cc
     GmGenerDistPositionInPhantomVoxels.cc
     GmGenerDistPositionInStPhantomVoxels.cc
