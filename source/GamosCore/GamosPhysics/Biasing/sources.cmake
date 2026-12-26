@@ -22,6 +22,7 @@ gamos_add_module(GamosCore_GamosPhysics_Biasing
     GmBiasingMgr.hh
     GmBiasingOperatorFactory.hh
     GmBiasingVerbosity.hh
+    GmEWBSAtRestAnnihilation.hh
     GmEWBSSplittingProcess.hh
     GmGenericBiasingPhysics.hh
     GmVBiasingOperator.hh
@@ -48,6 +49,7 @@ gamos_add_module(GamosCore_GamosPhysics_Biasing
     GmBiasingMgr.cc
     GmBiasingOperatorFactory.cc
     GmBiasingVerbosity.cc
+    GmEWBSAtRestAnnihilation.cc
     GmEWBSSplittingProcess.cc
     GmGenericBiasingPhysics.cc
     GmVBiasingOperator.cc

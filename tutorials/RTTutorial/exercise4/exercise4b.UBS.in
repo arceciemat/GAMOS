@@ -23,8 +23,8 @@
 /gamos/setParam boper:NSplit 100
 /gamos/setParam boper:BiasPrimaryOnly 0
 /gamos/setParam boper:BiasOnlyOnce 1
-/gamos/physics/biasing/createOperator boper BremsSplitting
-/gamos/physics/biasing/addParticleProcesses2Oper e- eBrem boper
+# Creates the operator and biases the bremsstrahlung of e- and e+
+/gamos/physics/biasing/createRTOperator boper UBS
 
 /run/initialize
 

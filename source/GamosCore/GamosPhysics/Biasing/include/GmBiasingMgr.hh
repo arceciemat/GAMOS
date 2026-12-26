@@ -27,6 +27,8 @@ private:
   static GmBiasingMgr* GetInstance();
 
   void CreateOperator(std::vector<G4String> params );
+  // -- Create an operator for radiotherapy accelerators (UBS, DBS or EWBS) and add the processes it needs
+  void CreateRTOperator(std::vector<G4String> params );
   void AssocOper2LogVol(std::vector<G4String> params );
   void AddProcesses2Oper(std::vector<G4String> params );
   void AddParticles2Oper(std::vector<G4String> params );

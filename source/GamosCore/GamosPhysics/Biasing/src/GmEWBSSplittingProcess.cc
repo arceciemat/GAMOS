@@ -69,17 +69,19 @@ GmEWBSSplittingProcess::PostStepDoIt(const G4Track& aTrack, const G4Step& aStep)
  
   pParticleChange->Initialize(aTrack);
 
-  if( aTrack.GetWeight() < theMinimumWeight ) return pParticleChange;
-  double posZ = aStep.GetPreStepPoint()->GetPosition().z();
-#ifndef BEAMZPOS
-  if( posZ > thePlaneMinZ || posZ < thePlaneMaxZ ) return pParticleChange;
-#else
-  if( posZ < thePlaneMinZ || posZ > thePlaneMaxZ ) return pParticleChange;
-#endif
+  if( aTrack.GetTrackStatus() == fStopAndKill ) return pParticleChange; // called also for killed tracks (StronglyForced)
+  if( aTrack.GetWeight() < theMinimumWeight*(1.-1.e-6) ) return pParticleChange;
+  // position at the end of the step: split when the particle reaches the plane, as in EGS DBS
+  // (with the start of the step the particle would do one more step before being split)
+  double posZ = aTrack.GetPosition().z();
+  const G4double tolZ = 1.e-6*CLHEP::mm; // the plane is usually at a volume boundary
+  if( posZ > thePlaneMinZ+tolZ || posZ < thePlaneMaxZ ) return pParticleChange;
     
 #ifndef GAMOS_NO_VERBOSE
   if( BiasingVerb(debugVerb) ) G4cout << &aTrack << " GmEWBSSplittingProcess::PostStepDoIt  weight " << aTrack.GetWeight() << G4endl;
 #endif
+
+  if( aTrack.GetMomentumDirection().z() >= 0. ) return pParticleChange; // split only if going downstream, as in EGS DBS
 
   //----- If reached OutOfWorld do not split
   if( !aStep.GetPostStepPoint()->GetPhysicalVolume() ) return pParticleChange;

@@ -26,9 +26,9 @@
 /gamos/setParam boper:NKill 100
 /gamos/setParam boper:XDim 5.*cm
 /gamos/setParam boper:YDim 5.*cm
-/gamos/setParam boper:ZPos 100.*cm
-/gamos/physics/biasing/createOperator boper DirBremsSplitting
-/gamos/physics/biasing/addParticleProcesses2Oper e- eBrem boper
+/gamos/setParam boper:ZPos -100.*cm
+# Creates the operator and biases the bremsstrahlung of e- and e+
+/gamos/physics/biasing/createRTOperator boper DBS
 
 /run/initialize
 

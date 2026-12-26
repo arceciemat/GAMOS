@@ -12,11 +12,6 @@
 GmBOptnEWCompton::GmBOptnEWCompton(G4String name)
 : GmVEWBiasingOperation(name)
 {
-#ifndef BEAMZPOS
-  theRRZ = GmParameterMgr::GetInstance()->GetNumericValue("EWBS:RussianRoulettePlaneZ",-DBL_MAX);
-#else
-  theRRZ = GmParameterMgr::GetInstance()->GetNumericValue("EWBS:RussianRoulettePlaneZ",DBL_MAX);
-#endif
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -48,9 +43,9 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
   G4int nSplit = fNSplit;
   
   //--> NON FAT PHOTON
-  if( track->GetWeight() < 1. ) {
-    if( track->GetVolume()->GetLogicalVolume()->GetMaterial()->GetDensity() < theGasDensity ) {
-      //--> IN GAS: NO SPLIT
+  if( !IsFat( track->GetWeight() ) ) {
+    if( IsInGas( track ) || IsBelowRRPlane( track ) ) {
+      //--> IN GAS OR BELOW THE RUSSIAN ROULETTE PLANE: NORMAL INTERACTION, NO SPLIT
       nSplit = 1;
       //-     gammaWeight *= fNSplit;
 #ifndef GAMOS_NO_VERBOSE
@@ -94,6 +89,7 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
   G4int nCalls = 1;
   G4bool bGammaAccepted = false;
   G4int nGammaAccepted = 0;
+  G4double localEDep = 0.;
   while ( nCalls <= nSplit ) {
     newHistory = "";
     G4VParticleChange* processFinalState = callingProcess->GetWrappedProcess()->PostStepDoIt(*track, *step);
@@ -104,13 +100,16 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
     if( BiasingVerb(testVerb) ) G4cout << " GmBOptnEWCompton NSECOS0 " <<  processFinalState->GetNumberOfSecondaries() << G4endl;
 #endif
         
+    localEDep += processFinalState->GetLocalEnergyDeposit();
     //---- TREAT gamma 
     bGammaAccepted = false;
     G4double newWeight = gammaWeight/nSplit;
     G4ParticleChangeForGamma* actualParticleChange =
       ( G4ParticleChangeForGamma* ) processFinalState ;
     // IN PLANE OR RR
-    if( IsInPlane( actualParticleChange->GetProposedMomentumDirection(), track->GetPosition() ) ) {
+    if( actualParticleChange->GetTrackStatus() == fStopAndKill || actualParticleChange->GetProposedKineticEnergy() <= 0. ) {
+      // gamma absorbed: nothing to keep
+    } else if( IsInPlane( actualParticleChange->GetProposedMomentumDirection(), track->GetPosition() ) ) {
       nGammaAccepted++;
       bGammaAccepted = true;
       //      newWeight = gammaWeight/nSplit;
@@ -186,16 +185,11 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
 
     }
     
-    G4double trackZ = track->GetPosition().z();
     for( int ie = 0; ie < processFinalState->GetNumberOfSecondaries(); ie++) {
       G4Track* secoTrack = processFinalState->GetSecondary(ie);
       //---- PLAY RR WITH SECONDARY ELECTRONS IF GAMMA IS FAT
       if( secoTrack->GetDefinition() == G4Electron::Electron() ) {
-#ifndef BEAMZPOS
-	if( nSplit > 1 && trackZ < theRRZ ) { // no RR on e- below RR plane
-#else
-	if( nSplit > 1 && trackZ > theRRZ ) { // no RR on e- below RR plane
-#endif
+	if( nSplit > 1 && !IsBelowRRPlane( track ) ) { // no RR on e- below RR plane
 	  G4double randn = CLHEP::RandFlat::shoot();
 	  if( randn < fNSplitInv ) {
 	    if( !bParticleChangeInit ) {
@@ -203,7 +197,7 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
 	      bParticleChangeInit = true;
 	    }
 	    addTrackVector.push_back( secoTrack );
-	    secoTrack->SetWeight( 1. );
+	    secoTrack->SetWeight( gammaWeight/nSplit*fNSplit );
 #ifndef GAMOS_NO_VERBOSE
 	    if( BiasingVerb(testVerb) ) {
 	      G4cout << fParticleChange.GetNumberOfSecondaries() << " GmBOptnEWCompton e- ACCEPTED by RR " << secoTrack->GetWeight() << " " << secoTrack->GetKineticEnergy() << " N=" << addTrackVector.size() << G4endl;
@@ -222,6 +216,7 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
 	  }
 	} else {
 	  addTrackVector.push_back( secoTrack );
+	  secoTrack->SetWeight( gammaWeight/nSplit );
 	}
       	
       } else {
@@ -232,7 +227,7 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
 	    bParticleChangeInit = true;
 	  }
 	  addTrackVector.push_back( secoTrack );
-	  secoTrack->SetWeight( gammaWeight/fNSplit );
+	  secoTrack->SetWeight( gammaWeight/nSplit );
 #ifndef GAMOS_NO_VERBOSE
 	  if( BiasingVerb(testVerb) ) {
 	    G4cout << fParticleChange.GetNumberOfSecondaries() << " GmBOptnEWCompton fluo gamma  ACCEPTED in plane " <<  gammaWeight/fNSplit  << " N=" << addTrackVector.size() <<  G4endl; 
@@ -247,7 +242,7 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
 	      bParticleChangeInit = true;
 	    }
 	    addTrackVector.push_back( secoTrack );
-	    secoTrack->SetWeight( gammaWeight );
+	    secoTrack->SetWeight( gammaWeight/nSplit*fNSplit );
 #ifndef GAMOS_NO_VERBOSE
 	    if( BiasingVerb(testVerb) ) {
 	      G4cout << fParticleChange.GetNumberOfSecondaries() << " GmBOptnEWCompton fluo gamma ACCEPTED by RR increase weight " << gammaWeight  << " N=" << addTrackVector.size() << G4endl; 
@@ -285,6 +280,8 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
 #endif  
   }
   
+  fParticleChange.ProposeLocalEnergyDeposit( localEDep/nSplit*gammaWeight/track->GetWeight() );
+  fParticleChange.SetSecondaryWeightByProcess(true);
   // -- we are done:
   G4int nSecos = addTrackVector.size();
   fParticleChange.SetNumberOfSecondaries( nSecos );

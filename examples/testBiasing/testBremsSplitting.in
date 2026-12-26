@@ -6,7 +6,7 @@
 /gamos/setParam GmSimplePhantomGeometry:MaterialDensities 1. 0.3 1.85
 /gamos/setParam GmSimplePhantomGeometry:NVoxels 10 10 100
 /gamos/setParam GmSimplePhantomGeometry:PhantomDims -500 500 -500 500 -500 500
-/gamos/setParam GmReadPhantomGeometry:InitialDisplacement 0. 0. 1400.
+/gamos/setParam GmReadPhantomGeometry:InitialDisplacement 0. 0. -1400.
 /gamos/setParam GmReadPhantomGeometry:InitialRotAngles 0*deg 0. 0.
 /gamos/geometry GmSimplePhantomGeometry
 
@@ -16,7 +16,7 @@
 
 /gamos/setParam GmAnalysisMgr:FileNameSuffix EWBS
 /gamos/setParam RTPhaseSpaceUA:FileName testEWBS
-/gamos/setParam RTPhaseSpaceUA:ZStops 899
+/gamos/setParam RTPhaseSpaceUA:ZStops -899
 /gamos/setParam RTPhaseSpaceUA:KillAfterLastZStop 1
 /gamos/userAction RTPhaseSpaceUA 
 
@@ -35,7 +35,7 @@
 /gamos/physics/biasing/associateOper2LogVol *target* boper
 
 /gamos/generator/addSingleParticleSource source e- 6.*MeV
-/gamos/generator/directionDist source GmGenerDistDirectionConst 0. 0. 1.
+/gamos/generator/directionDist source GmGenerDistDirectionConst 0. 0. -1.
 
 /geometry/textInput/verbose 5
 

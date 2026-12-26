@@ -11,7 +11,7 @@
 /gamos/setParam boper:NKill 100
 /gamos/setParam boper:XDim 15.*cm
 /gamos/setParam boper:YDim 15.*cm
-/gamos/setParam boper:ZPos 90.*cm
+/gamos/setParam boper:ZPos -90.*cm
 /gamos/physics/biasing/createOperator boper DirBremsSplitting
 /gamos/physics/biasing/addParticleProcesses2Oper e- eBrem boper
 

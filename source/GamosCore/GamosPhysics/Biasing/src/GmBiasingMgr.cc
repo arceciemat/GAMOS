@@ -110,6 +110,28 @@ void GmBiasingMgr::CreateOperator(std::vector<G4String> params )
 }
 
 //-----------------------------------------------------------------------
+void GmBiasingMgr::CreateRTOperator(std::vector<G4String> params )
+{
+  static const std::map<G4String,G4String> operTypes = { {"UBS","BremsSplitting"}, {"DBS","DirBremsSplitting"}, {"EWBS","EWBS"} };
+  std::map<G4String,G4String>::const_iterator ite = operTypes.end();
+  if( params.size() == 2 ) ite = operTypes.find(params[1]);
+  if( ite == operTypes.end() ) {
+    G4String parastr;
+    for( unsigned int ii = 0; ii < params.size(); ii++ ){
+      parastr += params[ii] + " ";
+    }
+    G4Exception("GmBiasingMgr::CreateRTOperator",
+		"BM006",
+		FatalErrorInArgument,
+		G4String("Two arguments must be supplied in command '/gamos/physics/biasing/createRTOperator' : NAME TYPE, where TYPE is UBS, DBS or EWBS.  They are: "+parastr).c_str());
+    return;
+  }
+
+  CreateOperator( { params[0], ite->second } );
+  theOperators[params[0]]->AddRTProcesses();
+}
+
+//-----------------------------------------------------------------------
 void GmBiasingMgr::AssocOper2LogVol(std::vector<G4String> params )
 {
   if( params.size() < 2 ){

@@ -18,6 +18,11 @@ GmBiasingMessenger::GmBiasingMessenger()
   operatorCmd->SetParameterName("choice",true);
   operatorCmd->AvailableForStates(G4State_PreInit,G4State_Idle); // Idle: replayed on worker threads
 
+  rtOperatorCmd = new GmUIcmdWithAString("/gamos/physics/biasing/createRTOperator",this);
+  rtOperatorCmd->SetGuidance("Creates a biasing operator for radiotherapy accelerators and adds to it all the particles and processes it needs. Arguments: NAME TYPE, where TYPE is UBS, DBS or EWBS");
+  rtOperatorCmd->SetParameterName("choice",true);
+  rtOperatorCmd->AvailableForStates(G4State_PreInit,G4State_Idle); // Idle: replayed on worker threads
+
   oper2LogVolCmd = new GmUIcmdWithAString("/gamos/physics/biasing/associateOper2LogVol",this);
   oper2LogVolCmd->SetGuidance("Associate a logical volume to a biasing operator");
   oper2LogVolCmd->SetParameterName("choice",true);
@@ -44,6 +49,7 @@ GmBiasingMessenger::GmBiasingMessenger()
 GmBiasingMessenger::~GmBiasingMessenger() 
 {
   if (operatorCmd) delete operatorCmd;
+  if (rtOperatorCmd) delete rtOperatorCmd;
   if (oper2LogVolCmd) delete oper2LogVolCmd;
   if (addProcCmd) delete addProcCmd;
   if (addPartCmd) delete addPartCmd;
@@ -58,6 +64,8 @@ void GmBiasingMessenger::SetNewValue(G4UIcommand * command,
   
   if (command == operatorCmd) {
     theManager->CreateOperator( wl );
+  } else if (command == rtOperatorCmd) {
+    theManager->CreateRTOperator( wl );
   } else if (command == oper2LogVolCmd) {
     theManager->AssocOper2LogVol( wl );
   } else if (command == addProcCmd) {

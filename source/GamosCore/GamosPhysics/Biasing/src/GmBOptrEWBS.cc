@@ -3,6 +3,7 @@
 
 #include "GmBOptrEWBS.hh"
 #include "GmBOptnEWBS.hh"
+#include "GmBiasingMgr.hh"
 
 #include "G4BiasingProcessInterface.hh"
 #include "G4GenericMessenger.hh"
@@ -30,6 +31,7 @@ void GmBOptrEWBS::StartRun()
   fSplittingOperation->SetNSplit ( fNSplit );
   G4cout << GetName() << " : starting run with brem. splitting factor = " 
          << fNSplit;
+  G4cout << ", beam along -Z, field plane at Z= " << fSplittingOperation->GetFieldPlaneZ() << " mm";
   if ( fBiasPrimaryOnly ) G4cout << ", biasing only primaries ";
   else                    G4cout << ", biasing primary and secondary tracks ";
   if ( fBiasOnlyOnce )    G4cout << ", biasing only once per track ";
@@ -86,4 +88,40 @@ void GmBOptrEWBS::AddParticleProcess( G4String partName, G4String procName )
   
   theParticleProcessNames.insert(mmss::value_type(partName,procName));
   
+}
+
+//-----------------------------------------------------------------
+G4VParticleChange* GmBOptrEWBS::ApplyAtRestAnnihilation( const G4BiasingProcessInterface* callingProcess, const G4Track& track, const G4Step& step )
+{
+  // same conditions as for the other processes
+  if( !ProposeFinalStateBiasingOperation( &track, callingProcess ) ) return 0;
+  return fSplittingOperation->ApplyAtRestAnnihilation( callingProcess, &track, &step );
+}
+
+//-----------------------------------------------------------------
+void GmBOptrEWBS::AddRTProcesses()
+{
+  const char* partProcs[][2] = { {"e-","eBrem"}, {"e+","eBrem"}, {"e+","annihil"},
+				 {"gamma","compt"}, {"gamma","conv"}, {"gamma","phot"}, {"gamma","Rayl"} };
+  for( const auto& pp : partProcs ) {
+    fSplittingOperation->AddParticleProcess( { pp[0], pp[1], GetName() } );
+  }
+
+  // splitting plane of e- and e+
+  GmParameterMgr* parMgr = GmParameterMgr::GetInstance();
+  if( parMgr->GetNumericValue("EWBS:SplittingPlaneMinZ",9.e9) == 9.e9 ) {
+    G4Exception("GmBOptrEWBS::AddRTProcesses",
+		"BOptrEWBS1",
+		JustWarning,
+		"No electron splitting plane defined: electrons and positrons may reach the phantom with weight 1. To define it use before this command: /gamos/setParam EWBS:SplittingPlaneMinZ VALUE");
+    return;
+  }
+  G4int nSplitPlane = G4int(parMgr->GetNumericValue("EWBS:SplittingPlaneNSplit",1));
+  if( nSplitPlane != fNSplit ) {
+    G4Exception("GmBOptrEWBS::AddRTProcesses",
+		"BOptrEWBS2",
+		JustWarning,
+		("EWBS:SplittingPlaneNSplit is " + std::to_string(nSplitPlane) + " and " + GetName() + ":NSplit is " + std::to_string(fNSplit) + ": they should be equal for all particles to have the same weight").c_str());
+  }
+  GmBiasingMgr::GetInstance()->AddSplittingProcess( { "e-", "e+" } );
 }

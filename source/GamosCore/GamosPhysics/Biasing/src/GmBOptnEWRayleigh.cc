@@ -43,37 +43,12 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
   G4int nSplit = fNSplit;
   
   //--> NON FAT PHOTON
-  if( track->GetWeight() < 1. ) {
-    if( track->GetVolume()->GetLogicalVolume()->GetMaterial()->GetDensity() < theGasDensity ) {
-      //--> IN GAS: NO SPLIT
-      nSplit = 1;
-      //-     gammaWeight *= fNSplit;
+  // As in EGS DBS, a non-fat photon does not play Russian roulette before a Rayleigh interaction
+  if( !IsFat( track->GetWeight() ) ) {
+    nSplit = 1;
 #ifndef GAMOS_NO_VERBOSE
-      if( BiasingVerb(testVerb) ) history += "_NOFAT-GAS";
+    if( BiasingVerb(testVerb) ) history += "_NOFAT";
 #endif
-    } else {
-      //--> NOT IN GAS: PLAY RR
-      if( CLHEP::RandFlat::shoot() < fNSplitInv ) { // if it survives RR, increase weight
-	//--> SURVIVES RR: SPLIT 
-	gammaWeight *= fNSplit;
-#ifndef GAMOS_NO_VERBOSE
-	if( BiasingVerb(testVerb) ) {
-	  G4cout << " GmBOptnEWRayleigh gamma made fat " << gammaWeight << G4endl; 
-	  history += "_NOFAT-NOGAS-Arr";
-	}
-#endif
-      } else {
-	//--> DOESN'T SURVIVE RR: NO SPLIT AND RETURN
-	/*	nSplit = 1; 
-#ifndef GAMOS_NO_VERBOSE
-	if( BiasingVerb(testVerb) ) history += "_NOFAT-NOGAS-Rrr";
-	#endif */
-	fParticleChange.Initialize(*track);
-	fParticleChange.ProposeTrackStatus( fStopAndKill );
-	return &fParticleChange;
-
-      }
-    }
   } else {
 #ifndef GAMOS_NO_VERBOSE
     if( BiasingVerb(testVerb) ) history += "_FAT";

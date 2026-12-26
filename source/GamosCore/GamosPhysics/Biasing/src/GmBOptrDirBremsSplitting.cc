@@ -3,6 +3,7 @@
 
 #include "GmBOptrDirBremsSplitting.hh"
 #include "GmBOptnDirBremsSplitting.hh"
+#include "GmBiasingMgr.hh"
 
 #include "G4BiasingProcessInterface.hh"
 #include "G4GenericMessenger.hh"
@@ -71,3 +72,9 @@ ProposeFinalStateBiasingOperation(const G4Track* track,
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+void GmBOptrDirBremsSplitting::AddRTProcesses()
+{
+  GmBiasingMgr::GetInstance()->AddParticleProcesses2Oper( { "e-", "eBrem", GetName() } );
+  GmBiasingMgr::GetInstance()->AddParticleProcesses2Oper( { "e+", "eBrem", GetName() } );
+}

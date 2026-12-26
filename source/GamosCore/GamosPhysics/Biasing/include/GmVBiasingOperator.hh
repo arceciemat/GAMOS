@@ -22,6 +22,8 @@ public:
   }
   virtual void AddParticle( G4String partName );
   virtual void AddParticleProcess( G4String partName, G4String procName );
+  // -- Add all the particles and processes that the operator needs (command /gamos/physics/biasing/createRTOperator)
+  virtual void AddRTProcesses();
   void ConvertParticleProcessToPointers();
   virtual G4bool CheckParticleProcess(G4ParticleDefinition* part, const G4BiasingProcessInterface* proc);
 

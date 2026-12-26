@@ -53,7 +53,13 @@ public:
   {return 0;}
 
   void SetNewValue(G4UIcommand * command,G4String newValues);
+
+  // -- wl: PARTICLE PROCESS OPERATOR_NAME
+  void AddParticleProcess( const std::vector<G4String>& wl );
   
+  // -- returns 0 if annihilation is not biased
+  G4VParticleChange* ApplyAtRestAnnihilation( const G4BiasingProcessInterface*, const G4Track*, const G4Step* );
+
   void SetNSplit(G4int splittingFactor);
 
 private:

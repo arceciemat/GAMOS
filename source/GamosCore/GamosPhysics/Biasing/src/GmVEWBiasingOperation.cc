@@ -5,6 +5,10 @@
 #include "G4BiasingProcessInterface.hh"
 
 #include "G4ParticleChangeForLoss.hh"
+#include "G4LogicalVolume.hh"
+#include "G4Material.hh"
+#include "G4Track.hh"
+#include "G4VPhysicalVolume.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -16,9 +20,11 @@ GmVEWBiasingOperation::GmVEWBiasingOperation(G4String name)
 {
   thePlaneX = GmParameterMgr::GetInstance()->GetNumericValue(GetName()+":XDim",100.*CLHEP::mm);
   thePlaneY = GmParameterMgr::GetInstance()->GetNumericValue(GetName()+":YDim",100.*CLHEP::mm);
-  thePlaneZ = GmParameterMgr::GetInstance()->GetNumericValue(GetName()+":ZPos",1000.*CLHEP::mm);
+  thePlaneZ = GmParameterMgr::GetInstance()->GetNumericValue(GetName()+":ZPos",0.,TRUE); // mandatory; the beam goes along -Z (IEC 61217)
 
   theGasDensity = GmParameterMgr::GetInstance()->GetNumericValue(GetName()+":GasDensity",0.012) * CLHEP::g/CLHEP::cm3;
+
+  theRRZ = GmParameterMgr::GetInstance()->GetNumericValue("EWBS:RussianRoulettePlaneZ",-DBL_MAX);
 
 }
 
@@ -27,6 +33,24 @@ GmVEWBiasingOperation::GmVEWBiasingOperation(G4String name)
 GmVEWBiasingOperation::~GmVEWBiasingOperation()
 {
   fParticleChange.Clear();
+}
+
+//---------------------------------------------------------------------------------------
+G4bool GmVEWBiasingOperation::IsInGas( const G4Track* track ) const
+{
+  return track->GetVolume()->GetLogicalVolume()->GetMaterial()->GetDensity() < theGasDensity;
+}
+
+//---------------------------------------------------------------------------------------
+G4bool GmVEWBiasingOperation::IsBelowRRPlane( const G4Track* track ) const
+{
+  return track->GetPosition().z() < theRRZ;
+}
+
+//---------------------------------------------------------------------------------------
+G4bool GmVEWBiasingOperation::IsBeyondFieldPlane( const G4Track* track ) const
+{
+  return track->GetPosition().z() < thePlaneZ;
 }
 
 //---------------------------------------------------------------------------------------
@@ -43,7 +67,8 @@ G4bool GmVEWBiasingOperation::IsInPlane(const G4ThreeVector dir, const G4ThreeVe
 #endif
 
   //----- Check if dir is pointing towards plane
-  if ( diffZ * dir.z() <= 0 ) {
+  // the beam goes along -Z (IEC 61217): the plane has to be below the particle and the direction downwards
+  if ( dir.z() >= 0 || diffZ >= 0 ) {
 #ifndef GAMOS_NO_VERBOSE
     if( BiasingVerb(testVerb) ) G4cout << "GmVEWBiasingOperation::IsInPlane Rejected because direction is not towards plane " << G4endl;
 #endif

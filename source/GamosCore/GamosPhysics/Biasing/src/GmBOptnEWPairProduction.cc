@@ -11,11 +11,6 @@
 GmBOptnEWPairProduction::GmBOptnEWPairProduction(G4String name)
 : GmVEWBiasingOperation(name)
 {
-#ifndef BEAMZPOS
-  theRRZ = GmParameterMgr::GetInstance()->GetNumericValue("EWBS:RussianRoulettePlaneZ",-DBL_MAX);
-#else 
-  theRRZ = GmParameterMgr::GetInstance()->GetNumericValue("EWBS:RussianRoulettePlaneZ",DBL_MAX);
-#endif
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -43,9 +38,9 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
   G4double gammaWeight = track->GetWeight();
   
   G4bool bSurvives = true;
-  if( track->GetWeight() < 1. ) {
+  if( !IsFat( gammaWeight ) ) {
 //---- NOT IN GAS
-    if( track->GetVolume()->GetLogicalVolume()->GetMaterial()->GetDensity() >= theGasDensity ) {
+    if( !IsInGas( track ) && !IsBelowRRPlane( track ) ) {
       if( CLHEP::RandFlat::shoot() < fNSplitInv ) { // if it survives RR, increase weight
 	gammaWeight *= fNSplit;
 #ifndef GAMOS_NO_VERBOSE
@@ -79,19 +74,17 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
   if( bSurvives ) {
     // -- inform we will have nSplit e+ e-:
     G4int nSplit = 1;  // no splitting
-#ifndef BEAMZPOS
-    if( gammaWeight == 1 && track->GetPosition().z() < theRRZ ) {
+    if( IsFat( gammaWeight ) && IsBelowRRPlane( track ) ) {
       //G4cout << "PAIRPRODUCTION RRZ " <<  track->GetPosition().z() <<  " " << theRRZ << G4endl;//GDEB
       nSplit = fNSplit; // create fNSplit e-e+ for fat photons
     }
-#else
-    if( gammaWeight == 1 && track->GetPosition().z() > theRRZ ) nSplit = fNSplit; // create fNSplit e-e+ for fat photons
-#endif
+    G4double localEDep = 0.;
     G4int nCalls = 1;
     while ( nCalls <= nSplit ) {
       G4VParticleChange* processFinalState = callingProcess->GetWrappedProcess()->PostStepDoIt(*track, *step);
       //    G4cout << " processFinalState NSECOS " <<  processFinalState->GetNumberOfSecondaries() << G4endl; //GDEB
       //-  if ( processFinalState->GetNumberOfSecondaries() == 0 )  return processFinalState;
+      localEDep += processFinalState->GetLocalEnergyDeposit();
       if( nCalls == 1 ) {
 	G4ParticleChangeForLoss* actualParticleChange =
 	  ( G4ParticleChangeForLoss* ) processFinalState ;
@@ -128,7 +121,7 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
       for ( G4int ii = 0 ; ii < processFinalState->GetNumberOfSecondaries(); ii++) {
 	G4Track* eTrack = processFinalState->GetSecondary(ii);
 	fParticleChange.AddSecondary( eTrack );
-	eTrack->SetWeight( gammaWeight );
+	eTrack->SetWeight( gammaWeight/nSplit );
 #ifndef GAMOS_NO_VERBOSE
 	if( BiasingVerb(testVerb) ) G4cout << "CHK " << " PairProduction "  << eTrack->GetDefinition()->GetParticleName() << " " <<  eTrack->GetWeight() << " " << track->GetWeight() << " " << history+newHistory << G4endl;
 #endif
@@ -138,6 +131,7 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
       nCalls++;
 
     }
+    fParticleChange.ProposeLocalEnergyDeposit( localEDep/nSplit*gammaWeight/track->GetWeight() );
   } else {
     fParticleChange.ProposeTrackStatus( fStopAndKill );
   }

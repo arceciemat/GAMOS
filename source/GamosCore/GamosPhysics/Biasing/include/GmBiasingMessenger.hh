@@ -16,6 +16,7 @@ private:
 
 private:
   GmUIcmdWithAString* operatorCmd;
+  GmUIcmdWithAString* rtOperatorCmd;
   GmUIcmdWithAString* oper2LogVolCmd;
   GmUIcmdWithAString* addProcCmd;
   GmUIcmdWithAString* addPartCmd;

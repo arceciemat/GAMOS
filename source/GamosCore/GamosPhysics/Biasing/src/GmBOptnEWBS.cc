@@ -46,6 +46,18 @@ void GmBOptnEWBS::SetNewValue(G4UIcommand * command,
   std::vector<G4String> wl = GmGenUtils::GetWordsInString( newValues );
   
   if (command == addPartProcCmd) {
+    AddParticleProcess( wl );
+  }
+
+  if (command == addSplittingProcCmd) {
+    GmBiasingMgr::GetInstance()->AddSplittingProcess( wl );
+  }
+
+}
+
+//-----------------------------------------------------------------------
+void GmBOptnEWBS::AddParticleProcess( const std::vector<G4String>& wl )
+{
     GmBiasingMgr::GetInstance()->AddParticleProcesses2Oper( wl );
   
     if( wl[1] == "eBrem" ) {
@@ -66,12 +78,6 @@ void GmBOptnEWBS::SetNewValue(G4UIcommand * command,
 		  FatalErrorInArgument,
 		  ("process does not exists: " + wl[1] + " Please contact GAMOS authors").c_str());
     }
-  }
-
-  if (command == addSplittingProcCmd) {
-    GmBiasingMgr::GetInstance()->AddSplittingProcess( wl );
-  }
-
 }
 
 void GmBOptnEWBS::SetNSplit(G4int splittingFactor)
@@ -90,7 +96,9 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
                         const G4Step*                              step,
                         G4bool&    bval                               )
 {
-  //  G4cout << " GmBOptnEWBS " << callingProcess->GetProcessName() << G4endl; //GDEB
+  // As in EGS DBS, normal interaction beyond the plane where the field is defined
+  if( IsBeyondFieldPlane( track ) ) return callingProcess->GetWrappedProcess()->PostStepDoIt(*track, *step);
+
   std::map<const G4BiasingProcessInterface*,GmVEWBiasingOperation*>::const_iterator ite = theOperations.find(callingProcess);
   if( ite == theOperations.end() ) {
     std::map<G4String,GmVEWBiasingOperation*>::const_iterator ites = theOperationNames.find(callingProcess->GetProcessName());
@@ -111,5 +119,13 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
 
   
 }
- 
 
+//-----------------------------------------------------------------------
+G4VParticleChange* GmBOptnEWBS::ApplyAtRestAnnihilation( const G4BiasingProcessInterface* callingProcess, const G4Track* track, const G4Step* step )
+{
+  if( IsBeyondFieldPlane( track ) ) return 0;
+  std::map<G4String,GmVEWBiasingOperation*>::const_iterator ites = theOperationNames.find(callingProcess->GetProcessName());
+  if( ites == theOperationNames.end() ) return 0;
+  GmBOptnEWAnnihilation* oper = dynamic_cast<GmBOptnEWAnnihilation*>( (*ites).second );
+  return oper ? oper->ApplySplitting( callingProcess, track, step, true ) : 0;
+}

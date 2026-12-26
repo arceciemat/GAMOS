@@ -35,7 +35,7 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
 #endif
 
   G4int nSplit = fNSplit;
-  if( track->GetWeight() < 1 ) nSplit = 1;
+  if( !IsFat( track->GetWeight() ) ) nSplit = 1;
 
   // -- a special case here: the process corrects for cross-section change
   // -- over the step due to energy loss by sometimes "abandoning" the interaction,

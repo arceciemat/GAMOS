@@ -17,7 +17,7 @@ GmBOptnDirBremsSplitting::GmBOptnDirBremsSplitting(G4String name)
 {
   thePlaneX = GmParameterMgr::GetInstance()->GetNumericValue(GetName()+":XDim",100.*CLHEP::mm);
   thePlaneY = GmParameterMgr::GetInstance()->GetNumericValue(GetName()+":YDim",100.*CLHEP::mm);
-  thePlaneZ = GmParameterMgr::GetInstance()->GetNumericValue(GetName()+":ZPos",1000.*CLHEP::mm);
+  thePlaneZ = GmParameterMgr::GetInstance()->GetNumericValue(GetName()+":ZPos",0.,TRUE); // mandatory; the beam goes along -Z (IEC 61217)
 
 }
 
@@ -151,7 +151,8 @@ G4bool GmBOptnDirBremsSplitting::IsInPlane(const G4ThreeVector dir, const G4Thre
 #endif
 
   //----- Check if dir is pointing towards plane
-  if ( diffZ * dir.z() <= 0 ) {
+  // the beam goes along -Z (IEC 61217): the plane has to be below the particle and the direction downwards
+  if ( dir.z() >= 0 || diffZ >= 0 ) {
 #ifndef GAMOS_NO_VERBOSE
     if( BiasingVerb(testVerb) ) G4cout << "GmBOptnDirBremsSplitting: Rejected because direction is not towards plane " << G4endl;
 #endif

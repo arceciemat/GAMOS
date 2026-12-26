@@ -21,6 +21,8 @@
 #include "G4BiasingHelper.hh"
 #include "G4BiasingProcessInterface.hh"
 #include "GmEWBSSplittingProcess.hh"
+#include "GmEWBSAtRestAnnihilation.hh"
+#include "G4Positron.hh"
 
 // factory
 #include "G4PhysicsConstructorFactory.hh"
@@ -374,6 +376,21 @@ void GmGenericBiasingPhysics::ConstructProcess()
 	    }
 	}
     }
+
+  // Geant4 does not bias AtRestDoIt: let EWBS split the annihilation of positrons at rest
+  G4ProcessManager* positronMgr = G4Positron::Positron()->GetProcessManager();
+  G4ProcessVector* positronProcs = positronMgr->GetProcessList();
+  for( size_t ip = 0 ; ip < positronProcs->size() ; ip++ ) {
+    G4BiasingProcessInterface* wrapper = dynamic_cast<G4BiasingProcessInterface*>( (*positronProcs)[ip] );
+    if( wrapper && wrapper->GetWrappedProcess() && wrapper->GetWrappedProcess()->GetProcessName() == "annihil" ) {
+      G4int order = positronMgr->GetProcessOrdering( wrapper, idxAtRest );
+      if( order != ordInActive ) {
+	positronMgr->SetProcessOrdering( wrapper, idxAtRest, ordInActive );
+	positronMgr->AddProcess( new GmEWBSAtRestAnnihilation( wrapper ), order, ordInActive, ordInActive );
+      }
+      break;
+    }
+  }
 
   if( theSplittingProcParams.size() != 0 ) {
     CreateSplittingProcess( theSplittingProcParams );

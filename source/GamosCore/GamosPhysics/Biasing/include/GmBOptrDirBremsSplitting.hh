@@ -8,6 +8,8 @@ class GmBOptrDirBremsSplitting : public GmVBiasingOperator {
 public:
   GmBOptrDirBremsSplitting( G4String name );
   virtual ~GmBOptrDirBremsSplitting() {}
+  // -- bremsstrahlung of e- and e+
+  virtual void AddRTProcesses();
   
 public:
   // -------------------------

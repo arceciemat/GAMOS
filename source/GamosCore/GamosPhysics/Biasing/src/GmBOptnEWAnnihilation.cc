@@ -3,7 +3,7 @@
 
 #include "G4BiasingProcessInterface.hh"
 
-#include "G4ParticleChangeForLoss.hh"
+#include "G4ParticleChangeForGamma.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -25,6 +25,14 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
                         const G4Step*                              step,
                         G4bool&                                         )
 {
+  return ApplySplitting( callingProcess, track, step, false );
+}
+
+//----------------------------------------------------------------------------
+G4VParticleChange*
+GmBOptnEWAnnihilation::
+ApplySplitting( const G4BiasingProcessInterface* callingProcess, const G4Track* track, const G4Step* step, G4bool bAtRest )
+{
 
   G4String history = "";
   G4String newHistory = "";
@@ -43,7 +51,7 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
   // -- their common weight:
   G4int nSplit = fNSplit;
   // --- Only split fat positrons
-  if( track->GetWeight() < 1. ) {
+  if( !IsFat( track->GetWeight() ) ) {
 #ifndef GAMOS_NO_VERBOSE
     if( BiasingVerb(testVerb) ) history += "_FAT";
 #endif
@@ -57,20 +65,23 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
 
   // -- now start the fNSplit calls to the process to store each
   // -- related gamma:
+  G4double localEDep = 0.;
   G4int nCalls = 1;
   while ( nCalls <= nSplit ) {
     
     // ( note: we don't need to cast to actual type here, as methods for accessing
     //   secondary particles are from base class G4VParticleChange )
-    G4VParticleChange* processFinalState = callingProcess->GetWrappedProcess()->PostStepDoIt(*track, *step);
+    G4VParticleChange* processFinalState = bAtRest ? callingProcess->GetWrappedProcess()->AtRestDoIt(*track, *step)
+      : callingProcess->GetWrappedProcess()->PostStepDoIt(*track, *step);
+    localEDep += processFinalState->GetLocalEnergyDeposit();
     if( nCalls == 1 ) {
       //-      if ( processFinalState->GetNumberOfSecondaries() == 0 )  return processFinalState;
       // --   - the electron state will be taken as the first one produced by the 
       // --     process, hence the one stored in above processFinalState particle change.
       // --     This state will be stored in our fParticleChange object.
-      // -- methods of the concrete G4ParticleChangeForLoss type:
-      G4ParticleChangeForLoss* actualParticleChange =
-	( G4ParticleChangeForLoss* ) processFinalState ;
+      // -- methods of the concrete G4ParticleChangeForGamma type:
+      G4ParticleChangeForGamma* actualParticleChange =
+	( G4ParticleChangeForGamma* ) processFinalState ;
       
       fParticleChange.Initialize(*track);
       
@@ -147,6 +158,8 @@ ApplyFinalStateBiasing( const G4BiasingProcessInterface* callingProcess,
   // -- we are done:
   // -- we are done:
   //-!?  fParticleChange.SetNumberOfSecondaries( nSecos );
+  fParticleChange.ProposeLocalEnergyDeposit( localEDep/nSplit );
+
   return &fParticleChange;
 }
 

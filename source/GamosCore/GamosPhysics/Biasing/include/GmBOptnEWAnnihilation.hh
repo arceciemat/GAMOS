@@ -40,6 +40,9 @@ public:
                                                        const G4Step*,
                                                        G4bool&                          );
   
+  // -- Annihilation in flight or at rest (called by GmEWBSAtRestAnnihilation)
+  G4VParticleChange* ApplySplitting( const G4BiasingProcessInterface*, const G4Track*, const G4Step*, G4bool bAtRest );
+
   // -- Unsued:
   virtual G4double           DistanceToApplyOperation( const G4Track*,
                                                        G4double,

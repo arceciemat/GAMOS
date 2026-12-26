@@ -34,6 +34,15 @@ void GmVBiasingOperator::AddParticle( G4String partName )
 }
 
 //-----------------------------------------------------------------
+void GmVBiasingOperator::AddRTProcesses()
+{
+  G4Exception("GmVBiasingOperator::AddRTProcesses",
+	      "VBP002",
+	      FatalException,
+	      ("The radiotherapy processes are not defined for operator: " + GetName()).c_str());
+}
+
+//-----------------------------------------------------------------
 void GmVBiasingOperator::ConvertParticleProcessToPointers()
 {
 
