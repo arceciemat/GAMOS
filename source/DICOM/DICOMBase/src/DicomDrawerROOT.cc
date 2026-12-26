@@ -367,6 +367,24 @@ void DicomDrawerROOT::DrawXY( DicomVImage* image, std::vector<DicomVLineSet*> li
 //-----------------------------------------------------------------------------
 void DicomDrawerROOT::DrawXZ( DicomVImage* image, std::vector<DicomVLineSet*> lineSets, G4String extraFileName, G4bool bNonZero )
 {
+  // XZ is not reflected: if the image was reflected to draw XY or YZ, undo it. Else each slice would be written with the mirrored Y
+  if( theReflectYImages.find(image) != theReflectYImages.end() ) {
+    std::vector<DicomVOperator*> operators = DicomMgr::GetInstance()->GetOperators();
+    for( size_t ii = 0; ii < operators.size(); ii++ ) {
+      DicomOperReflectY* reflectOper = dynamic_cast<DicomOperReflectY*>(operators[ii]);
+      if( reflectOper != 0 ) {
+	reflectOper->Operate(image);
+	theReflectYImages.erase(image);
+	break;
+      }
+    }
+  }
+  for( size_t ils = 0; ils < lineSets.size(); ils++ ) {
+    if( lineSets[ils]->HasBeenReflectedY() ) {
+      lineSets[ils]->ReflectY( image->GetCentre() );
+      lineSets[ils]->SetHasBeenReflectedY( false );
+    }
+  }
   if( theRotateXY180Images.find(image) == theRotateXY180Images.end() ) {
     if( bRotateXY180 ) {
       std::vector<DicomVOperator*> operators = DicomMgr::GetInstance()->GetOperators();

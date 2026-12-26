@@ -127,7 +127,7 @@ public:
   static G4String GetModalityShortStr(DIModality mod);
    
   void SetData( std::vector<G4double>* dat ) {
-    if( theData && theData != dat ) theData->clear();
+    if( theData && theData != dat ) { theData->clear(); theData->shrink_to_fit(); } // release the memory
     theData = dat;
   }
 
