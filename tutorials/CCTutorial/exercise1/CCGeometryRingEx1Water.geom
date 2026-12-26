@@ -26,5 +26,7 @@
 :include ../exercise1/CCGeometryRing.geom
 
 :VOLU "water sphere" ORB 2.*cm G4_WATER
-:ROTM RM0 90 0 90 90 0 0
+:ROTM RM0 90*deg 0*deg 90*deg 90*deg 0*deg 0*deg
 :PLACE "water sphere" 1 world RM0 0. 0. 0. 
+
+:CHECK_OVERLAPS * ON

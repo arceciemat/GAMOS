@@ -1,4 +1,4 @@
-:ROTM RM0 90. 0. 90. 90. 0. 0.
+:ROTM RM0 90.*deg 0.*deg 90.*deg 90.*deg 0.*deg 0.*deg
 
 :VOLU world BOX 300. 300. 300. G4_AIR
 :VIS world ON

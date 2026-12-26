@@ -1,4 +1,4 @@
-:ROTM R00 0. 0. 0.
+:ROTM R00 0.*deg 0.*deg 0.*deg
 
 :VOLU world BOX 50./2 50./2 50./2 G4_AIR
 

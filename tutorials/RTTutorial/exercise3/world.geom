@@ -2,3 +2,5 @@
 
 :VIS expHall OFF
 
+
+:CHECK_OVERLAPS * ON

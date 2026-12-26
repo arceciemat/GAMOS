@@ -2,13 +2,6 @@
 ../runN.sh exercise1 exercise1a2
 ../runN.sh exercise1 exercise1b
 ../runN.sh exercise2 exercise2
-../runN.sh exercise3 exercise3.angle.gg
-../runN.sh exercise3 exercise3.angle.e-g
-../runN.sh exercise3 exercise3.angle.e+g
-../runN.sh exercise3 exercise3.angle.ng
-../runN.sh exercise3 exercise3.angle.nn
-python $PYTHONPATH/sumHist.py -fOut exercise3/angleDeviation.gammaALL.csv -f exercise3/angleDeviation.*gamma.csv
-python $PYTHONPATH/sumHist.py -fOut exercise3/angleDeviation.neutronALL.csv -f exercise3/angleDeviation.*neutron.csv 
 ../runN.sh exercise3 exercise3a
 ../runN.sh exercise3 exercise3b
 ../runN.sh exercise4 exercise4a

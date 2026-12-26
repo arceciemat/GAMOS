@@ -1,6 +1,6 @@
 // Place a point-like Cf source of 10 mCi in the centre of a room of  8 X 8 X 8 m, with 20 cm of polyethylene +  50 cm of concrete walls, floor and ceiling
 
-:ROTM RM0 0. 0. 0. 
+:ROTM RM0 0.*deg 0.*deg 0.*deg 
 :VOLU world BOX 10000/2 10000/2 10000/2 G4_AIR
 
 :P ROOM_WIDTH 8.*m
@@ -33,3 +33,5 @@
 
 :VOLU PDS_detector  ORB 0.001 G4_AIR 
 :PLACE PDS_detector 1 world RM0  $ROOM_WIDTH/2.+$POLY_WIDTH+$CONC_WIDTH+10.*cm 0. 0.
+
+:CHECK_OVERLAPS * ON

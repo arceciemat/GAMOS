@@ -7,7 +7,7 @@
 :MIXT Water 1.0 2
       Hydrogen   2*$H_MASS/$WATER_MASS
       Oxygen     $O_MASS/$WATER_MASS
-:ROTM R00 0. 0. 0.
+:ROTM R00 0.*deg 0.*deg 0.*deg
 
 :VOLU world BOX 300. 300. 300. G4_AIR
 
@@ -17,3 +17,5 @@
 :VOLU "my tube" TUBE 0. 100. 100. Water
 :PLACE "my tube" 1 mybox R00 0. 90.*deg 0.
 
+
+:CHECK_OVERLAPS * ON

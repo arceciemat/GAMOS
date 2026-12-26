@@ -25,4 +25,4 @@
 
 :include ../exercise1/CCGeometryRing.geom
 
-:ROTM RM0 90 0 90 90 0 0
+:ROTM RM0 90*deg 0*deg 90*deg 90*deg 0*deg 0*deg

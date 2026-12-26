@@ -4,3 +4,5 @@
 :PLACE PDS_detector 1 world RM0 0. 0.251*m 0. 
 :PLACE PDS_detector 2 world RM0 0. 0.251*m 1.*m 
 :PLACE PDS_detector 3 world RM0 0. 0.251*m -1.*m
+
+:CHECK_OVERLAPS * ON

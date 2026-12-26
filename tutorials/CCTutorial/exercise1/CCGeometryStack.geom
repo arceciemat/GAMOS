@@ -52,3 +52,5 @@
 
 
 
+
+:CHECK_OVERLAPS * ON

@@ -1,4 +1,4 @@
-:ROTM R00 0 0 0 
+:ROTM R00 0*deg 0*deg 0*deg 
 :VOLU  grid_container BOX 20000/2 23000/2 (3000)/2 G4_AIR
 :PLACE grid_container 1 WORLD   R00 0. 0. 0
 
@@ -10,3 +10,5 @@
 :PLACE_PARAM grid 1 grid_container PHANTOM   20 23 3  1000. 1000. 1000
 
 
+
+:CHECK_OVERLAPS * ON

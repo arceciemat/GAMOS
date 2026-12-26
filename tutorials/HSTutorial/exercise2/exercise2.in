@@ -7,6 +7,8 @@
 #/gamos/verbosity GmBaseVerbosity debug
 
 /run/initialize
+/CoordinateTransformation/AddRotationZ 0
+
 
 /gamos/generator/addSingleParticleSource source gamma 1.*MeV
 /gamos/generator/positionDist source GmGenerDistPositionInG4Volumes source
@@ -32,5 +34,5 @@
 
 /control/execute ../../../examples/visVRML2FILE.in
 
-/run/beamOn 10000
+/run/beamOn 100
 

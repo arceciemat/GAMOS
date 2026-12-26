@@ -1,4 +1,4 @@
-:ROTM RM0 0. 0. 0.
+:ROTM RM0 0.*deg 0.*deg 0.*deg
 
 :P POSZ 0
 :VOLU world BOX 100. 100. 100. G4_AIR

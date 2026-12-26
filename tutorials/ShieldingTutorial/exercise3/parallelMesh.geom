@@ -4,3 +4,5 @@
 :VOLU mesh BOX 0.5 0.5 0.5 G4_WATER
 :PLACE_PARAM mesh 1 mesh_container PHANTOM 20 20 20 1. 1. 1.
 :PLACE mesh_container 1 R00 world 
+
+:CHECK_OVERLAPS * ON

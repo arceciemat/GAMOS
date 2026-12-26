@@ -30,7 +30,7 @@ P NSCATCRYSTALS_Y 12   // number of crystals in each block, Y direction
 
 //--- Water sphere source
 //:VOLU water_sphere  ORB 10 G4_WATER
-:ROTM RM0 90 0 90 90 0 0
+:ROTM RM0 90*deg 0*deg 90*deg 90*deg 0*deg 0*deg
 //:PLACE water_sphere 0 world RM0 0 0 0
 
 

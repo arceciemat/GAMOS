@@ -1,4 +1,4 @@
-:ROTM RM0 0 0 0
+:ROTM RM0 0*deg 0*deg 0*deg
 
 :MATE CU521ICRU 29 63.54 8.9333
 :MATE W521ICRU 74 183.85 19.3
@@ -32,7 +32,7 @@
        G4_Fe 1./3.
        G4_Mn 1./3.
 
-:VOLU "flattening filter" POLYCONE 0. 360.*deg 5
+:VOLU "flattening filter" POLYCONE 0.*deg 360.*deg 5
  0. 0. 1.25
  -10. 0. 9.
  -17. 0. 13.8
@@ -42,9 +42,14 @@ SiFeMn
 :PLACE "flattening filter" 0 expHall RM0 0. 0. -8.*cm
 
 // Monitor
-:VOLU monitor TUBE 0. 100. 15. G4_AIR
+:MIXT ArCO2 2.E-3 2
+       G4_Ar 0.4
+       G4_CARBON_DIOXIDE 0.6
+:VOLU monitor TUBE 0. 100. 15. ArCO2
 :PLACE monitor 1 expHall RM0 0. 0. -150. 
 
+:VOLU collimator2 TUBS 10 50 20 0.*deg 360*deg G4_AIR
+:PLACE collimator2 1 expHall RM0 0. 0. -220 
 // Jaws
 :MODULE JAWS jaws_X X STRAIGHT
 10*cm 10*cm 5*cm     //DIMENSIONS
@@ -57,3 +62,5 @@ G4_W  expHall   // MATERIAL
 -10*cm 10*cm     // FIELD_Y_RIGHT FIELD_Y_LEFT  
 G4_W  expHall   // MATERIAL 
 
+
+:CHECK_OVERLAPS * ON

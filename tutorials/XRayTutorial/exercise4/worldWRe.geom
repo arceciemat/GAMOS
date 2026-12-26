@@ -2,3 +2,5 @@
  G4_W 0.9
  G4_Re 0.1
 :VOLU world BOX 1100. 1100. 1100. WRe
+
+:CHECK_OVERLAPS * ON

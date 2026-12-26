@@ -1,6 +1,6 @@
 
 // ROTATION MATRIX
-:ROTM RM0 0. 0. 0.
+:ROTM RM0 0.*deg 0.*deg 0.*deg
 
 // WORLD
 :VOLU world BOX 2.*m 2.*m 2.*m G4_AIR

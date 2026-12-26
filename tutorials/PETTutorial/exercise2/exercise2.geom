@@ -8,7 +8,7 @@
 :MIXT_BY_NATOMS H2O 1.*g/cm3 2
    Hydrogen 2 
    Oxygen 1
-:ROTM RM0 0. 0. 0. 
+:ROTM RM0 0.*deg 0.*deg 0.*deg 
 
 :VOLU world BOX 1.*meter 1.*m 1.*m G4_AIR
 
@@ -23,7 +23,7 @@
 :PLACE CrystalRing 5 world RM0 0. 0. 200.
 
 :VOLU CrystalBlock BOX 8*$crysXY 8*$crysXY $crysZ LSO
-:PLACE_PARAM CrystalBlock 1 CrystalRing CIRCLE_XY 20 18.*deg 0. 60.*cm
+:PLACE_PARAM CrystalBlock 1 CrystalRing CIRCLE_XY 20 18.*deg 0.*deg 60.*cm
 
 :VOLU Crystal BOX  $crysXY $crysXY $crysZ LSO
 :PLACE_PARAM Crystal 1 CrystalBlock SQUARE_XY 8 8 2*cm 2*cm -7*cm -7*cm
@@ -33,3 +33,5 @@
 
 
 
+
+:CHECK_OVERLAPS * ON

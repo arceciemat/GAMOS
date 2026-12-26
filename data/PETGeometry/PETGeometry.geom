@@ -1,4 +1,4 @@
-:ROTM RM0 0 0 0 
+:ROTM RM0 0*deg 0*deg 0*deg 
 //--- World
 :P WORLD_X ($DIAMETER+$CRYS_radial*2)*1.2 // slightly bigger than detector
 :P WORLD_Y $WORLD_X
@@ -20,7 +20,7 @@
 :P BLOCK_Y $CRYS_transaxial*$NCRYSTALS_transaxial
 :P BLOCK_Z $CRYS_axial*$NCRYSTALS_axial
 :VOLU block BOX $BLOCK_X/2. $BLOCK_Y/2. $BLOCK_Z/2. G4_AIR
-:PLACE_PARAM block 1 ring CIRCLE_XY RM0 $NBLOCKS 360.*deg/$NBLOCKS 0. $DIAMETER/2.
+:PLACE_PARAM block 1 ring CIRCLE_XY RM0 $NBLOCKS 360.*deg/$NBLOCKS 0.*deg $DIAMETER/2.
 
 //--- Crystals 
 :VOLU crystal BOX $CRYS_radial/2. $CRYS_transaxial/2. $CRYS_axial/2. $CRYS_MATE

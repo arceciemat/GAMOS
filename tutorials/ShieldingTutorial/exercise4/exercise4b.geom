@@ -1,4 +1,4 @@
-:ROTM RM0 0. 0. 0.
+:ROTM RM0 0.*deg 0.*deg 0.*deg
 
 :VOLU world BOX 100 100 100 G4_AIR
 
@@ -10,3 +10,5 @@
 :PLACE detectorHole 1 detector RM0 0. 0. 0.
 
 
+
+:CHECK_OVERLAPS * ON

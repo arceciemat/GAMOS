@@ -17,8 +17,8 @@
 :P H_MASS 1.0078
 :P O_MASS 15.999
 :P WATER_MASS 2*$H_MASS+$O_MASS
-:ROTM R90Y 0. 90.*deg 0.
-:ROTM R0 0. 0. 0.
+:ROTM R90Y 0.*deg 90.*deg 0.*deg
+:ROTM R0 0.*deg 0.*deg 0.*deg
 
 :VOLU world BOX 1.*meter 1.*m 1.*m G4_AIR
 
@@ -37,3 +37,5 @@
 :REGION TrackerReg Tracker
 :CUTS CrystalReg 0.1 0.1 0.1
 :CUTS TrackerReg 0.01 0.01 0.01
+
+:CHECK_OVERLAPS * ON

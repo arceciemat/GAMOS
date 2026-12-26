@@ -7,3 +7,5 @@
 :VOLU world BOX 200*cm 200*cm 200*cm G4_AIR
 :VIS world OFF
 
+
+:CHECK_OVERLAPS * ON
