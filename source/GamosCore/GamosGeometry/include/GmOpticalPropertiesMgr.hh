@@ -68,7 +68,7 @@ private:
   msmpt theMatPropTables;
   msmsvd theMPTProperties;
   msmsd theMPTConstProperties;
-  std::map<G4String, G4String> theTableToMaterials;
+  std::map<G4String, std::vector<G4String> > theTableToMaterials; // a table can be attached to several materials
   msos theOpticalSurfaces;
   mslbsd theLogicalBorderSurfaceData;
   mslssd theLogicalSkinSurfaceData;

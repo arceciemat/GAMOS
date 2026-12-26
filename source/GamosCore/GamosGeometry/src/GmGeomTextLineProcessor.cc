@@ -72,19 +72,19 @@ G4bool GmGeomTextLineProcessor::ProcessLine( const std::vector<G4String>& wl )
       G4tgrUtils::CheckWLsize( wl, 4, WLSIZE_EQ, " :MATEPT_ADD_CONST_PROPERTY");
       GmOpticalPropertiesMgr::GetInstance()->AddConstPropertyToTable( wl );
     } else if( wl0 == ":MATEPT_ATTACH_TO_MATERIAL" ) {
-      G4tgrUtils::CheckWLsize( wl, 2, WLSIZE_GE, " :MATEPT_ATTACH_TO_MATERIAL");
+      G4tgrUtils::CheckWLsize( wl, 3, WLSIZE_GE, " :MATEPT_ATTACH_TO_MATERIAL");
       GmOpticalPropertiesMgr::GetInstance()->AttachTableToMaterial( wl );
     } else if( wl0 == ":MATEPT_ATTACH_TO_OPTICAL_SURFACE" ) {
-      G4tgrUtils::CheckWLsize( wl, 2, WLSIZE_GE, " :MATEPT_ATTACH_TO_OPTICAL_SURFACE");
+      G4tgrUtils::CheckWLsize( wl, 3, WLSIZE_GE, " :MATEPT_ATTACH_TO_OPTICAL_SURFACE");
       GmOpticalPropertiesMgr::GetInstance()->AttachTableToOpsurface( wl );  
     } else if( wl0 == ":OPTICAL_SURFACE" ) {
       G4tgrUtils::CheckWLsize( wl, 2, WLSIZE_GE, " :OPTICAL_SURFACE");
       GmOpticalPropertiesMgr::GetInstance()->CreateOpticalSurface( wl );
     } else if( wl0 == ":LOGICAL_BORDER_SURFACE" ) {
-      G4tgrUtils::CheckWLsize( wl, 2, WLSIZE_GE, " :LOGICAL_BORDER_SURFACE");
+      G4tgrUtils::CheckWLsize( wl, 5, WLSIZE_GE, " :LOGICAL_BORDER_SURFACE");
       GmOpticalPropertiesMgr::GetInstance()->CreateLogicalBorderSurface( wl );
     } else if( wl0 == ":LOGICAL_SKIN_SURFACE" ) {
-      G4tgrUtils::CheckWLsize( wl, 2, WLSIZE_GE, " :LOGICAL_SKIN_SURFACE");
+      G4tgrUtils::CheckWLsize( wl, 4, WLSIZE_GE, " :LOGICAL_SKIN_SURFACE");
       GmOpticalPropertiesMgr::GetInstance()->CreateLogicalSkinSurface( wl );
     } else {
       iret = 0; 

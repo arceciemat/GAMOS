@@ -197,7 +197,8 @@ void GmOpticalPropertiesMgr::AttachTableToMaterial( const std::vector<G4String> 
   for( msmpt::const_iterator itet = theMatPropTables.begin(); itet != theMatPropTables.end(); itet++ ) {
     if( GmGenUtils::AreWordsEquivalent(wl[1], itet->first) ) {
       bFound = true;
-      theTableToMaterials[wl[1] ] = wl[2];
+      // use the name of the table, as wl[1] may contain *
+      theTableToMaterials[itet->first].push_back(wl[2]);
     }
   }
   if( !bFound ) {
@@ -306,7 +307,7 @@ void GmOpticalPropertiesMgr::CreateOpticalSurface( const std::vector<G4String> w
     theOpticalSurfaces[wl[1]]->SetSigmaAlpha(sigma_alpha);
   }
 
-  if( !bFound ) {
+  if( bFound ) {
     G4Exception(" GmOpticalPropertiesMgr::CreateOpticalSurface",
 		" Repeated optical surface",
 		FatalErrorInArgument,
@@ -490,6 +491,8 @@ void GmOpticalPropertiesMgr::BuildG4()
     G4double* propD = new G4double[nVal];
     std::map<G4String,std::vector<G4double> >::const_iterator itev;
     for( itev = prop->begin(); itev != prop->end(); itev++ ){
+      // the list of energies is not a property: Geant4 11 aborts if a property has an unknown name
+      if( (*itev).first == "ENERGIES" || (*itev).first == "WAVELENGTHS" ) continue;
       for( G4int ii = 0; ii < nVal; ii++ ){
 	enerD[ii] = ((*itevE).second)[ii];
 	propD[ii] = ((*itev).second)[ii];
@@ -518,10 +521,14 @@ void GmOpticalPropertiesMgr::BuildG4()
   }
 
   //----- Attach material properties tables to materials
-  std::map<G4String, G4String>::const_iterator itet; 
+  std::map<G4String, std::vector<G4String> >::const_iterator itet; 
   for( itet = theTableToMaterials.begin(); itet != theTableToMaterials.end(); itet++ ){
     // look for material 
-    std::vector<G4Material*> mates = GmGeometryUtils::GetInstance()->GetAllMaterials( (*itet).second, true );
+    std::vector<G4Material*> mates;
+    for( size_t iin = 0; iin < (*itet).second.size(); iin++ ) {
+      std::vector<G4Material*> matesN = GmGeometryUtils::GetInstance()->GetAllMaterials( (*itet).second[iin], true );
+      mates.insert( mates.end(), matesN.begin(), matesN.end() );
+    }
     for( size_t iim = 0; iim < mates.size(); iim++ ) {
       G4Material* mate = mates[iim];
       mate->SetMaterialPropertiesTable((*(theMatPropTables.find((*itet).first))).second);
@@ -565,7 +572,7 @@ void GmOpticalPropertiesMgr::BuildG4()
 
 #ifndef GAMOS_NO_VERBOSE
       if( GeomVerb(debugVerb) ) 
-	G4cout << "GmOpticalPropertiesMgr::BuildG4 G4LogicalBorderSurface " << lbs << " " << vPV1[i1]->GetName() << " " << vPV2[i1]->GetName() << " " << surfData.surfaceProp  << " = " << lbs->GetSurfaceProperty() << G4endl;
+	G4cout << "GmOpticalPropertiesMgr::BuildG4 G4LogicalBorderSurface " << lbs << " " << vPV1[i1]->GetName() << " " << vPV2[i2]->GetName() << " " << surfData.surfaceProp  << " = " << lbs->GetSurfaceProperty() << G4endl;
 #endif
 
       }
@@ -585,10 +592,12 @@ void GmOpticalPropertiesMgr::BuildG4()
 		   G4String("Logical Skin Surface: "+(*itels).first + " Logical Volume: " + surfData.LVname));
     }
 
-    // Attach material property table to surface
-    G4MaterialPropertiesTable* matProp = (*(theMatPropTables.find((*itelb).first))).second;
-    G4OpticalSurface* surfPropOptical = (G4OpticalSurface*)(surfData.surfaceProp);
-    surfPropOptical->SetMaterialPropertiesTable(matProp);
+    // Attach material property table to surface, if there is one with the same name (it may have been attached with :MATEPT_ATTACH_TO_OPTICAL_SURFACE)
+    msmpt::const_iterator itemp = theMatPropTables.find((*itels).first);
+    if( itemp != theMatPropTables.end() ) {
+      G4OpticalSurface* surfPropOptical = (G4OpticalSurface*)(surfData.surfaceProp);
+      surfPropOptical->SetMaterialPropertiesTable((*itemp).second);
+    }
 
     // Create a surface per volume
     for( unsigned int ii = 0; ii < vLV.size(); ii++ ) {
