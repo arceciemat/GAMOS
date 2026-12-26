@@ -17,6 +17,8 @@ class GmModuleJaws : public GmVModule
   virtual void BuildObjects();
 
 private: 
+  void PlaceJaw( std::ostringstream& fout, G4int copyNo, const G4String& rotName, G4bool bOrientX, G4double posT, G4double posZ );
+  // posT: position in the direction of movement
 
 }; 
 

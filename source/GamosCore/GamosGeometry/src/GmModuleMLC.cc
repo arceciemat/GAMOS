@@ -102,13 +102,13 @@ void GmModuleMLC::BuildObjects()
 	     theWords["LEAFTIPTYPE"] == "STRAIGHT_HORIZ") {
     SetWord("RADIUS",ip++);
     if( G4tgrUtils::GetDouble(theWords["RADIUS"]) <= 0. )  {
-      G4Exception("GmModuleJaws::BuildObjects",
+      G4Exception("GmModuleMLC::BuildObjects",
 		  "",
 		  FatalErrorInArgument,
 		  G4String("RADIUS of movement is " + theWords["RADIUS"]+" , while it should be positive").c_str());
     }
 #ifndef GAMOS_NO_VERBOSE
-    if( GeomVerb(debugVerb) ) G4cout << " GmModuleJaws::BuildObjects " << PrintWVal("RADIUS") << G4endl;
+    if( GeomVerb(debugVerb) ) G4cout << " GmModuleMLC::BuildObjects " << PrintWVal("RADIUS") << G4endl;
 #endif
   } else {
     G4Exception("GmModuleMLC:BuildObjects",
@@ -209,6 +209,7 @@ void GmModuleMLC::BuildObjects()
   //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ CONTRUCT GEOMETRY
 
   std::ostringstream fout;
+  fout.precision(10);
   
   G4double cg_min=0; // min cross coordinate proyected in Z_GAP
   G4double cg_max=0; // max cross coordinate proyected in Z_GAP
@@ -241,18 +242,18 @@ void GmModuleMLC::BuildObjects()
   G4String R_90x_90z = "RM90X90Z"+theName;
   G4String R_aux;
   
-  fout  << ":ROTM " << R_90x << " 90 0 0 ";  BuildObject( fout );
-  fout  << ":ROTM " << R_90y << " 0 90 0 ";  BuildObject( fout );
-  fout  << ":ROTM " << R_270y_180z << " 0 270 180 ";  BuildObject( fout );
-  fout  << ":ROTM " << R_270y << " 0 270 0 ";  BuildObject( fout );
-  fout  << ":ROTM " << R_90x_90y << " 90 90 0 ";  BuildObject( fout );
+  fout  << ":ROTM " << R_90x << " 90*deg 0*deg 0*deg ";  BuildObject( fout );
+  fout  << ":ROTM " << R_90y << " 0*deg 90*deg 0*deg ";  BuildObject( fout );
+  fout  << ":ROTM " << R_270y_180z << " 0*deg 270*deg 180*deg ";  BuildObject( fout );
+  fout  << ":ROTM " << R_270y << " 0*deg 270*deg 0*deg ";  BuildObject( fout );
+  fout  << ":ROTM " << R_90x_90y << " 90*deg 90*deg 0*deg ";  BuildObject( fout );
   //  fout  << ":ROTM  "<<R_270x_90z  <<"  0 0 -1 1  0 0 0 -1 0 ";  BuildObject( fout );
   //fout  << ":ROTM  "<<R_90x_90z  << " 0 0 0 ";  BuildObject( fout );
   //   fout  << ":ROTM  "<<R_90x_90z  << " 0 1 0 0 0 1 1 0 0 ";  BuildObject( fout );
   //   fout  << ":ROTM  "<<R_90x_90z  << " 0 0 1 1 0 0 0 1 0 ";  BuildObject( fout );
   //  fout  << ":ROTM  "<<R_90x_90z  << " 0 -1 0 0 0 -1 1 0 0 ";  BuildObject( fout ); 
-  fout  << ":ROTM  "<<R_90x_90z  << " 90 0 90";  BuildObject( fout ); //8
-  fout  << ":ROTM  "<< R00  << " 0 0 0";  BuildObject( fout ); //8
+  fout  << ":ROTM  "<<R_90x_90z  << " 90*deg 0*deg 90*deg";  BuildObject( fout ); //8
+  fout  << ":ROTM  "<< R00  << " 0*deg 0*deg 0*deg";  BuildObject( fout ); //8
 
   //    fout  << ":ROTM  "<<R_90x_90z  << " 90 0 -90";  BuildObject( fout ); //10
   //  fout  << ":ROTM  "<<R_90x_90z  << " -90 0 90";  BuildObject( fout ); //12
@@ -265,9 +266,10 @@ void GmModuleMLC::BuildObjects()
   GmNumericDistributionLinLin* posLeafDist = 0;
   if( theWords["LEAFTIPTYPE"]=="ROUND_DISP_POSFILE"){
     std::vector<G4String> paramDist;
-    GmParameterMgr::GetInstance()->AddParam("leafPosMLCDist:FileName "+ theWords["TIP_POS_FILE"], PTstring);
-    GmParameterMgr::GetInstance()->AddParam("leafPosMLCDist:Data InitialPosX", PTstring); // dummy data
-    paramDist.push_back("leafPosMLCDist");
+    G4String distName = "leafPosMLCDist_"+theName; // there can be several MLC modules
+    GmParameterMgr::GetInstance()->AddParam(distName+":FileName "+ theWords["TIP_POS_FILE"], PTstring);
+    GmParameterMgr::GetInstance()->AddParam(distName+":Data InitialPosX", PTstring); // dummy data
+    paramDist.push_back(distName);
     paramDist.push_back("GmNumericDistributionLinLin");
     posLeafDist = (GmNumericDistributionLinLin*)(GmDistributionMgr::GetInstance()->FindOrBuildDistribution(paramDist));
     posLeafDist->Initialize();
@@ -385,6 +387,9 @@ void GmModuleMLC::BuildObjects()
       //      G4cout  << "@@@ BUILDING SOLID FOR LEAF " << ii << G4endl;
     }
 #endif
+    // If tip type is ROUND, the centre of the tip circle is at the middle of the leaf
+    if( theWords["LEAFTIPTYPE"]=="ROUND" ) TIP_CIRCLE_Z = -(z_min+z_max)/2.;
+
     ///---- ROUNDER BORDER    
     if( theWords["LEAFTIPTYPE"]=="ROUND" || theWords["LEAFTIPTYPE"]=="ROUND_DISP"
 	|| theWords["LEAFTIPTYPE"]=="ROUND_DISP_POSFILE"){    
@@ -404,23 +409,25 @@ void GmModuleMLC::BuildObjects()
       // G4cout << " EXTRUDED B LEAF END" << G4endl;
 
       //@@ TUBE:
-      fout << ":SOLID "<<theWords["NAME"]<<"_Leaf_"<<GmGenUtils::itoa(ii)<<"_TUBE  TUBE 0 "<<theWords["TIP_RADIUS"]<<"  "<<GmGenUtils::ftoa((c_max-c_min)/2+0.); 
+      fout << ":SOLID "<<theWords["NAME"]<<"_Leaf_"<<GmGenUtils::itoa(ii)<<"_TUBE  TUBE 0 "<<theWords["TIP_RADIUS"]<<"  "<<GmGenUtils::ftoa((c_max-c_min)/2+1.); 
       BuildObject( fout );
 
       G4String tubeSolidPos = "_TUBE";
       G4String tubeSolidNeg = "_TUBE";
+      // Direction of the back of the positive leaf in the leaf solid: Z axis of the solid is -X if orientation is X and +Y if it is Y
+      G4double signBack = ( theWords["ORIENTATION"]=="X" ) ? -1. : 1.;
       if( LONGHDIM*2 > TIP_RADIUS ) {  // IF TUBE RADIUS IS SMALLER THAN LEAF LENGTH, IT NEEDS TO BE ADDED A BOX SO THAT THE INTERSECTION COVERS THE LEAF PROFILE AND THE OTHER TIP IS NOT MADE ROUND
 	//	fout << ":SOLID "<<theWords["NAME"]<<"_Leaf_"<<GmGenUtils::itoa(ii)<<"_BOX   BOX    "<<" "<<theWords["TIP_RADIUS"]<<" "<<GmGenUtils::ftoa(LONGHDIM-TIP_RADIUS/2)<<" "<<GmGenUtils::ftoa((c_max-c_min)/2+10);
 	fout << ":SOLID "<<theWords["NAME"]<<"_Leaf_"<<GmGenUtils::itoa(ii)<<"_BOX   BOX    "
 	     <<" "<<theWords["TIP_RADIUS"]<<" "
 	     <<GmGenUtils::ftoa(LONGHDIM-TIP_RADIUS/2)<<" "
-	     <<GmGenUtils::ftoa((c_max-c_min)/2);
+	     <<GmGenUtils::ftoa((c_max-c_min)/2+1.);
 	BuildObject( fout );  
       
-	fout << ":SOLID "<<theWords["NAME"]<<"_Leaf_"<<GmGenUtils::itoa(ii)<<"_TUBEBOX_POS UNION "<<theWords["NAME"]<<"_Leaf_"<<GmGenUtils::itoa(ii)<<"_TUBE "<<theWords["NAME"]<<"_Leaf_"<<GmGenUtils::itoa(ii)<<"_BOX "<< R00 <<" 0 "<<GmGenUtils::ftoa((LONGHDIM-TIP_RADIUS/2))<<" 0";
+	fout << ":SOLID "<<theWords["NAME"]<<"_Leaf_"<<GmGenUtils::itoa(ii)<<"_TUBEBOX_POS UNION "<<theWords["NAME"]<<"_Leaf_"<<GmGenUtils::itoa(ii)<<"_TUBE "<<theWords["NAME"]<<"_Leaf_"<<GmGenUtils::itoa(ii)<<"_BOX "<< R00 <<" 0 "<<GmGenUtils::ftoa(-signBack*(LONGHDIM-TIP_RADIUS/2))<<" 0";
 	BuildObject( fout );  
 	
-	fout << ":SOLID "<<theWords["NAME"]<<"_Leaf_"<<GmGenUtils::itoa(ii)<<"_TUBEBOX_NEG UNION "<<theWords["NAME"]<<"_Leaf_"<<GmGenUtils::itoa(ii)<<"_TUBE "<<theWords["NAME"]<<"_Leaf_"<<GmGenUtils::itoa(ii)<<"_BOX "<< R00 <<" 0 -1*("<<GmGenUtils::ftoa((LONGHDIM-TIP_RADIUS/2))<<") 0";
+	fout << ":SOLID "<<theWords["NAME"]<<"_Leaf_"<<GmGenUtils::itoa(ii)<<"_TUBEBOX_NEG UNION "<<theWords["NAME"]<<"_Leaf_"<<GmGenUtils::itoa(ii)<<"_TUBE "<<theWords["NAME"]<<"_Leaf_"<<GmGenUtils::itoa(ii)<<"_BOX "<< R00 <<" 0 "<<GmGenUtils::ftoa(signBack*(LONGHDIM-TIP_RADIUS/2))<<" 0";
 	BuildObject( fout );  
 	tubeSolidPos = "_TUBEBOX_POS";
 	tubeSolidNeg = "_TUBEBOX_NEG";
@@ -434,11 +441,7 @@ void GmModuleMLC::BuildObjects()
 	//<< R00 << " 0 0 0 "; 
 	//	   << R_90x << " 0. " << (c_max+c_min)/2 << " " << GmGenUtils::ftoa(TIP_RADIUS-LONGHDIM) << " ";
 	//t	   << R_90x << " " << -TIP_CIRCLE_Z << " "  << (c_max+c_min)/2 << " " << GmGenUtils::ftoa(-LONGHDIM+TIP_RADIUS) << " ";
-#ifndef BEAMZPOS
-	   << R_90x << " " << -TIP_CIRCLE_Z << " "  << (c_max+c_min)/2 << " " << GmGenUtils::ftoa(LONGHDIM-TIP_RADIUS) << " ";
-#else
-           << R_90x << " " << TIP_CIRCLE_Z << " "  << (c_max+c_min)/2 << " " << GmGenUtils::ftoa(LONGHDIM-TIP_RADIUS) << " ";
-#endif
+	   << R_90x << " " << -TIP_CIRCLE_Z << " "  << (c_max+c_min)/2 << " " << GmGenUtils::ftoa(-signBack*(LONGHDIM-TIP_RADIUS)) << " ";
       //-	   << R_90x << " " << z_min+TIP_CIRCLE_Z << " " << (c_max+c_min)/2 << " " << GmGenUtils::ftoa(-TIP_RADIUS+LONGHDIM) << " ";
       //	   << R_90x << " " << z_max/2 << " " << (c_max+c_min)/2+z_max/2.-TIP_CIRCLE_Z << " " << GmGenUtils::ftoa(-TIP_RADIUS+LONGHDIM) << " ";
       //	   << rotmLeaf << " " << GmGenUtils::ftoa(Z_TOP+(z_max-Z_TOP)/2.0) << " " << (cg_max+cg_min)/2 << " " << GmGenUtils::ftoa(LONGHDIM+TIP_RADIUS/2) << " ";
@@ -449,11 +452,7 @@ void GmModuleMLC::BuildObjects()
 	   << " "
 	   << theWords["NAME"]<<"_Leaf_"<<GmGenUtils::itoa(ii)<< tubeSolidNeg << " "
 	//<< R00 << " 0 0 0 "; BuildObject( fout ); 
-#ifndef BEAMZPOS
-	   << R_90x << " " << -TIP_CIRCLE_Z << " " << (c_max+c_min)/2 <<" "<<GmGenUtils::ftoa(TIP_RADIUS-LONGHDIM) << " ";
-#else 
-	   << R_90x << " " << z_min+TIP_CIRCLE_Z << " " << (c_max+c_min)/2 <<" "<<GmGenUtils::ftoa(TIP_RADIUS-LONGHDIM) << " ";
-#endif
+	   << R_90x << " " << -TIP_CIRCLE_Z << " " << (c_max+c_min)/2 <<" "<<GmGenUtils::ftoa(signBack*(LONGHDIM-TIP_RADIUS)) << " ";
       //	   << R_90x << " " << z_max/2 << " " << (c_max+c_min)/2+z_max/2.-TIP_CIRCLE_Z <<" "<<GmGenUtils::ftoa(TIP_RADIUS-LONGHDIM) << " ";
       BuildObject( fout );
 
@@ -469,11 +468,7 @@ void GmModuleMLC::BuildObjects()
 #endif
       if( theWords["ORIENTATION"]=="X"){
 	//-	R_aux=R_270y_180z;
-#ifndef BEAMZPOS
 	R_aux=R_90y;
-#else
-	R_aux=R_90y;
-#endif
 	//-	R_aux=R00;
       } else {
 	R_aux=R_90x_90z;
@@ -481,11 +476,7 @@ void GmModuleMLC::BuildObjects()
       //-      R_aux = "RM0";
       G4double openingPos = G4tgrUtils::GetDouble(theWords["OPEN_POSITION_POS["+GmGenUtils::itoa(ii)+"]"]);
       G4double openingNeg =G4tgrUtils::GetDouble(theWords["OPEN_POSITION_NEG["+GmGenUtils::itoa(ii)+"]"]);
-#ifndef BEAMZPOS
       G4double posCircleZ = Z_TOP-TIP_CIRCLE_Z;
-#else 
-      G4double posCircleZ = Z_TOP+TIP_CIRCLE_Z;
-#endif
       
       if( theWords["LEAFTIPTYPE"]=="ROUND"
 	  || theWords["LEAFTIPTYPE"]=="ROUND_DISP"){
@@ -494,19 +485,12 @@ void GmModuleMLC::BuildObjects()
 	//	G4double hvlXP = HVL*sin(atan(1./fabs(slopeP)));
 	//	G4double posCircleZ2 = posCircleZ*posCircleZ;
 	
-#ifndef BEAMZPOS
 	G4double slopeP = openingPos / (Z_ISOCENTRE-Z_FOCUS);
-	G4double slopeP2 = slopeP*slopeP;
-	G4double hvlXP = HVL*(slopeP2+1)/2/cos(atan(fabs(slopeP)));
-#else 
-	G4double slopeP = (Z_ISOCENTRE-Z_FOCUS) / openingPos;
-	G4double slopeP2 = slopeP*slopeP;
-	G4double hvlXP = HVL*sin(atan(1./fabs(slopeP)));
-#endif
+	G4double hvlXP = GetHalfHVLX(HVL,slopeP);
 #ifndef GAMOS_NO_VERBOSE
 	if( GeomVerb(debugVerb) ) G4cout << " hvlXP " <<  G4tgrUtils::GetDouble(theWords["HVL"]) << G4endl;
 #endif
-	G4double posCP = GetPosRound( posCircleZ, slopeP, profR, hvlXP, 1 );
+	G4double posCP = GetPosRound( posCircleZ-Z_FOCUS, slopeP, profR, hvlXP, 1 );
 
 	//    G4cout << " CCP " << CCP << " < posCircleZ2 " << posCircleZ2 << " :: " << slopeP2*posCircleZ2 << " - " << (1.+slopeP2)*(posCircleZ2-profR*profR) << " - " << hvlXP*hvlXP/4.*(1+slopeP2)*(1+slopeP2) << " ::: " << slopeP2 << " * " << posCircleZ2 << " -(1+ " << slopeP2 << " )*( " << posCircleZ2 << " - " <<profR << " * " << profR << " )- " << hvlXP << " * " << hvlXP << " /4.*(1+ " << slopeP2 << " )*(1+ " << slopeP2 << G4endl; //GDEB
 	posCP += G4tgrUtils::GetDouble(theWords["LONGHDIM"])-profR;
@@ -514,19 +498,12 @@ void GmModuleMLC::BuildObjects()
 	if( GeomVerb(debugVerb) ) G4cout << " POS_CIRCLE_CENTRE " << posCP << " slopeP " << slopeP << " < posCircleZ " << posCircleZ  <<  G4endl;  
 #endif
 
-#ifndef BEAMZPOS
 	G4double slopeN = openingNeg / (Z_ISOCENTRE-Z_FOCUS);
- 	G4double slopeN2 = slopeN*slopeN;
-	G4double hvlXN = HVL*(slopeN2+1)/2/cos(atan(fabs(slopeN)));
-#else 
-	G4double slopeN = (Z_ISOCENTRE-Z_FOCUS) / openingNeg;
-	G4double slopeN2 = slopeN*slopeN;
-	G4double hvlXN = HVL*sin(atan(1./fabs(slopeN)));
-#endif
+	G4double hvlXN = GetHalfHVLX(HVL,slopeN);
 #ifndef GAMOS_NO_VERBOSE
 	if( GeomVerb(debugVerb) ) G4cout << " hvlXN " <<  G4tgrUtils::GetDouble(theWords["HVL"]) << G4endl;
 #endif
-	G4double posCN = GetPosRound( posCircleZ, slopeN, profR, hvlXN, -1 );
+	G4double posCN = GetPosRound( posCircleZ-Z_FOCUS, slopeN, profR, hvlXN, -1 );
 	//     G4cout << " CCN " << CCN << " < posCircleZ2 " << posCircleZ2 << " :: " << slopeN2*posCircleZ2 << " - " << (1.+slopeN2)*(posCircleZ2-profR*profR) << " - " << hvlXN*hvlXN/4.*(1+slopeN2)*(1+slopeN2) << " ::: " << slopeN2 << " * " << posCircleZ2 << " -(1+ " << slopeN2 << " )*( " << posCircleZ2 << " - " <<profR << " * " << profR << " )- " << hvlXN << " * " << hvlXN << " /4.*(1+ " << slopeN2 << " )*(1+ " << slopeN2 << G4endl; //GDEB
 	posCN -= G4tgrUtils::GetDouble(theWords["LONGHDIM"])-profR;
 	
@@ -578,7 +555,7 @@ void GmModuleMLC::BuildObjects()
 #ifndef GAMOS_NO_VERBOSE
 	if( GeomVerb(testVerb) ) G4cout << " GmModuleMLC POS_CIRCLE_CENTRE posCN " << posCN << " from opening " << openingNeg << G4endl;
 #endif
-	posCN *= z_centre/Z_ISOCENTRE;
+	posCN *= (z_centre-Z_FOCUS)/(Z_ISOCENTRE-Z_FOCUS);
 #ifndef GAMOS_NO_VERBOSE
 	if( GeomVerb(testVerb) ) G4cout << " GmModuleMLC POS_CIRCLE_CENTRE posCN corrected by Z " << posCN << " *= " << z_centre << " / " << Z_ISOCENTRE << G4endl;
 #endif
@@ -587,7 +564,7 @@ void GmModuleMLC::BuildObjects()
 #ifndef GAMOS_NO_VERBOSE
 	if( GeomVerb(testVerb) ) G4cout << " GmModuleMLCPOS_CIRCLE_CENTRE posCP " << posCP << " from opening " << openingPos << G4endl;
 #endif
-	posCP *= z_centre/Z_ISOCENTRE;
+	posCP *= (z_centre-Z_FOCUS)/(Z_ISOCENTRE-Z_FOCUS);
 #ifndef GAMOS_NO_VERBOSE
 	if( GeomVerb(testVerb) ) G4cout << " GmModuleMLC POS_CIRCLE_CENTRE posCP corrected by Z " << posCP << " *= " << z_centre << " / " << Z_ISOCENTRE << G4endl;
 #endif
@@ -634,134 +611,98 @@ void GmModuleMLC::BuildObjects()
       ///---- STRAIGHT or STRAIGHT_HORIZ
     } else if (theWords["LEAFTIPTYPE"].substr(0,8) =="STRAIGHT"){    
 
-      /*      if (theWords["LEAFTIPTYPE"]=="STRAIGHT"){  
-	if(theWords["ORIENTATION"]=="X") {
-	  R_aux=R_270y_180z;
-	} else {
-	  R_aux=R_90x_90z;
-	}
-      } else if (theWords["LEAFTIPTYPE"]=="STRAIGHT_HORIZ"){
-	R_aux= R00;
-	}*/
-      if(theWords["ORIENTATION"]=="X") {
-	R_aux=R_270y_180z;
-      } else {
-	R_aux=R_90x_90z;
-      }
-      
-      ///--- LEAVES POS
-      text_aux=":VOLU "+theWords["NAME"]+"_Leaf_"+GmGenUtils::itoa(ii)+"_POS  EXTRUDED "+theWords[text_aux0]+" "+output_line_text +" 2 "
-	+"-1*"+theWords["LONGHDIM"]+" 0  0  1 "
-	+theWords["LONGHDIM"]+" 0  0  1 "
-	+theWords["MATE"];
+      G4double RADIUS = G4tgrUtils::GetDouble(theWords["RADIUS"]);
+      G4double signZ = (Z_ISOCENTRE > Z_FOCUS) ? 1. : -1.; // beam direction
+      G4bool bOrientX = ( theWords["ORIENTATION"] == "X" );
+      G4bool bHoriz = ( theWords["LEAFTIPTYPE"] == "STRAIGHT_HORIZ" );
+      // The axes of the leaf solid are X = Z of the profile, Y = cross axis, Z = direction of movement:
+      //  -X if orientation is X, +Y if orientation is Y
+      G4double signMove = bOrientX ? -1. : 1.;
 
-      fout << text_aux;
-      BuildObject( fout );
-      
-      ///--- LEAVES NEG
-      text_aux=":VOLU "+theWords["NAME"]+"_Leaf_"+GmGenUtils::itoa(ii)+"_NEG  EXTRUDED "+theWords[text_aux0]+" "+output_line_text+" 2 "
-	+"-1*"+theWords["LONGHDIM"]+" 0  0  1 "
-	+theWords["LONGHDIM"]+" 0  0  1 "
-	+theWords["MATE"];
-      fout   << text_aux  ;
-      BuildObject( fout );
-      
-      G4double openingPos = G4tgrUtils::GetDouble(theWords["OPEN_POSITION_POS["+GmGenUtils::itoa(ii)+"]"]);
-      G4double openingNeg =G4tgrUtils::GetDouble(theWords["OPEN_POSITION_NEG["+GmGenUtils::itoa(ii)+"]"]);
-      
-      if( theWords["LEAFTIPTYPE"].substr(0,8) == "STRAIGHT" ) {
-	G4double angleN = atan(openingNeg / 
-			       (Z_ISOCENTRE - Z_FOCUS));
-	//    G4cout << "CHECK ANGLEN " << angleN/CLHEP::deg << " = " << openingNeg / (Z_ISOCENTRE - Z_FOCUS) << " " << openingNeg << "/" << (Z_ISOCENTRE - Z_FOCUS) << G4endl; //GDEB
-	G4double angleP = atan(openingPos /
-			       (Z_ISOCENTRE - Z_FOCUS));
-	
-	G4double RADIUS = G4tgrUtils::GetDouble(theWords["RADIUS"]);
-	
-#ifndef GAMOS_NO_VERBOSE
-	if( GeomVerb(debugVerb) ) G4cout << " RADIUS " << RADIUS << " angleN " << angleN << " angleP " << angleP << " " << RADIUS*sin(angleN) << " " << RADIUS*cos(angleN) << " " << RADIUS*sin(angleP) << " " << RADIUS*cos(angleP) <<  G4endl;  
-#endif
-	G4String rotname = "RMJ_" + theWords["NAME"] ;
-	
-	fout << ":PLACE " <<  theWords["NAME"]<<"_Leaf_"<<GmGenUtils::itoa(ii)<<"_NEG 1 "
-	     <<  theWords["MOTHER_VOLUME"] << " "
-	     << R_aux << " ";
-	  
-	G4double angleI = (180.*CLHEP::deg-angleN)/2.; // angle of isosceles triangle formed by rotation origin, border point at Y=0,Z=RADIUS if no rotation and border point after rotating N
-	G4double lenI = 2*RADIUS*sin(angleN/2.);
-	G4double borderT = 0.;
-	G4double borderZ = 0.;
-	if( theWords["LEAFTIPTYPE"] == "STRAIGHT" ) {
-	  borderT = lenI*sin(angleI);
-	  borderZ = Z_TOP + lenI*cos(angleI);
-	  G4double angleBorder = atan(borderT/borderZ);
-#ifndef GAMOS_NO_VERBOSE
-	  if( GeomVerb(debugVerb) ) G4cout << " MLC CHECK BORDER " << angleBorder << " = " << angleN << " borderT " << borderT << " borderZ " << borderZ << G4endl; 
-#endif
-	} else if( theWords["LEAFTIPTYPE"] == "STRAIGHT_HORIZ" ) {
-	  borderT = RADIUS*tan(angleN);
-	  borderZ = -RADIUS;
-	  G4double angleBorder = atan(borderT/borderZ);
-#ifndef GAMOS_NO_VERBOSE
-	  if( GeomVerb(debugVerb) ) G4cout << " MLC CHECK BORDER " << angleBorder << " = " << angleN << " borderT " << borderT << " borderZ " << borderZ << G4endl;
-#endif
-	}
-	
-	if( theWords["ORIENTATION"] == "X" ) {
-	  G4double XHDIM = G4tgrUtils::GetDouble(theWords["LONGHDIM"]);
-	  
-	  G4double centreX = borderT + XHDIM*cos(angleN);
-	  G4double centreZ = borderZ + XHDIM*sin(angleN);
-	  G4double angleCentre = atan(centreX/centreZ);
-	  G4double angle0 = atan(XHDIM/Z_TOP);
-#ifndef GAMOS_NO_VERBOSE
-	  if( GeomVerb(debugVerb) ) G4cout << " MLC CHECK CENTER " << angleCentre << " = " << angleN-angle0 << " centreX " << centreX << " centreZ " << centreZ << G4endl;
-#endif
-	  fout << centreX << " " 
-	       << "0. "
-	       << centreZ;
-	  BuildObject( fout );
-      
-	  //--- Build second MLC
+      //--- First the negative leaf, then the positive one
+      for( G4int ij = 1; ij <= 2; ij++ ) {
+	G4double side = (ij == 1) ? -1. : 1.;
+	G4String suffix = (ij == 1) ? "_NEG" : "_POS";
+	G4String leafName = theWords["NAME"]+"_Leaf_"+GmGenUtils::itoa(ii)+suffix;
+	G4double opening = G4tgrUtils::GetDouble(theWords["OPEN_POSITION"+suffix+"["+GmGenUtils::itoa(ii)+"]"]);
+	G4double angleB = atan( opening/(Z_ISOCENTRE-Z_FOCUS) )*signZ; // angle with respect to the beam direction: it has the sign of the opening
+	G4double centreT = 0.;
+	G4double centreZ = 0.;
+	G4String rotName = bOrientX ? R_90y : R_90x_90z;
 
-	  fout << ":PLACE " << theWords["NAME"] << "_Leaf_" <<GmGenUtils::itoa(ii) << "_POS 1 "
-	       << theWords["MOTHER_VOLUME"] << " "
-	       << R_aux << " " 
-	       << -centreX << " " 
-	       << " 0. " 
-	       << centreZ;
+	if( !bHoriz ) {
+	  //--- STRAIGHT: the leaf is rotated around the focus. The upper border of the tip moves along a circle
+	  fout << ":VOLU " << leafName << " EXTRUDED " << nLCPoints << " " << output_line_text
+	       << " 2 " << -LONGHDIM << " 0 0 1 " << LONGHDIM << " 0 0 1 " << theWords["MATE"];
 	  BuildObject( fout );
-	} else if( theWords["ORIENTATION"] == "Y" ) {
-	  G4double YHDIM = G4tgrUtils::GetDouble(theWords["LONGHDIM"]);
-	  
-	  G4double centreY = borderT + YHDIM*cos(angleN);
-	  G4double centreZ = borderZ + YHDIM*sin(angleN);
-	  G4double angleCentre = atan(centreY/centreZ);
-	  G4double angle0 = atan(YHDIM/Z_TOP);
-#ifndef GAMOS_NO_VERBOSE
-	  if( GeomVerb(debugVerb) ) G4cout << " MLC CHECK CENTER " << angleCentre << " = " << angleN-angle0 << " centreY " << centreY << " centreZ " << centreZ << G4endl;
-#endif
-	  fout << " 0. " 
-	       << centreY << " " 
-	       << centreZ;
+
+	  centreT = RADIUS*sin(angleB) + side*LONGHDIM*cos(angleB);
+	  centreZ = Z_TOP - signZ*RADIUS*(1.-cos(angleB)) - side*signZ*LONGHDIM*sin(angleB);
+
+	  // Rotation matrix given by rows, i.e. its columns are the axes of the leaf after the rotation
+	  G4double sinA = signZ*sin(angleB);
+	  G4double cosA = cos(angleB);
+	  rotName = "RMJ_"+leafName;
+	  fout << ":ROTM " << rotName;
+	  if( bOrientX ) { // columns: (sinA,0,cosA) (0,1,0) (-cosA,0,sinA)
+	    fout << " " << sinA << " 0. " << -cosA
+		 << " 0. 1. 0. "
+		 << cosA << " 0. " << sinA;
+	  } else {         // columns: (0,sinA,cosA) (1,0,0) (0,cosA,-sinA)
+	    fout << " 0. 1. 0. "
+		 << sinA << " 0. " << cosA << " "
+		 << cosA << " 0. " << -sinA;
+	  }
 	  BuildObject( fout );
-	  
-	  fout << ":PLACE " << theWords["NAME"] << "_Leaf_" <<GmGenUtils::itoa(ii) << "_POS 1 "
-	       << theWords["MOTHER_VOLUME"] << " "
-	       << R_aux << " " 
-	       << " 0. " 
-	       << -centreY << " " 
-	       << centreZ;
-	  
-	  BuildObject( fout );
-	  
+
 	} else {
-	  G4Exception("GmModuleLeaf::BuildObjects",
-		      "Wrong orientation type of MLC",
-		      FatalErrorInArgument,
-		      G4String("It is: "+theWords["ORIENTATION"]+" , while it should be X or Y").c_str());
+	  //--- STRAIGHT_HORIZ: the leaf is not rotated, it moves along a straight line. Its tip is cut parallel to the line from the focus to the field edge
+	  G4double tanA = tan(angleB);
+	  // position of the tip at Z_TOP
+	  centreT = (Z_TOP-Z_FOCUS)*signZ*tanA + side*LONGHDIM;
+	  centreZ = Z_TOP;
+	  // the leaf is made longer on the side of the tip, and then cut
+	  G4double extraL = std::max(fabs(z_min),fabs(z_max))*fabs(tanA) + 1.;
+	  G4double dirTip = -side*signMove; // direction of the tip in the Z axis of the solid
+	  G4double zz1 = (dirTip < 0.) ? -LONGHDIM-extraL : -LONGHDIM;
+	  G4double zz2 = (dirTip < 0.) ? LONGHDIM : LONGHDIM+extraL;
+	  fout << ":SOLID " << leafName << "_BASE EXTRUDED " << nLCPoints << " " << output_line_text
+	       << " 2 " << zz1 << " 0 0 1 " << zz2 << " 0 0 1 ";
+	  BuildObject( fout );
+
+	  // box with a face that contains the tip at Z_TOP and is parallel to the line
+	  G4double boxHL = 2.*LONGHDIM + 2.*(z_max-z_min) + 2.*extraL;
+	  fout << ":SOLID " << leafName << "_CUT BOX " << boxHL << " "
+	       << std::max(fabs(c_min),fabs(c_max))+1. << " " << boxHL;
+	  BuildObject( fout );
+	  
+	  // box axes in the leaf solid: X = (cosA,0,sinB), Z = (-sinB,0,cosA)
+	  G4double sinB = signZ*sin(angleB)*signMove;
+	  G4double cosB = cos(angleB);
+	  fout << ":ROTM RMC_" << leafName
+	       << " " << cosB << " 0. " << -sinB
+	       << " 0. 1. 0. "
+	       << sinB << " 0. " << cosB;
+	  BuildObject( fout );
+	  // centre of the box = tip - dirTip * boxHL * Z axis of the box
+	  fout << ":VOLU " << leafName << " INTERSECTION " << leafName << "_BASE " << leafName << "_CUT RMC_" << leafName
+	       << " " << dirTip*boxHL*sinB
+	       << " 0. " 
+	       << dirTip*LONGHDIM - dirTip*boxHL*cosB
+	       << " " << theWords["MATE"];
+	  BuildObject( fout );
 	}
-	
+#ifndef GAMOS_NO_VERBOSE
+	if( GeomVerb(debugVerb) ) G4cout << " MLC " << leafName << " angle " << angleB/CLHEP::deg << " RADIUS " << RADIUS << " centreT " << centreT << " centreZ " << centreZ << G4endl;
+#endif
+
+	fout << ":PLACE " << leafName << " 1 " << theWords["MOTHER_VOLUME"] << " " << rotName << " ";
+	if( bOrientX ) {
+	  fout << centreT << " 0. " << centreZ;
+	} else {
+	  fout << "0. " << centreT << " " << centreZ;
+	}
+	BuildObject( fout );
       }
 
     }

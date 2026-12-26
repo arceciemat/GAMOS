@@ -99,7 +99,6 @@ elif [ "$G4SYSTEM" == "Darwin-clang"  ] ;  then
   export DYLD_LIBRARY_PATH="${DYLD_LIBRARY_PATH}:${OPENJPEG_BASE_DIR}/lib"
 fi
 
-#export BEAMZPOS=1
 export G4VRML_PV_PICKABLE=1
 
 export G4USE_STD17=1
@@ -108,6 +107,7 @@ echo $GAMOSINSTALL
 export PYTHONPATH="${GAMOSINSTALL}/analysis/pythonUtilities"
 
 #export GAMOS_ROOT=1   # uncomment to build GAMOS with ROOT (default: without ROOT)
+#export GAMOS_ANGLE_DEFAULT_DEG=1   # uncomment to take as degrees the angles without unit in geometry files (default: exception)
 export GM_FIGURE_NTHREADS=16
 
 export G4FORCENUMBEROFTHREADS=8

@@ -141,36 +141,21 @@ void RTPhaseSpace_EGSUA::UserSteppingAction(const G4Step* aStep)
   R= aStep->GetPostStepPoint()->GetPosition();
   //  G4cout << " preR " << preR.z() << " R " << R.z() << G4endl; //GDEB
   //--- Check if it crosses Z plane
-#ifndef BEAMZPOS
   if ( bNotStoreBackwards && aStep->GetTrack()->GetMomentumDirection().z() > 0. ) {
     //G4cout << "WRONGDIR " << G4endl; //GDEB
     return; }
-#else
-  if ( bNotStoreBackwards && aStep->GetTrack()->GetMomentumDirection().z() < 0. ) {
-    //G4cout << "WRONGDIR " << G4endl; //GDEB
-    return;
-  }
-#endif
   for( unsigned int ii = 0; ii < theZStops.size(); ii++ ){
     double zstop = theZStops[ii];
     //    G4cout << " zstop " << zstop << " "  << R.z() << " " << preR.z()-zstop << " * " << R.z()-zstop << " " <<  (preR.z()-zstop) * (R.z()-zstop) << " <? 0 " << G4endl; //GDEB
-#ifndef BEAMZPOS
     if ( R.z() > zstop && bNotStoreBackwards ) {
       //G4cout << "SMALL RZ " << G4endl; //GDEB
       continue;
     }
-#else
-    if ( R.z() < zstop && bNotStoreBackwards ) continue;
-#endif
     //   G4cout << " zstopISOK  " <<  (preR.z()-zstop) * (R.z()-zstop) << " <? 0 " << G4endl; //GDEB
     if ( (preR.z()-zstop) * (R.z()-zstop) < 0. 
        || fabs(R.z()-zstop) < G4GeometryTolerance::GetInstance()->GetSurfaceTolerance() ){ // track reaches plane 
       
-#ifndef BEAMZPOS
       if( bKillAfterLastZStop && ii == 0 ) aStep->GetTrack()->SetTrackStatus(fStopAndKill);
-#else
-      if( bKillAfterLastZStop && ii == theZStops.size()-1 ) aStep->GetTrack()->SetTrackStatus(fStopAndKill);
-#endif
 #ifndef GAMOS_NO_VERBOSE
       if( RTVerb(debugVerb) ) G4cout << "RTPhaseSpace_EGSUA TRACK to PHASE SPACE  preR " << preR.z() << " R " << R.z() << " zstop " << zstop << G4endl;
 #endif

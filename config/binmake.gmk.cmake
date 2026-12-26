@@ -195,9 +195,6 @@ ifndef INCFLAGS
   ifdef GAMOS_ROOT
     INCFLAGS  += -DGAMOS_ROOT
   endif
-  ifdef BEAMZPOS
-    INCFLAGS  += -DBEAMZPOS
-  endif
   ifdef G4LIB_USE_G3TOG4
     INCFLAGS += -I$(G4BASE)/g3tog4/include
   endif

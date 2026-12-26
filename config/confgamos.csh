@@ -99,9 +99,9 @@ setenv G4VRML_PV_PICKABLE 1
 setenv G4USE_STD17 1
 
 setenv PYTHONPATH "${GAMOSINSTALL}/analysis/pythonUtilities"
-#setenv BEAMZPOS 1
 
 #setenv GAMOS_ROOT 1   # uncomment to build GAMOS with ROOT (default: without ROOT)
+#setenv GAMOS_ANGLE_DEFAULT_DEG 1   # uncomment to take as degrees the angles without unit in geometry files (default: exception)
 setenv GM_FIGURE_NTHREADS 16
 
 setenv G4FORCENUMBEROFTHREADS 8

@@ -137,11 +137,7 @@ void GmModuleJaws::BuildObjects()
 	   << theWords["NAME"]+"_b" << " "
 	   << "RM90X_JAWS " << theWords["TIP_RADIUS"] << "-" << theWords["XHDIM"]
 	   << " 0. "
-#ifndef BEAMZPOS
 	   << theWords["ZHDIM"] << "-" << theWords["TIP_CIRCLE_Z"];
-#else
-           << "-" << theWords["ZHDIM"] << "+" << theWords["TIP_CIRCLE_Z"];
-#endif
       BuildObject( fout );
     } else if( theWords["ORIENTATION"] == "Y" ) {
       fout << ":SOLID " << theWords["NAME"]+"_b" << " TUBE "
@@ -155,11 +151,7 @@ void GmModuleJaws::BuildObjects()
 	   << theWords["NAME"]+"_b" << " "
 	   << "RM90Y_JAWS 0. "
 	   << theWords["TIP_RADIUS"] << "-" << theWords["YHDIM"] << " "
-#ifndef BEAMZPOS
 	   << theWords["ZHDIM"] << "-" << theWords["TIP_CIRCLE_Z"];
-#else
-           << "-" << theWords["ZHDIM"] << "+" << theWords["TIP_CIRCLE_Z"];
-#endif
       BuildObject( fout );
     }
     
@@ -169,25 +161,14 @@ void GmModuleJaws::BuildObjects()
     BuildObject( fout );
 
 // define common things for ROUND and ROUND_POSFILE
-#ifndef BEAMZPOS //#ifdef IEC61217
     posCircleZ = posZ + G4tgrUtils::GetDouble(theWords["ZHDIM"]) - G4tgrUtils::GetDouble(theWords["TIP_CIRCLE_Z"]);
     //    G4cout << " posCircleZ " << posCircleZ << " = " << posZ << " + " << G4tgrUtils::GetDouble(theWords["ZHDIM"]) << " - " << G4tgrUtils::GetDouble(theWords["TIP_CIRCLE_Z"]) << G4endl; //GDEB
-#else
-    posCircleZ = posZ - G4tgrUtils::GetDouble(theWords["ZHDIM"]) + G4tgrUtils::GetDouble(theWords["TIP_CIRCLE_Z"]);
-    //    G4cout << " posCircleZ " << posCircleZ << " = " << posZ << " - " << G4tgrUtils::GetDouble(theWords["ZHDIM"]) << " + " << G4tgrUtils::GetDouble(theWords["TIP_CIRCLE_Z"]) << G4endl; //GDEB
-#endif 
 
     if( theWords["JAWSTIPTYPE"] == "ROUND" ||
 	theWords["JAWSTIPTYPE"] == "ROUND_DISP" ) {
-#ifndef BEAMZPOS
       G4double slopeN = openingNeg / (Z_ISOCENTRE-Z_FOCUS);
       G4double slopeN2 = slopeN*slopeN;
       G4double hvlXN = HVL*(slopeN2+1)/2/cos(atan(fabs(slopeN)));
-#else 
-      G4double slopeN = (Z_ISOCENTRE-Z_FOCUS) / openingNeg;
-      G4double slopeN2 = slopeN*slopeN;
-      G4double hvlXN = HVL*sin(atan(1./fabs(slopeN)));
-#endif
       G4double profR = G4tgrUtils::GetDouble(theWords["TIP_RADIUS"]);
 
   //    G4double CCN = slopeN2*posZ2-(1.+slopeN2)*(posZ2-profR*profR)-hvlXN*hvlXN/4.*(1.+slopeN2)*(1.+slopeN2);
@@ -200,15 +181,9 @@ void GmModuleJaws::BuildObjects()
       if( GeomVerb(debugVerb) ) G4cout << " POS_CIRCLE_CENTRE " << posCN << " slopeN " << slopeN << " posCircleZ " << posCircleZ  <<  G4endl;  
 #endif
       
-#ifndef BEAMZPOS
       G4double slopeP = openingPos / (Z_ISOCENTRE-Z_FOCUS);
       G4double slopeP2 = slopeP*slopeP;
       G4double hvlXP = HVL*(slopeP2+1)/2/cos(atan(fabs(slopeP)));
-#else 
-      G4double slopeP = (Z_ISOCENTRE-Z_FOCUS) / openingPos;
-      G4double slopeP2 = slopeP*slopeP;
-      G4double hvlXP = HVL*sin(atan(1./fabs(slopeP)));
-#endif
       G4double posCP = GetPosRound( posCircleZ, slopeP, profR, hvlXP, 1 );
       //    G4double posCP = posCircleZ*slopeP+sqrt(profR*profR*(1.+slopeP2)-hvlXP*hvlXP);
       
@@ -393,11 +368,7 @@ void GmModuleJaws::BuildObjects()
       BuildObject( fout );
 
       G4double angle0 = atan(XHDIM/posZ);
-#ifndef BEAMZPOS 
       G4double angleNRot = -angle0 + angleN;
-#else
-      G4double angleNRot = angle0 + angleN;
-#endif
       //      G4double rotRADIUS = sqrt(posZ*posZ+XHDIM*XHDIM);
       fout << ":PLACE " << theWords["NAME"] << " 1 " 
 	   << theWords["MOTHER_VOLUME"] << " " 
@@ -422,11 +393,7 @@ void GmModuleJaws::BuildObjects()
       BuildObject( fout );
       
       //--- Build second jaw    
-#ifndef BEAMZPOS 
       G4double anglePRot = angle0 + angleP;
-#else
-      G4double anglePRot = -angle0 + angleP;
-#endif
       fout << ":ROTM " << rotname << "_2 " 
 	   << " 0. " << -angleP/CLHEP::deg << " 0. " ;
       BuildObject( fout );
@@ -447,13 +414,8 @@ void GmModuleJaws::BuildObjects()
 	   << angleN/CLHEP::deg << " 0. 0. " ;
       BuildObject( fout );
 
-#ifndef BEAMZPOS 
       G4double angle0 = atan(YHDIM/posZ);
       G4double angleNRot = -angle0 + angleN;
-#else
-      G4double angle0 = atan(-YHDIM/posZ);
-      G4double angleNRot = angle0 + angleN;
-#endif
       G4double rotRADIUS = sqrt(posZ*posZ+YHDIM*YHDIM); // at angle 0, the face of the JAWS IS at Y=0, but we have to place, and rotate the JAWS centre
       G4cout << YHDIM << " ANGLEN_ROT " << angleNRot << " 0: " << angle0 << " N: " <<angleN << " Y0= " << rotRADIUS*sin(angle0) << " Y= " << rotRADIUS*sin(angleNRot)
 	     << " Z= " <<  rotRADIUS/cos(thetaY)*cos(angleN-thetaY) << " - " << RADIUS << G4endl; //GDEB
@@ -470,11 +432,7 @@ void GmModuleJaws::BuildObjects()
        BuildObject( fout );
 
       //--- Build second jaw    
-#ifndef BEAMZPOS 
       G4double anglePRot = angle0 + angleP;
-#else
-      G4double anglePRot = -angle0 + angleP;
-#endif      
       fout << ":ROTM " << rotname << "_2 " 
 	   << angleP/CLHEP::deg-180. << " 0. 0. " ;
       BuildObject( fout );

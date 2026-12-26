@@ -9,18 +9,13 @@
 #include "GamosCore/GamosData/Distributions/include/GmNumericDistributionLinLin.hh"
 #include "GamosCore/GamosBase/Base/include/GmParameterMgr.hh"
 #include "GamosCore/GamosBase/Base/include/GmDistributionMgr.hh"
+#include "GamosCore/GamosUtils/include/GmGenUtils.hh"
 
 #include <sstream>
 
 //------------------------------------------------------------------------
 GmModuleJaws::GmModuleJaws( const std::vector<G4String>& par ) : GmVModule(par)
 {
-#ifdef BEAMZPOS
-  G4Exception(" GmModuleJaws::GmModuleJaws",
-	      "",
-	      FatalException,
-	      "BEAMZPOS option is no longer supported, please contact GAMOS authors if you really need it");	      
-#endif
 }
 
 //------------------------------------------------------------------------
@@ -52,7 +47,6 @@ void GmModuleJaws::BuildObjects()
 #ifndef GAMOS_NO_VERBOSE
     if( GeomVerb(debugVerb) )  G4cout << " GmModuleJaws::BuildObjects " << PrintWVal("XHDIM") << PrintWVal("YHDIM") << PrintWVal("ZHDIM") << G4endl;
 #endif
-  G4double posCircleZ = 0.;
   if( theWords["JAWSTIPTYPE"] == "ROUND" ) {
     SetWord("TIP_RADIUS",ip++);
     theWords["TIP_CIRCLE_Z"] = theWords["ZHDIM"];
@@ -122,370 +116,185 @@ void GmModuleJaws::BuildObjects()
   if( GeomVerb(debugVerb) ) G4cout << " GmModuleJaws::BuildObjects " << PrintW("MATE") << PrintW("MOTHER_VOLUME") << G4endl;
 #endif
   
+  G4String tipType = theWords["JAWSTIPTYPE"];
+  G4double XHDIM = G4tgrUtils::GetDouble(theWords["XHDIM"]);
+  G4double YHDIM = G4tgrUtils::GetDouble(theWords["YHDIM"]);
+  G4double ZHDIM = G4tgrUtils::GetDouble(theWords["ZHDIM"]);
+  G4bool bOrientX = ( theWords["ORIENTATION"] == "X" );
+  G4double LONGHDIM = bOrientX ? XHDIM : YHDIM; // half length in the direction of movement
+
+  if( Z_ISOCENTRE == Z_FOCUS ) {
+    G4Exception("GmModuleJaws::BuildObjects",
+		"MJ002",
+		FatalErrorInArgument,
+		("Z_ISOCENTRE and Z_FOCUS cannot be the same, in module "+theName).c_str());
+  }
+  G4double slopeN = openingNeg / (Z_ISOCENTRE-Z_FOCUS);
+  G4double slopeP = openingPos / (Z_ISOCENTRE-Z_FOCUS);
+
   std::ostringstream fout;
+  fout.precision(10);
+  // Names contain the module name, so that there can be several JAWS modules
   G4String RM0Name = "RM0_"+theName;
-  fout << ":ROTM " << RM0Name << " 0. 0. 0."; 
+  G4String RM90Name = "RM90_"+theName;
+  G4String RM180Name = "RM180Z_"+theName;
+  fout << ":ROTM " << RM0Name << " 0.*deg 0.*deg 0.*deg"; 
   BuildObject( fout );
-  if( theWords["JAWSTIPTYPE"].substr(0,8) == "STRAIGHT" ) {
-    fout << ":VOLU " << theWords["NAME"] << " BOX " 
-       << theWords["XHDIM"] << " " 
-	 << theWords["YHDIM"] << " " 
-	 << theWords["ZHDIM"] << " " 
+
+  //@@@@@ STRAIGHT : jaws are rotated around the focus, so that the tip face is parallel to the line from the focus to the field edge
+  if( tipType.substr(0,8) == "STRAIGHT" ) {
+    fout << ":VOLU " << theName << " BOX " 
+	 << XHDIM << " " << YHDIM << " " << ZHDIM << " " 
 	 << theWords["MATE"];
     BuildObject( fout );
-  } else if( theWords["JAWSTIPTYPE"] == "ROUND" 
-	    || theWords["JAWSTIPTYPE"] == "ROUND_DISP_POSFILE" ) {
-    
-    fout << ":SOLID " << theWords["NAME"]+"_a" << " BOX " 
-	 << theWords["XHDIM"] << " " 
-	 << theWords["YHDIM"] << " " 
-	 << theWords["ZHDIM"];
-    BuildObject( fout );
-    
-    if( theWords["ORIENTATION"] == "X" ) {
-      fout << ":SOLID " << theWords["NAME"]+"_b" << " TUBE "
-	   << "0. " << theWords["TIP_RADIUS"]
-	   << " " << theWords["YHDIM"];
+
+    G4double RADIUS = G4tgrUtils::GetDouble(theWords["RADIUS"]);
+    G4double signZ = (Z_ISOCENTRE > Z_FOCUS) ? 1. : -1.; // beam direction
+    G4String rotname = "RMJ_" + theName;
+
+    //--- First the negative jaw (copy 1), then the positive one (copy 2)
+    for( G4int ij = 1; ij <= 2; ij++ ) {
+      G4double side = (ij == 1) ? -1. : 1.;
+      G4double angle = atan( (ij == 1) ? slopeN : slopeP ); 
+      G4double angleB = angle*signZ; // angle with respect to the beam direction: it has the sign of the field
+      // position of the centre of the tip face
+      G4double borderT = 0.;
+      G4double borderZ = 0.;
+      if( tipType == "STRAIGHT" ) { // movement along a circle
+	borderT = RADIUS*sin(angleB);
+	borderZ = posZ - signZ*RADIUS*(1.-cos(angleB));
+      } else { // STRAIGHT_HORIZ: the centre of the tip face moves along a straight line
+	borderT = RADIUS*tan(angleB);
+	borderZ = Z_FOCUS + signZ*RADIUS;
+      }
+      G4double centreT = borderT + side*LONGHDIM*cos(angleB);
+      G4double centreZ = borderZ - side*signZ*LONGHDIM*sin(angleB);
+#ifndef GAMOS_NO_VERBOSE
+      if( GeomVerb(debugVerb) ) G4cout << " JAWS " << ij << " angle " << angleB/CLHEP::deg << " RADIUS " << RADIUS << " borderT " << borderT << " borderZ " << borderZ << " centreT " << centreT << " centreZ " << centreZ << G4endl;
+#endif
+      // :ROTM rotates the frame of the mother, i.e. the jaw rotates in the opposite direction
+      fout << ":ROTM " << rotname << "_" << ij;
+      if( bOrientX ) {
+	fout << " 0.*deg " << -angle/CLHEP::deg << "*deg 0.*deg";
+      } else {
+	fout << " " << angle/CLHEP::deg << "*deg 0.*deg 0.*deg";
+      }
       BuildObject( fout );
-      fout << ":ROTM RM90X_JAWS 90. 0. 0. ";
+
+      PlaceJaw( fout, ij, rotname + "_" + GmGenUtils::itoa(ij), bOrientX, centreT, centreZ );
+    }
+
+    //@@@@@ ROUND, ROUND_DISP, ROUND_DISP_POSFILE
+  } else { 
+    G4double TIP_RADIUS = G4tgrUtils::GetDouble(theWords["TIP_RADIUS"]);
+    G4double TIP_CIRCLE_Z = G4tgrUtils::GetDouble(theWords["TIP_CIRCLE_Z"]);
+    G4double circleZ = ZHDIM - TIP_CIRCLE_Z; // Z of the circle centre with respect to the jaw centre
+    if( LONGHDIM*2 <= TIP_RADIUS ) {
+      // the circle is longer than the jaw
+      fout << ":SOLID " << theName << "_b TUBE 0. " << TIP_RADIUS << " " << (bOrientX ? YHDIM : XHDIM)+1.;
       BuildObject( fout );
-      fout << ":SOLID " << theWords["NAME"] << " INTERSECTION "
-	   << theWords["NAME"]+"_a" << " "
-	   << theWords["NAME"]+"_b" << " "
-	   << "RM90X_JAWS " << theWords["TIP_RADIUS"] << "-" << theWords["XHDIM"]
-	   << " 0. "
-	   << theWords["ZHDIM"] << "-" << theWords["TIP_CIRCLE_Z"];
+    } else {
+      // The circle is shorter than the jaw: a box is added, so that the back of the jaw is not made round
+      fout << ":SOLID " << theName << "_tube TUBE 0. " << TIP_RADIUS << " " << (bOrientX ? YHDIM : XHDIM)+1.;
       BuildObject( fout );
-    } else if( theWords["ORIENTATION"] == "Y" ) {
-      fout << ":SOLID " << theWords["NAME"]+"_b" << " TUBE "
-	   << "0. " << theWords["TIP_RADIUS"]
-	   << " " << theWords["YHDIM"];
+      G4double boxHLen = LONGHDIM - TIP_RADIUS/2. + 0.5; // from the circle centre to 1 mm after the back of the jaw
+      fout << ":SOLID " << theName << "_box BOX ";
+      if( bOrientX ) {
+	fout << boxHLen << " " << TIP_RADIUS << " " << YHDIM+1.;
+      } else {
+	fout << TIP_RADIUS << " " << boxHLen << " " << XHDIM+1.;
+      }
       BuildObject( fout );
-      fout << ":ROTM RM90Y_JAWS 0. 90. 0. ";
-      BuildObject( fout );
-      fout << ":SOLID " << theWords["NAME"] << " INTERSECTION "
-	   << theWords["NAME"]+"_a" << " "
-	   << theWords["NAME"]+"_b" << " "
-	   << "RM90Y_JAWS 0. "
-	   << theWords["TIP_RADIUS"] << "-" << theWords["YHDIM"] << " "
-	   << theWords["ZHDIM"] << "-" << theWords["TIP_CIRCLE_Z"];
+      fout << ":SOLID " << theName << "_b UNION " << theName << "_tube " << theName << "_box " << RM0Name << " ";
+      if( bOrientX ) {
+	fout << boxHLen << " 0. 0.";
+      } else {
+	fout << "0. " << boxHLen << " 0.";
+      }
       BuildObject( fout );
     }
-    
-    fout << ":VOLU " << theWords["NAME"]
-	 << " "  << theWords["NAME"]
-	 << " "  << theWords["MATE"];
+
+    fout << ":SOLID " << theName << "_a BOX " << XHDIM << " " << YHDIM << " " << ZHDIM;
     BuildObject( fout );
 
-// define common things for ROUND and ROUND_DISP_POSFILE
-    posCircleZ = posZ + G4tgrUtils::GetDouble(theWords["ZHDIM"]) - G4tgrUtils::GetDouble(theWords["TIP_CIRCLE_Z"]);
-    //    G4cout << " posCircleZ " << posCircleZ << " = " << posZ << " + " << G4tgrUtils::GetDouble(theWords["ZHDIM"]) << " - " << G4tgrUtils::GetDouble(theWords["TIP_CIRCLE_Z"]) << G4endl; //GDEB
-
-    if( theWords["JAWSTIPTYPE"] == "ROUND" ||
-	theWords["JAWSTIPTYPE"] == "ROUND_DISP" ) {
-      G4double slopeN = openingNeg / (Z_ISOCENTRE-Z_FOCUS);
-      G4double slopeN2 = slopeN*slopeN;
-      G4double hvlXN = HVL*(slopeN2+1)/2/cos(atan(fabs(slopeN)));
-      G4double profR = G4tgrUtils::GetDouble(theWords["TIP_RADIUS"]);
-
-  //    G4double CCN = slopeN2*posZ2-(1.+slopeN2)*(posZ2-profR*profR)-hvlXN*hvlXN/4.*(1.+slopeN2)*(1.+slopeN2);
-      
-      //    G4double CCN = profR*(1.+slopeN2)-hvlXN*hvlXN;
-      //    G4cout << " CCN " << CCN << " posZ " << posZ << " slopeN " << slopeN << " < posZ2 " << posZ2 << " :: " << slopeN2*posZ2 << " - " << (1.+slopeN2)*(posZ2-profR*profR) << " - " << hvlXN*hvlXN/4.*(1+slopeN2)*(1+slopeN2) << " ::: " << slopeN2 << " * " << posZ2 << " -(1+ " << slopeN2 << " )*( " << posZ2 << " - " <<profR << " * " << profR << " )- " << hvlXN << " * " << hvlXN << " /4.*(1+ " << slopeN2 << " )*(1+ " << slopeN2 << G4endl; //GDEB
-      G4double posCN = GetPosRound( posCircleZ, slopeN, profR, hvlXN, -1 );
-      //    G4double posCN = posCircleZ*slopeN-sqrt(profR*profR*(1.+slopeN2)-hvlXN*hvlXN);
-#ifndef GAMOS_NO_VERBOSE
-      if( GeomVerb(debugVerb) ) G4cout << " POS_CIRCLE_CENTRE " << posCN << " slopeN " << slopeN << " posCircleZ " << posCircleZ  <<  G4endl;  
-#endif
-      
-      G4double slopeP = openingPos / (Z_ISOCENTRE-Z_FOCUS);
-      G4double slopeP2 = slopeP*slopeP;
-      G4double hvlXP = HVL*(slopeP2+1)/2/cos(atan(fabs(slopeP)));
-
-      G4double posCP = GetPosRound( posCircleZ, slopeP, profR, hvlXP, 1 );
-      //    G4double posCP = posCircleZ*slopeP+sqrt(profR*profR*(1.+slopeP2)-hvlXP*hvlXP);
-      
-#ifndef GAMOS_NO_VERBOSE
-      if( GeomVerb(debugVerb) ) G4cout << " POS_CIRCLE_CENTRE " << posCP << " slopeP " << slopeP << " posCircleZ " << posCircleZ  <<  G4endl;  
-#endif
-      
-      fout << ":ROTM RM180Z_JAWS 0. 0. 180. ";
+    if( bOrientX ) {
+      fout << ":ROTM " << RM90Name << " 90.*deg 0.*deg 0.*deg ";
       BuildObject( fout );
-      
-      if( theWords["ORIENTATION"] == "X" ) {
-	posCN -= G4tgrUtils::GetDouble(theWords["XHDIM"])-profR;
-	posCP += G4tgrUtils::GetDouble(theWords["XHDIM"])-profR;
+      fout << ":SOLID " << theName << " INTERSECTION " << theName << "_a " << theName << "_b "
+	   << RM90Name << " " << TIP_RADIUS-XHDIM << " 0. " << circleZ;
+    } else {
+      fout << ":ROTM " << RM90Name << " 0.*deg 90.*deg 0.*deg ";
+      BuildObject( fout );
+      fout << ":SOLID " << theName << " INTERSECTION " << theName << "_a " << theName << "_b "
+	   << RM90Name << " 0. " << TIP_RADIUS-YHDIM << " " << circleZ;
+    }
+    BuildObject( fout );
+    
+    fout << ":VOLU " << theName << " "  << theName << " "  << theWords["MATE"];
+    BuildObject( fout );
+
+    fout << ":ROTM " << RM180Name << " 0.*deg 0.*deg 180.*deg ";
+    BuildObject( fout );
+
+    //--- Calculate the positions of the centres of the jaws
+    G4double posCircleZ = posZ + circleZ;
+    G4double posCN = 0.;
+    G4double posCP = 0.;
+    if( tipType == "ROUND" || tipType == "ROUND_DISP" ) {
+      posCN = GetPosRound( posCircleZ-Z_FOCUS, slopeN, TIP_RADIUS, GetHalfHVLX(HVL,slopeN), -1 );
+      posCP = GetPosRound( posCircleZ-Z_FOCUS, slopeP, TIP_RADIUS, GetHalfHVLX(HVL,slopeP), 1 );
 #ifndef GAMOS_NO_VERBOSE
-	if( GeomVerb(debugVerb) ) G4cout << " posCP FINAL " << posCP << " posCN FINAL " << posCN << " XHDIM "<<  G4tgrUtils::GetDouble(theWords["XHDIM"]) << " profR " << profR << G4endl;  
+      if( GeomVerb(debugVerb) ) G4cout << " POS_CIRCLE_CENTRE NEG " << posCN << " slopeN " << slopeN << " POS " << posCP << " slopeP " << slopeP << " posCircleZ " << posCircleZ  <<  G4endl;  
 #endif
-	//--- Build first jaw    
-	fout << ":PLACE " << theWords["NAME"] << " 2 " 
-	     << theWords["MOTHER_VOLUME"] << " " 
-	     << "RM180Z_JAWS "
-	     << posCN << "  "
-	     << " 0. "
-	     << theWords["Z_CENTRE"];
-	BuildObject( fout );
-	//--- Build second jaw    
-	fout << ":PLACE " << theWords["NAME"] << " 1 " 
-	     << theWords["MOTHER_VOLUME"] << " " 
-	     << RM0Name << " "
-	     << posCP << " "
-	     << " 0. "
-	     << theWords["Z_CENTRE"];
-	BuildObject( fout );
-	
-      } else if( theWords["ORIENTATION"] == "Y" ) {
-	posCN -= G4tgrUtils::GetDouble(theWords["YHDIM"])-profR;
-	posCP += G4tgrUtils::GetDouble(theWords["YHDIM"])-profR;
-#ifndef GAMOS_NO_VERBOSE
-	if( GeomVerb(debugVerb) ) G4cout << " posCP FINAL " << posCP << " posCN FINAL " << posCN << " XHDIM "<<  G4tgrUtils::GetDouble(theWords["XHDIM"]) << " profR " << profR << G4endl;  
-#endif
-	//--- Build first jaw    
-	fout << ":PLACE " << theWords["NAME"] << " 2 " 
-	     << theWords["MOTHER_VOLUME"] << " "
-	     << "RM180Z_JAWS "	
-	     << " 0. "
-	     << posCN << " "
-	     << theWords["Z_CENTRE"];
-	BuildObject( fout );
-	
-	//--- Build second jaw    
-	fout << ":PLACE " << theWords["NAME"] << " 1 " 
-	     << theWords["MOTHER_VOLUME"] << " "
-	     << RM0Name 
-	     << " 0. "
-	     << posCP << " "
-	     << theWords["Z_CENTRE"];
-	BuildObject( fout );
-	
-      } else {
-	G4Exception("GmModuleJaws::BuildObjects",
-		    "Wrong orientation type of JAWS",
-		    FatalErrorInArgument,
-		    G4String("It is: "+theWords["ORIENTATION"]+" , while it should be X or Y").c_str());
-      }
-     
-    } else if( theWords["JAWSTIPTYPE"] == "ROUND_DISP_POSFILE" ) {
-      //    G4double profR = G4tgrUtils::GetDouble(theWords["TIP_RADIUS"]);
+      posCN -= LONGHDIM-TIP_RADIUS;
+      posCP += LONGHDIM-TIP_RADIUS;
       
-      GmParameterMgr::GetInstance()->AddParam("leafPosJawsDist:FileName " + theWords["TIP_POS_FILE"]);
-      GmParameterMgr::GetInstance()->AddParam("leafPosJawsDist:Data InitialPosX"); // dummy data
+    } else { // ROUND_DISP_POSFILE
+      G4String distName = "leafPosJawsDist_"+theName;
+      GmParameterMgr::GetInstance()->AddParam(distName+":FileName " + theWords["TIP_POS_FILE"], PTstring);
+      GmParameterMgr::GetInstance()->AddParam(distName+":Data InitialPosX", PTstring); // dummy data
       std::vector<G4String> paramDist;
-      paramDist.push_back("leafPosJawsDist");
+      paramDist.push_back(distName);
       paramDist.push_back("GmNumericDistributionLinLin");
       GmNumericDistributionLinLin* posLeafDist = (GmNumericDistributionLinLin*)(GmDistributionMgr::GetInstance()->FindOrBuildDistribution(paramDist));
       posLeafDist->Initialize();
       
-      G4double posCN = -posLeafDist->GetNumericValueFromIndex(-G4tgrUtils::GetDouble(theWords["FIELD_NEG"]));
+      posCN = -posLeafDist->GetNumericValueFromIndex(-openingNeg);
+      posCP = posLeafDist->GetNumericValueFromIndex(openingPos);
 #ifndef GAMOS_NO_VERBOSE
-      if( GeomVerb(debugVerb) ) G4cout << " posCN " << posCN << " = ( " << G4tgrUtils::GetDouble(theWords["FIELD_NEG"]) << G4endl;
+      if( GeomVerb(debugVerb) ) G4cout << " posCN " << posCN << " from " << openingNeg << " posCP " << posCP << " from " << openingPos << G4endl;
 #endif
-      posCN *= posCircleZ/G4tgrUtils::GetDouble(theWords["Z_ISOCENTRE"]);
-#ifndef GAMOS_NO_VERBOSE
-      if( GeomVerb(debugVerb) ) G4cout << " posCN rescaled " << posCN << " *= " << posCircleZ << " / " << G4tgrUtils::GetDouble(theWords["Z_ISOCENTRE"]) << G4endl;
-#endif
-      
-      G4double posCP = posLeafDist->GetNumericValueFromIndex(G4tgrUtils::GetDouble(theWords["FIELD_POS"]));
-#ifndef GAMOS_NO_VERBOSE
-      if( GeomVerb(debugVerb) ) G4cout << " posCP " << posCP << " = ( " << G4tgrUtils::GetDouble(theWords["FIELD_POS"]) << G4endl;
-#endif
-      
-      posCP *= posCircleZ/G4tgrUtils::GetDouble(theWords["Z_ISOCENTRE"]);
-#ifndef GAMOS_NO_VERBOSE
-      if( GeomVerb(debugVerb) ) G4cout << " posCP rescaled " << posCP << " *= " << posCircleZ << " / " << G4tgrUtils::GetDouble(theWords["Z_ISOCENTRE"]) << G4endl;
-#endif
-      
-      fout << ":ROTM RM180Z_JAWS 0. 0. 180. ";
-      BuildObject( fout );
-      
-      if( theWords["ORIENTATION"] == "X" ) {
-	G4double angle = asin( fabs(G4tgrUtils::GetDouble(theWords["ZHDIM"])-G4tgrUtils::GetDouble(theWords["TIP_CIRCLE_Z"]))/G4tgrUtils::GetDouble(theWords["TIP_RADIUS"]));
-#ifndef GAMOS_NO_VERBOSE
-	if( GeomVerb(testVerb) )  G4cout << " ZHDIM-TIP_CIRCLE_Z ANGLE " << angle << " " << cos(angle) << G4endl;
-#endif
-	G4double xlen = G4tgrUtils::GetDouble(theWords["XHDIM"])*cos(angle);
-	//	posCN -= G4tgrUtils::GetDouble(theWords["XHDIM"]);
-	posCN -= xlen;
-	posCP += xlen;
-	//      G4cout << "FINAL posCN " << posCN << " -= " << G4tgrUtils::GetDouble(theWords["XHDIM"]) << " - " << profR << G4endl; //GDEB
-	//--- Build first jaw    
-	fout << ":PLACE " << theWords["NAME"] << " 2 " 
-	     << theWords["MOTHER_VOLUME"] << " " 
-	     << "RM180Z_JAWS "
-	     << posCN << "  "
-	     << " 0. "
-	     << theWords["Z_CENTRE"];
-	BuildObject( fout );
+      // values in file are projected in the isocentre plane
+      G4double scale = (posCircleZ-Z_FOCUS)/(Z_ISOCENTRE-Z_FOCUS);
+      posCN *= scale;
+      posCP *= scale;
 
-	//--- Build second jaw    
-	fout << ":PLACE " << theWords["NAME"] << " 1 " 
-	     << theWords["MOTHER_VOLUME"] << " " 
-	     << RM0Name
-	     << posCP << " "
-	     << " 0. "
-	     << theWords["Z_CENTRE"];
-	BuildObject( fout );
-	
-      } else if( theWords["ORIENTATION"] == "Y" ) {
-	G4double angle = asin( fabs(G4tgrUtils::GetDouble(theWords["ZHDIM"])-G4tgrUtils::GetDouble(theWords["TIP_CIRCLE_Z"]))/G4tgrUtils::GetDouble(theWords["TIP_RADIUS"]));
+      G4double angle = asin( fabs(circleZ)/TIP_RADIUS );
 #ifndef GAMOS_NO_VERBOSE
-	if( GeomVerb(testVerb) )  G4cout << " ZHDIM-TIP_CIRCLE_Z ANGLE " << angle << " " << cos(angle) << G4endl;
+      if( GeomVerb(testVerb) )  G4cout << " ZHDIM-TIP_CIRCLE_Z ANGLE " << angle << " " << cos(angle) << " posCN " << posCN << " posCP " << posCP << G4endl;
 #endif
-	G4double xlen = G4tgrUtils::GetDouble(theWords["YHDIM"])*cos(angle);
-	posCN -= xlen;
-	posCP += xlen;
-	//-	posCN -= G4tgrUtils::GetDouble(theWords["YHDIM"]);
-
-	//--- Build first jaw    
-	fout << ":PLACE " << theWords["NAME"] << " 2 " 
-	     << theWords["MOTHER_VOLUME"] << " "
-	     << "RM180Z_JAWS "	
-	     << " 0. "
-	     << posCN << " "
-	     << theWords["Z_CENTRE"];
-	BuildObject( fout );
-      
-	//--- Build second jaw    
-	fout << ":PLACE " << theWords["NAME"] << " 1 " 
-	     << theWords["MOTHER_VOLUME"] << " "
-	     << RM0Name
-	     << " 0. "
-	     << posCP << " "
-	     << theWords["Z_CENTRE"];
-	BuildObject( fout );
-	
-      } else {
-	G4Exception("GmModuleJaws::BuildObjects",
-		    "Wrong orientation type of JAWS",
-		    FatalErrorInArgument,
-		    G4String("It is: "+theWords["ORIENTATION"]+" , while it should be X or Y").c_str());
-      }
+      posCN -= LONGHDIM*cos(angle);
+      posCP += LONGHDIM*cos(angle);
     }
+    
+    //--- First the negative jaw (copy 2), then the positive one (copy 1)
+    PlaceJaw( fout, 2, RM180Name, bOrientX, posCN, posZ );
+    PlaceJaw( fout, 1, RM0Name, bOrientX, posCP, posZ );
   }
 
-  //@@@@@ PLACEMENT "STRAIGHT" : rotate JAWS with FOCUS as centre: make that border closer to vertical has a position corresponding to the rotation angle, so that it is face is parallel to rays
-  if( theWords["JAWSTIPTYPE"].substr(0,8) == "STRAIGHT" ) {
-    G4double angleN = atan(openingNeg / 
-			   (Z_ISOCENTRE - Z_FOCUS));
-    //    G4cout << "CHECK ANGLEN " << angleN/CLHEP::deg << " = " << openingNeg / (Z_ISOCENTRE - Z_FOCUS) << " " << openingNeg << "/" << (Z_ISOCENTRE - Z_FOCUS) << G4endl; //GDEB
-    G4double angleP = atan(openingPos /
-      (Z_ISOCENTRE - Z_FOCUS));
-    
-    G4double RADIUS = G4tgrUtils::GetDouble(theWords["RADIUS"]);
-    
-#ifndef GAMOS_NO_VERBOSE
-    if( GeomVerb(debugVerb) ) G4cout << " RADIUS " << RADIUS << " angleN " << angleN << " angleP " << angleP << " " << RADIUS*sin(angleN) << " " << RADIUS*cos(angleN) << " " << RADIUS*sin(angleP) << " " << RADIUS*cos(angleP) <<  G4endl;  
-#endif
+}
 
-    G4double angleI = (180.*CLHEP::deg-angleN)/2.; // angle of isosceles triangle formed by rotation origin, border point at Y=0,Z=RADIUS if no rotation and border point after rotating N
-    G4double lenI = 2*RADIUS*sin(angleN/2.);
-    G4double borderT = 0.;
-    G4double borderZ = 0.;
-    if( theWords["JAWSTIPTYPE"] == "STRAIGHT" ) {
-      //	   << RADIUS*sin(angleN) - YHDIM*cos(angleN) << " " 
-      borderT = lenI*sin(angleI);
-      borderZ = posZ + lenI*cos(angleI);
-      G4double angleBorder = atan(borderT/borderZ);
-#ifndef GAMOS_NO_VERBOSE
-      if( GeomVerb(debugVerb) ) G4cout << " JAWS CHECK BORDER " << angleBorder << " = " << angleN << " borderT " << borderT << " borderZ " << borderZ << G4endl; 
-#endif
-    } else if( theWords["JAWSTIPTYPE"] == "STRAIGHT_HORIZ" ) {
-      borderT = RADIUS*tan(angleN);
-      borderZ = -RADIUS;
-      G4double angleBorder = atan(borderT/borderZ);
-#ifndef GAMOS_NO_VERBOSE
-      if( GeomVerb(debugVerb) ) G4cout << " JAWS CHECK BORDER " << angleBorder << " = " << angleN << " borderT " << borderT << " borderZ " << borderZ << G4endl;
-#endif
-    }
-
-    if( theWords["ORIENTATION"] == "X" ) {
-      G4double XHDIM = G4tgrUtils::GetDouble(theWords["XHDIM"]);
-      
-      G4double centreX = borderT + XHDIM*cos(angleN);
-      G4double centreZ = borderZ + XHDIM*sin(angleN);
-      G4double angleCentre = atan(centreX/centreZ);
-      G4double angle0 = atan(XHDIM/posZ);
-#ifndef GAMOS_NO_VERBOSE
-      if( GeomVerb(debugVerb) ) G4cout << " JAWS CHECK CENTER " << angleCentre << " = " << angleN-angle0 << " centreX " << centreX << " centreZ " << centreZ << G4endl;
-#endif
-      fout << centreX << " " 
-	   << "0. "
-	   << centreZ;
-      BuildObject( fout );
-      
-      //--- Build first jaw    
-      G4String rotname = "RMJ_" + theWords["NAME"];
-      fout << ":ROTM " << rotname << "_1 " 
-	   << " 0. " << -angleN/CLHEP::deg << " 0. ";
-      BuildObject( fout );
-      
-      fout << ":PLACE " << theWords["NAME"] << " 1 " 
-	   << theWords["MOTHER_VOLUME"] << " " 
-	   << rotname << "_1 "
-	   << -centreX << " " 
-	   << " 0. " 
-	   << centreZ;
-      BuildObject( fout );
-      
-      //--- Build second jaw    
-      fout << ":ROTM " << rotname << "_2 " 
-	   << " 0. " << -angleP/CLHEP::deg << " 0. ";
-      BuildObject( fout );
-
-      fout << ":PLACE " << theWords["NAME"] << " 2 " 
-	   << theWords["MOTHER_VOLUME"] << " " 
-	   << rotname << "_2 "
-	   << centreX << " " 
-	   << " 0. " 
-	   << centreZ;
-      BuildObject( fout );
-      
-    } else if( theWords["ORIENTATION"] == "Y" ) {
-      G4double YHDIM = G4tgrUtils::GetDouble(theWords["YHDIM"]);
-
-      G4double centreY = borderT + YHDIM*cos(angleN);
-      G4double centreZ = borderZ + YHDIM*sin(angleN);
-      G4double angleCentre = atan(centreY/centreZ);
-      G4double angle0 = atan(YHDIM/posZ);
-#ifndef GAMOS_NO_VERBOSE
-      if( GeomVerb(debugVerb) ) G4cout << " JAWS CHECK CENTER " << angleCentre << " = " << angleN-angle0 << " centreY " << centreY << " centreZ " << centreZ << G4endl;
-#endif
-      //--- Build first jaw    
-      G4String rotname = "RMJ_" + theWords["NAME"] ;
-      fout << ":ROTM " << rotname << "_1 " 
-	   << angleN/CLHEP::deg-180. << " 0. 0. " ;
-      BuildObject( fout );
-      fout << ":PLACE " << theWords["NAME"] << " 1 " 
-	   << theWords["MOTHER_VOLUME"] << " " 
-	   << rotname << "_1 "
-	   << " 0. " 
-	   << -centreY << " " 
-	   << centreZ;
-      BuildObject( fout );
-      
-      //--- Build second jaw    
-      fout << ":ROTM " << rotname << "_2 " 
-	   << angleP/CLHEP::deg-180. << " 0. 0. " ;
-      BuildObject( fout );
-      
-      fout << ":PLACE " << theWords["NAME"] << " 2 " 
-	   << theWords["MOTHER_VOLUME"] << " " 
-	   << rotname << "_2 "
-	   << " 0. " 
-	   << centreY << " " 
-	   << centreZ;
-      
-      BuildObject( fout );
-      
-    } else {
-      G4Exception("GmModuleJaws::BuildObjects",
-		  "Wrong orientation type of JAWS",
-		  FatalErrorInArgument,
-		  G4String("It is: "+theWords["ORIENTATION"]+" , while it should be X or Y").c_str());
-    }
-   
+//------------------------------------------------------------------------
+void GmModuleJaws::PlaceJaw( std::ostringstream& fout, G4int copyNo, const G4String& rotName, G4bool bOrientX, G4double posT, G4double posZ )
+{
+  fout << ":PLACE " << theName << " " << copyNo << " " << theWords["MOTHER_VOLUME"] << " " << rotName << " ";
+  if( bOrientX ) {
+    fout << posT << " 0. ";
+  } else {
+    fout << "0. " << posT << " ";
   }
+  fout << posZ;
+  BuildObject( fout );
 }
 
 //------------------------------------------------------------------------

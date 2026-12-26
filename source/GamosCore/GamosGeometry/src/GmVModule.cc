@@ -175,18 +175,17 @@ G4String GmVModule::PrintWVal(G4String name )
 }
 
 //------------------------------------------------------------------------
+G4double GmVModule::GetHalfHVLX( G4double hvl, G4double slope )
+{
+  return hvl/2.*sqrt(1.+slope*slope);
+}
+
+//------------------------------------------------------------------------
 G4double GmVModule::GetPosRound( G4double posCircleZ, G4double slope, G4double profR, G4double hvlX, G4int sign )
 {
   G4double pos ;
   G4double slope2 = slope*slope;
-#ifndef BEAMZPOS
   pos = posCircleZ*slope+(sign)*sqrt(profR*profR*(1.+slope2)-hvlX*hvlX);
-#else
-  G4double posCircleZ2 = posCircleZ*posCircleZ;
-  //	G4double CCN = posCircleZ*slopeN-sqrt(profR*profR*(1.+slopeN2)-hvlXN*hvlXN);
-  G4double CC = slope2*posCircleZ2-(1.+slope2)*(posCircleZ2-profR*profR)-hvlX*hvlX/4.*(1.+slope2)*(1.+slope2);
-  pos = (posCircleZ+sqrt(posCircleZ2+CC))/slope;
-#endif
   //  G4cout << " GetPosRound " << pos << " : " << posCircleZ << " " << slope << " " << profR << " " << hvlX << " " << sign << G4endl; //GDEB
   return pos;
 }

@@ -32,9 +32,6 @@ ifeq ($(G4SYSTEM),Darwin-g++)
   ifdef GAMOS_ROOT
     CXXFLAGS  += -DGAMOS_ROOT
   endif
-  ifdef BEAMZPOS
-    CXXFLAGS  += -DBEAMZPOS
-  endif
   ifdef GAMOS_NO_FFTW
     CXXFLAGS  += -DGAMOS_NO_FFTW
   endif

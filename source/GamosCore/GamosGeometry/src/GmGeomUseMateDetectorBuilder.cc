@@ -58,9 +58,9 @@ const G4tgrVolume* GmGeomUseMateDetectorBuilder::ReadDetector()
   std::vector<G4String> wlR;
   wlR.push_back(":ROTM");
   wlR.push_back("UseMateRM0");
-  wlR.push_back("0");
-  wlR.push_back("0");
-  wlR.push_back("0");
+  wlR.push_back("0*deg");
+  wlR.push_back("0*deg");
+  wlR.push_back("0*deg");
   tlproc->ProcessLine( wlR );
   
   for( unsigned int ii = 1; ii < materials.size(); ii++ ){

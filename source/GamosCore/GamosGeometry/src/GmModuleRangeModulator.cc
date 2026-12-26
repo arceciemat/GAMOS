@@ -107,7 +107,7 @@ void GmModuleRangeModulator::BuildObjects()
   
   // *********** CENTRAL SOLID TUBE **************//
   
-  fout << ":ROTM " << theWords["NAME"] << "_R00 0 0 0 "; 
+  fout << ":ROTM " << theWords["NAME"] << "_R00 0*deg 0*deg 0*deg "; 
   BuildObject( fout ); 
   
   fout << ":SOLID " << theWords["NAME"] << "_S" << solid_counter
@@ -156,16 +156,16 @@ void GmModuleRangeModulator::BuildObjects()
 	      << rin   << " "
 	      << rout  << " "
 	      <<  diff_thickness[s]/2 << " "
-	      << (360/nblade)*(1+b)+(360*(sweight[1]-sweight[s])/nblade)/2  << " "
-	      << 360*sweight[s]/nblade  ;
+	      << (360/nblade)*(1+b)+(360*(sweight[1]-sweight[s])/nblade)/2  << "*deg "
+	      << 360*sweight[s]/nblade << "*deg" ;
       
       G4cout << ":SOLID " << theWords["NAME"] << "_S" << solid_counter
 	     << " TUBS "
 	     << rin   << " "
 	     << rout  << " "
 	     <<  diff_thickness[s]/2 << " "
-	     << (360/nblade)*(1+b)+(360*(sweight[1]-sweight[s])/nblade)/2  << " "
-	     << 360*sweight[s]/nblade << G4endl; ; 
+	     << (360/nblade)*(1+b)+(360*(sweight[1]-sweight[s])/nblade)/2  << "*deg "
+	     << 360*sweight[s]/nblade << "*deg" << G4endl; ; 
       
       
       BuildObject( fout );

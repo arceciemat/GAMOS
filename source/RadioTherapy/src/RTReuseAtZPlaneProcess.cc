@@ -183,22 +183,14 @@ G4double RTReuseAtZPlaneProcess::GetMeanFreePath(const G4Track& aTrack,
   }
 
   G4double distZ = theZPlane - aTrack.GetPosition().z();
-#ifndef BEAMZPOS
   if( distZ >= 0 ) {
-#else 
-  if( distZ <= 0 ) {
-#endif
     return DBL_MAX;
   }
   G4double cosTrk = aTrack.GetMomentumDirection().z();
 #ifndef GAMOS_NO_VERBOSE
   if( RTVerb(debugVerb) ) G4cout << "ZPlaneProcess::GetMeanFreePath =  " << distZ / cosTrk << " distZ " << distZ << " cosTrk " << cosTrk << " dir " << aTrack.GetMomentumDirection() << G4endl;
 #endif
-#ifndef BEAMZPOS
   if( cosTrk >= 0 ) {
-#else
-  if( cosTrk <= 0 ) {
-#endif
     return DBL_MAX;
   } else {
     return distZ / cosTrk;

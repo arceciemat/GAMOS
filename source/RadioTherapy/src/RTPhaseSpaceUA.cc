@@ -167,46 +167,29 @@ void RTPhaseSpaceUA::UserSteppingAction(const G4Step* aStep)
   postR= aStep->GetPostStepPoint()->GetPosition();
   //  G4cout << " preR " << preR.z() << " postR " << postR.z() << G4endl; //GDEB
   //--- Check if it crosses Z plane
-#ifndef BEAMZPOS
   if ( bNotStoreBackwards && aStep->GetTrack()->GetMomentumDirection().z() > 0. ) {
 #ifndef GAMOS_NO_VERBOSE
     if( RTVerb(testVerb) ) G4cout << "WRONGDIR " << G4endl; 
 #endif
     return; }
-#else
-  if ( bNotStoreBackwards && aStep->GetTrack()->GetMomentumDirection().z() < 0. ) {
-#ifndef GAMOS_NO_VERBOSE
-    if( RTVerb(testVerb) ) G4cout << "WRONGDIR " << G4endl; 
-#endif
-    return;
-  }
-#endif
   for( unsigned int ii = 0; ii < theZStops.size(); ii++ ){
     double zstop = theZStops[ii];
 #ifndef GAMOS_NO_VERBOSE
     if( RTVerb(testVerb) )  G4cout << " zstop " << zstop << " "  << preR.z() << ":" << postR.z() << " " << preR.z()-zstop << " * " << postR.z()-zstop << " " <<  (preR.z()-zstop) * (postR.z()-zstop) << " <? 0 " << G4endl;
 #endif
-#ifndef BEAMZPOS
     if ( postR.z() > zstop && bNotStoreBackwards ) {
  #ifndef GAMOS_NO_VERBOSE
     if( RTVerb(testVerb) )G4cout << "SMALL RZ " << G4endl;
  #endif
       continue;
     }
-#else
-    if ( postR.z() < zstop && bNotStoreBackwards ) continue;
-#endif
 #ifndef GAMOS_NO_VERBOSE
     if( RTVerb(testVerb) ) G4cout << " zstopISOK  " <<  (preR.z()-zstop) * (postR.z()-zstop) << " <? 0 " << G4endl;
 #endif
     if ( (preR.z()-zstop) * (postR.z()-zstop) < 0. 
        || fabs(postR.z()-zstop) < G4GeometryTolerance::GetInstance()->GetSurfaceTolerance() ){ // track reaches plane 
       
-#ifndef BEAMZPOS
       if( bKillAfterLastZStop && ii == 0 ) aStep->GetTrack()->SetTrackStatus(fStopAndKill);
-#else
-      if( bKillAfterLastZStop && ii == theZStops.size()-1 ) aStep->GetTrack()->SetTrackStatus(fStopAndKill);
-#endif
 #ifndef GAMOS_NO_VERBOSE
       if( RTVerb(debugVerb) ) G4cout << "RTPhaseSpaceUA TRACK to PHASE SPACE  preR " << preR.z() << " postR " << postR.z() << " zstop " << zstop << G4endl;
 #endif

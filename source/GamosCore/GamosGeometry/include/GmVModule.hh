@@ -44,6 +44,9 @@ protected:
   G4String PrintW(G4String name );
   G4String PrintWVal(G4String name );
 
+  // Half of the HVL chord divided by the cosine of the line angle, as needed by GetPosRound
+  G4double GetHalfHVLX( G4double hvl, G4double slope );
+  // Position of the circle centre (posCircleZ is the distance to the focus along Z), so that the line that starts at the focus with this slope traverses a length equal to the HVL
   G4double GetPosRound( G4double posCircleZ, G4double slope, G4double profR, G4double hvlX, G4int sign );
   
 protected:
