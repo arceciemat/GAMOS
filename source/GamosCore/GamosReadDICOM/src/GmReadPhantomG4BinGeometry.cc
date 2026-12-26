@@ -188,19 +188,23 @@ void GmReadPhantomG4BinGeometry::ReadVoxelDensitiesBin( FILE* fin )
   
   theMateDensities = new float[nVoxelX*nVoxelY*nVoxelZ];
 
-  G4float dens;
+  G4float densf;
+  G4bool bVacuum = ZeroDensityAsVacuum();
+  std::map<G4int,G4int> nZeroDens;
   //---- Read the material densities
   for( G4int iz = 0; iz < nVoxelZ; iz++ ) {
     for( G4int iy = 0; iy < nVoxelY; iy++ ) {
       for( G4int ix = 0; ix < nVoxelX; ix++ ) {
 	//	G4cout << " stemp " << stemp << G4endl;
-	if( fread(&dens, sizeof(G4float),  1, fin) != 1) {
+	if( fread(&densf, sizeof(G4float),  1, fin) != 1) {
 	  G4Exception(" GmReadPhantomG4BinGeometry::ReadPhantomData",
 		      "Error",
 		      FatalException,
 		      G4String("Problem reading material density" + GmGenUtils::itoa(ix) + " " + GmGenUtils::itoa(iy) + " " + GmGenUtils::itoa(iz)).c_str());
 	}
 	//	G4cout << ix << " " << iy << " " << iz << " density " << dens << G4endl;
+	G4double dens = densf;
+	ReplaceZeroDensity( dens, theMateIDs[ix + (iy)*nVoxelX + (iz)*nVoxelX*nVoxelY], bVacuum, nZeroDens );
 	if( !bRecalculateMaterialDensities ) {
 	  G4int copyNo = ix + (iy)*nVoxelX + (iz)*nVoxelX*nVoxelY;
 	  theMateDensities[copyNo] = dens;
@@ -217,6 +221,7 @@ void GmReadPhantomG4BinGeometry::ReadVoxelDensitiesBin( FILE* fin )
 	int mateID = theMateIDs[copyNo];
 	std::map<G4int,G4Material*>::const_iterator imite = thePhantomMaterialsOriginal.find(mateID);
 	//	G4cout << copyNo << " mateID " << mateID << G4endl;
+	theMateDensities[copyNo] = dens;
 	//--- Check if density is equal to the original material density
 	if( fabs(dens - (*imite).second->GetDensity()/CLHEP::g*CLHEP::cm3 ) < 1.e-9 ) continue;
 	
@@ -252,6 +257,7 @@ void GmReadPhantomG4BinGeometry::ReadVoxelDensitiesBin( FILE* fin )
     }
   }
   
+  PrintZeroDensity( nZeroDens );
   if( bRecalculateMaterialDensities ) { 
     for( mpite = densiMinMax.begin(); mpite != densiMinMax.end(); mpite++ ){
       G4cout << "GmReadPhantomG4BinGeometry::ReadPhantomVoxelDensitiesBin ORIG MATERIALS DENSITY " << (*mpite).first << " MIN " << (*mpite).second.first << " MAX " << (*mpite).second.second << G4endl;
@@ -266,6 +272,9 @@ void GmReadPhantomG4BinGeometry::ReadVoxelDensitiesBin( FILE* fin )
   }
   // 
   //---- Build and add new materials
+  // newMateDens is ordered by G4Material pointer: each material must go to the position given by its id, which is the one stored in theMateIDs
+  size_t nOrigMate = thePhantomMaterials.size();
+  thePhantomMaterials.resize( nOrigMate + newMateDens.size() );
   std::map< std::pair<G4Material*,G4int>, matInfo* >::iterator mppite;
   for( mppite= newMateDens.begin(); mppite != newMateDens.end(); mppite++ ){
     G4double averdens = (*mppite).second->sumdens/(*mppite).second->nvoxels;
@@ -274,7 +283,7 @@ void GmReadPhantomG4BinGeometry::ReadVoxelDensitiesBin( FILE* fin )
     
     G4cout << "GmReadPhantomG4BinGeometry::ReadVoxelDensitiesBin AVER DENS " << averdens << " -> " << saverdens << " -> " << GmGenUtils::ftoa(saverdens) << " Nvoxels " <<(*mppite).second->nvoxels << G4endl;
     G4String mateName = ((*mppite).first).first->GetName() + "_" + GmGenUtils::ftoa(saverdens);
-    thePhantomMaterials.push_back( BuildMaterialChangingDensity( (*mppite).first.first, averdens, mateName ) );
+    thePhantomMaterials[nOrigMate + (*mppite).second->id - 1] = BuildMaterialChangingDensity( (*mppite).first.first, averdens, mateName );
   }
   
 }

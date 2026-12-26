@@ -129,6 +129,11 @@ protected:
   G4Material* BuildMaterialChangingDensity( G4Material* origMate, float density, G4String mateName, const G4Material* baseMate = 0 );
 
   virtual void ReadVoxelDensities( std::ifstream& fin );
+
+  // Voxels with density 0 in the file: they get the density of their material, or vacuum if GmReadPhantomGeometry:Phantom:ZeroDensityAsVacuum is 1
+  static G4bool ZeroDensityAsVacuum();
+  void ReplaceZeroDensity( G4double& dens, G4int mateID, G4bool bVacuum, std::map<G4int,G4int>& nZeroDens ) const;
+  void PrintZeroDensity( const std::map<G4int,G4int>& nZeroDens ) const;
 protected:
   G4LogicalVolume* cont_logic;
   G4VPhysicalVolume* parameterisedPhysVolume; 

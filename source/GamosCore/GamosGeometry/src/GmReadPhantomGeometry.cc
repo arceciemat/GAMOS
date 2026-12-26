@@ -307,9 +307,41 @@ void GmReadPhantomGeometry::ConstructPhantom(G4LogicalVolume* parentLV)
 
 
 //---------------------------------------------------------------------------
+G4bool GmReadPhantomGeometry::ZeroDensityAsVacuum()
+{
+  return GmParameterMgr::GetInstance()->GetNumericValue("GmReadPhantomGeometry:Phantom:ZeroDensityAsVacuum", 0) != 0;
+}
+
+//---------------------------------------------------------------------------
+void GmReadPhantomGeometry::ReplaceZeroDensity( G4double& dens, G4int mateID, G4bool bVacuum, std::map<G4int,G4int>& nZeroDens ) const
+{
+  // A density 0 is usually a density rounded to 0 when the file was written (e.g. air). If it is taken as vacuum, the rare energy
+  // deposits in these voxels give a huge dose, because they are divided by a mass of almost 0
+  if( dens != 0. || bVacuum ) return;
+  std::map<G4int,G4Material*>::const_iterator imite = thePhantomMaterialsOriginal.find(mateID);
+  if( imite == thePhantomMaterialsOriginal.end() ) return;
+  dens = (*imite).second->GetDensity()/CLHEP::g*CLHEP::cm3;
+  nZeroDens[mateID]++;
+}
+
+//---------------------------------------------------------------------------
+void GmReadPhantomGeometry::PrintZeroDensity( const std::map<G4int,G4int>& nZeroDens ) const
+{
+  if( !GeomVerb(warningVerb) ) return;
+  std::map<G4int,G4int>::const_iterator ite;
+  for( ite = nZeroDens.begin(); ite != nZeroDens.end(); ite++ ) {
+    const G4Material* mate = (*(thePhantomMaterialsOriginal.find((*ite).first))).second;
+    G4cout << "GmReadPhantomGeometry: " << (*ite).second << " voxels of material " << mate->GetName()
+	   << " have density 0 in the phantom file: the density of the material is used, " << mate->GetDensity()/CLHEP::g*CLHEP::cm3 << " g/cm3" << G4endl;
+  }
+}
+
+//---------------------------------------------------------------------------
 G4Material* GmReadPhantomGeometry::BuildMaterialChangingDensity( G4Material* origMate, float density, G4String mateName, const G4Material* baseMate )
 {
-  if( density == 0 ) {
+  if( density == 0 && !ZeroDensityAsVacuum() ) {
+    density = origMate->GetDensity()/CLHEP::g*CLHEP::cm3;
+  } else if( density == 0 ) {
     if( GeomVerb(warningVerb) ) G4Exception("GmReadPhantomGeometry::BuildMaterialChangingDensity",
 		"",
 		JustWarning,
@@ -404,6 +436,8 @@ void GmReadPhantomGeometry::ReadVoxelDensities( std::ifstream& fin )
   std::map<G4int,G4double> densitySteps;
   //---- Read the material densities and calculate density min/max for each material (to calculate densitySteps)
   theMateDensities = new float[nVoxelX*nVoxelY*nVoxelZ];
+  G4bool bVacuum = ZeroDensityAsVacuum();
+  std::map<G4int,G4int> nZeroDens;
 
   for( G4int iz = 0; iz < nVoxelZ; iz++ ) {
     for( G4int iy = 0; iy < nVoxelY; iy++ ) {
@@ -414,6 +448,7 @@ void GmReadPhantomGeometry::ReadVoxelDensities( std::ifstream& fin )
 	G4double dens;
 	if( !FastParsePlainNumber( stemp, dens ) ) dens = GmGenUtils::GetValue(stemp.c_str() );
 	G4int copyNo = ix + (iy)*nVoxelX + (iz)*nVoxelX*nVoxelY;
+	ReplaceZeroDensity( dens, theMateIDs[copyNo], bVacuum, nZeroDens );
 	theMateDensities[copyNo] = dens;
 
 #ifndef GAMOS_NO_VERBOSE
@@ -428,6 +463,8 @@ void GmReadPhantomGeometry::ReadVoxelDensities( std::ifstream& fin )
       }
     }
   }
+
+  PrintZeroDensity( nZeroDens );
 
   /*  for( size_t ii = 0; ii < thePhantomMaterialsOriginal.size(); ii++ ){
     densitySteps[ii] = densityStep; //currently all materials with same step
