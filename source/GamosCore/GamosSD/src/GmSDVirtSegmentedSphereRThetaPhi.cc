@@ -39,9 +39,7 @@ void GmSDVirtSegmentedSphereRThetaPhi::DefineRSegmentation(const G4String& sdtyp
 #endif
 
   if( cellR == 0. ) {
-#ifndef GAMOS_NO_VERBOSE
     if( SDVerb(errorVerb) )  G4cerr << sdtype << " cellR " << cellR << G4endl;
-#endif
     G4Exception("GmSDVirtSegmentedSphereThetaPhi::DefineRSegmentation",
 		"Wrong argument",
 		FatalErrorInArgument,

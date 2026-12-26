@@ -1,34 +1,39 @@
+# RGB of the colours returned by GetColor(icol) of ROOTUtilities/PlotData/PlotUtils.C (as used by compareOrganInfo.C),
+# obtained from ROOT 6.26.10; indices that do not exist in ROOT are drawn in black
+# Order changed with respect to ROOT (colours exchanged, in this order): icol 15<->29, 14<->32, 16<->92, 17<->38, then 15<->149 and 29<->163
+ROOT_COLORS = [
+  "#000000", "#ff0000", "#00ff00", "#0000ff", "#cccc00", "#00ffff", "#ff00ff",
+  "#6600cc", "#ff9933", "#663300", "#339966", "#ff99cc", "#3399ff", "#cccccc",
+  "#666600", "#663300", "#ff6600", "#339966", "#999900", "#00cccc", "#cc00cc",
+  "#6600cc", "#cc6600", "#663300", "#339966", "#cc6699", "#0066cc", "#999999",
+  "#00ff00", "#663300", "#00ff00", "#0000ff", "#ff0000", "#009999", "#990099",
+  "#6600cc", "#663300", "#663300", "#0000ff", "#993366", "#003366", "#666666",
+  "#0000ff", "#ff0000", "#00ff00", "#0000ff", "#333300", "#006666", "#660066",
+  "#6600cc", "#993300", "#663300", "#339966", "#990066", "#006699", "#333333",
+  "#ffff00", "#ff0000", "#00ff00", "#0000ff", "#000000", "#003333", "#330033",
+  "#6600cc", "#cc6633", "#663300", "#339966", "#cc3399", "#3399cc", "#352a87",
+  "#ff00ff", "#ff0000", "#00ff00", "#0000ff", "#ccffcc", "#000000", "#000000",
+  "#6600cc", "#ff9966", "#663300", "#339966", "#ff66cc", "#66ccff", "#342c8a",
+  "#00ffff", "#ff0000", "#00ff00", "#0000ff", "#99ff99", "#000000", "#ffcccc",
+  "#6600cc", "#00ff00", "#663300", "#339966", "#ff0099", "#0099ff", "#332e8d",
+  "#59d454", "#ff0000", "#00ff00", "#0000ff", "#99cc99", "#000000", "#ff9999",
+  "#6600cc", "#ff6633", "#663300", "#339966", "#cc0099", "#33ccff", "#312f8f",
+  "#5954d9", "#ff0000", "#00ff00", "#0000ff", "#66ff66", "#000000", "#cc9999",
+  "#6600cc", "#cc3300", "#663300", "#339966", "#ff33cc", "#0099cc", "#303192",
+  "#ffffff", "#ff0000", "#00ff00", "#0000ff", "#66cc66", "#000000", "#ff6666",
+  "#6600cc", "#ff3300", "#663300", "#339966", "#ff0099", "#00ccff", "#2f3295",
+  "#c0b6ac", "#ff0000", "#00ff00", "#0000ff", "#669966", "#000000", "#cc6666",
+  "#6600cc", "#99ff33", "#ff0000", "#339966", "#000000", "#cc99ff", "#2e3498",
+  "#4d4d4d", "#ff0000", "#00ff00", "#0000ff", "#33ff33", "#000000", "#996666",
+  "#6600cc", "#66cc00", "#ff0000", "#339966", "#000000", "#9966cc", "#2d369a",
+  "#666666", "#ff0000", "#00ff00", "#0000ff", "#33cc33", "#000000", "#ff3333",
+  "#6600cc", "#336600", "#663300", "#339966", "#000000", "#663399", "#2b379d",
+  "#808080", "#ff0000", "#00ff00", "#0000ff", "#339933", "#000000", "#cc3333",
+  "#6600cc", "#339900", "#663300", "#339966", "#000000", "#660099", "#2a39a0",
+  "#999999", "#ff0000", "#00ff00", "#0000ff",
+]
+
 def GetColor( icol ) :
-    
-    if icol == 0 :
-        lcolor = 'black'
-    elif icol == 1 :
-        lcolor = 'red'
-    elif icol == 2 :
-        lcolor = 'green'
-    elif icol == 3 :
-        lcolor = 'blue'
-    elif icol == 4 :
-        lcolor = 'cyan'
-#        lcolor = 'orange'
-    elif icol == 5 :
-        lcolor = 'grey'
-    elif icol == 6 :
-        lcolor = 'blueviolet'
-    elif icol == 7 :
-        lcolor = 'olive'
-    elif icol == 8 :
-        lcolor = 'magenta'
-    elif icol == 9 :
-        lcolor = 'olive'
-    elif icol == 10 :
-        lcolor = 'orange'
-    elif icol == 11 :
-        lcolor = 'orchid'
-    elif icol == 12 :
-        lcolor = 'cadetblue'
-    else :
-        lcolor = 'black'
-
-    return lcolor
-
+    """ colour (RGB code) number icol of the table ROOT_COLORS; it cycles when icol >= len(ROOT_COLORS)
+        (before this table, icol 0-12 were colour names: black, red, green, blue, cyan, grey, blueviolet, olive, magenta, olive, orange, orchid, cadetblue) """
+    return ROOT_COLORS[icol % len(ROOT_COLORS)]

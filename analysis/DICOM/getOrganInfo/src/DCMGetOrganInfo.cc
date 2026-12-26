@@ -504,7 +504,9 @@ void DCMGetOrganInfo::GetInfoFromImage()
     G4String hfn = theParamMgr->GetStringValue("fOut","")+".root";
     histosFile = new TFile(hfn.c_str(),"RECREATE");
 #endif
-    histosCSV = new GmHistoWriterCSV(theExeName+".csv"); // getOrganInfo.csv
+    // CSV file name: FOUT.csv (as FOUT.root with ROOT); getOrganInfo.csv if -fOut is not given
+    G4String fOutCSV = theParamMgr->GetStringValue("fOut","");
+    histosCSV = new GmHistoWriterCSV( (fOutCSV != "" ? fOutCSV : theExeName) + ".csv" );
     //    G4cout << " N theDoses " << theDoses->size() << " " << theAnalyseImage->GetModality() << G4endl; //GDEB
     //--- If not set, use limits from theAnalyseImage
     G4double doseMin = DBL_MAX;
@@ -1448,7 +1450,9 @@ void DCMGetOrganInfo::WriteHistosToFile( pmhmh hpair, TFile* histosFile )
     } else {
       hisNameDV = theOutputName+"_Dose-Volume_";
     }
-    hisNameDV += organName+".jpg";
+    G4String organNameFN = organName;
+    std::replace(organNameFN.begin(), organNameFN.end(), '/','-'); // organ name may contain '/'
+    hisNameDV += organNameFN+".jpg";
     canvas1->Print(hisNameDV.c_str());
   }
   canvasDV->Print((theOutputName+"_Dose-Volume.ALL.jpg").c_str());
@@ -1530,7 +1534,9 @@ void DCMGetOrganInfo::WriteHistosToFile( pmhpmhp hpair, TFile* histosFile )
     canvas1->cd();
     his->Draw("Ehisto");
     G4String hisNameD = theOutputName+"_Dose_ERR_";
-    hisNameD += organName+".jpg";    
+    G4String organNameFN = organName;
+    std::replace(organNameFN.begin(), organNameFN.end(), '/','-'); // organ name may contain '/'
+    hisNameD += organNameFN+".jpg";    
     canvas1->Print(hisNameD.c_str());
   }
   //  G4cout << ii << " NRANDOM WriteHistosToFile " <<theOutputName <<"_Dose_ERR.ALL.jpg "<< G4endl; //GDEB
@@ -1591,7 +1597,9 @@ void DCMGetOrganInfo::WriteHistosToFile( pmhpmhp hpair, TFile* histosFile )
     } else {
       hisNameDV = theOutputName+"_Dose-Volume_ERR_";
     }
-    hisNameDV += organName+".jpg";
+    G4String organNameFN = organName;
+    std::replace(organNameFN.begin(), organNameFN.end(), '/','-'); // organ name may contain '/'
+    hisNameDV += organNameFN+".jpg";
     canvas1->Print(hisNameDV.c_str());
   }
   canvasDV->Print((theOutputName+"_Dose-Volume_ERR.ALL.jpg").c_str());
@@ -2128,7 +2136,7 @@ void DCMGetOrganInfo::PrintHelp()
 	 << " -paletteMin VALUE   set minimum of palette" << G4endl
 	 << " -paletteMax VALUE   set maximum of palette" << G4endl
 	 << " -bDrawImageDoseInSt   Draw an image where each voxel has the value of the dose in the structure it belongs to (average if it belongs to several structures. Default is 0" << G4endl
-	 << " -bHistos     Fill Dose Histograms and Dose-Volume Histograms and save them in the GAMOS .csv file getOrganInfo.csv (and in the file FOUT.root if GAMOS is built with ROOT)" << G4endl
+	 << " -bHistos     Fill Dose Histograms and Dose-Volume Histograms and save them in the GAMOS .csv file FOUT.csv, or getOrganInfo.csv if -fOut is not given (and in the file FOUT.root if GAMOS is built with ROOT)" << G4endl
 	 << " -histosLogN VALUE   Values of imageDoseInSet are converted by logarithm base N" << G4endl
 	 << " -nRandomizeError VALUE   Calculate statistical fluctuations of dosimetric quantities changing each dose value by the value sampling a Gaussian with sigma equal to the dose error value (for sqdose); try VALUE times and get the average " << G4endl
 	 << " -nErrorSigmas VALUE      Use VALUE*dose_error_value for the nRandomizeError calculations" << G4endl
@@ -2139,7 +2147,7 @@ void DCMGetOrganInfo::PrintHelp()
 	 << " -h           prints the set of arguments " << G4endl
 	 << " -help        prints the set of arguments " << G4endl;
 #ifndef GAMOS_ROOT
-  G4cout << " Without ROOT the figures are drawn as SVG files and the histograms are written in the GAMOS .csv file getOrganInfo.csv (as with ROOT): " << G4endl
+  G4cout << " Without ROOT the figures are drawn as SVG files and the histograms are written in the GAMOS .csv file FOUT.csv (as with ROOT FOUT.root): " << G4endl
 	 << " -imageFormat FORMAT   svg (no conversion), png, jpg (default), gif, bmp, tiff (built-in renderer), pdf, ps, eps, webp (converted from SVG if a converter is found) " << G4endl
 	 << " -jpgQuality N   quality (1-100, default 90) of jpg files written by the built-in renderer " << G4endl
 	 << " Environment variable GM_FIGURE_NTHREADS: number of threads writing png/jpg/gif/bmp/tiff figures in background (default: number of cores - 1, at most 16; 0: no threads) " << G4endl

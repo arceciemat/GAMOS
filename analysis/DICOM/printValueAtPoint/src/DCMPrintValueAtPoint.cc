@@ -190,9 +190,8 @@ void DCMPrintValueAtPoint::PrintInfoFromImage()
     sumData /= nofCVox;
     if( imageErr ) sumDataErr2 = sqrt(sumDataErr2);
     sumDataErr2 /= nofCVox;
-#ifndef GAMOS_NO_VERBOSE
+    // result of the program: always printed (not subject to GAMOS_NO_VERBOSE)
     if( DicomVerb(silentVerb) ) G4cout << " " << image->GetName() << " DCMPrintValueAtPoint POINT_VALUE " << sumData << " +- " << sumDataErr2 << " VOLUME_AVERAGED FROM " << theUsedExtensionMin << " TO " << theUsedExtensionMax << G4endl;
-#endif
   }
 }
 

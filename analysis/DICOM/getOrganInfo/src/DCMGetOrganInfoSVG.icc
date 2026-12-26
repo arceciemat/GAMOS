@@ -146,11 +146,13 @@ static void SVGWriteHistosToFile( const MH& doseHistos, const MH& doseVolumeHist
       GmSVGFrame* frame1 = SVGHistoFrame( canvas1, his, bErrors, xTitle, yTitle, 0.1, 0.1 );
       SVGDrawHisto( frame1, his, color, bErrors );
       G4String hisName;
+      G4String organNameFN = organName; // organ name may contain '/', not valid in a file name
+      std::replace(organNameFN.begin(), organNameFN.end(), '/','-');
       if( iDV == 0 ) {
-	hisName = outputName+"_Dose"+errSuffix+"_"+organName+".jpg";
-	if( !bErrors ) std::replace(hisName.begin(), hisName.end(), '/','-');
+	hisName = outputName+"_Dose"+errSuffix+"_"+organNameFN+".jpg";
+	if( !bErrors ) std::replace(hisName.begin(), hisName.end(), '/','-'); // as before
       } else {
-	hisName = outputName+(bLog ? "_LogDose-Volume" : "_Dose-Volume")+errSuffix+"_"+organName+".jpg";
+	hisName = outputName+(bLog ? "_LogDose-Volume" : "_Dose-Volume")+errSuffix+"_"+organNameFN+".jpg";
       }
       SVGPrintFigure( canvas1, hisName, paramMgr );
       delete frame1;

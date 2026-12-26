@@ -51,9 +51,7 @@ void GmSDVirtSegmentedSphereThetaPhi::DefineThetaPhiSegmentation(const G4String&
 #endif
 
   if( cellThetaPhi == 0. ) {
-#ifndef GAMOS_NO_VERBOSE
     if( SDVerb(errorVerb) )  G4cerr << sdtype << " SD cellThetaPhi " << cellThetaPhi << G4endl;
-#endif
     G4Exception("GmSDVirtSegmentedSphereThetaPhi::DefineThetaPhiSegmentation",
 		"Wrong argument",
 		FatalErrorInArgument,
@@ -89,9 +87,7 @@ void GmSDVirtSegmentedSphereThetaPhi::DefineThetaPhiSegmentation(const G4String&
 #endif
   MAXNDIV = G4int(parmgr->GetNumericValue("SD:VirtSegmented/MaxNdivisions", 2000));
   if( nring > MAXNDIV ) {
-#ifndef GAMOS_NO_VERBOSE
      if( SDVerb(errorVerb) )  G4cerr << "!!! Too big numbers of theta divisions = " << nring << " > " << MAXNDIV << G4endl;
-#endif
      G4Exception("GmSDVirtSegmentedSphereThetaPhi::DefineThetaPhiSegmentation",
 		 "Wrong argument",
 		 FatalErrorInArgument,
@@ -116,9 +112,7 @@ void GmSDVirtSegmentedSphereThetaPhi::DefineThetaPhiSegmentation(const G4String&
     if( SDVerb(infoVerb) ) G4cout << ii << " thePhiAngle " << thePhiAngles[ii] << " nring " << nring2 << G4endl; 
 #endif
     if( nring2 > MAXNDIV ) {
-#ifndef GAMOS_NO_VERBOSE
       if( SDVerb(errorVerb) ) G4cerr << "!!! Too big numbers of phi divisions at ring " << ii << " = " << nring2 << " > " << MAXNDIV << G4endl;
-#endif
       G4Exception("GmSDVirtSegmentedSphereThetaPhi::DefineSegmentation",
 		  "Wrong argument",
 		  FatalErrorInArgument,
