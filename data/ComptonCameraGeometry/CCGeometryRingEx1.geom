@@ -1,5 +1,5 @@
-#include ../../data/PET_materials.txt
-#include ../../data/NIST_materials.txt
+:include ../../data/PET_materials.txt
+:include ../../data/NIST_materials.txt
 
 :P NABSRINGS 1   //number of rings
 :P NABSBLOCKS 1   // number of blocks in each ring
@@ -22,7 +22,7 @@
 :P WORLD_Z 48.0*cm   // world size   
 
 
-#include CCGeometryRing.geom
+:include CCGeometryRing.geom
 
 //--- Water sphere source
 :VOLU water_sphere  ORB 10 G4_WATER

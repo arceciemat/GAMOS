@@ -5,7 +5,7 @@
 
 //--- Absorber Detector, built from union of rings
 :P ABSRING_INNER_DIAMETER $ABSDIAMETER/2.-$ABSCRYS_radial/2.
-:P ABSRING_OUTER_DIAMETER $ABSDIAMETER/2.+$ABSCRYS_radial/2.
+:P ABSRING_OUTER_DIAMETER sqrt(($ABSDIAMETER/2.+$ABSCRYS_radial/2.)*($ABSDIAMETER/2.+$ABSCRYS_radial/2.)+($ABSCRYS_transaxial*$NABSCRYSTALS_transaxial/2.)*($ABSCRYS_transaxial*$NABSCRYSTALS_transaxial/2.))+0.01 // up to the corners of the blocks
 :P ABSRING_Z $ABSCRYS_axial*$NABSCRYSTALS_axial
 :VOLU absdetector TUBE $ABSRING_INNER_DIAMETER $ABSRING_OUTER_DIAMETER $ABSRING_Z/2.*$NABSRINGS G4_AIR
 :PLACE absdetector 1 world RM0 0 0 0 
@@ -28,7 +28,7 @@
 
 //--- Detector, built from union of rings
 :P SCATRING_INNER_DIAMETER $SCATDIAMETER/2.-$SCATCRYS_radial/2.
-:P SCATRING_OUTER_DIAMETER $SCATDIAMETER/2.+$SCATCRYS_radial/2.
+:P SCATRING_OUTER_DIAMETER sqrt(($SCATDIAMETER/2.+$SCATCRYS_radial/2.)*($SCATDIAMETER/2.+$SCATCRYS_radial/2.)+($SCATCRYS_transaxial*$NSCATCRYSTALS_transaxial/2.)*($SCATCRYS_transaxial*$NSCATCRYSTALS_transaxial/2.))+0.01 // up to the corners of the blocks
 :P SCATRING_Z $SCATCRYS_axial*$NSCATCRYSTALS_axial
 :VOLU scatdetector TUBE $SCATRING_INNER_DIAMETER $SCATRING_OUTER_DIAMETER $SCATRING_Z/2.*$NSCATRINGS G4_AIR
 :PLACE scatdetector 1 world RM0 0 0 0 
