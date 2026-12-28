@@ -1,4 +1,3 @@
-:include ../../../data/NIST_elements.txt
 :include ../../../data/PET_materials.txt
 
 :P NSCATLAYERS 1  // number of scatterer layers
@@ -10,7 +9,7 @@
 :P SCATCRYS_Z 2.0*cm   // Z crystal dimension
 :P SCATDIST 10.5*cm    // First scatterer dist to origin 
 :P SCATSEP 2.0*cm      //Separation between scatterer detectors
-:PS SCATCRYS_MATE GE   // crystal material
+:PS SCATCRYS_MATE G4_Ge   // crystal material
 
 :P NABSLAYERS 1  // number of absorber layers
 :P NABSCRYSTALS_X 12   // number of crystals in each block, X direction
@@ -21,7 +20,7 @@
 :P ABSCRYS_Z 2.0*cm   // radial crystal dimension
 :P ABSDIST 22.5*cm    // First absorber dist to origin 
 :P ABSSEP 2.0*cm      //Separation between absorber detectors
-:PS ABSCRYS_MATE GE   // crystal material
+:PS ABSCRYS_MATE G4_Ge   // crystal material
 :P WORLD_Z 48.0*cm   //world size
 
 

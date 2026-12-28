@@ -1,4 +1,3 @@
-:include ../../../data/NIST_elements.txt
 :include ../../../data/PET_materials.txt
 
 :VOLU world BOX 100 100 250 G4_AIR

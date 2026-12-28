@@ -1,4 +1,3 @@
-:include ../../../data/NIST_elements.txt
 :include ../../../data/PET_materials.txt
 :include ../../../data/NIST_materials.txt
 

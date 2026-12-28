@@ -1,5 +1,4 @@
-:include ../../data/NIST_elements.txt
-:include ../../data/PET_materials.txt
+:include ../../../data/PET_materials.txt
 
 :P NSCATLAYERS 1  // number of scatterer layers
 :P NSCATCRYSTALS_X 12   // number of crystals in each block, X direction:
@@ -21,7 +20,7 @@
 :P ABSCRYS_Z 2.0*cm   // radial crystal dimension
 :P ABSDIST 9.0*cm    // First absorber dist to origin 
 :P ABSSEP 2.0*cm      //Separation between absorber detectors
-:PS ABSCRYS_MATE GE   // crystal material
+:PS ABSCRYS_MATE G4_Ge   // crystal material
 :P WORLD_Z 48.0*cm   //world size
 
 :include CCGeometryStack.geom

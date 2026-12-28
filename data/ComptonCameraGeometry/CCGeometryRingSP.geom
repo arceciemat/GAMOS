@@ -1,4 +1,3 @@
-#include ../../../data/NIST_elements.txt
 #include ../../../data/PET_materials.txt
 #include ../../../data/NIST_materials.txt
 
@@ -10,7 +9,7 @@
 :P ABSCRYS_axial 0.5*cm   // axial crystal dimension
 :P ABSCRYS_radial 2.0*cm   // radial crystal dimension
 :P ABSDIAMETER 45.0*cm    // ring diameter 
-:PS ABSCRYS_MATE GE   // crystal material
+:PS ABSCRYS_MATE G4_Ge   // crystal material
 :P NSCATRINGS 1   //number of rings
 :P NSCATBLOCKS 1   // number of blocks in each ring
 :P NSCATCRYSTALS_transaxial 12   // number of crystals in each block, transaxial direction
@@ -19,7 +18,7 @@
 :P SCATCRYS_axial 0.5*cm   // axial crystal dimension
 :P SCATCRYS_radial 2.0*cm   // radial crystal dimension
 :P SCATDIAMETER 21.0*cm    // ring diameter  
-:PS SCATCRYS_MATE GE   // crystal material
+:PS SCATCRYS_MATE G4_Ge   // crystal material
 :P WORLD_Z 48.0*cm   // world size   
 
 
