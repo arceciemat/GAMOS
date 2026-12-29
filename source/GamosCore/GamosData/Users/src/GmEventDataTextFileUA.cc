@@ -13,7 +13,7 @@
 //----------------------------------------------------------------
 GmEventDataTextFileUA::GmEventDataTextFileUA()
 {
-  theDataType = DTTrack;
+  theDataType = DTEvent;
 }
 
 //----------------------------------------------------------------

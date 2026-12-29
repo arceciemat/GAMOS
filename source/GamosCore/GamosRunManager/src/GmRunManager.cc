@@ -33,6 +33,8 @@
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "G4Run.hh"
 #include "G4EmParameters.hh"
+#include "G4HadronicParameters.hh"
+#include "G4SystemOfUnits.hh"
 #include "G4DNAChemistryManager.hh"
 #include "G4Scheduler.hh"
 #include "G4UserTimeStepAction.hh"
@@ -108,6 +110,10 @@ GmRunManager::GmRunManager()
   G4EmParameters::Instance();
 
   G4ParticleHPManager::GetInstance()->SetDoNotAdjustFinalState(false);
+
+  // Let all the radioactive isotopes at rest decay: the Geant4 default since 11.2 ignores the decays after 1 year (Cs137, Co60, ...).
+  // It is used when the radioactive decay process is created; the user can change it afterwards with /process/had/rdm/thresholdForVeryLongDecayTime
+  G4HadronicParameters::Instance()->SetTimeThresholdForRadioactiveDecay( 1.e+60*year );
 }
 
 //----------------------------------------------------------------------

@@ -34,6 +34,15 @@ public:
 
   virtual void SetDirection( G4ThreeVector dir );
 
+  void DisableHistograms() { // when it is used by the double and triple Gaussians
+    bHistogramsAllowed = false;
+  }
+  // position and direction before moving them to the beam centre and axis
+  G4double GetLocalPosX() const { return theLocalPosX; }
+  G4double GetLocalPosY() const { return theLocalPosY; }
+  G4double GetLocalDirX() const { return theLocalDirX; }
+  G4double GetLocalDirY() const { return theLocalDirY; }
+
 private:
   //G4double DecomposeMatrixCholensky(G4double matrix[][100], int n);
   G4double** DecomposeMatrixCholensky( G4double** matrix, G4int dim );
@@ -51,12 +60,17 @@ private:
   G4double** theTriangularMatrixX;
   G4double** theTriangularMatrixY;
 
+  G4double theLocalPosX, theLocalPosY, theLocalDirX, theLocalDirY;
   G4ThreeVector thePosition;
   G4ThreeVector theDirection;
   G4ThreeVector theAxisDir;
   G4ThreeVector thePerpDir;
-  static bool bHistograms;
+  static G4ThreadLocal bool bHistograms;
   bool bHistogramsHere;
+  bool bHistogramsAllowed;
+#ifdef HISTOGRAMS
+  void CreateHistograms();
+#endif
 
   G4String theConfFileNamePrefix;
 

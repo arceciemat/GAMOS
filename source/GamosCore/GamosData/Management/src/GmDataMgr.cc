@@ -3,6 +3,16 @@
 #include "GmDataVerbosity.hh"
 #include "GmDataAncestorStepStringData.hh"
 #include "GmDataAncestorStepNumericData.hh"
+#include "GmVDataString.hh"
+
+namespace {
+  // the parameter <DATA_NAME>:NumberOfChars can only be read when the data has its name
+  void SetStringDataNumberOfChars( GmVData* data )
+  {
+    GmVDataString* dataS = dynamic_cast<GmVDataString*>(data);
+    if( dataS ) dataS->SetNumberOfChars();
+  }
+}
 
 #include "GamosCore/GamosUtils/include/GmGenUtils.hh"
 
@@ -61,6 +71,7 @@ GmVData* GmDataMgr::BuildData( G4String dataName )
 		    G4String("Asking for data: " + shortDataName).c_str());
       } 
       ancesData->SetName( shortDataName );
+      SetStringDataNumberOfChars( ancesData );
       if( ancesData->GetCType() == "char" ) {
 	data = new GmDataAncestorStepStringData();
 	GmDataAncestorStepStringData* dataAS = (GmDataAncestorStepStringData*)(data);
@@ -71,6 +82,7 @@ GmVData* GmDataMgr::BuildData( G4String dataName )
 	dataAS->SetAncestorData( ancesData );
       }
       data->SetName( dataName ); // for others the user names the data
+      SetStringDataNumberOfChars( data );
     } else {
 #ifdef ROOT5
       data = Reflex::PluginService::Create<GmVData*>("GmData" + dataName);
@@ -83,6 +95,8 @@ GmVData* GmDataMgr::BuildData( G4String dataName )
 		      FatalErrorInArgument,
 		      G4String("Asking for data: " + dataName).c_str());
       }
+      data->SetName( dataName );
+      SetStringDataNumberOfChars( data );
     } 
 
   } else {
@@ -188,6 +202,7 @@ GmVData* GmDataMgr::CreateData( G4String dataName )
 		    G4String("Asking for data: " + shortDataName).c_str());
       } 
       ancesData->SetName( shortDataName );
+      SetStringDataNumberOfChars( ancesData );
       if( ancesData->GetCType() == "char" ) {
 	data = new GmDataAncestorStepStringData();
 	GmDataAncestorStepStringData* dataAS = (GmDataAncestorStepStringData*)(data);
@@ -198,6 +213,7 @@ GmVData* GmDataMgr::CreateData( G4String dataName )
 	dataAS->SetAncestorData( ancesData );
       }
       data->SetName( dataName ); // for others the user names the data
+      SetStringDataNumberOfChars( data );
   } else {
 #ifdef ROOT5
     data = Reflex::PluginService::Create<GmVData*>("GmData" + dataName);
@@ -210,6 +226,8 @@ GmVData* GmDataMgr::CreateData( G4String dataName )
 		  FatalErrorInArgument,
 		  G4String("Asking for data: " + dataName).c_str());
     } 
+    data->SetName( dataName );
+    SetStringDataNumberOfChars( data );
   }
   return data;
 } 

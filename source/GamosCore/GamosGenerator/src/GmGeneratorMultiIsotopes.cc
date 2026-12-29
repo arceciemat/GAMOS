@@ -19,11 +19,11 @@
 GmGeneratorMultiIsotopes::GmGeneratorMultiIsotopes()
 {
   GmParameterMgr* parmgr = GmParameterMgr::GetInstance(); 
-  theProtonProduction = parmgr->GetNumericValue("GmGeneratorMultiIsotopes:ProtonProduction", -1.);
-  if( theProtonProduction == -1. ) G4Exception("GmGeneratorMultiIsotopes::GmGeneratorMultiIsotopes",
+  thePrimaryProduction = parmgr->GetNumericValue("GmGeneratorMultiIsotopes:PrimaryProduction", -1.);
+  if( thePrimaryProduction == -1. ) G4Exception("GmGeneratorMultiIsotopes::GmGeneratorMultiIsotopes",
 			   "",
 			   FatalErrorInArgument,
-			   "No proton production define, please use parameter 'GmGeneratorMultiIsotopes:ProtonProduction'");
+			   "No proton production define, please use parameter 'GmGeneratorMultiIsotopes:PrimaryProduction'");
   thePreviousProductionTime = parmgr->GetNumericValue("GmGeneratorMultiIsotopes:PreviousProductionTime", 0.);
   thePreviousDecayTime = parmgr->GetNumericValue("GmGeneratorMultiIsotopes:PreviousDecayTime", 0.);
 
@@ -34,6 +34,7 @@ GmGeneratorMultiIsotopes::GmGeneratorMultiIsotopes()
   BuildIsotopeSources( fnameIsots );
   
   G4String fnameGamma = parmgr->GetStringValue("GmGeneratorMultiIsotopes:GammaSourceFileName", "");
+  theGammaSource = 0;
   if( fnameGamma != "" ) BuildGammaSource( fnameGamma );
 
   bFirstGammaAsPositrons = G4bool(parmgr->GetNumericValue("GmGeneratorMultiIsotopes:FirstGammaAsPositrons", 1));
@@ -44,7 +45,6 @@ GmGeneratorMultiIsotopes::GmGeneratorMultiIsotopes()
 
   theLastEventTime = 0.;
 
-  theGammaSource = 0;
 }
 
 //------------------------------------------------------------------------
@@ -138,7 +138,7 @@ void GmGeneratorMultiIsotopes::BuildIsotopeList( G4String fname )
 	isotd.lifeTime = 0.; // 1.e-99;
       }
     }
-    isotd.prodPerTime = GmGenUtils::GetValue(wl[2])*theProtonProduction;
+    isotd.prodPerTime = GmGenUtils::GetValue(wl[2])*thePrimaryProduction;
 #ifndef GAMOS_NO_VERBOSE
     if( GenerVerb(debugVerb) ) G4cout << " GmGeneratorMultiIsotopes::BuildIsotopeList " << isotd.name << " lifeTime= " << isotd.lifeTime << " prodPerTime " << isotd.prodPerTime << G4endl; 
 #endif

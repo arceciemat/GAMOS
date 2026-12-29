@@ -7,6 +7,7 @@
 GmNumericDistributionUpper::GmNumericDistributionUpper(G4String name)
   : GmVNumericDistribution(name)
 {
+  CheckNValues();
 }
 
 

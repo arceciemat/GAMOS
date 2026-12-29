@@ -144,7 +144,7 @@ G4double GmVStringDistribution::GetValueFromTrack(const G4Track* aTrack)
 //---------------------------------------------------------------------
 G4double GmVStringDistribution::GetStringValueFromIndex(const G4String& indexVal)
 {
-  G4double value = -1.;
+  G4double value = 0.;
 
   std::map<G4String,G4double>::const_iterator ite = theStringValues.find(indexVal);
 

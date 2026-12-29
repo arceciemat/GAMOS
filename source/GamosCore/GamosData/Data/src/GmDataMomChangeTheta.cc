@@ -29,5 +29,5 @@ G4double GmDataMomChangeTheta::GetValueFromStep( const G4Step* aStep, G4int )
 //----------------------------------------------------------------
 G4double GmDataMomChangeTheta::GetValueFromTrack( const G4Track* aTrack, G4int )
 {
-  return (aTrack->GetMomentum() - GmGenUtils::GetMomentum( aTrack->GetDefinition()->GetPDGMass(), aTrack->GetVertexKineticEnergy() )*aTrack->GetMomentumDirection()).theta()/CLHEP::deg;
+  return (aTrack->GetMomentum() - GmGenUtils::GetMomentum( aTrack->GetDefinition()->GetPDGMass(), aTrack->GetVertexKineticEnergy() )*aTrack->GetVertexMomentumDirection()).theta()/CLHEP::deg;
 }

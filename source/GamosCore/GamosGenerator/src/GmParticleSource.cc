@@ -741,7 +741,13 @@ G4bool GmParticleSource::CorrectPosDir()
   //G4cout << " READ theCorrectPosDirDistributionsY " << " = " <<posDirCorrDistY << G4endl; //GDEB
   //G4cout << " READ theCorrectPosDirDistributionsY " << itepd->first << " " << itepd->second << " = " <<posDirCorrDistY << G4endl; //GDEB
   // Extrapolate position to isocenter plane (at 0,0,0)
-  G4double distZ = -thePosition.z(); 
+  if( std::fabs(theDirection.z()) < 1.E-9 ) {
+    G4Exception("GmParticleSource::CorrectPosDir",
+		"",
+		FatalException,
+		"The particle is parallel to the plane Z=0: it cannot be projected to it to correct its position");
+  }
+  G4double distZ = -thePosition.z()/theDirection.z(); // distance along the direction until Z=0
   G4double posX = thePosition.x() + theDirection.x()*distZ;
   //    if( abs(posX) > posDirCorrDistX->GetMaxEnergy() ) return false; // assume histograms is symmetrical
   G4double posY = thePosition.y() + theDirection.y()*distZ;
@@ -772,7 +778,7 @@ G4bool GmParticleSource::CorrectPosDir()
   //--- Get CorrFactor R2
   G4double corrFactorR2;
   if( posX != 0. ) {
-    G4double angle = atan(posY/posX);
+    G4double angle = atan(fabs(posY/posX)); // between 0 and pi/2, so that the two weights are always positive
     //  G4cout << " ANGLE0 " << angle << ":" << angle/CLHEP::deg << " " << posX << " " << posY << G4endl; //GDEB
     angle = std::fmod(angle,M_PI);
     //      G4cout << " ANGLE1 " << angle << ":" << angle/CLHEP::deg << G4endl; //GDEB

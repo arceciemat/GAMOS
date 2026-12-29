@@ -9,6 +9,7 @@
 #include "GmNumericNDimDistributionUpper.hh"
 #include "GmDistributionRatio.hh"
 #include "GmGaussianDistribution.hh"
+#include "GmPolynomialDistribution.hh"
 
 #include "GmDistributionVerbosity.hh"
 
@@ -28,6 +29,7 @@ PLUGINSVC_FACTORY(GmNumericNDimDistributionUpper,GmVDistribution*(G4String))
 
 PLUGINSVC_FACTORY(GmDistributionRatio,GmVDistribution*(G4String))
 PLUGINSVC_FACTORY(GmGaussianDistribution,GmVDistribution*(G4String))
+PLUGINSVC_FACTORY(GmPolynomialDistribution,GmVDistribution*(G4String))
 
 PLUGINSVC_FACTORY(GmDistributionVerbosity,GmVVerbosity*())
 
@@ -48,6 +50,7 @@ DEFINE_GAMOS_DISTRIBUTION(GmNumericDistributionLower);
 DEFINE_GAMOS_DISTRIBUTION(GmNumericNDimDistributionUpper);
 DEFINE_GAMOS_DISTRIBUTION(GmDistributionRatio);
 DEFINE_GAMOS_DISTRIBUTION(GmGaussianDistribution);
+DEFINE_GAMOS_DISTRIBUTION(GmPolynomialDistribution);
 
 #include "GamosCore/GamosBase/Base/include/GmVerbosityFactory.hh"
 #include "GmDistributionVerbosity.hh"

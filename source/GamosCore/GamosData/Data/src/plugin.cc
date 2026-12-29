@@ -254,6 +254,7 @@
 #include "GmDataAccumulatedTrackLength.hh"
 #include "GmDataInitialTime.hh"
 #include "GmDataFinalTime.hh"
+#include "GmDataTimeChange.hh"
 #include "GmDataInitialLocalTime.hh"
 #include "GmDataFinalLocalTime.hh"
 #include "GmDataInitialProperTime.hh"
@@ -542,6 +543,7 @@ PLUGINSVC_FACTORY(GmDataAccumulatedLength,GmVData*())
 PLUGINSVC_FACTORY(GmDataAccumulatedTrackLength,GmVData*())
 PLUGINSVC_FACTORY(GmDataInitialTime,GmVData*())
 PLUGINSVC_FACTORY(GmDataFinalTime,GmVData*())
+PLUGINSVC_FACTORY(GmDataTimeChange,GmVData*())
 PLUGINSVC_FACTORY(GmDataInitialLocalTime,GmVData*())
 PLUGINSVC_FACTORY(GmDataFinalLocalTime,GmVData*())
 PLUGINSVC_FACTORY(GmDataInitialProperTime,GmVData*())
@@ -840,6 +842,7 @@ DEFINE_GAMOS_DATA(GmDataAccumulatedLength);
 DEFINE_GAMOS_DATA(GmDataAccumulatedTrackLength);
 DEFINE_GAMOS_DATA(GmDataInitialTime);
 DEFINE_GAMOS_DATA(GmDataFinalTime);
+DEFINE_GAMOS_DATA(GmDataTimeChange);
 DEFINE_GAMOS_DATA(GmDataInitialLocalTime);
 DEFINE_GAMOS_DATA(GmDataFinalLocalTime);
 DEFINE_GAMOS_DATA(GmDataInitialProperTime);

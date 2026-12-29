@@ -13,7 +13,7 @@
 //----------------------------------------------------------------
 GmEventDataBinFileUA::GmEventDataBinFileUA()
 {
-  theDataType = DTTrack;
+  theDataType = DTEvent;
 }
 
 //----------------------------------------------------------------

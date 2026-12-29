@@ -41,12 +41,12 @@ void GmGenerDistPositionInG4VolumesGeneral::SetParams( const std::vector<G4Strin
 void GmGenerDistPositionInG4VolumesGeneral::SetWorldDimensions()
 {
   G4LogicalVolume* worldLV = GmGeometryUtils::GetInstance()->GetTopLV();
-  if( worldLV->GetSolid()->GetEntityType() != "G4Box" ){
+  if( worldLV->GetSolid()->GetEntityType() == "G4Box" ){
     G4Box* world = static_cast<G4Box*>(worldLV->GetSolid());
     theWorldHalfX = world->GetXHalfLength();
     theWorldHalfY = world->GetYHalfLength();
     theWorldHalfZ = world->GetZHalfLength();
-  } else if( worldLV->GetSolid()->GetEntityType() != "G4Tubs" ){
+  } else if( worldLV->GetSolid()->GetEntityType() == "G4Tubs" ){
     G4Tubs* world = static_cast<G4Tubs*>(worldLV->GetSolid());
     theWorldHalfX = world->GetOuterRadius();
     theWorldHalfY = world->GetOuterRadius();

@@ -37,11 +37,7 @@ void GmGenerDistPositionDirectionInUserSurfaces::SetParams( const std::vector<G4
 G4ThreeVector GmGenerDistPositionDirectionInUserSurfaces::GenerateDirection( GmParticleSource* source)
 {
   G4ThreeVector dir = -source->GetPosition();
-  if( theRotation ) {
-    //  dir = (*(theRotation->Inverse()) ) * dir;
-    dir = CLHEP::inverseOf(*theRotation) * dir;
-  }
-  dir -= theTranslation;
+  // the position already has the displacement and rotation: the direction from it to (0,0,0) needs no transformation
 
   if( bOutward ) dir *= -1;
   

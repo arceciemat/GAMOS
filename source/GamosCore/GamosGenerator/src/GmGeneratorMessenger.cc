@@ -1,4 +1,5 @@
 #include "GmGeneratorMessenger.hh"
+#include "GmVGenerDistPositionVolumesAndSurfaces.hh"
 #include "GmGenerator.hh"
 #include "GmGenerVerbosity.hh"
 #include "GamosCore/GamosUtils/include/GmGenUtils.hh"
@@ -152,17 +153,25 @@ void GmGeneratorMessenger::SetNewValue(G4UIcommand * command,
       myAction->SetDistribution("direction", wordlist );
     } else if (command == DistPositionDirectionCmd) {
       myAction->SetDistribution("positionDirection", wordlist );
-    } else if (command == PositionAddVolumeCmd ){
-      std::vector<G4String> wl = GmGenUtils::GetWordsInString( newValues );
-      GmVGenerDistPosition* distPos = myAction->FindSource( wl[0] )->GetPositionDistribution();
-      if(  distPos->GetName() != "GmVGenerDistPositionVolumesAndSurfaces" ) {
-	G4Exception(" GmGeneratorMessenger::SetNewValue"
-		    ,"ERROR in command 'GmPositionVolumesAndSurfaces/addVolumeOrSurface'"
-		    ,FatalErrorInArgument
-		    ,("source is not of type 'GmVGenerDistPositionVolumesAndSurfaces', but "+distPos->GetName()).c_str());
-      }
-      distPos->SetParams(wl);
     }
+  } else if (command == PositionAddVolumeCmd ){
+    std::vector<G4String> wl = GmGenUtils::GetWordsInString( newValues );
+    if( wl.size() < 2 ) {
+      G4Exception(" GmGeneratorMessenger::SetNewValue"
+		  ,"ERROR in command 'GmPositionVolumesAndSurfaces/addVolumeOrSurface'"
+		  ,FatalErrorInArgument
+		  ,"There should be at least two arguments: SOURCE_NAME VOLUME_NAME(S) or VOLUME_DEFINITION");
+    }
+    GmVGenerDistPosition* distPos = myAction->FindSource( wl[0] )->GetPositionDistribution();
+    GmVGenerDistPositionVolumesAndSurfaces* distPosVS = dynamic_cast<GmVGenerDistPositionVolumesAndSurfaces*>(distPos);
+    if( !distPosVS ) {
+      G4Exception(" GmGeneratorMessenger::SetNewValue"
+		  ,"ERROR in command 'GmPositionVolumesAndSurfaces/addVolumeOrSurface'"
+		  ,FatalErrorInArgument
+		  ,("position distribution is not in volumes or surfaces, but "+distPos->GetName()).c_str());
+    }
+    wl.erase(wl.begin()); // the first word is the source name
+    distPosVS->AddVolumes(wl);
   } else if (command == BiasDistCmd ){
     std::vector<G4String> wl = GmGenUtils::GetWordsInString( newValues );
     if( wl.size() != 3 ) {

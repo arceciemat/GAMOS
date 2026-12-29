@@ -12,6 +12,9 @@
 #include "GamosCore/GamosUtils/include/GmG4Utils.hh"
 
 #include "G4Step.hh"
+#include "G4Event.hh"
+#include "G4EventManager.hh"
+#include "G4PrimaryVertex.hh"
 
 #include <set>
 
@@ -89,6 +92,11 @@ void GmStepMgr::SaveStep( const G4Step* aStep )
   G4int currentTrackID;
   if( theCreatorStep.size() == 0 ) {
     currentTrackID = aStep->GetTrack()->GetTrackID(); // first primary track
+    // Geant4 gives the first IDs to all the primary tracks, so the first secondary has ID = number of primaries + 1
+    const G4Event* evt = G4EventManager::GetEventManager()->GetConstCurrentEvent();
+    G4int nPrimaries = 0;
+    for( G4int iv = 0; evt && iv < evt->GetNumberOfPrimaryVertex(); iv++ ) nPrimaries += evt->GetPrimaryVertex(iv)->GetNumberOfParticle();
+    currentTrackID = std::max( currentTrackID, nPrimaries );
   } else {
     std::map<G4int,G4Step*>::reverse_iterator rite = theCreatorStep.rbegin();
     currentTrackID = (*rite).first;
@@ -121,9 +129,10 @@ G4Track* GmStepMgr::SaveTrack( const G4Track* aTrack )
     newTrack->SetOriginTouchableHandle( newOriginTouchable ); 
   } else {
     newTrack = theTracksSaved[theNTracksSavedInEvent];
-    G4DynamicParticle* dp = const_cast<G4DynamicParticle*>(newTrack->GetDynamicParticle());
-    delete dp;
 #ifndef WIN32
+    // G4Track::operator= deletes the previous dynamic particle and user information:
+    // do not delete the first here, and do not let it delete the second, that belongs to the original track
+    newTrack->SetUserInformation( 0 );
     *newTrack = *aTrack;
 #else
     G4Exception("mStepMgr::SaveTrack",

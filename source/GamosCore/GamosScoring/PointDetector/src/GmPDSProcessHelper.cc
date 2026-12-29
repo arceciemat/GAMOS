@@ -10,7 +10,10 @@
 #include "GamosCore/GamosBase/Base/include/GmParameterMgr.hh"
 #include "GamosCore/GamosGeometry/include/GmTouchable.hh"
 #include "GamosCore/GamosUtils/include/GmGenUtils.hh"
+#include <algorithm>
+#include <cfloat>
 #include "GamosCore/GamosUtils/include/GmFileIn.hh"
+#include "GamosCore/GamosData/Distributions/include/GmFlux2DoseInterpolation.hh"
 #include "GamosCore/GamosBase/Base/include/GmVClassifier.hh"
 #include "GamosCore/GamosBase/Base/include/GmVFilter.hh"
 #ifdef PDS_OP
@@ -80,6 +83,7 @@ GmPDSProcessHelper::GmPDSProcessHelper(PDS1aryType ptype )
 #endif
   }
 
+  BuildFlux2DoseTables();
   BuildEnergies();
 
   theNavigator = G4TransportationManager::GetTransportationManager()->GetNavigatorForTracking();
@@ -181,7 +185,7 @@ void GmPDSProcessHelper::BookHistos(G4int index)
       theAnaMgr->CreateHisto1D(hnam,hDistNbins,hDistMin,hDistMax,histoNumber2+91);
       hnam += " vs weight";
       theAnaMgr->CreateHisto2D(hnam,hDistNbins,hDistMin,hDistMax,hLogWeiNbins,hLogWeiMin,hLogWeiMax,histoNumber2+92);
-      hnam = PDIDstr2 + hnamt + " weighted by Hstar";
+      hnam = PDIDstr2 + hnamt + " weighted by " + theHistoDoseName;
       theAnaMgr->CreateHisto2D(hnam,hDistNbins,hDistMin,hDistMax,hLogWeiNbins,hLogWeiMin,hLogWeiMax,histoNumber2+93);
     
       //----- Histos for particles reaching detector
@@ -213,19 +217,19 @@ void GmPDSProcessHelper::BookHistos(G4int index)
 	  theAnaMgr->CreateHisto1D(hnam,hLogEnerNBins,hEnerMin,hEnerMax,histoNumber3+1);
 	  hnam = hnam0 + G4String("Energy no weighted (MeV)");
 	  theAnaMgr->CreateHisto1D(hnam,hEnerNBins,hEnerMin,hEnerMax,histoNumber3+2);
-	  hnam = hnam0 + G4String("Energy weighted by Hstar");
+	  hnam = hnam0 + G4String("Energy weighted by ") + theHistoDoseName;
 	  theAnaMgr->CreateHisto1D(hnam,hEnerNBins,hEnerMin,hEnerMax,histoNumber3+3);
 
 	  hnam = hnam0 + G4String("log10(energy) (MeV)");
 	  theAnaMgr->CreateHisto1D(hnam,hLogEnerNBins,hLogEnerMin,hLogEnerMax,histoNumber3+11);
 	  hnam = hnam0 + G4String("log10(energy) no weighted (MeV)");
 	  theAnaMgr->CreateHisto1D(hnam,hLogEnerNBins,hLogEnerMin,hLogEnerMax,histoNumber3+12);
-	  hnam = hnam0 + G4String("log10(energy) weighted by Hstar");
+	  hnam = hnam0 + G4String("log10(energy) weighted by ") + theHistoDoseName;
 	  theAnaMgr->CreateHisto1D(hnam,hLogEnerNBins,hLogEnerMin,hLogEnerMax,histoNumber3+13);
 	  
 	  hnam = hnam0 + G4String("log10(weight)");
 	  theAnaMgr->CreateHisto1D(hnam,hLogWeiNbins,hLogWeiMin,hLogWeiMax,histoNumber3+21);
-	  hnam = hnam0 + G4String("log10(weight) weighted by Hstar");
+	  hnam = hnam0 + G4String("log10(weight) weighted by ") + theHistoDoseName;
 	  theAnaMgr->CreateHisto1D(hnam,hLogWeiNbins,hLogWeiMin,hLogWeiMax,histoNumber3+22);
 	  hnam = hnam0 + G4String("log10(energy) vs log10(weight)");
 	  theAnaMgr->CreateHisto2D(hnam,hLogEnerNBins,hLogEnerMin,hLogEnerMax,hLogWeiNbins,hLogWeiMin,hLogWeiMax,histoNumber3+31);
@@ -276,8 +280,90 @@ void GmPDSProcessHelper::InitScores(G4int index)
 
 
 //------------------------------------------------------------------
+G4bool GmPDSProcessHelper::ReadFlux2DosePairs( const G4String& particleName )
+{
+  // GmPDS:Flux2DoseFileName FILE : one file with one column per quantity (return FALSE)
+  // GmPDS:Flux2DoseFileName NAME_1 FILE_1 NAME_2 FILE_2 ... : one quantity per file, with two columns: ENERGY FACTOR
+  theHistoDoseName = "Hstar";
+  std::vector<G4String> wpar = GetPDSVStringParameter("Flux2DoseFileName",particleName,std::vector<G4String>());
+  if( wpar.size() < 2 ) return FALSE;
+
+  if( wpar.size() % 2 != 0 ) {
+    G4Exception("GmPDSProcessHelper::ReadFlux2DosePairs",
+		"Wrong number of words in parameter GmPDS:Flux2DoseFileName",
+		FatalErrorInArgument,
+		G4String("It must be one FILE_NAME or a list of pairs QUANTITY_NAME FILE_NAME, and there are "+GmGenUtils::itoa(wpar.size())+" words").c_str());
+  }
+
+  for( size_t ii = 0; ii < wpar.size(); ii += 2 ) {
+    if( std::find( theDoseNames.begin(), theDoseNames.end(), wpar[ii] ) != theDoseNames.end() ) {
+      G4Exception("GmPDSProcessHelper::ReadFlux2DosePairs",
+		  "Repeated quantity name in parameter GmPDS:Flux2DoseFileName",
+		  FatalErrorInArgument,
+		  G4String("QUANTITY_NAME: "+wpar[ii]).c_str());
+    }
+    G4String filePath = GmGenUtils::FileInPath( wpar[ii+1] );
+    GmFileIn fin = GmFileIn::GetInstance(filePath);
+    std::map<G4double,G4double> table;
+    std::vector<G4String> wl;
+    for( ;; ){
+      if(! fin.GetWordsInLine( wl ) ) break;
+      if( wl.size() != 2 ) {
+	G4Exception("GmPDSProcessHelper::ReadFlux2DosePairs",
+		    G4String("Wrong number of words in file "+filePath+" line number = "+GmGenUtils::itoa(fin.Nline())).c_str(),
+		    FatalErrorInArgument,
+		    G4String("There must be 2 words: ENERGY FACTOR, there are "+GmGenUtils::itoa(wl.size())).c_str());
+      }
+      G4double ener = GmGenUtils::GetValue(wl[0]);
+      G4double factor = GmGenUtils::GetValue(wl[1]);
+      if( ener <= 0. || factor < 0. ) {
+	G4Exception("GmPDSProcessHelper::ReadFlux2DosePairs",
+		    G4String("Wrong number in file "+filePath+" line number = "+GmGenUtils::itoa(fin.Nline())).c_str(),
+		    FatalErrorInArgument,
+		    "Energies must be positive and factors cannot be negative");
+      }
+      if( factor > 0. ) table[ener] = factor; // 0 = not given
+      if( ii == 0 ) { // the first file gives the default energy bins
+	Flux2Dose f2d;
+	f2d.Hstar = factor;
+	f2d.Hp0 = f2d.Hp15 = f2d.Hp30 = f2d.Hp45 = f2d.Hp60 = f2d.Hp75 = 0.;
+	theFlux2Dose[ener] = f2d;
+      }
+    }
+    fin.Close();
+    if( table.empty() ) {
+      G4Exception("GmPDSProcessHelper::ReadFlux2DosePairs",
+		  "No conversion factor found",
+		  FatalErrorInArgument,
+		  G4String("File: "+filePath).c_str());
+    }
+    theDoseNames.push_back( wpar[ii] );
+    theFlux2DoseTables.push_back( table );
+  }
+  theHistoDoseName = theDoseNames[0];
+
+  return TRUE;
+}
+
+
+//------------------------------------------------------------------
+G4double GmPDSProcessHelper::GetFlux2DoseMaxEnergy() const
+{
+  if( theDoseNames.size() == 0 ) return theFlux2Dose.rbegin()->first;
+  // the energy above which at least one of the quantities has no factor
+  G4double enerMax = DBL_MAX;
+  for( size_t ii = 0; ii < theFlux2DoseTables.size(); ii++ ) {
+    enerMax = std::min( enerMax, theFlux2DoseTables[ii].rbegin()->first );
+  }
+  return enerMax;
+}
+
+
+//------------------------------------------------------------------
 void GmPDSProcessHelper::ReadEnergyBinsForNeutrons()
 {
+  if( ReadFlux2DosePairs("neutron") ) return;
+
   G4String flux2DoseFile = GetPDSStringParameter("Flux2DoseFileName","neutron","Flux2Dose.neutron.ICRU57.lis");
 
   //  std::set<float>* energyBins = new std::set<float>;
@@ -291,7 +377,7 @@ void GmPDSProcessHelper::ReadEnergyBinsForNeutrons()
 		  G4String("Wrong number of words in file "+flux2DoseFile + " line number = " + GmGenUtils::itoa(fin.Nline()\
 												     ).c_str()),
                   FatalErrorInArgument,
-                  G4String("There must be 8 words, there are "+ GmGenUtils::itoa(wl.size())).c_str());
+                  G4String("There must be 8 words, there are "+ GmGenUtils::itoa(wl.size()) + ". For a file with two columns, ENERGY FACTOR, use GmPDS:Flux2DoseFileName QUANTITY_NAME FILE_NAME").c_str());
     }
     Flux2Dose f2d;
     f2d.Hstar = GmGenUtils::GetValue(wl[1]);
@@ -312,6 +398,8 @@ void GmPDSProcessHelper::ReadEnergyBinsForNeutrons()
 //------------------------------------------------------------------
 void GmPDSProcessHelper::ReadEnergyBinsForGammas()
 {
+  if( ReadFlux2DosePairs("gamma") ) return;
+
   G4String flux2DoseFile = GetPDSStringParameter("Flux2DoseFileName","gamma","Flux2Dose.gamma.ICRU57.lis");
 
   //  std::set<float>* energyBins = new std::set<float>;
@@ -325,7 +413,7 @@ void GmPDSProcessHelper::ReadEnergyBinsForGammas()
 		  G4String("Wrong number of words in file "+flux2DoseFile + " line number = " + GmGenUtils::itoa(fin.Nline()\
 												     ).c_str()),
                   FatalErrorInArgument,
-                  G4String("There must be 6 words, there are "+ GmGenUtils::itoa(wl.size())).c_str());
+                  G4String("There must be 6 words, there are "+ GmGenUtils::itoa(wl.size()) + ". For a file with two columns, ENERGY FACTOR, use GmPDS:Flux2DoseFileName QUANTITY_NAME FILE_NAME").c_str());
     }
     Flux2Dose f2d;
     f2d.Hstar = GmGenUtils::GetValue(wl[1]);
@@ -346,6 +434,8 @@ void GmPDSProcessHelper::ReadEnergyBinsForGammas()
 //------------------------------------------------------------------
 void GmPDSProcessHelper::ReadEnergyBinsForOpticalPhotons()
 {
+  if( ReadFlux2DosePairs("opticalphoton") ) return;
+
   G4String flux2DoseFile = GetPDSStringParameter("Flux2DoseFileName","opticalphoton","Flux2Dose.opticalphoton.ICRU57.lis");
 
   //  std::set<float>* energyBins = new std::set<float>;
@@ -359,7 +449,7 @@ void GmPDSProcessHelper::ReadEnergyBinsForOpticalPhotons()
 		  G4String("Wrong number of words in file "+flux2DoseFile + " line number = " + GmGenUtils::itoa(fin.Nline()\
 												     ).c_str()),
                   FatalErrorInArgument,
-                  G4String("There must be 6 words, there are "+ GmGenUtils::itoa(wl.size())).c_str());
+                  G4String("There must be 6 words, there are "+ GmGenUtils::itoa(wl.size()) + ". For a file with two columns, ENERGY FACTOR, use GmPDS:Flux2DoseFileName QUANTITY_NAME FILE_NAME").c_str());
     }
     Flux2Dose f2d;
     f2d.Hstar = GmGenUtils::GetValue(wl[1]);
@@ -381,8 +471,14 @@ void GmPDSProcessHelper::ReadEnergyBinsForOpticalPhotons()
 void GmPDSProcessHelper::BuildEnergies()
 {
 
-  G4String energiesFile = GetPDSStringParameter("EnergiesFileName",theOriginalParticleName,"Flux2Dose.neutron.ICRU57.lis");
-  G4String flux2DoseFile = GetPDSStringParameter("Flux2DoseFileName",theOriginalParticleName,"Flux2Dose.neutron.ICRU57.lis");
+  //--- By default the energies are those of the conversion factors file (the first one, if there are several)
+  G4String flux2DoseFile;
+  if( theDoseNames.size() != 0 ) {
+    flux2DoseFile = GetPDSVStringParameter("Flux2DoseFileName",theOriginalParticleName,std::vector<G4String>())[1];
+  } else {
+    flux2DoseFile = GetPDSStringParameter("Flux2DoseFileName",theOriginalParticleName,"Flux2Dose."+theOriginalParticleName+".ICRU57.lis");
+  }
+  G4String energiesFile = GetPDSStringParameter("EnergiesFileName",theOriginalParticleName,flux2DoseFile);
 
   //--- If two files are equal use Flux2Dose, else read file
   if( energiesFile == flux2DoseFile ) {
@@ -431,7 +527,7 @@ void GmPDSProcessHelper::AddScore(const G4String& name, G4int detID )
   if( ScoringVerb(debugVerb) ) G4cout <<"  GmPDSProcessHelper::AddScore " << name << " detID " << detID << G4endl;
 #endif
 #endif
-  (*theScores)[name] = new GmPDSScore(name, detID, theEnergies);
+  (*theScores)[name] = new GmPDSScore(name, detID, theEnergies, theDoseNames);
 }
 
 
@@ -567,17 +663,53 @@ void GmPDSProcessHelper::FillScores( const G4Track& aTrack, G4bool bGeantino,G4i
 //------------------------------------------------------------------
 Flux2Dose GmPDSProcessHelper::GetFlux2Dose( G4double ener )
 {
-  // it should be an extrapolation of order 4th
-  std::map<G4double,Flux2Dose>::const_iterator itee = theFlux2Dose.upper_bound(ener);
-  if( itee == theFlux2Dose.end() ) itee--; // energy above last value: use last one (else end() is dereferenced and Hstar is garbage)
+  // interpolate each quantity in log(factor) vs log(energy). Outside the table use the first / last factor
+  Flux2Dose f2d;
+  if( theDoseNames.size() != 0 ) {
+    f2d.Hp0 = f2d.Hp15 = f2d.Hp30 = f2d.Hp45 = f2d.Hp60 = f2d.Hp75 = 0.;
+    for( size_t ii = 0; ii < theFlux2DoseTables.size(); ii++ ) {
+      f2d.Factors.push_back( GmFlux2DoseInterpolation( theFlux2DoseTables[ii], ener ) );
 #ifndef WIN32
 #ifndef GAMOS_NO_VERBOSE
-  if( ScoringVerb(debugVerb) ) G4cout << " GmPDSProcessHelper::GetFlux2DoseID ener " << ener << " flux2dose Hstar " << (*itee).second.Hstar << G4endl;
+      if( ScoringVerb(debugVerb) ) G4cout << " GmPDSProcessHelper::GetFlux2Dose ener " << ener << " flux2dose " << theDoseNames[ii] << " " << f2d.Factors[ii] << G4endl;
+#endif
+#endif
+    }
+    f2d.Hstar = f2d.Factors[0]; // the first quantity is the one used in the control histograms
+    return f2d;
+  }
+
+  f2d.Hstar = GmFlux2DoseInterpolation( theFlux2DoseTables[0], ener );
+  f2d.Hp0 = GmFlux2DoseInterpolation( theFlux2DoseTables[1], ener );
+  f2d.Hp15 = GmFlux2DoseInterpolation( theFlux2DoseTables[2], ener );
+  f2d.Hp30 = GmFlux2DoseInterpolation( theFlux2DoseTables[3], ener );
+  f2d.Hp45 = GmFlux2DoseInterpolation( theFlux2DoseTables[4], ener );
+  f2d.Hp60 = GmFlux2DoseInterpolation( theFlux2DoseTables[5], ener );
+  f2d.Hp75 = GmFlux2DoseInterpolation( theFlux2DoseTables[6], ener );
+#ifndef WIN32
+#ifndef GAMOS_NO_VERBOSE
+  if( ScoringVerb(debugVerb) ) G4cout << " GmPDSProcessHelper::GetFlux2Dose ener " << ener << " flux2dose Hstar " << f2d.Hstar << G4endl;
 #endif
 #endif
 
-  return (*itee).second;
+  return f2d;
 
+}
+
+//------------------------------------------------------------------
+void GmPDSProcessHelper::BuildFlux2DoseTables()
+{
+  if( theDoseNames.size() != 0 ) return; // already built by ReadFlux2DosePairs
+
+  theFlux2DoseTables.assign( 7, std::map<G4double,G4double>() );
+  std::map<G4double,Flux2Dose>::const_iterator ite;
+  for( ite = theFlux2Dose.begin(); ite != theFlux2Dose.end(); ite++ ){
+    const Flux2Dose& f2d = (*ite).second;
+    G4double factors[7] = { f2d.Hstar, f2d.Hp0, f2d.Hp15, f2d.Hp30, f2d.Hp45, f2d.Hp60, f2d.Hp75 };
+    for( size_t ii = 0; ii < 7; ii++ ) {
+      if( factors[ii] > 0. ) theFlux2DoseTables[ii][(*ite).first] = factors[ii]; // 0 = not given, e.g. Hp for neutrons above 20 MeV
+    }
+  }
 }
 
 

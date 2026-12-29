@@ -12,7 +12,7 @@
 GmDataFinalLocalDirX::GmDataFinalLocalDirX()
 {
   bInitial = false;
-  theHMin = 0.;
+  theHMin = -1.;
   theHMax = 1.;
   theExcludedTypes.insert(DTSeco);
   theExcludedTypes.insert(DTEvent);

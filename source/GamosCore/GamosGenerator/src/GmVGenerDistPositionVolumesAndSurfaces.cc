@@ -1,4 +1,5 @@
 #include "GmVGenerDistPositionVolumesAndSurfaces.hh"
+#include "GmPositionUserVolumes.hh"
 #include "GmGenerVerbosity.hh"
 #include "GamosCore/GamosGenerator/include/GmParticleSource.hh"
 #include "GamosCore/GamosGeometry/include/GmGeometryUtils.hh"
@@ -42,12 +43,45 @@ void GmVGenerDistPositionVolumesAndSurfaces::SetParams( const std::vector<G4Stri
 		"No volume defined: you have to add at least one, as the last argument in the command line setting this distribution ");
   }
 
-  std::vector<GVSTouchableInfo*> tinfos = theOrigin->AddTouchableInfos( params );
+  //--- User volumes are not in the geometry, no position can be checked to be only in them
+  if( bOnlyVolume && dynamic_cast<GmPositionUserVolumes*>(theOrigin) != 0 ) {
+    G4Exception("GmVGenerDistPositionVolumesAndSurfaces::SetParams",
+		"Parameter not used",
+		JustWarning,
+		"GmVGenerDistPositionVolumesAndSurfaces:OnlyVolume is not applied to volumes defined by the user, only to Geant4 volumes");
+    bOnlyVolume = false;
+  }
+
   for(unsigned int jj=0; jj<theTouchableInfos.size(); jj++) { //gdl
     delete theTouchableInfos[jj];//gdl
   }//gdl
   theTouchableInfos.clear();
   theTotalObjectDimensions.clear();
+  theAddedParams.clear();
+
+  AddTouchables( params );
+}
+
+//------------------------------------------------------------------------
+void GmVGenerDistPositionVolumesAndSurfaces::AddVolumes( const std::vector<G4String>& params )
+{
+  AddTouchables( params );
+  theAddedParams.push_back( params );
+}
+
+//------------------------------------------------------------------------
+void GmVGenerDistPositionVolumesAndSurfaces::ResetParams()
+{
+  std::vector< std::vector<G4String> > addedParams = theAddedParams; // SetParams clears them
+  GmVGenerDist::ResetParams();
+  if( theAddedParams.size() != 0 ) return; // no original parameters: volumes have not been reset
+  for( size_t ii = 0; ii < addedParams.size(); ii++ ) AddVolumes( addedParams[ii] );
+}
+
+//------------------------------------------------------------------------
+void GmVGenerDistPositionVolumesAndSurfaces::AddTouchables( const std::vector<G4String>& params )
+{
+  std::vector<GVSTouchableInfo*> tinfos = theOrigin->AddTouchableInfos( params );
 
   //--- Set total objects dimensions
   for( std::vector<GVSTouchableInfo*>::const_iterator ite = tinfos.begin(); ite != tinfos.end(); ite++ ) {

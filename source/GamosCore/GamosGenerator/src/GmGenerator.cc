@@ -397,7 +397,7 @@ void GmGenerator::BiasTime(GmParticleSource* source, G4double& time)
 void GmGenerator::CheckSourceIsNotRepeated( std::string sName )
 {
   for( size_t ii = 0; ii < theSources.size(); ii++ ) {
-    if( theSources[ii]->GetName() == "sName" ) {
+    if( theSources[ii]->GetName() == sName ) {
       G4Exception("GmGenerator::CheckSourceIsNotRepeated",
 		  "",
 		  FatalException,

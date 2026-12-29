@@ -9,6 +9,7 @@
 GmNumericDistributionLogLog::GmNumericDistributionLogLog(G4String name)
   : GmVNumericDistribution(name)
 {
+  CheckNValues();
 }
 
 

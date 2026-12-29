@@ -191,12 +191,12 @@ GVSTouchableInfo* GmPositionUserVolumes::AddVolume( G4VSolid* solid, const std::
     tinfo->pos = G4ThreeVector( GmGenUtils::GetValue(params[2]), GmGenUtils::GetValue(params[3]), GmGenUtils::GetValue(params[4]) );
   rotmat.rotateX( GmGenUtils::GetValue(params[5]) );
   rotmat.rotateY( GmGenUtils::GetValue(params[6]) );
-  rotmat.rotateY( GmGenUtils::GetValue(params[7]) );
+  rotmat.rotateZ( GmGenUtils::GetValue(params[7]) );
   }else if( iSolid == 6 ) {
     tinfo->pos = G4ThreeVector( GmGenUtils::GetValue(params[0]), GmGenUtils::GetValue(params[1]), GmGenUtils::GetValue(params[2]) );
     rotmat.rotateX( GmGenUtils::GetValue(params[3]) );
     rotmat.rotateY( GmGenUtils::GetValue(params[4]) );
-    rotmat.rotateY( GmGenUtils::GetValue(params[5]) );
+    rotmat.rotateZ( GmGenUtils::GetValue(params[5]) );
   }
 
   tinfo->rotmat = rotmat;

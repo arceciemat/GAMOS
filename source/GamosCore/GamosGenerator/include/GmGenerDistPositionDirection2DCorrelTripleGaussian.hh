@@ -80,8 +80,12 @@ private:
   
   G4ThreeVector thePosition;
   G4ThreeVector theDirection;
-  static bool bHistograms;
+  static G4ThreadLocal bool bHistograms;
   bool bHistogramsHere;
+  bool bHistogramsAllowed;
+#ifdef HISTOGRAMS
+  void CreateHistograms();
+#endif
 
   GmGenerDistPositionDirection2DCorrelGaussian* theCorrelGaussianX1Y1;
   GmGenerDistPositionDirection2DCorrelGaussian* theCorrelGaussianX1Y2;

@@ -99,17 +99,16 @@ G4VParticleChange* GmPDSGeantinoProcess::PostStepDoIt( const G4Track& aTrack, co
 	theCurrentHelper->theAnaMgr->GetHisto2(nhALL+92)->Fill(dist*CLHEP::cm,log10(wei));
       }
     }
-    std::map<G4double,Flux2Dose>::iterator ite = theCurrentHelper->theFlux2Dose.upper_bound( aTrack.GetVertexKineticEnergy());
-    if( ite == theCurrentHelper->theFlux2Dose.end() ) {
-      ite--;
+    G4double enerMax = theCurrentHelper->GetFlux2DoseMaxEnergy();
+    if( aTrack.GetVertexKineticEnergy() > enerMax ) {
       if( ScoringVerb(warningVerb) ) G4Exception("GmPDSGeantinoProcess::PostStepDoIt",
 		  "energy out of bounds",
 		  JustWarning,
-		  G4String("Energy="+GmGenUtils::ftoa(aTrack.GetVertexKineticEnergy()) + " bigger than biggest energy in Flux2Dose coefficients" + GmGenUtils::ftoa((*ite).first) ).c_str());
+		  G4String("Energy="+GmGenUtils::ftoa(aTrack.GetVertexKineticEnergy()) + " bigger than biggest energy in Flux2Dose coefficients " + GmGenUtils::ftoa(enerMax) ).c_str());
     }
     if( theCurrentHelper->bControlHistos ) {
       if( classIdx != -INT_MAX ) {
-	theCurrentHelper->theAnaMgr->GetHisto2(nhALL+93)->Fill(dist*CLHEP::cm,log10(wei) * (*ite).second.Hstar);
+	theCurrentHelper->theAnaMgr->GetHisto2(nhALL+93)->Fill(dist*CLHEP::cm,log10(wei) * theCurrentHelper->GetFlux2Dose( aTrack.GetVertexKineticEnergy() ).Hstar);
       }
     }
       

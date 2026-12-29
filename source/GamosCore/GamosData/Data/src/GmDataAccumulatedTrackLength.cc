@@ -13,7 +13,11 @@ GmDataAccumulatedTrackLength::GmDataAccumulatedTrackLength()
   bInitial = false;
   theHMax = 10.;
 
-  theExcludedTypes.clear(); // delete DTRun
+  // It is reset at each track: for events and runs use GmDataAccumulatedLength
+  theExcludedTypes.insert( DTEvent );
+  theExcludedTypes.insert( DTRun );
+  theLastEventID = -1;
+  theLastTrackID = -1;
   theEventManager = G4EventManager::GetEventManager();
 }
 

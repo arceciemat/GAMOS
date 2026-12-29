@@ -14,6 +14,7 @@ GmDataFinalLocalPos1Z::GmDataFinalLocalPos1Z()
   bInitial = true;
   theHMin = -1000.;
   theHMax = 1000.;
+  theExcludedTypes.insert(DTEvent);
 }
 
 //----------------------------------------------------------------

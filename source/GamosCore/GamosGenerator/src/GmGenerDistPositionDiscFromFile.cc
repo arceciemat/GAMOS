@@ -277,7 +277,7 @@ G4ThreeVector GmGenerDistPositionDiscFromFile::GeneratePosition( GmParticleSourc
 void GmGenerDistPositionDiscFromFile::SetParams( const std::vector<G4String>& params )
 {
   
-  if( params.size() != 1  && params.size() != 2 && params.size() != 5 && params.size() != 6 ) {
+  if( params.size() != 1  && params.size() != 2 && params.size() != 5 && params.size() != 8 ) {
     G4Exception(" GmGenerDistPositionDisc::SetParams",
 		"Wrong argument",
 		FatalErrorInArgument,

@@ -65,11 +65,12 @@ G4double GmDataInitialStoppingPower::GetValueFromTrack( const G4Track* aTrack, G
 }
 
 //----------------------------------------------------------------
-G4double GmDataInitialStoppingPower::GetValueFromSecoTrack( const G4Track* aTrack1, const G4Track* , G4int )
+G4double GmDataInitialStoppingPower::GetValueFromSecoTrack( const G4Track* , const G4Track* aTrack2, G4int )
 {
-  const G4LogicalVolume* LV = aTrack1->GetLogicalVolumeAtVertex();
-  G4double dEdx = theEMCalculator.GetDEDX(aTrack1->GetVertexKineticEnergy(),
-					  aTrack1->GetParticleDefinition(),
+  // the secondary has not been tracked yet: its vertex data are not filled
+  G4LogicalVolume* LV = GetPVFromPos(aTrack2->GetPosition())->GetLogicalVolume();
+  G4double dEdx = theEMCalculator.GetDEDX(aTrack2->GetKineticEnergy(),
+					  aTrack2->GetParticleDefinition(),
 					  LV->GetMaterial(),
 					  LV->GetRegion());
   return dEdx;

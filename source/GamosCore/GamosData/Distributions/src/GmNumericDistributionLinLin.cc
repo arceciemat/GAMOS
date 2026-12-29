@@ -9,6 +9,7 @@
 GmNumericDistributionLinLin::GmNumericDistributionLinLin(G4String name)
   : GmVNumericDistribution(name)
 {
+  CheckNValues();
 }
 
 

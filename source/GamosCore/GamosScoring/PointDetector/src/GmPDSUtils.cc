@@ -89,4 +89,20 @@ G4String GetPDSStringParameter(const G4String& param, G4String partName, G4Strin
 
 }
 
+//------------------------------------------------------------------
+std::vector<G4String> GetPDSVStringParameter(const G4String& param, G4String partName, const std::vector<G4String>& defVal)
+{
+  if( partName == "G4Neutron" ) {
+    partName = "neutron";
+  } else if( partName == "G4Gamma" ) {
+    partName = "gamma";
+  } else if( partName == "G4OpticalPhoton" ) {
+    partName = "opticalphoton";
+  }
 
+  GmParameterMgr* theParamMgr = GmParameterMgr::GetInstance();
+  G4String paramFull = "GmPDS:"+partName+":"+param;
+  if( ! theParamMgr->IsParameterInScript(paramFull) ) paramFull = "GmPDS:"+param;
+  return theParamMgr->GetVStringValue(paramFull,defVal);
+
+}

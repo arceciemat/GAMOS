@@ -26,8 +26,14 @@ public:
   virtual ~GmVGenerDistPositionVolumesAndSurfaces();
 
   virtual void SetParams( const std::vector<G4String>& params );
+  void AddVolumes( const std::vector<G4String>& params ); // add volumes to the ones already defined
+  virtual void ResetParams(); // set again the original volumes plus the added ones
 
   virtual G4ThreeVector GeneratePosition( GmParticleSource* source );
+
+private:
+  void AddTouchables( const std::vector<G4String>& params );
+  std::vector< std::vector<G4String> > theAddedParams;
 
 protected:
   std::vector<GVSTouchableInfo*> theTouchableInfos;

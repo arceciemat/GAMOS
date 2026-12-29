@@ -38,7 +38,7 @@ private:
 private:
   std::vector<GmMultiIsotopesSource*> theMISources;
   std::map<G4String,GmGenerIsotopeData> theIsotopeDatae;
-  G4double theProtonProduction;
+  G4double thePrimaryProduction;
   G4double thePreviousProductionTime; // time of isotope production before first event
   G4double thePreviousDecayTime; // time of isotope decay before first event
   G4bool bFirstEvent;

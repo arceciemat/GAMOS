@@ -13,7 +13,7 @@ drawG4dcm -fDCMPET testPET.g4dcm -bDrawXZ 0 -bDrawYZ 0
 
 The following line has to be added (see petPos.in)
 
-/gamos/generator/positionDist source GmGenerDistPositionPETImage testPET.g4dcm
+/gamos/generator/positionDist source GmGenerDistPositionNMImage testPET.g4dcm
 
 If you run
 

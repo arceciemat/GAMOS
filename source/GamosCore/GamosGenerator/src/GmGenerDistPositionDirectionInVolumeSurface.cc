@@ -51,6 +51,7 @@ void GmGenerDistPositionDirectionInVolumeSurface::SetParams( const std::vector<G
     if( params.size() - iParams == 3 ) {
       theTranslation = G4ThreeVector( GmGenUtils::GetValue(params[iParams]), GmGenUtils::GetValue(params[iParams+1]), GmGenUtils::GetValue(params[iParams+2]) );
     } else if( params.size() - iParams == 6 ) {
+      theTranslation = G4ThreeVector( GmGenUtils::GetValue(params[iParams]), GmGenUtils::GetValue(params[iParams+1]), GmGenUtils::GetValue(params[iParams+2]) );
       theRotation = new G4RotationMatrix;
       theRotation->rotateX( GmGenUtils::GetValue(params[iParams+3]) );
       theRotation->rotateY( GmGenUtils::GetValue(params[iParams+4]) );
@@ -134,11 +135,7 @@ G4ThreeVector GmGenerDistPositionDirectionInVolumeSurface::GeneratePosition( GmP
 G4ThreeVector GmGenerDistPositionDirectionInVolumeSurface::GenerateDirection( GmParticleSource* source)
 {
   G4ThreeVector dir = -source->GetPosition();
-  if( theRotation ) {
-    //  dir = (*(theRotation->Inverse()) ) * dir;
-    dir = CLHEP::inverseOf(*theRotation) * dir;
-  }
-  dir -= theTranslation;
+  // the position already has the displacement and rotation: the direction from it to (0,0,0) needs no transformation
 
 #ifndef GAMOS_NO_VERBOSE
   if( GenerVerb(debugVerb) ) G4cout << " GmGenerDistPositionDirectionInVolumeSurface dir " << dir << G4endl; 

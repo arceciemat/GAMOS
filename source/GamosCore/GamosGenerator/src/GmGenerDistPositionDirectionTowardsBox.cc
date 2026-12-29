@@ -50,8 +50,11 @@ G4ThreeVector GmGenerDistPositionDirectionTowardsBox::GenerateDirection( GmParti
 
   //----- Select cosine x and y
   TouchInfo* tinfo = theTouchInfos[itou];
-  G4double dcx = tinfo->minX + CLHEP::RandFlat::shoot()* (tinfo->maxX-tinfo->minX );
-  G4double dcy = tinfo->minY + CLHEP::RandFlat::shoot()* (tinfo->maxY-tinfo->minY );
+  G4double dcx, dcy;
+  do { // both cosines may be big if the point is close to the box
+    dcx = tinfo->minX + CLHEP::RandFlat::shoot()* (tinfo->maxX-tinfo->minX );
+    dcy = tinfo->minY + CLHEP::RandFlat::shoot()* (tinfo->maxY-tinfo->minY );
+  } while( dcx*dcx+dcy*dcy > 1. );
 
 #ifndef GAMOS_NO_VERBOSE
   if( GenerVerb(debugVerb) ) G4cout << "dcx " << dcx << " " << tinfo->minX << " " << tinfo->maxX << G4endl;
@@ -59,7 +62,7 @@ G4ThreeVector GmGenerDistPositionDirectionTowardsBox::GenerateDirection( GmParti
 #ifndef GAMOS_NO_VERBOSE
   if( GenerVerb(debugVerb) ) G4cout << "dcy " << dcy << " " << tinfo->minY << " " << tinfo->maxY << G4endl;
 #endif
-  G4ThreeVector dir( dcx, dcy, sqrt(1.-dcx*dcx+dcy*dcy) );
+  G4ThreeVector dir( dcx, dcy, sqrt(1.-dcx*dcx-dcy*dcy) );
 #ifndef GAMOS_NO_VERBOSE
   if( GenerVerb(debugVerb) ) G4cout << " GmGenerDistPositionDirectionTowardsBox::GenerateDirection before rot " << dir << "   rotmPlane " <<  tinfo->rotmPlane << G4endl;
 #endif

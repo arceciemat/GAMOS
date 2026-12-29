@@ -7,7 +7,7 @@
 GmDataFinalVelocity::GmDataFinalVelocity()
 {
   bInitial = false;
-  theHMax = 1.;
+  theHMax = 300.; // mm/ns, c_light = 299.792 mm/ns
   theExcludedTypes.insert(DTSeco);
   theExcludedTypes.insert(DTEvent);
 }

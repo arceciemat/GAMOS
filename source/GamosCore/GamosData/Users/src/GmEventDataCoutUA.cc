@@ -13,7 +13,7 @@
 //----------------------------------------------------------------
 GmEventDataCoutUA::GmEventDataCoutUA()
 {
-  theDataType = DTTrack;
+  theDataType = DTEvent;
 }
 
 //----------------------------------------------------------------

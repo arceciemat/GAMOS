@@ -9,7 +9,7 @@
 GmDataInitialVelocity::GmDataInitialVelocity()
 {
   bInitial = true;
-  theHMax = 1.;
+  theHMax = 300.; // mm/ns, c_light = 299.792 mm/ns
   theExcludedTypes.insert(DTTrack);
   theExcludedTypes.insert(DTEvent);
 

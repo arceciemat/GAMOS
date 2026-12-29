@@ -20,6 +20,7 @@ class G4VOpDiscreteProcess;
 
 #include <map>
 #include <set>
+#include <vector>
 
 struct Flux2Dose {
   G4double Hstar;
@@ -29,6 +30,7 @@ struct Flux2Dose {
   G4double Hp45;
   G4double Hp60;
   G4double Hp75;
+  std::vector<G4double> Factors; // one per NAME FILE pair, if GmPDS:Flux2DoseFileName is a list of pairs
 };
 
 #ifdef PDS_OP
@@ -124,6 +126,9 @@ private:
   void AddScore(const G4String& name, G4int detID );
   void CheckNewIndex( G4int index );
   Flux2Dose GetFlux2Dose( G4double ener );
+  void BuildFlux2DoseTables();
+  G4bool ReadFlux2DosePairs( const G4String& particleName );
+  G4double GetFlux2DoseMaxEnergy() const;
 
 
 protected:
@@ -135,6 +140,9 @@ protected:
 
   std::set<G4double> theEnergies;
   std::map<G4double,Flux2Dose> theFlux2Dose;
+  std::vector< std::map<G4double,G4double> > theFlux2DoseTables; // one table energy -> factor per quantity (in the order of Flux2Dose), without the factors that are 0 = not given
+  std::vector<G4String> theDoseNames; // names of the NAME FILE pairs. If it is empty there is only one file, with one column per quantity
+  G4String theHistoDoseName; // quantity that weights the control histograms
 
   std::map<G4String,G4int> theVolumes;
 

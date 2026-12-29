@@ -14,16 +14,12 @@ public:
   virtual G4ThreeVector GenerateDirection( GmParticleSource* source );
 
   virtual void SetParams( const std::vector<G4String>& params );
-  virtual void SetDirection( G4ThreeVector dir ) {
-    theAxisDir = dir;
-  }
+  virtual void SetDirection( G4ThreeVector dir );
   
 private:
   G4ThreeVector theAxisDir;
-  G4double theSigmaOpeningAngleXM;
-  G4double theSigmaOpeningAngleX2;
-  G4double theSigmaOpeningAngleY2;
-  G4double theSigmaOpeningAngleXY2;
+  G4double theSigmaOpeningAngleX;
+  G4double theSigmaOpeningAngleY;
   G4ThreeVector thePerpDir;
 
 

@@ -10,7 +10,15 @@
 GmVDataString::GmVDataString()
 {
   theCType = "char";
+  theNChar = 25;
+  theNBytes = theNChar;
+}
+
+//----------------------------------------------------------------
+void GmVDataString::SetNumberOfChars()
+{
   theNChar = G4int(GmParameterMgr::GetInstance()->GetNumericValue(theName+":NumberOfChars",theNChar));
+  theNBytes = theNChar;
 }
 
 //----------------------------------------------------------------

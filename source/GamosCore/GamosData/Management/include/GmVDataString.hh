@@ -44,6 +44,8 @@ public:
   virtual G4String GetStringValueFromEvent( const G4Event* anEvent );
   virtual G4String GetStringValueFromRun( const G4Run* aRun );
 
+  void SetNumberOfChars(); // read the user parameter; to be called when the data name is known
+
   G4int theNChar;
 };
 #endif

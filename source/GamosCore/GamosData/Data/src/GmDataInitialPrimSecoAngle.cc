@@ -10,7 +10,7 @@ GmDataInitialPrimSecoAngle::GmDataInitialPrimSecoAngle()
   theHMin = 0.;
   theHMax = 180.;
   //  theExcludedTypes.insert(DTStep);
-  //  theExcludedTypes.insert(DTTrack);
+  theExcludedTypes.insert(DTTrack);
   theExcludedTypes.insert(DTEvent);
 }
 
@@ -19,12 +19,6 @@ GmDataInitialPrimSecoAngle::~GmDataInitialPrimSecoAngle()
 {
 }
 
-
-//----------------------------------------------------------------
-G4double GmDataInitialPrimSecoAngle::GetValueFromTrack( const G4Track*, G4int )
-{
-  return TRUE;
-}
 
 //----------------------------------------------------------------
 G4double GmDataInitialPrimSecoAngle::GetValueFromStep( const G4Step* aStep, G4int )

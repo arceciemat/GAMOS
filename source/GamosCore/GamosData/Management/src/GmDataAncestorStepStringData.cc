@@ -33,4 +33,9 @@ void GmDataAncestorStepStringData::SetAncestorData(GmVData* data )
   bInitial = theAncestorData->IsInitial();
   theHMin = theAncestorData->GetHMin();
   theHMax = theAncestorData->GetHMax();
+  GmVDataString* dataS = dynamic_cast<GmVDataString*>(data);
+  if( dataS ) {
+    theNChar = dataS->theNChar;
+    theNBytes = theNChar;
+  }
 }

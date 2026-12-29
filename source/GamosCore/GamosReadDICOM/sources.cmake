@@ -15,7 +15,6 @@ gamos_add_module(GamosCore_GamosReadDICOM
     GmGenerDistPositionInPhantomVoxels.hh
     GmGenerDistPositionInStPhantomVoxels.hh
     GmGenerDistPositionNMImage.hh
-    GmGenerDistPositionPETImage.hh
     GmInterfile.hh
     GmInterfileHeader.hh
     GmPhantomDensityHistosUA.hh
@@ -51,7 +50,6 @@ gamos_add_module(GamosCore_GamosReadDICOM
     GmGenerDistPositionInPhantomVoxels.cc
     GmGenerDistPositionInStPhantomVoxels.cc
     GmGenerDistPositionNMImage.cc
-    GmGenerDistPositionPETImage.cc
     GmInterfile.cc
     GmInterfileHeader.cc
     GmPhantomDensityHistosUA.cc

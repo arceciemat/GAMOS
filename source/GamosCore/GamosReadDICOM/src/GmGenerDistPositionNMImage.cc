@@ -93,9 +93,7 @@ void GmGenerDistPositionNMImage::SetParams( const std::vector<G4String>& params 
     G4double angx = -asin(dir.y());
     // there are always two solutions angx, angy and PI-angx, PI+angy, choose first
     G4double angy;
-    if( dir.y() == 1. ) {
-      angy = 0.;
-    } else if( dir.y() == 0. ) {
+    if( fabs(dir.y()) >= 1. ) {
       angy = 0.;
     } else {
       angy = asin( dir.x()/sqrt(1-dir.y()*dir.y()) );

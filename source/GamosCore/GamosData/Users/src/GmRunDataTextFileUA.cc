@@ -16,7 +16,7 @@ GmRunDataTextFileUA::GmRunDataTextFileUA()
   //--- Multithreading: workers accumulate, the master instance (with the summed data) writes
   SetRunOnMaster(true);
 
-  theDataType = DTTrack;
+  theDataType = DTRun;
 }
 
 //----------------------------------------------------------------

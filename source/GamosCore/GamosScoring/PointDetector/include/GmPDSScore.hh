@@ -14,7 +14,7 @@ class GmPDSDetector;
 class GmPDSScore {
 
 public: 
-  GmPDSScore( G4String name, G4int detID, std::set<G4double>& energies ); 
+  GmPDSScore( G4String name, G4int detID, std::set<G4double>& energies, const std::vector<G4String>& doseNames ); 
 
   ~GmPDSScore();
 
@@ -72,6 +72,8 @@ protected:
   G4double theHp45;
   G4double theHp60;
   G4double theHp75;
+  std::vector<G4String> theDoseNames; // if not empty, theDoses are used instead of theHstar ... theHp75
+  std::vector<G4double> theDoses;
 
   static G4ThreadLocal G4int theNumberOfScores;
 

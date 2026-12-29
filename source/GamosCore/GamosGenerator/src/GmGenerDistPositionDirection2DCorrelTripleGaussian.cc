@@ -20,7 +20,7 @@
 #include "GamosCore/GamosBase/Base/include/GmAnalysisMgr.hh"
 #include "GamosCore/GamosBase/Base/include/GmParameterMgr.hh"
 #endif
-G4bool GmGenerDistPositionDirection2DCorrelTripleGaussian::bHistograms = false;
+G4ThreadLocal bool GmGenerDistPositionDirection2DCorrelTripleGaussian::bHistograms = true; // only the first distribution used in each thread fills histograms
 
 //---------------------------------------------------------------------
 GmGenerDistPositionDirection2DCorrelTripleGaussian::GmGenerDistPositionDirection2DCorrelTripleGaussian()
@@ -28,15 +28,8 @@ GmGenerDistPositionDirection2DCorrelTripleGaussian::GmGenerDistPositionDirection
   theCentre = G4ThreeVector(0., 0., 0.);
 
 #ifdef HISTOGRAMS
-  bHistogramsHere = true;
-  if( !GmGenerDistPositionDirection2DCorrelTripleGaussian::bHistograms ) {
-    bHistogramsHere = false;
-  }
-  if( GmParameterMgr::GetInstance()->GetNumericValue("GmGenerDistPositionDirection2DCorrelTripleGaussian:Histograms",1) == 0 ) {
-    bHistogramsHere = false; 
-    bHistograms = false;
-  }
-  //  G4cout << this << " CREATE bHistogramsHere " << bHistogramsHere << " " << GmGenerDistPositionDirection2DCorrelTripleGaussian::bHistograms << G4endl; //GDEB
+  bHistogramsHere = false; // set to true when histograms are created, at the first position generated
+  bHistogramsAllowed = ( GmParameterMgr::GetInstance()->GetNumericValue("GmGenerDistPositionDirection2DCorrelTripleGaussian:Histograms",0) != 0 );
 #endif
 
   theConfFileNamePrefix = GmParameterMgr::GetInstance()->GetStringValue("GmGenerDistPositionDirection2DCorrelTripleGaussian:ConfFileNamePrefix","conf3E");
@@ -44,20 +37,30 @@ GmGenerDistPositionDirection2DCorrelTripleGaussian::GmGenerDistPositionDirection
   theGenerMgr = GmGeneratorMgr::GetInstance();
 
   theCorrelGaussianX1Y1 = new GmGenerDistPositionDirection2DCorrelGaussian();
+  theCorrelGaussianX1Y1->DisableHistograms();
   theCorrelGaussianX1Y2 = new GmGenerDistPositionDirection2DCorrelGaussian();
+  theCorrelGaussianX1Y2->DisableHistograms();
   theCorrelGaussianX1Y3 = new GmGenerDistPositionDirection2DCorrelGaussian();
+  theCorrelGaussianX1Y3->DisableHistograms();
   theCorrelGaussianX2Y1 = new GmGenerDistPositionDirection2DCorrelGaussian();
+  theCorrelGaussianX2Y1->DisableHistograms();
   theCorrelGaussianX2Y2 = new GmGenerDistPositionDirection2DCorrelGaussian();
+  theCorrelGaussianX2Y2->DisableHistograms();
   theCorrelGaussianX2Y3 = new GmGenerDistPositionDirection2DCorrelGaussian();
+  theCorrelGaussianX2Y3->DisableHistograms();
   theCorrelGaussianX3Y1 = new GmGenerDistPositionDirection2DCorrelGaussian();
+  theCorrelGaussianX3Y1->DisableHistograms();
   theCorrelGaussianX3Y2 = new GmGenerDistPositionDirection2DCorrelGaussian();
+  theCorrelGaussianX3Y2->DisableHistograms();
   theCorrelGaussianX3Y3 = new GmGenerDistPositionDirection2DCorrelGaussian();
+  theCorrelGaussianX3Y3->DisableHistograms();
 
 }
 
 //---------------------------------------------------------------------
 G4ThreeVector GmGenerDistPositionDirection2DCorrelTripleGaussian::GeneratePosition( GmParticleSource* partSource )
 {
+  GmGenerDistPositionDirection2DCorrelGaussian* currentGaussian = 0;
   //  int iX = theProbabilitiesAccumX.lower_bound(CLHEP::RandFlat::shoot()) - theProbabilitiesAccumX.begin() + 1;
   // int iY = theProbabilitiesAccumY.lower_bound(CLHEP::RandFlat::shoot()) - theProbabilitiesAccumY.begin() + 1;
   G4double ranX = CLHEP::RandFlat::shoot();
@@ -72,38 +75,47 @@ G4ThreeVector GmGenerDistPositionDirection2DCorrelTripleGaussian::GeneratePositi
   if( GenerVerb(debugVerb) ) G4cout << " GmGenerDistPositionDirection2DCorrelTripleGaussian::GeneratePosition CorrelGaussian iX= " << iX << " iY= " << iY << G4endl;
 #endif
   if( iX == 1 && iY == 1 ) {
+    currentGaussian = theCorrelGaussianX1Y1;
     thePosition = theCorrelGaussianX1Y1->GeneratePosition(partSource);
     theDirection = theCorrelGaussianX1Y1->GetDirection();
     theGenerMgr->SetIdXYTripleGaussian(11);
   } else if( iX == 1 && iY == 2 ) {
+    currentGaussian = theCorrelGaussianX1Y2;
     thePosition = theCorrelGaussianX1Y2->GeneratePosition(partSource);
     theDirection = theCorrelGaussianX1Y2->GetDirection();
     theGenerMgr->SetIdXYTripleGaussian(12);
   } else if( iX == 1 && iY == 3 ) {
+    currentGaussian = theCorrelGaussianX1Y3;
     thePosition = theCorrelGaussianX1Y3->GeneratePosition(partSource);
     theDirection = theCorrelGaussianX1Y3->GetDirection();
     theGenerMgr->SetIdXYTripleGaussian(13);
   } else if( iX == 2 && iY == 1 ) {
+    currentGaussian = theCorrelGaussianX2Y1;
     thePosition = theCorrelGaussianX2Y1->GeneratePosition(partSource);
     theDirection = theCorrelGaussianX2Y1->GetDirection();
     theGenerMgr->SetIdXYTripleGaussian(21);
   } else if( iX == 2 && iY == 2 ) {
+    currentGaussian = theCorrelGaussianX2Y2;
     thePosition = theCorrelGaussianX2Y2->GeneratePosition(partSource);
     theDirection = theCorrelGaussianX2Y2->GetDirection();
     theGenerMgr->SetIdXYTripleGaussian(22);
   } else if( iX == 2 && iY == 3 ) {
+    currentGaussian = theCorrelGaussianX2Y3;
     thePosition = theCorrelGaussianX2Y3->GeneratePosition(partSource);
     theDirection = theCorrelGaussianX2Y3->GetDirection();
     theGenerMgr->SetIdXYTripleGaussian(23);
   } else if( iX == 3 && iY == 1 ) {
+    currentGaussian = theCorrelGaussianX3Y1;
     thePosition = theCorrelGaussianX3Y1->GeneratePosition(partSource);
     theDirection = theCorrelGaussianX3Y1->GetDirection();
     theGenerMgr->SetIdXYTripleGaussian(31);
   } else if( iX == 3 && iY == 2 ) {
+    currentGaussian = theCorrelGaussianX3Y2;
     thePosition = theCorrelGaussianX3Y2->GeneratePosition(partSource);
     theDirection = theCorrelGaussianX3Y2->GetDirection();
     theGenerMgr->SetIdXYTripleGaussian(32);
   } else if( iX == 3 && iY == 3 ) {
+    currentGaussian = theCorrelGaussianX3Y3;
     thePosition = theCorrelGaussianX3Y3->GeneratePosition(partSource);
     theDirection = theCorrelGaussianX3Y3->GetDirection();
     theGenerMgr->SetIdXYTripleGaussian(33);
@@ -119,11 +131,12 @@ G4ThreeVector GmGenerDistPositionDirection2DCorrelTripleGaussian::GeneratePositi
 
 #ifdef HISTOGRAMS
   //  G4cout << this <<" " << bHistogramsHere <<" FILL GmGenerDistPositionDirecGmGenerDistPositionDirection2DCorrelTripleGaussiantion2DCorrelTripleGaussian::bHistograms = " << GmGenerDistPositionDirection2DCorrelTripleGaussian::bHistograms << G4endl; //GDEB
-  if( bHistogramsHere ) {
-    G4double posX = thePosition.x();
-    G4double posY = thePosition.y();
-    G4double dirX = theDirection.x();
-    G4double dirY = theDirection.y();
+  if( bHistograms && bHistogramsAllowed ) CreateHistograms();
+  if( bHistogramsHere && currentGaussian ) {
+    G4double posX = currentGaussian->GetLocalPosX();
+    G4double posY = currentGaussian->GetLocalPosY();
+    G4double dirX = currentGaussian->GetLocalDirX();
+    G4double dirY = currentGaussian->GetLocalDirY();
     theAnaMgr->GetHisto1(theHistoNumber+10)->Fill( posX );
     theAnaMgr->GetHisto1(theHistoNumber+11)->Fill( dirX );
     theAnaMgr->GetHisto2(theHistoNumber+12)->Fill( posX, dirX );
@@ -162,11 +175,11 @@ void GmGenerDistPositionDirection2DCorrelTripleGaussian::SetParams( const std::v
   }
 #endif
   
-  if( params.size() != 25 && params.size() != 28 ) {
+  if( params.size() != 25 && params.size() != 28 && params.size() != 31 ) {
     G4Exception(" GmGenerDistPositionDirection2DCorrelTripleGaussian::SetParams",
 		"Wrong argument",
 		FatalErrorInArgument,
-		("N parameters "+GmGenUtils::itoa(params.size())+"  You have to set the following 25 (28) parameters: SIGMA_X1 SIGMA_DIR_X1 CORRELATION_X1 SIGMA_Y1 SIGMA_DIR_Y1 CORRELATION_Y1 PHASE_XY1  SIGMA_X2 SIGMA_DIR_X2 CORRELATION_X2 SIGMA_Y2 SIGMA_DIR_Y2 CORRELATION_Y2 PHASE_XY2  SIGMA_X3 SIGMA_DIR_X3 CORRELATION_X3 SIGMA_Y3 SIGMA_DIR_Y3 CORRELATION_Y3 PHASE_XY3  CORRELATION_X_1 CORRELATION_Y_1 CORRELATION_X_2 CORRELATION_Y_2 (CENTRE_X CENTRE_Y CENTRE_Z)  (DIR_X DIR_Y DIR_Z)").c_str());
+		("N parameters "+GmGenUtils::itoa(params.size())+"  You have to set the following 25 (28, 31) parameters: SIGMA_X1 SIGMA_DIR_X1 CORRELATION_X1 SIGMA_Y1 SIGMA_DIR_Y1 CORRELATION_Y1 PHASE_XY1  SIGMA_X2 SIGMA_DIR_X2 CORRELATION_X2 SIGMA_Y2 SIGMA_DIR_Y2 CORRELATION_Y2 PHASE_XY2  SIGMA_X3 SIGMA_DIR_X3 CORRELATION_X3 SIGMA_Y3 SIGMA_DIR_Y3 CORRELATION_Y3 PHASE_XY3  CORRELATION_X_1 CORRELATION_Y_1 CORRELATION_X_2 CORRELATION_Y_2 (CENTRE_X CENTRE_Y CENTRE_Z)  (DIR_X DIR_Y DIR_Z)").c_str());
   }
   theSigmaX1 = GmGenUtils::GetValue(params[0]);
   theSigmaXp1 = GmGenUtils::GetValue(params[1]);
@@ -417,32 +430,34 @@ void GmGenerDistPositionDirection2DCorrelTripleGaussian::SetParams( const std::v
   paramsIJ.clear();
 
   //  G4cout << " theCorrelGaussianXY " << theCorrelGaussianX1Y1 << " "  << theCorrelGaussianX1Y2 << " "  << theCorrelGaussianX1Y3 << " "  << theCorrelGaussianX2Y1 << " "  << theCorrelGaussianX2Y2 << " "  << theCorrelGaussianX2Y3 << " "  << theCorrelGaussianX3Y1 << " "  << theCorrelGaussianX3Y2 << " "  << theCorrelGaussianX3Y3 << G4endl; //GDEB
-#ifdef HISTOGRAMS
-  if( GmGenerDistPositionDirection2DCorrelTripleGaussian::bHistograms ) {
-    std::vector<GmVFilter*> filters;
-    SetHistoNameAndNumber("PosDirGauss2D", filters, nullptr);
-    G4String sepa = GmParameterMgr::GetInstance()->GetStringValue("Histos:Separator",":");
-    // Create histogram for position and direction
-    G4double nSigmas = 5.;
-    G4double sigmaX = std::max(theSigmaX1,theSigmaX2);
-    G4double sigmaXp = std::max(theSigmaXp1,theSigmaXp2);
-    G4double sigmaY = std::max(theSigmaY1,theSigmaY2);
-    G4double sigmaYp = std::max(theSigmaYp1,theSigmaYp2);
-    theAnaMgr->CreateHisto1D(theHistoName+""+sepa+" Position X",100,-sigmaX*nSigmas,sigmaX*nSigmas,theHistoNumber+10);
-    theAnaMgr->CreateHisto1D(theHistoName+""+sepa+" Direction X",100,-sigmaXp*nSigmas,sigmaXp*nSigmas,theHistoNumber+11);
-    theAnaMgr->CreateHisto2D(theHistoName+""+sepa+" Position vs Direction X",100,-sigmaX*nSigmas,sigmaX*nSigmas,100,-sigmaXp*nSigmas,sigmaXp*nSigmas,theHistoNumber+12);
-    theAnaMgr->CreateHisto1D(theHistoName+""+sepa+" Position Y",100,-sigmaY*nSigmas,sigmaY*nSigmas,theHistoNumber+20);
-    theAnaMgr->CreateHisto1D(theHistoName+""+sepa+" Direction Y",100,-sigmaYp*nSigmas,sigmaYp*nSigmas,theHistoNumber+21);
-    theAnaMgr->CreateHisto2D(theHistoName+""+sepa+" Position vs Direction Y",100,-sigmaY*nSigmas,sigmaY*nSigmas,100,-sigmaYp*nSigmas,sigmaYp*nSigmas,theHistoNumber+22);
-    theAnaMgr->CreateHisto2D(theHistoName+""+sepa+" Position XY",100,-sigmaX*nSigmas,sigmaX*nSigmas,100,-sigmaY*nSigmas,sigmaY*nSigmas,theHistoNumber+101);
-    theAnaMgr->CreateHisto2D(theHistoName+""+sepa+" Direction XY",100,-sigmaXp*nSigmas,sigmaXp*nSigmas,100,-sigmaYp*nSigmas,sigmaYp*nSigmas,theHistoNumber+102);
-  }
-  //  G4cout << this << " GmGenerDistPositionDirection2DCorrelTripleGaussian::bHistograms = " << GmGenerDistPositionDirection2DCorrelTripleGaussian::bHistograms << G4endl; //GDEB
-  GmGenerDistPositionDirection2DCorrelTripleGaussian::bHistograms = false;
-#endif
-  
-
 }
+
+#ifdef HISTOGRAMS
+//---------------------------------------------------------------------
+void GmGenerDistPositionDirection2DCorrelTripleGaussian::CreateHistograms()
+{
+  std::vector<GmVFilter*> filters;
+  SetHistoNameAndNumber("PosDirGauss2D", filters, nullptr);
+  G4String sepa = GmParameterMgr::GetInstance()->GetStringValue("Histos:Separator",":");
+  // Create histogram for position and direction
+  G4double nSigmas = 5.;
+  G4double sigmaX = std::max(std::max(theSigmaX1,theSigmaX2),theSigmaX3);
+  G4double sigmaXp = std::max(std::max(theSigmaXp1,theSigmaXp2),theSigmaXp3);
+  G4double sigmaY = std::max(std::max(theSigmaY1,theSigmaY2),theSigmaY3);
+  G4double sigmaYp = std::max(std::max(theSigmaYp1,theSigmaYp2),theSigmaYp3);
+  theAnaMgr->CreateHisto1D(theHistoName+""+sepa+" Position X",100,-sigmaX*nSigmas,sigmaX*nSigmas,theHistoNumber+10);
+  theAnaMgr->CreateHisto1D(theHistoName+""+sepa+" Direction X",100,-sigmaXp*nSigmas,sigmaXp*nSigmas,theHistoNumber+11);
+  theAnaMgr->CreateHisto2D(theHistoName+""+sepa+" Position vs Direction X",100,-sigmaX*nSigmas,sigmaX*nSigmas,100,-sigmaXp*nSigmas,sigmaXp*nSigmas,theHistoNumber+12);
+  theAnaMgr->CreateHisto1D(theHistoName+""+sepa+" Position Y",100,-sigmaY*nSigmas,sigmaY*nSigmas,theHistoNumber+20);
+  theAnaMgr->CreateHisto1D(theHistoName+""+sepa+" Direction Y",100,-sigmaYp*nSigmas,sigmaYp*nSigmas,theHistoNumber+21);
+  theAnaMgr->CreateHisto2D(theHistoName+""+sepa+" Position vs Direction Y",100,-sigmaY*nSigmas,sigmaY*nSigmas,100,-sigmaYp*nSigmas,sigmaYp*nSigmas,theHistoNumber+22);
+  theAnaMgr->CreateHisto2D(theHistoName+""+sepa+" Position XY",100,-sigmaX*nSigmas,sigmaX*nSigmas,100,-sigmaY*nSigmas,sigmaY*nSigmas,theHistoNumber+101);
+  theAnaMgr->CreateHisto2D(theHistoName+""+sepa+" Direction XY",100,-sigmaXp*nSigmas,sigmaXp*nSigmas,100,-sigmaYp*nSigmas,sigmaYp*nSigmas,theHistoNumber+102);
+
+  bHistograms = false;
+  bHistogramsHere = true;
+}
+#endif
 
 //---------------------------------------------------------------------
 void GmGenerDistPositionDirection2DCorrelTripleGaussian::SetParamsEnergy( G4String energy )

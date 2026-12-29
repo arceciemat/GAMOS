@@ -107,16 +107,8 @@ void GmVNumericDistribution::ReadFile()
     ReadFileUnknown( fileName );
   }
   else {
-    //    G4cout << " IS NUMERIC UPPER " <<  dynamic_cast<GmNumericDistributionUpper*>(this)  << G4endl; //GDEB
-    if( dynamic_cast<GmNumericDistributionLinLin*>(this) || dynamic_cast<GmNumericDistributionLinLog*>(this) || 
-	dynamic_cast<GmNumericDistributionLogLin*>(this) || dynamic_cast<GmNumericDistributionLogLog*>(this) || 
-	dynamic_cast<GmNumericDistributionLower*>(this) || dynamic_cast<GmNumericDistributionUpper*>(this) || 
-	dynamic_cast<GmVNumericNDimDistribution*>(this) ) {
-      G4Exception("GmVNumericDistribution::GmVNumericDistribution",
-		  "No file name given",
-		  FatalErrorInArgument,
-		  G4String("DISTRIBUTION: "+theName).c_str());
-    }
+    // Here the type of the derived class is not known yet, because this is called from the base class constructor.
+    // The classes that need a file call CheckNValues() in their constructors
     bCheckNValues = false;
   }
   if( bCheckNValues ) CheckNValues();
@@ -127,7 +119,7 @@ void GmVNumericDistribution::CheckNValues()
 {
   if( theValues.size() < 1 ) {
     G4Exception("GmVNumericDistribution::GmVNumericDistribution",
-		"Only one value found in file!",
+		"No value found: no file name given, or file is empty",
 		FatalErrorInArgument,
 		G4String("DISTRIBUTION: "+theName).c_str());
   }
@@ -145,7 +137,7 @@ void GmVNumericDistribution::CheckOtherFileNames( G4String& fileNameROOT, G4Stri
 
   G4bool bDuplicated = false;
   for( unsigned int ii = 0; ii < 3; ii++ ){
-    if( fileNames[ii] != G4String("") && fileNames[ii] != GmGenUtils::itoa(fNumber) ) {
+    if( fileNames[ii] != G4String("") && G4int(ii) != fNumber ) {
       bDuplicated = true;
     }
   }
@@ -225,7 +217,7 @@ void GmVNumericDistribution::ReadFileROOT( G4String& fileName )
 		G4String("DISTRIBUTION: "+theName+ " HISTOGRAM:" + histoName).c_str());
   }
 
-  for( G4int ii = 1; ii < his->GetNbinsX()-1; ii++ ){
+  for( G4int ii = 1; ii <= his->GetNbinsX(); ii++ ){
     theValues[ his->GetBinCenter(ii) ] = his->GetBinContent(ii);
   }
     
@@ -269,7 +261,7 @@ void GmVNumericDistribution::ReadFileCSV( G4String& fileName )
 		G4String("DISTRIBUTION: "+theName+ " HISTOGRAM:" + histoName).c_str());
   }
 
-  for( G4int ii = 1; ii < his->GetNbinsX()-1; ii++ ){
+  for( G4int ii = 1; ii <= his->GetNbinsX(); ii++ ){
     theValues[ his->GetBinCenter(ii) ] = his->GetBinContent(ii);
   }
     
@@ -418,12 +410,25 @@ G4double GmVNumericDistribution::GetNumericValueFromIndex(const G4double indexVa
     
   }
 
+  // Upper and Lower take one of the values, the others interpolate
+  G4bool bInterpolate = !dynamic_cast<GmNumericDistributionUpper*>(this) && !dynamic_cast<GmNumericDistributionLower*>(this);
   std::map<G4double,G4double>::const_iterator iteUp = theValues.upper_bound(indexVal);
   std::map<G4double,G4double>::const_iterator iteDown = iteUp;
   if( iteUp != theValues.begin() ) iteDown--;
   if( iteUp == theValues.end() ) { // value is = theMaximum
     iteUp--;
-    return (*iteUp).second;
+    // for a histogram theMaximum is the upper edge of the last bin: beyond the last bin centre extrapolate with the last two bins
+    if( bInterpolate && theValues.size() > 1 && indexVal > (*iteUp).first && theMaximum > (*iteUp).first ) {
+      iteDown = iteUp;
+      iteDown--;
+    } else {
+      return (*iteUp).second;
+    }
+  } else if( iteUp == theValues.begin() ) { // histogram value between the lower edge and the centre of the first bin
+    if( bInterpolate ) {
+      if( theValues.size() == 1 ) return (*iteUp).second;
+      iteUp++; // extrapolate with the first two bins
+    }
   }
 
   G4double indexDown = (*iteDown).first;

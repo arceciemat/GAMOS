@@ -4,6 +4,7 @@ gamos_add_module(GamosCore_GamosData_Distributions
   PUBLIC_HEADERS
     GmDistributionRatio.hh
     GmDistributionVerbosity.hh
+    GmFlux2DoseInterpolation.hh
     GmGaussianDistribution.hh
     GmGeometricalBiasingDistribution.hh
     GmNumericDistributionLinLin.hh

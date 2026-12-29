@@ -40,14 +40,14 @@ void GmDataNProcesses::Accumulate( const G4Step* aStep, G4int index )
   for( size_t ii = 0; ii < theProcessesNames.size(); ii++ ) {
     if( GmGenUtils::AreWordsEquivalent(theProcessesNames[ii],procName) ) {
       theDataAccumulated[index] += 1;
+      break; // count the step only once, even if several names match
     }
+  }
 #ifndef WIN32
 #ifndef GAMOS_NO_VERBOSE
-	if( DataVerb(debugVerb) ) G4cout << " GmDataNProcesses::Accumulate " << index << " : " <<  theDataAccumulated[index] << G4endl; 
+  if( DataVerb(debugVerb) ) G4cout << " GmDataNProcesses::Accumulate " << index << " : " <<  theDataAccumulated[index] << G4endl; 
 #endif
 #endif
-
-  }
 }
 
 //----------------------------------------------------------------

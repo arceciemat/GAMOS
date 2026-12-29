@@ -11,8 +11,9 @@ G4ThreeVector GmGenerDistDirectionGaussian::GenerateDirection( GmParticleSource*
 
   G4ThreeVector dir = G4ThreeVector( dirX, dirY, 1 );
 
-  dir.rotateZ( theTheta );
-  dir.rotateX( thePhi );
+  // move the Z axis to the direction (theta,phi)
+  dir.rotateY( theTheta );
+  dir.rotateZ( thePhi );
 
 #ifndef GAMOS_NO_VERBOSE
   if( GenerVerb(infoVerb) ) G4cout << " GmGenerDistDirectionGaussian::Generate  dir "  << dir << G4endl;

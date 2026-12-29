@@ -373,17 +373,25 @@ G4Transform3D GmTouchable::CalculateTransformation( G4VPhysicalVolume* pv, G4int
 
     //----- If it is parameterisation
   } else {
-   //--- ComputeTransformation without modifying pv
-    G4PVParameterised* pvparam = (G4PVParameterised*)(pv);
-    G4VPVParameterisation* param = pvparam->GetParameterisation();
+    G4VPVParameterisation* param = pv->GetParameterisation();
 
-    //create dummy PV just to extract the transformation
+    // Use pv itself to extract the transformation and then restore its values. Its rotation and translation are private to each thread,
+    // while creating a temporary G4PVPlacement would modify G4PhysicalVolumeStore, which is shared by all threads
     G4RotationMatrix rm0;
-    G4PVPlacement* pvDummy = new G4PVPlacement(&rm0, G4ThreeVector(), "DUMMY", pv->GetLogicalVolume(), 0, false, 0);
+    G4RotationMatrix* rotOld = pv->GetRotation();
+    G4ThreeVector translOld = pv->GetTranslation();
+    pv->SetRotation( &rm0 );
+    pv->SetTranslation( G4ThreeVector() );
 
-    param->ComputeTransformation( index, pvDummy );
-    trans = G4Transform3D(*(pvDummy->GetRotation()), pvDummy->GetTranslation());
-    delete pvDummy;
+    param->ComputeTransformation( index, pv );
+    if( pv->GetRotation() ) {
+      trans = G4Transform3D( *(pv->GetRotation()), pv->GetTranslation() );
+    } else {
+      trans = G4Transform3D( G4RotationMatrix(), pv->GetTranslation() );
+    }
+
+    pv->SetRotation( rotOld );
+    pv->SetTranslation( translOld );
 
 #ifndef GAMOS_NO_VERBOSE
     if( GeomVerb(debugVerb) ) G4cout << " GmTouchable::CalculateTransformation " << " parameterisation:  " << G4endl;

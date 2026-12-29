@@ -211,8 +211,8 @@ G4ThreeVector GmPositionVolumePos::GeneratePosInSolid( const G4VSolid* solid )
     G4double radOM = solidc->GetOuterRadiusMinusZ();
     G4double radOP = solidc->GetOuterRadiusPlusZ();
     G4double radOdiff = radOP-radOM;
-    G4double radIM = solidc->GetInnerRadiusMinusZ() * solidc->GetInnerRadiusMinusZ();
-    G4double radIP = solidc->GetInnerRadiusPlusZ() * solidc->GetInnerRadiusPlusZ();
+    G4double radIM = solidc->GetInnerRadiusMinusZ();
+    G4double radIP = solidc->GetInnerRadiusPlusZ();
     G4double radIdiff = radIP-radIM;
     G4double zlength = solidc->GetZHalfLength();
     G4double phiStart = solidc->GetStartPhiAngle();
@@ -230,14 +230,15 @@ G4ThreeVector GmPositionVolumePos::GeneratePosInSolid( const G4VSolid* solid )
     if( !bFullCons )  if( GenerVerb(debugVerb) ) G4cout << "GmPositionVolumePos::GeneratePosInSolid solid is cone section but not full " << solid->GetName() << G4endl;
 #endif
 
-    // Generate (x,y,z) inside cone section
-    z = -zlength+2*zlength*CLHEP::RandFlat::shoot();
+    // Generate (x,y,z) inside cone section: uniform in the box that contains the cone, and reject the points outside the cone
+    G4double radOmax = std::max(radOM,radOP);
     for( ;; ){
+      z = -zlength+2*zlength*CLHEP::RandFlat::shoot();
       G4double radO = radOM + (z+zlength)/zlength/2.*radOdiff;
       G4double radI = radIM + (z+zlength)/zlength/2.*radIdiff;
       ii++;
-      x = -radO+2*radO*CLHEP::RandFlat::shoot();
-      y = -radO+2*radO*CLHEP::RandFlat::shoot();
+      x = -radOmax+2*radOmax*CLHEP::RandFlat::shoot();
+      y = -radOmax+2*radOmax*CLHEP::RandFlat::shoot();
 #ifndef GAMOS_NO_VERBOSE
       if( GenerVerb(debugVerb) ) G4cout  << "GmPositionVolumePos::GeneratePosInSolid x " << x << " y " << y << " x*x+y*y " <<  x*x+y*y << " radO2 " << radO*radO << G4endl;
 #endif
@@ -248,8 +249,7 @@ G4ThreeVector GmPositionVolumePos::GeneratePosInSolid( const G4VSolid* solid )
 	G4ThreeVector pos = G4ThreeVector(x,y,z);
 	G4double phi = pos.phi();
 	CheckPhiPos( phi, bDisp360 );
-	if( phi < 0. ) phi += CLHEP::pi;
-	if( pos.mag2() < radI*radI ||
+	if( x*x+y*y < radI*radI ||
 	    phi < phiStart || phi > phiEnd ) continue;
       }
       break;

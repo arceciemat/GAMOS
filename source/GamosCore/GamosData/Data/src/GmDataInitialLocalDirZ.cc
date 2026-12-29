@@ -12,7 +12,7 @@
 GmDataInitialLocalDirZ::GmDataInitialLocalDirZ()
 {
   bInitial = true;
-  theHMin = 0.;
+  theHMin = -1.;
   theHMax = 1.;
 }
 

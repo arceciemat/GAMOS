@@ -19,7 +19,10 @@ G4double GmGenerDistTimeConstantChangeRandom::GenerateTime( const GmParticleSour
 #ifndef GAMOS_NO_VERBOSE
   if( GenerVerb(debugVerb) ) G4cout << " GmGenerDistTimeConstantChangeRandom::GenerateTime " << thePreviousTime+time << " theInterval " << theInterval << G4endl;
 #endif
-  return thePreviousTime+time;
+  // The value returned is the time since the previous event: the offset has to be added only for the first event
+  G4double timeInc = thePreviousTime+time;
+  thePreviousTime = 0.;
+  return timeInc;
 }
 
 

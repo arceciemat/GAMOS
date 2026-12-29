@@ -19,7 +19,7 @@
 #include "GamosCore/GamosBase/Base/include/GmAnalysisMgr.hh"
 #include "GamosCore/GamosBase/Base/include/GmParameterMgr.hh"
 #endif
-G4bool GmGenerDistPositionDirection2DCorrelGaussian::bHistograms = false;
+G4ThreadLocal bool GmGenerDistPositionDirection2DCorrelGaussian::bHistograms = true; // only the first distribution used in each thread fills histograms
 
 //---------------------------------------------------------------------
 GmGenerDistPositionDirection2DCorrelGaussian::GmGenerDistPositionDirection2DCorrelGaussian()
@@ -30,15 +30,8 @@ GmGenerDistPositionDirection2DCorrelGaussian::GmGenerDistPositionDirection2DCorr
   thePerpDir = G4ThreeVector(0., 1., 0.);
   
 #ifdef HISTOGRAMS
-  bHistogramsHere = true;
-  if( !GmGenerDistPositionDirection2DCorrelGaussian::bHistograms ) {
-    bHistogramsHere = false;
-  } 
-  if( GmParameterMgr::GetInstance()->GetNumericValue("GmGenerDistPositionDirection2DCorrelGaussian:Histograms",1) == 0 ) {
-    bHistograms = false;
-    bHistogramsHere = false;
-  //  G4cout << this << " CREATE bHistogramsHere " << bHistogramsHere << " " << GmGenerDistPositionDirection2DCorrelGaussian::bHistograms << G4endl; //GDEB
-  }
+  bHistogramsHere = false; // set to true when histograms are created, at the first position generated
+  bHistogramsAllowed = ( GmParameterMgr::GetInstance()->GetNumericValue("GmGenerDistPositionDirection2DCorrelGaussian:Histograms",0) != 0 );
 #endif
 
   theConfFileNamePrefix = GmParameterMgr::GetInstance()->GetStringValue("GmGenerDistPositionDirection2DCorrelGaussian:ConfFileNamePrefix","conf1E");
@@ -104,18 +97,26 @@ G4double posY = theTriangularMatrixY[0][0]*randY+theTriangularMatrixY[0][1]*rand
     dirY = dirYR;
   }
 
+  theLocalPosX = posX;
+  theLocalPosY = posY;
+  theLocalDirX = dirX;
+  theLocalDirY = dirY;
+
 //  G4cout << " DOT " << theAxisDir.dot(G4ThreeVector(0.,0.,1)) << theAxisDir << G4endl; //GDEB
 
-  if( theAxisDir.dot(G4ThreeVector(0.,0.,1)) < 1.-0.001 ) {	 //0,0,1 is the starting Z axis = no rotation needed
+  {
     thePosition = G4ThreeVector(posX,posY,0.);
     theDirection = G4ThreeVector(dirX,dirY,1);
     
-    // Choose a stable temporary up vector to avoid collinear cross products
-    //-  G4ThreeVector tempUp = (std::abs(theAxisDir.y()) > 0.999) ? G4ThreeVector(1.0, 0.0, 0.0) : G4ThreeVector(0.0, 1.0, 0.0);
-    
-    thePerpDir = (std::abs(theAxisDir.z()) > 0.999)
-      ? G4ThreeVector(1.0, 0.0, 0.0)
-      : G4ThreeVector(0.0, 0.0, 1.0);
+    // The spot frame has Z along the beam axis and Y in the plane of the global Y axis (the gantry rotation axis), so that the
+    // spot orientation changes smoothly with the gantry angle and with the spot deflection, also when the axis is along +Z or -Z.
+    // It gives X along the global X for beams along +Z and -Z
+    if( std::abs(theAxisDir.y()) < 0.707 ) {
+      thePerpDir = G4ThreeVector(0.,1.,0.).cross(theAxisDir);
+      if( theAxisDir.z() < 0. ) thePerpDir = -thePerpDir;
+    } else { // beam axis closer to the Y axis: use the Z axis as reference
+      thePerpDir = G4ThreeVector(0.,0.,1.);
+    }
     
     // Gram-Schmidt: dirNewX is "thePerpDir" with its theAxisDir-component removed
     G4ThreeVector dirNewX = (thePerpDir - thePerpDir.dot(theAxisDir) * theAxisDir).unit();
@@ -165,14 +166,7 @@ G4RotationMatrix rotMatrix(m);
 #endif
     thePosition = movedPosition;
     theDirection = movedDirection;
-  } else {
-    thePosition = G4ThreeVector(posX,posY,0.) + theCentre;
-    theDirection = G4ThreeVector(dirX,dirY,1);
-#ifndef GAMOS_NO_VERBOSE
-    if( GenerVerb(debugVerb) ) G4cout << "GmGenerDistPositionDirection2DCorrel	Gaussian::GeneratePosition  theAxisDir = 0,0,1, NO ROTATION " << theAxisDir << " FINAL pos=" << thePosition << " FINAL dir= " << theDirection << G4endl;
-#endif
-
-  }    
+  }
 
 /*
   G4ThreeVector dirNewX = thePerpDir.cross(theAxisDir).unit();
@@ -205,6 +199,7 @@ G4RotationMatrix rotMatrix(m);
 
 #ifdef HISTOGRAMS
   //  G4cout << this <<" " << bHistogramsHere <<" FILL GmGenerDistPositionDirection2DCorrelGaussian::bHistograms = " << GmGenerDistPositionDirection2DCorrelGaussian::bHistograms << G4endl; //GDEB
+  if( bHistograms && bHistogramsAllowed ) CreateHistograms();
   if( bHistogramsHere ) {
     theAnaMgr->GetHisto1(theHistoNumber+10)->Fill( posX );
     theAnaMgr->GetHisto1(theHistoNumber+11)->Fill( dirX );
@@ -324,28 +319,30 @@ void GmGenerDistPositionDirection2DCorrelGaussian::SetParams( const std::vector<
 				    << "theTriangularMatrixY: " << theTriangularMatrixY[0][0] << " " << theTriangularMatrixY[0][1] << " | " <<  theTriangularMatrixY[1][0] << " " << theTriangularMatrixY[1][1] << G4endl;
 #endif
   
-#ifdef HISTOGRAMS
-  if( GmGenerDistPositionDirection2DCorrelGaussian::bHistograms ) {
-    std::vector<GmVFilter*> filters;
-    SetHistoNameAndNumber("PosDirGauss2D", filters, nullptr);
-    G4String sepa = GmParameterMgr::GetInstance()->GetStringValue("Histos:Separator",":");
-    // Create histogram for position and direction
-    G4double nSigmas = 5.;
-    theAnaMgr->CreateHisto1D(theHistoName+""+sepa+" Position X",100,-theSigmaX*nSigmas,theSigmaX*nSigmas,theHistoNumber+10);
-    theAnaMgr->CreateHisto1D(theHistoName+""+sepa+" Direction X",100,-theSigmaXp*nSigmas,theSigmaXp*nSigmas,theHistoNumber+11);
-    theAnaMgr->CreateHisto2D(theHistoName+""+sepa+" Position vs Direction X",100,-theSigmaX*nSigmas,theSigmaX*nSigmas,100,-theSigmaXp*nSigmas,theSigmaXp*nSigmas,theHistoNumber+12);
-    theAnaMgr->CreateHisto1D(theHistoName+""+sepa+" Position Y",100,-theSigmaY*nSigmas,theSigmaY*nSigmas,theHistoNumber+20);
-    theAnaMgr->CreateHisto1D(theHistoName+""+sepa+" Direction Y",100,-theSigmaYp*nSigmas,theSigmaYp*nSigmas,theHistoNumber+21);
-    theAnaMgr->CreateHisto2D(theHistoName+""+sepa+" Position vs Direction Y",100,-theSigmaY*nSigmas,theSigmaY*nSigmas,100,-theSigmaYp*nSigmas,theSigmaYp*nSigmas,theHistoNumber+22);
-    theAnaMgr->CreateHisto2D(theHistoName+""+sepa+" Position XY",100,-theSigmaX*nSigmas,theSigmaX*nSigmas,100,-theSigmaY*nSigmas,theSigmaY*nSigmas,theHistoNumber+101);
-    theAnaMgr->CreateHisto2D(theHistoName+""+sepa+" Direction XY",100,-theSigmaXp*nSigmas,theSigmaXp*nSigmas,100,-theSigmaYp*nSigmas,theSigmaYp*nSigmas,theHistoNumber+102);
-  }
-  //  G4cout << this << " GmGenerDistPositionDirection2DCorrelGaussian::bHistograms = " << GmGenerDistPositionDirection2DCorrelGaussian::bHistograms << G4endl; //GDEB
-  GmGenerDistPositionDirection2DCorrelGaussian::bHistograms = false;
-#endif
-  
-
 }
+
+#ifdef HISTOGRAMS
+//---------------------------------------------------------------------
+void GmGenerDistPositionDirection2DCorrelGaussian::CreateHistograms()
+{
+  std::vector<GmVFilter*> filters;
+  SetHistoNameAndNumber("PosDirGauss2D", filters, nullptr);
+  G4String sepa = GmParameterMgr::GetInstance()->GetStringValue("Histos:Separator",":");
+  // Create histogram for position and direction
+  G4double nSigmas = 5.;
+  theAnaMgr->CreateHisto1D(theHistoName+""+sepa+" Position X",100,-theSigmaX*nSigmas,theSigmaX*nSigmas,theHistoNumber+10);
+  theAnaMgr->CreateHisto1D(theHistoName+""+sepa+" Direction X",100,-theSigmaXp*nSigmas,theSigmaXp*nSigmas,theHistoNumber+11);
+  theAnaMgr->CreateHisto2D(theHistoName+""+sepa+" Position vs Direction X",100,-theSigmaX*nSigmas,theSigmaX*nSigmas,100,-theSigmaXp*nSigmas,theSigmaXp*nSigmas,theHistoNumber+12);
+  theAnaMgr->CreateHisto1D(theHistoName+""+sepa+" Position Y",100,-theSigmaY*nSigmas,theSigmaY*nSigmas,theHistoNumber+20);
+  theAnaMgr->CreateHisto1D(theHistoName+""+sepa+" Direction Y",100,-theSigmaYp*nSigmas,theSigmaYp*nSigmas,theHistoNumber+21);
+  theAnaMgr->CreateHisto2D(theHistoName+""+sepa+" Position vs Direction Y",100,-theSigmaY*nSigmas,theSigmaY*nSigmas,100,-theSigmaYp*nSigmas,theSigmaYp*nSigmas,theHistoNumber+22);
+  theAnaMgr->CreateHisto2D(theHistoName+""+sepa+" Position XY",100,-theSigmaX*nSigmas,theSigmaX*nSigmas,100,-theSigmaY*nSigmas,theSigmaY*nSigmas,theHistoNumber+101);
+  theAnaMgr->CreateHisto2D(theHistoName+""+sepa+" Direction XY",100,-theSigmaXp*nSigmas,theSigmaXp*nSigmas,100,-theSigmaYp*nSigmas,theSigmaYp*nSigmas,theHistoNumber+102);
+
+  bHistograms = false;
+  bHistogramsHere = true;
+}
+#endif
 
 ////////////////////////////////////////////////////////////////////////////////
 /// Matrix A is decomposed in component U so that A = U^T * U
@@ -362,7 +359,7 @@ G4double** GmGenerDistPositionDirection2DCorrelGaussian::DecomposeMatrixCholensk
 
   // Decomposing a matrix into Lower Triangular
   for (int ii = 0; ii < dim; ii++) {
-    for (int jj = 0; jj <= dim; jj++) {
+    for (int jj = 0; jj < dim; jj++) {
       lowerMat[ii][jj] = 0.;
     }
   }
@@ -487,6 +484,13 @@ void GmGenerDistPositionDirection2DCorrelGaussian::SetParamsEnergy( G4String ene
 //---------------------------------------------------------------------
 void GmGenerDistPositionDirection2DCorrelGaussian::SetDirection( G4ThreeVector dir )
 {
+  if( dir.mag2() == 0. ) {
+    G4Exception("GmGenerDistPositionDirection2DCorrelGaussian::SetDirection",
+		"Wrong argument",
+		FatalErrorInArgument,
+		"The direction cannot be 0 0 0");
+  }
+  dir = dir.unit();
   theAxisDir = dir;
   G4ThreeVector dirPP(1.,0.,0.);
   if( fabs(fabs(theAxisDir*dirPP) - 1.) < 1.E-9 ){

@@ -63,7 +63,6 @@ gamos_add_module(GamosCore_GamosGenerator
     GmGeneratorFromBinFile.hh
     GmGeneratorFromFile.hh
     GmGeneratorFromTextFile.hh
-    GmGeneratorFromTextFileWithParent.hh
     GmGeneratorIsotope.hh
     GmGeneratorMessenger.hh
     GmGeneratorMgr.hh
@@ -164,7 +163,6 @@ gamos_add_module(GamosCore_GamosGenerator
     GmGeneratorFromBinFile.cc
     GmGeneratorFromFile.cc
     GmGeneratorFromTextFile.cc
-    GmGeneratorFromTextFileWithParent.cc
     GmGeneratorMessenger.cc
     GmGeneratorMgr.cc
     GmGeneratorMultiIsotopes.cc

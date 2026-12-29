@@ -39,6 +39,8 @@
 GmDataInitialUnitID::GmDataInitialUnitID()
 {
   bInitial = false;
+  theNChar = 25;
+  theNBytes = theNChar;
   theExcludedTypes.clear(); // delete DTRun
 }
 

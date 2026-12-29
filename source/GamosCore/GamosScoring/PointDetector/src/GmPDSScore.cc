@@ -23,8 +23,8 @@ G4bool GmPDSScore::bHp60 = FALSE;
 G4bool GmPDSScore::bHp75 = FALSE;
 
 //-----------------------------------------------------------------------
-GmPDSScore::GmPDSScore( G4String name, G4int detID, std::set<G4double>& energies ) : 
-  theName( name ), theDetID( detID ), theEnergies(energies)
+GmPDSScore::GmPDSScore( G4String name, G4int detID, std::set<G4double>& energies, const std::vector<G4String>& doseNames ) : 
+  theName( name ), theDetID( detID ), theEnergies(energies), theDoseNames(doseNames), theDoses(doseNames.size(),0.)
 {
   theID = GmPDSScore::theNumberOfScores++;
   G4int nEnergies = theEnergies.size();
@@ -73,6 +73,11 @@ void GmPDSScore::FillEnergy( G4double wei, const Flux2Dose& flux2Dose, G4int ene
 #endif
   theFluxes[enerID] += wei;
   theFluxCounts[enerID] += 1;
+
+  if( theDoseNames.size() != 0 ) {
+    for( size_t ii = 0; ii < theDoses.size(); ii++ ) theDoses[ii] += wei * flux2Dose.Factors[ii];
+    return;
+  }
 
   if( bHstar ) {
     theHstar += wei * flux2Dose.Hstar;
@@ -192,25 +197,29 @@ void GmPDSScore::PrintResults( std::ostream& out, GmPDSDetector* det )
   if( fluxTot != 0. ) fluxTotErr = sqrt(fluxTotErr2)/fluxTot;
   //    out << theName << "  FLUX_TOTAL/particle= " << fluxTot << " +-(REL) " << fluxTotErr << "  N " << nHits << G4endl;
   out << theName << " SUM_ALL: " << fluxTot << " +-(REL) " << fluxTotErr << " cm-2 " << "  N " << nHits << G4endl;
-  if( bHstar ) {
+  for( size_t ii = 0; ii < theDoses.size(); ii++ ) {
+    out << theName << " " << theDoseNames[ii] << "= " << theDoses[ii]/NEvents << " pSv/particle " << G4endl;
+  }
+  const G4bool bColumns = theDoseNames.size() == 0; // one file with one column per quantity
+  if( bColumns && bHstar ) {
     out << theName << " Hstar= " << theHstar/NEvents << " pSv/particle " << G4endl;
   }
-  if( bHp0 ) {
+  if( bColumns && bHp0 ) {
     out << theName << " Hp(10,0)= " << theHp0/NEvents << " pSv/particle " << G4endl;
   }
-  if( bHp15 ) {
+  if( bColumns && bHp15 ) {
     out << theName << " Hp(10,15)= " << theHp15/NEvents << " pSv/particle " << G4endl;
   }
-  if( bHp30 ) {
+  if( bColumns && bHp30 ) {
     out << theName << " Hp(10,30)= " << theHp30/NEvents << " pSv/particle " << G4endl;
   }
-  if( bHp45 ) {
+  if( bColumns && bHp45 ) {
     out << theName << " Hp(10,45)= " << theHp45/NEvents << " pSv/particle " << G4endl;
   }
-  if( bHp60 ) {
+  if( bColumns && bHp60 ) {
     out << theName << " Hp(10,60)= " << theHp60/NEvents << " pSv/particle " << G4endl;
   }
-  if( bHp75 ) {
+  if( bColumns && bHp75 ) {
     out << theName << " Hp(10,75)= " << theHp75/NEvents << " pSv/particle " << G4endl;
   }
   
@@ -240,4 +249,5 @@ void GmPDSScore::Add( const GmPDSScore* sc )
   theHp45 += sc->theHp45;
   theHp60 += sc->theHp60;
   theHp75 += sc->theHp75;
+  for( size_t ii = 0; ii < theDoses.size() && ii < sc->theDoses.size(); ii++ ) theDoses[ii] += sc->theDoses[ii];
 }

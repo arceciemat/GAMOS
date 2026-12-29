@@ -13,7 +13,6 @@
 #include "GmSPRMassTableUA.hh"
 #include "GmGenerDistPositionInPhantomVoxels.hh"
 #include "GmGenerDistPositionInStPhantomVoxels.hh"
-#include "GmGenerDistPositionPETImage.hh"
 #include "GmGenerDistPositionNMImage.hh"
 #include "GmPhantomStructures.hh"
 #include "GmClassifierByPhantomStructure.hh"
@@ -39,7 +38,6 @@ PLUGINSVC_FACTORY(GmSPRMassTableUA,GmUserAction*())
 
 PLUGINSVC_FACTORY(GmGenerDistPositionInPhantomVoxels,GmVGenerDistPosition*())
 PLUGINSVC_FACTORY(GmGenerDistPositionInStPhantomVoxels,GmVGenerDistPosition*())
-PLUGINSVC_FACTORY(GmGenerDistPositionPETImage,GmVGenerDistPosition*())
 PLUGINSVC_FACTORY(GmGenerDistPositionNMImage,GmVGenerDistPosition*())
 
 PLUGINSVC_FACTORY(GmEnterPhantomStructureFilter,GmVFilter*(G4String))
@@ -76,7 +74,6 @@ DEFINE_GAMOS_USER_ACTION(GmBuildPhantomStructuresUA);
 
 DEFINE_GAMOS_GENER_DIST_POSITION(GmGenerDistPositionInPhantomVoxels);
 DEFINE_GAMOS_GENER_DIST_POSITION(GmGenerDistPositionInStPhantomVoxels);
-DEFINE_GAMOS_GENER_DIST_POSITION(GmGenerDistPositionPETImage);
 DEFINE_GAMOS_GENER_DIST_POSITION(GmGenerDistPositionNMImage);
 
 DEFINE_GAMOS_FILTER(GmEnterPhantomStructureFilter);

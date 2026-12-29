@@ -14,6 +14,8 @@
 GmGeometricalBiasingDistribution::GmGeometricalBiasingDistribution(G4String name)
 {
   theName = name;
+  bAllValuesDefined = G4bool(GmParameterMgr::GetInstance()->GetNumericValue(theName+":AllValuesDefined",0));
+  ReadFile();
   BuildData();
 }
 

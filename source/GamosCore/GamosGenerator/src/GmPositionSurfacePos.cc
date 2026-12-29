@@ -67,25 +67,9 @@ G4ThreeVector GmPositionSurfacePos::GeneratePosInSolidSurface( const G4VSolid* s
 
     G4double costhetaStart = cos( solidc->GetStartThetaAngle() );
     G4double costhetaEnd = cos( solidc->GetStartThetaAngle() + solidc->GetDeltaThetaAngle() );
-    G4double phiStart = solidc->GetStartPhiAngle();
-    G4double phiEnd = solidc->GetStartPhiAngle() + solidc->GetDeltaPhiAngle();
-    if( phiEnd < 0. || phiEnd > CLHEP::twopi ) phiEnd = fmod(phiEnd+CLHEP::twopi,CLHEP::twopi);
-    G4double costheta;
-    G4double phi;
-    //--- most cases it will be a full sphere, and not checking will spare some time
-    G4bool bFullSphere = (radiusI == 0. && phiStart == 0. && fabs(phiEnd - CLHEP::twopi) < angTolerance && costhetaStart == 1. && fabs(costhetaEnd+1.) < angTolerance);
-#ifndef GAMOS_NO_VERBOSE
-    if( !bFullSphere && GenerVerb(debugVerb) ) G4cout << "GmPositionSurfacePos::GeneratePosInSolid solid is sphere but not full " << solid->GetName() << G4endl;
-#endif
-
-    for( ;; ){
-      costheta = 2*CLHEP::RandFlat::shoot()-1.;
-      phi = CLHEP::RandFlat::shoot()*CLHEP::twopi;
-      if( !bFullSphere && (phi < phiStart || phi > phiEnd || costheta < costhetaStart || costheta > costhetaEnd) ){
-	continue;
-      }
-      break;
-    }
+    // cos(theta) and phi are uniform between their limits
+    G4double costheta = costhetaEnd + (costhetaStart-costhetaEnd)*CLHEP::RandFlat::shoot();
+    G4double phi = solidc->GetStartPhiAngle() + solidc->GetDeltaPhiAngle()*CLHEP::RandFlat::shoot();
     G4double sintheta = sqrt(1.-costheta*costheta); 
     unsigned int ia = GetOneArea( solid );
     G4double radius = 0.;
@@ -130,10 +114,10 @@ G4ThreeVector GmPositionSurfacePos::GeneratePosInSolidSurface( const G4VSolid* s
       radius = radiusOuter;
       z = CLHEP::RandFlat::shoot()*2.*zlength- zlength;
     } else if(ia == 2 ) { // endcap negative
-      radius = sqrt(CLHEP::RandFlat::shoot()*(radiusOuter*radiusOuter-radiusInner*radiusInner) - (radiusInner*radiusInner));
+      radius = sqrt(CLHEP::RandFlat::shoot()*(radiusOuter*radiusOuter-radiusInner*radiusInner) + radiusInner*radiusInner);
       z = -zlength;
     } else if(ia == 3 ) { // endcap positive
-      radius = sqrt(CLHEP::RandFlat::shoot()*(radiusOuter*radiusOuter-radiusInner*radiusInner) - (radiusInner*radiusInner));
+      radius = sqrt(CLHEP::RandFlat::shoot()*(radiusOuter*radiusOuter-radiusInner*radiusInner) + radiusInner*radiusInner);
       z = zlength;
     }
 
@@ -170,14 +154,20 @@ G4ThreeVector GmPositionSurfacePos::GeneratePosInSolidSurface( const G4VSolid* s
     }
 
     if( ia == 0 ) { // cylinder inner
-      z = CLHEP::RandFlat::shoot()*2.*zlength- zlength;
-      radius = radiusInnerM + (z+zlength)/zlength/2.*radiusInnerDiff;
+      // area proportional to radius: radius^2 is uniform
+      G4double rnd = CLHEP::RandFlat::shoot();
+      radius = std::sqrt(radiusInnerM*radiusInnerM + rnd*(radiusInnerP*radiusInnerP-radiusInnerM*radiusInnerM));
+      G4double zfrac = (radiusInnerDiff != 0.) ? (radius-radiusInnerM)/radiusInnerDiff : rnd;
+      z = -zlength + 2.*zlength*zfrac;
 #ifndef GAMOS_NO_VERBOSE
     if( GenerVerb(debugVerb) )  G4cout << " cons radius " << radius << " " << radiusInnerM << " diff " <<radiusInnerDiff << " (z+zlength)/zlength/2. " << (z+zlength)/zlength/2. << G4endl;
 #endif
     }else if(ia == 1 ) { // cylinder outer
-      z = CLHEP::RandFlat::shoot()*2.*zlength- zlength;
-      radius = radiusOuterM + (z+zlength)/zlength/2.*radiusOuterDiff;
+      // area proportional to radius: radius^2 is uniform
+      G4double rnd = CLHEP::RandFlat::shoot();
+      radius = std::sqrt(radiusOuterM*radiusOuterM + rnd*(radiusOuterP*radiusOuterP-radiusOuterM*radiusOuterM));
+      G4double zfrac = (radiusOuterDiff != 0.) ? (radius-radiusOuterM)/radiusOuterDiff : rnd;
+      z = -zlength + 2.*zlength*zfrac;
  #ifndef GAMOS_NO_VERBOSE
     if( GenerVerb(debugVerb) )    G4cout << " cons radius " << radius << " " << radiusOuterM << " diff " <<radiusOuterDiff << " (z+zlength)/zlength/2. " << (z+zlength)/zlength/2. << " sumr " << (z+zlength)/zlength/2.*radiusOuterDiff << G4endl; 
 #endif
@@ -275,9 +265,9 @@ void GmPositionSurfacePos::BuildSurfaceAreas( const G4VSolid* solid )
     G4double phiDelta = solidc->GetDeltaPhiAngle();
     G4double radiusInner = solidc->GetInnerRadius();
     G4double radiusOuter = solidc->GetOuterRadius();
-    area = phiDelta*radiusInner*zlength;
+    area = phiDelta*radiusInner*2.*zlength; // zlength is the half length
     areas.push_back( area );
-    area += phiDelta*radiusOuter*zlength;
+    area += phiDelta*radiusOuter*2.*zlength;
     areas.push_back( area );
     area += phiDelta/2.*(radiusOuter*radiusOuter-radiusInner*radiusInner);
     areas.push_back( area );
@@ -292,9 +282,10 @@ void GmPositionSurfacePos::BuildSurfaceAreas( const G4VSolid* solid )
     G4double radiusOuterM = solidc->GetOuterRadiusMinusZ();
     G4double radiusInnerP = solidc->GetInnerRadiusPlusZ();
     G4double radiusOuterP = solidc->GetOuterRadiusPlusZ();
-    area = phiDelta*(radiusInnerM+radiusInnerP)/2.*zlength;
+    // lateral area of a truncated cone = phiDelta * mean radius * slant length
+    area = phiDelta*(radiusInnerM+radiusInnerP)/2.*std::sqrt(4.*zlength*zlength+(radiusInnerP-radiusInnerM)*(radiusInnerP-radiusInnerM));
     areas.push_back( area );
-    area += phiDelta*(radiusOuterM+radiusOuterP)/2.*zlength;
+    area += phiDelta*(radiusOuterM+radiusOuterP)/2.*std::sqrt(4.*zlength*zlength+(radiusOuterP-radiusOuterM)*(radiusOuterP-radiusOuterM));
     areas.push_back( area );
     area += phiDelta/2.*(radiusOuterM*radiusOuterM-radiusInnerM*radiusInnerM);
     areas.push_back( area );
@@ -302,15 +293,14 @@ void GmPositionSurfacePos::BuildSurfaceAreas( const G4VSolid* solid )
     areas.push_back( area );
   } else if( solid->GetEntityType() == "G4Sphere" ) {
     G4Sphere* solidc = (G4Sphere*)solid;
-    // better than repeating a few dozen lines....
-    G4Sphere* spherein = new G4Sphere("TEMP", 0., solidc->GetInnerRadius(), solidc->GetStartPhiAngle(), solidc->GetDeltaPhiAngle(), solidc->GetStartThetaAngle(), solidc->GetDeltaThetaAngle() );
-    area = spherein->GetSurfaceArea();
+    G4double radiusInner = solidc->GetInnerRadius();
+    G4double radiusOuter = solidc->GetOuterRadius();
+    // area of a spherical surface = R^2 * phiDelta * difference of cos(theta)
+    G4double solidAngle = solidc->GetDeltaPhiAngle() * ( cos( solidc->GetStartThetaAngle() ) - cos( solidc->GetStartThetaAngle() + solidc->GetDeltaThetaAngle() ) );
+    area = solidAngle*radiusInner*radiusInner;
     areas.push_back( area );
-    G4Sphere* sphereout = new G4Sphere("TEMP", 0., solidc->GetOuterRadius(), solidc->GetStartPhiAngle(), solidc->GetDeltaPhiAngle(), solidc->GetStartThetaAngle(), solidc->GetDeltaThetaAngle() );
-    area += spherein->GetSurfaceArea();
+    area += solidAngle*radiusOuter*radiusOuter;
     areas.push_back( area );
-    delete spherein;
-    delete sphereout;
   }
 
   for( unsigned int ii = 0; ii < areas.size(); ii++ ){

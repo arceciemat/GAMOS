@@ -29,5 +29,5 @@ G4double GmDataMomChangeY::GetValueFromStep( const G4Step* aStep, G4int )
 //----------------------------------------------------------------
 G4double GmDataMomChangeY::GetValueFromTrack( const G4Track* aTrack, G4int )
 {
-  return aTrack->GetMomentum().y()-GmGenUtils::GetMomentum( aTrack->GetDefinition()->GetPDGMass(), aTrack->GetVertexKineticEnergy() )*aTrack->GetMomentumDirection().y();
+  return aTrack->GetMomentum().y()-GmGenUtils::GetMomentum( aTrack->GetDefinition()->GetPDGMass(), aTrack->GetVertexKineticEnergy() )*aTrack->GetVertexMomentumDirection().y();
 }

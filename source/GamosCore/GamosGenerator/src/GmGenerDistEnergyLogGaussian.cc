@@ -5,20 +5,14 @@
 #include "CLHEP/Random/RandGauss.h"
 #include "CLHEP/Units/SystemOfUnits.h"
 
-#include <random>
-#include <chrono>
+#include <cmath>
 
 G4double GmGenerDistEnergyLogGaussian::GenerateEnergy( const GmParticleSource* )
 {
   G4double ener = 0.;
   for( int iie = 0; ; iie++ ) {
-    // Semilla para el generador de números aleatorios
-    unsigned seed = std::chrono::system_clock::now().time_since_epoch().count();
-    std::default_random_engine generator(seed);
-    // Crear una distribución log-normal
-    std::lognormal_distribution<double> lognormal_dist(theMeanEnergy, theSigma);
-    // Generar muestras de la distribución log-normal
-    ener = lognormal_dist(generator);
+    // log-normal distribution, with the GAMOS random engine (so that it follows the GAMOS seeds)
+    ener = std::exp( CLHEP::RandGauss::shoot(theMeanEnergy, theSigma) );
     
     // G4cout << " LOGG " << ener << " " << theInverse << " " << theInverse - ener << G4endl; //GDEB
     if( theInverse != 0. ) {

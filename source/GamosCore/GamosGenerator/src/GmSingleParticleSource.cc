@@ -81,7 +81,8 @@ G4PrimaryVertex* GmSingleParticleSource::GenerateVertex( G4double time )
   if( GenerVerb(infoVerb) ) G4cout << " G4PrimaryVertex* GmSingleParticleSource::GenerateVertex( G4double time ) " << G4endl;
 #endif
  
- thePosition = thePositionDistribution->GeneratePosition( this );
+  G4double weight0 = theWeight;
+  thePosition = thePositionDistribution->GeneratePosition( this );
   if( bBiasDistributions ) {
     BiasPosition();
   }
@@ -93,8 +94,7 @@ G4PrimaryVertex* GmSingleParticleSource::GenerateVertex( G4double time )
   if( GenerVerb(infoVerb) ) G4cout << "GmSingleParticleSource::GenerateVertex pos " << thePosition << G4endl;
 #endif
   
-  G4PrimaryVertex* vtx = new G4PrimaryVertex( thePosition, time );
- 
+  G4double weightNoE = theWeight;
   theEnergy = theEnergyDistribution->GenerateEnergy( this );
   if( bBiasDistributions ) {
     BiasEnergy();
@@ -104,6 +104,7 @@ G4PrimaryVertex* GmSingleParticleSource::GenerateVertex( G4double time )
   if( GenerVerb(infoVerb) ) G4cout << "GmSingleParticleSource::GenerateVertex ener " << theEnergy << G4endl;
 #endif
 
+  G4double weightE = theWeight/weightNoE; // weight due to energy bias
   theDirection = theDirectionDistribution->GenerateDirection( this );
   theDirection /= theDirection.mag();
   if( bBiasDistributions ) {
@@ -117,10 +118,20 @@ G4PrimaryVertex* GmSingleParticleSource::GenerateVertex( G4double time )
       G4bool bOKPD = CorrectPosDir();
       //      G4cout << " CorrectPosDir bOKPD " << bOKPD << G4endl; //GDEB
       if ( bOKPD ) break;
+      // generate again position and direction, as above
+      theWeight = weight0*weightE;
       thePosition = thePositionDistribution->GeneratePosition( this );
+      if( bBiasDistributions ) BiasPosition();
+      if( bLocalVolume ) thePosition = PositionInLocalVolume(thePosition);
       theDirection = theDirectionDistribution->GenerateDirection(this);
+      theDirection /= theDirection.mag();
+      if( bBiasDistributions ) BiasDirection();
+      if( bLocalVolume ) theDirection = DirectionInLocalVolume(theDirection);
     }
   }
+
+  // create the vertex when the position is final (CorrectPosDir may have changed it)
+  G4PrimaryVertex* vtx = new G4PrimaryVertex( thePosition, time );
 
   
   G4ThreeVector mom = theDirection * std::sqrt(theEnergy*theEnergy + 2.*theParticleDef->GetPDGMass()*theEnergy);

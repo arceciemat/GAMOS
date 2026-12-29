@@ -5,15 +5,6 @@
 #include <map>
 class G4Step;
 
-struct Flux2Dose {
-  G4double Hstar;
-  G4double Hp0;
-  G4double Hp15;
-  G4double Hp30;
-  G4double Hp45;
-  G4double Hp60;
-  G4double Hp75;
-};
 enum equivDose {edHstar, edHp0, edHp15, edHp30, edHp45, edHp60, edHp75 };
 
 class GmVDataEquivalentDose : public GmVData
@@ -25,13 +16,15 @@ public:
 protected:
   G4double DoseFromEnergy( G4double ener, const G4Step* aStep );
   G4double EnergyToDoseFactor( G4double ener );
-  std::map<G4double,Flux2Dose>* ReadEnergyBinsForNeutrons();
-  std::map<G4double,Flux2Dose>* ReadEnergyBinsForGammas();
+  std::map<G4double,G4double>* ReadEnergyBinsForNeutrons();
+  std::map<G4double,G4double>* ReadEnergyBinsForGammas();
+  void AddFactor( std::map<G4double,G4double>* flux2Dose, G4double ener, G4double factor, const G4String& fileName );
   void SetEquivDoseType( const G4String& doseName );
 
 protected:
-  std::map<G4double,Flux2Dose>* theFlux2Dose;
+  std::map<G4double,G4double>* theFlux2Dose;
   equivDose theEquivDose;
+  G4bool bWarnedAboveMax;
 
 };
 #endif

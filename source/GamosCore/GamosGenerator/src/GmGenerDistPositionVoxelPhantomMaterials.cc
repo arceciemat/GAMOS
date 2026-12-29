@@ -138,7 +138,7 @@ G4ThreeVector GmGenerDistPositionVoxelPhantomMaterials::GeneratePosition( GmPart
   if( GenerVerb(infoVerb) ) G4cout << "GmGenerDistPositionVoxelPhantomMaterials::GeneratePosition  pos before transformation " << pos << G4endl;
 #endif
 
-  pos += theParamReg->GetTranslation( nvy + theParamReg->GetNoVoxelsY()*nvx + + theParamReg->GetNoVoxelsX()*theParamReg->GetNoVoxelsY()*nvz );
+  pos += theParamReg->GetTranslation( nvx + theParamReg->GetNoVoxelsX()*nvy + theParamReg->GetNoVoxelsX()*theParamReg->GetNoVoxelsY()*nvz );
 #ifndef GAMOS_NO_VERBOSE
   if( GenerVerb(infoVerb) ) G4cout << "GmGenerDistPositionVoxelPhantomMaterials::GeneratePosition  pos after voxel transformation " << pos << G4endl;
 #endif

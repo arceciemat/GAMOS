@@ -10,6 +10,7 @@
 //-----------------------------------------------------------------------
 GmGenerDistDirectionThetaFromFile::GmGenerDistDirectionThetaFromFile()
 {
+  theInitialDir = G4ThreeVector(0.,0.,1.); // default axis
 
 }
 

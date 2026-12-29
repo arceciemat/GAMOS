@@ -36,6 +36,9 @@
 //----------------------------------------------------------------
 GmDataInitialTouchablePosY::GmDataInitialTouchablePosY()
 {
+  theExcludedTypes.insert(DTTrack);
+  theExcludedTypes.insert(DTSeco);
+  theExcludedTypes.insert(DTEvent);
 }
 
 //----------------------------------------------------------------

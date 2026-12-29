@@ -57,7 +57,7 @@ G4double GmDataFinalCSDARange::GetValueFromStep( const G4Step* aStep, G4int )
 G4double GmDataFinalCSDARange::GetValueFromTrack( const G4Track* aTrack, G4int )
 {
   //  G4cout << " GmDataFinalCSDARange::GetValueFromTrack " << aTrack->GetVertexKineticEnergy() << G4endl;
-  G4double kinE = aTrack->GetVertexKineticEnergy();
+  G4double kinE = aTrack->GetKineticEnergy();
   G4ParticleDefinition* part = aTrack->GetDefinition();
   G4Material* mate = 0;
   G4Region* region = 0;

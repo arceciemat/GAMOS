@@ -12,6 +12,8 @@
 #ifdef GAMOS_ROOT
 #include "TFile.h"
 #include "TAxis.h"
+#include "TH1F.h"
+#include "TH2F.h"
 #endif
 //---------------------------------------------------------------------
 GmVNumericNDimDistribution::GmVNumericNDimDistribution(G4String name)
@@ -55,7 +57,7 @@ void GmVNumericNDimDistribution::BuildData()
 		  "Data class not found",
 		  FatalErrorInArgument,
 		  G4String("DISTRIBUTION: "+theName 
-			   + " Asking for data: " + data->GetName()).c_str());
+			   + " Asking for data: " + dataName[ii]).c_str());
     } else {
       if( ! data->CheckAvailability( DTStep ) ) {
 	G4Exception("GmVNumericNDimDistribution::GmVNumericNDimDistribution",
@@ -132,7 +134,7 @@ void GmVNumericNDimDistribution::CheckOtherFileNames( G4String& fileNameROOT, G4
 
   G4bool bDuplicated = false;
   for( unsigned int ii = 0; ii < 3; ii++ ){
-    if( fileNames[ii] != G4String("") && fileNames[ii] != GmGenUtils::itoa(fNumber) ) {
+    if( fileNames[ii] != G4String("") && G4int(ii) != fNumber ) {
       bDuplicated = true;
     }
   }
@@ -175,11 +177,12 @@ void GmVNumericNDimDistribution::ReadFileUnknown( G4String& fileName )
 {
   G4int fileType = GetFileType( fileName );
   switch (fileType) {
-#ifdef GAMOS_ROOT
   case 0:
-    ReadFileROOT( fileName );
+    G4Exception("GmVNumericNDimDistribution::ReadFileUnknown",
+		"ROOT files cannot be read by N-dimensional distributions",
+		FatalErrorInArgument,
+		G4String("Use a text or CSV file. DISTRIBUTION: "+theName+ " FILE: " + fileName).c_str());
     break;
-#endif
   case 1:
     ReadFileCSV( fileName );
     break;
@@ -192,8 +195,12 @@ void GmVNumericNDimDistribution::ReadFileUnknown( G4String& fileName )
 
 #ifdef GAMOS_ROOT
 //---------------------------------------------------------------------
-void GmVNumericNDimDistribution::ReadFileROOT( G4String& )
+void GmVNumericNDimDistribution::ReadFileROOT( G4String& fileNameR )
 {
+  G4Exception("GmVNumericNDimDistribution::ReadFileROOT",
+	      "ROOT files cannot be read by N-dimensional distributions",
+	      FatalErrorInArgument,
+	      G4String("Use a text or CSV file. DISTRIBUTION: "+theName+ " FILE: " + fileNameR).c_str());
   /*  G4String histoName = GmParameterMgr::GetInstance()->GetStringValue(theName+":ROOTHistoName","");
   if( histoName == "" ){
     G4Exception("GmVNumericNDimDistribution::ReadFileROOT",
@@ -232,33 +239,66 @@ void GmVNumericNDimDistribution::ReadFileROOT( G4String& )
 #endif
 
 //---------------------------------------------------------------------
-void GmVNumericNDimDistribution::ReadFileCSV( G4String& )
+void GmVNumericNDimDistribution::ReadFileCSV( G4String& fileName )
 {
-  /*
-  G4String histoName = GmParameterMgr::GetInstance()->GetStringValue(theName+":CSVHistoName","");
-  if( histoName == "" ){
-    G4Exception("GmVNumericNDimDistribution::GmVNumericNDimDistribution",
-		"CSV histogram name not provided",
+  if( theNDim > 2 ) {
+    G4Exception("GmVNumericNDimDistribution::ReadFileCSV",
+		"CSV histograms can only be used with one or two data, use a text file",
 		FatalErrorInArgument,
 		G4String("DISTRIBUTION: "+theName).c_str());
   }
 
-  GmHistoReaderCSV* histoReader = new GmHistoReaderCSV( fileName );
-  GmHisto1* his = histoReader->GetHisto1(histoName);
-  if( his == 0 ) {
-    G4Exception("GmVNumericNDimDistribution::GmVNumericNDimDistribution",
-		"CSV histogram not found in file",
+  G4String histoName = GmParameterMgr::GetInstance()->GetStringValue(theName+":CSVHistoName","");
+  if( histoName == "" ){
+    G4Exception("GmVNumericNDimDistribution::ReadFileCSV",
+		"CSV histogram name not provided",
 		FatalErrorInArgument,
-		G4String("DISTRIBUTION: "+theName+ " HISTOGRAM:" + histoName).c_str());
+		G4String("Please use /gamos/setParam "+theName+":CSVHistoName").c_str());
   }
 
-  for( G4int ii = 1; ii < his->GetNbinsX()-1; ii++ ){
-    theValues[ his->GetBinCenter(ii) ] = his->GetBinContent(ii);
+  // The indices are the upper edges of the bins, so that the closest bigger index is that of the bin that contains the value
+  GmHistoReaderCSV histoReader( fileName );
+  for( G4int ii = 0; ii < theNDim; ii++ ) theIndices.push_back( new std::set<G4double> );
+  std::vector<G4int> ids(theNDim);
+  if( theNDim == 1 ) {
+    GmHisto1* his = histoReader.GetHisto1(histoName);
+    G4int nX = his->GetNbinsX();
+    G4double width = his->GetBinWidth(1);
+    G4double minX = his->GetBinCenter(1) - width/2.;
+    for( G4int ix = 1; ix <= nX; ix++ ){
+      theIndices[0]->insert( minX + ix*width );
+      ids[0] = ix-1;
+      theValuesNDim[ids] = his->GetBinContent(ix);
+    }
+    theMinimumNDim.push_back( minX );
+  } else {
+    GmHisto2* his = histoReader.GetHisto2(histoName);
+    G4int nX = his->GetNbinsX();
+    G4int nY = his->GetNbinsY();
+#ifdef GAMOS_ROOT
+    G4double minX = his->GetXaxis()->GetXmin();
+    G4double minY = his->GetYaxis()->GetXmin();
+    G4double widthX = his->GetXaxis()->GetBinWidth(1);
+    G4double widthY = his->GetYaxis()->GetBinWidth(1);
+#else
+    G4double minX = his->GetLowerEdgeX();
+    G4double minY = his->GetLowerEdgeY();
+    G4double widthX = his->GetBinWidthX();
+    G4double widthY = his->GetBinWidthY();
+#endif
+    for( G4int ix = 1; ix <= nX; ix++ ) theIndices[0]->insert( minX + ix*widthX );
+    for( G4int iy = 1; iy <= nY; iy++ ) theIndices[1]->insert( minY + iy*widthY );
+    for( G4int ix = 1; ix <= nX; ix++ ){
+      for( G4int iy = 1; iy <= nY; iy++ ){
+	ids[0] = ix-1;
+	ids[1] = iy-1;
+	theValuesNDim[ids] = his->GetBinContent(ix,iy);
+      }
+    }
+    theMinimumNDim.push_back( minX );
+    theMinimumNDim.push_back( minY );
   }
-    
-  theMinimum = (*(theValues.begin())).first - his->GetBinWidth(1)/2.;
-  theMaximum = (*(theValues.rbegin())).first + his->GetBinWidth(1)/2.;
-  */
+  for( G4int ii = 0; ii < theNDim; ii++ ) theMaximumNDim.push_back( *(theIndices[ii]->rbegin()) );
 }
 
 //---------------------------------------------------------------------
