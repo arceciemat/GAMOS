@@ -32,10 +32,10 @@ void GmPhysicsCoulombScattering::ConstructProcess()
     G4String particleName = particle->GetParticleName();
 
     if( !pmanager ) {
-      G4Exception("GmPhysicsCoulombScattering::ConstructProcess",
-		  "Error",
-		  FatalException,
-		  G4String("No process found for particle " + particleName + ", you need to change your physics list ").c_str());
+      // the physics list defines this particle but no process for it (e.g. proton in GmEMPhysics)
+      if( particle->GetPDGCharge() != 0. && !particle->IsShortLived() ) {
+	G4cout << "GmPhysicsCoulombScattering::ConstructProcess: the physics list has no processes for particle " << particleName << ", Coulomb scattering is not added to it" << G4endl;
+      }
     } else {
       if ( particleName == "e-" || particleName == "e+" ) {
 	G4CoulombScattering* cs = new G4CoulombScattering();

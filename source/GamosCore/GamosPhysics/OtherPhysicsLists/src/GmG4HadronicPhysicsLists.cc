@@ -267,7 +267,7 @@ void GmG4HadronicPhysicsLists::ReplacePhysicsList(const G4String& name)
 
   } else if (hadPhysName == "QGSP_INCLXX") {
 
-    SetBuilderList0(true, false); // ion physics is G4IonINCLXXPhysics
+    SetBuilderList0(false, false); // ion physics is G4IonINCLXXPhysics
     fHadronPhys.push_back( new G4HadronPhysicsINCLXX(verboseLevel));
     fHadronPhys.push_back( new G4IonINCLXXPhysics(verboseLevel));
     
@@ -280,7 +280,7 @@ void GmG4HadronicPhysicsLists::ReplacePhysicsList(const G4String& name)
     
   } else if (hadPhysName == "FTFP_INCLXX") {
     
-    SetBuilderList0(true, false); // ion physics is G4IonINCLXXPhysics
+    SetBuilderList0(false, false); // ion physics is G4IonINCLXXPhysics
     fHadronPhys.push_back( new G4HadronPhysicsINCLXX("G4HadronPhysicsINCLXX",true,false,true));
     fHadronPhys.push_back( new G4IonINCLXXPhysics(verboseLevel));
 
