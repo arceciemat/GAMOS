@@ -3,6 +3,18 @@ import csv
 import math
 
 from MyHistos import Histo1D, Histo2D
+
+#....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.
+def GetFileEncoding( fileName ) :
+    """ 'utf-8' or, if the file is not valid utf-8, 'latin-1': names of structures with accents are written as they are in the DICOM file """
+    try :
+        with open(fileName, 'r', encoding='utf-8') as fin :
+            for line in fin : pass
+    except UnicodeDecodeError :
+        return 'latin-1'
+    return 'utf-8'
+
+#....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.
 class csvHistoReader:
     fHistos1D = []
     fHistos2D = []
@@ -11,7 +23,7 @@ class csvHistoReader:
         self.fHistos2D = []
         self.fileName = csvFileName
         try :
-            with open(csvFileName, 'r') as csvFile:
+            with open(csvFileName, 'r', encoding=GetFileEncoding(csvFileName)) as csvFile:
                 histoData = csv.reader(csvFile)
                 #!! with this it doesn't work                print(csvFileName+" histoData ",len(list(histoData)))
                 for row in histoData :
