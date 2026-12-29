@@ -48,10 +48,6 @@ gamos_add_module(GamosCore_GamosPhysics_PhysicsList
     GmVPhysicsGamma.hh
     GmXSChange_DistributionUser.hh
     GmXrayRefraction.hh
-    HadrontherapyPhysics.hh
-    HadrontherapyPhysicsMessenger.hh
-    HadrontherapyStepMax.hh
-    HadrontherapyStepMaxMessenger.hh
   SOURCES
     GmAcollinearEplusAnnihilation.cc
     GmBetheHeitlerModel_XSChange.cc
@@ -99,10 +95,6 @@ gamos_add_module(GamosCore_GamosPhysics_PhysicsList
     GmVPhysicsGamma.cc
     GmXSChange_DistributionUser.cc
     GmXrayRefraction.cc
-    HadrontherapyPhysics.cc
-    HadrontherapyPhysicsMessenger.cc
-    HadrontherapyStepMax.cc
-    HadrontherapyStepMaxMessenger.cc
     plugin.cc
 )
 
