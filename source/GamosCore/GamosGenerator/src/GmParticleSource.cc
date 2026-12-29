@@ -617,6 +617,7 @@ void GmParticleSource::ReadCorrectPosDirExpMCProfAir1D(G4String energyNominal)
   ExpXmin = ExpHistoX->GetLowEdge()+ExpXwid/2;
 #endif
   G4int MCNbin = MCHistoX->GetNbinsX();
+  G4double ExpHistoXmax = ExpXmin + (ExpHistoX->GetNbinsX()-0.5)*ExpHistoX->GetBinWidth(0);
   //  G4int ExpNbin = ExpHistoX->GetNbinsX();
   G4double MCbinw = MCHistoX->GetBinWidth(0);
   G4double Expbinw = ExpHistoX->GetBinWidth(0);
@@ -633,18 +634,21 @@ void GmParticleSource::ReadCorrectPosDirExpMCProfAir1D(G4String energyNominal)
     G4double dataExp1 = ExpHistoX->GetBinContent(ibinExp1);
     G4double dataExp2 = ExpHistoX->GetBinContent(ibinExp2);
     //    G4cout << xval << " ibinExp12 " << ibinExp1 << " " << ibinExp2 << " dataExp12 " << dataExp1 << " " << dataExp2 << G4endl; //GDEB
-    G4double dataExp = dataExp1 + (dataExp2-dataExp1)/Expbinw*(xval-(ExpXmin+(ibinExp1-1)*Expbinw)); 
+    G4double dataExp = dataExp1 + (dataExp2-dataExp1)/Expbinw*(xval-(ExpXmin+(ibinExp1-1)*Expbinw));
+    if( xval < ExpXmin-Expbinw/2 || xval > ExpHistoXmax ) dataExp = 0.; // outside the measured profile 
     //G4cout << energyNominal << " " << ii <<" " << xval << " ReadCorrectPosDirExpMCProfAir1D " << ibinExp1 << " dataExp= "<< dataExp << " = " << dataExp1 <<"+" << (dataExp2-dataExp1)/Expbinw<<"*("<<xval<<"-"<<(ExpXmin+(ibinExp1-1)*Expbinw) << G4endl; //GDEB
-    G4double data = 0.;
+    G4double data = 0.; // no measured particles: reject all
     if ( dataMC != 0 ) {
-      data = dataExp/dataMC;
+      data = std::max(0.,dataExp/dataMC);
+    } else if( dataExp > 0. ) {
+      data = 1./0.9; // no simulated particles: the ratio is unknown, accept all
     }
     dataVec.push_back(data);
     //G4cout << ii << " " << xval << " ReadCorrectPosDirExpMCProfAir1D CORR_FACTOR X " << data << " : dataExp " << dataExp << " dataMC " << dataMC << G4endl; //GDEB
   
   }
   
-  GmPhysicsLinearVector* distExpMCX = new GmPhysicsLinearVector(MCXmin,MCXmax,MCNbin,false);
+  GmPhysicsLinearVector* distExpMCX = new GmPhysicsLinearVector(MCXmin,MCXmax,MCNbin-1,false); // MCNbin points = MCNbin-1 intervals
   distExpMCX->FillData(binVec,dataVec);
   theCorrectPosDirDistributionsX[energyNominal] = distExpMCX;  
  
@@ -665,6 +669,7 @@ void GmParticleSource::ReadCorrectPosDirExpMCProfAir1D(G4String energyNominal)
   ExpYmin = ExpHistoY->GetLowEdge()+ExpYwid/2;
 #endif
   MCNbin = MCHistoY->GetNbinsX();
+  G4double ExpHistoYmax = ExpYmin + (ExpHistoY->GetNbinsX()-0.5)*ExpHistoY->GetBinWidth(0);
   MCbinw = MCHistoY->GetBinWidth(0);
   Expbinw = ExpHistoY->GetBinWidth(0);
   binVec.clear();
@@ -680,21 +685,34 @@ void GmParticleSource::ReadCorrectPosDirExpMCProfAir1D(G4String energyNominal)
     G4double dataExp2 = ExpHistoY->GetBinContent(ibinExp2);
     //G4cout << yval << " ibinExp12 " << ibinExp1 << " " << ibinExp2 << " dataExp12 " << dataExp1 << " " << dataExp2 << G4endl; //GDEB
     G4double dataExp = dataExp1 + (dataExp2-dataExp1)/Expbinw*(yval-(ExpYmin+(ibinExp1-1)*Expbinw));
+    if( yval < ExpYmin-Expbinw/2 || yval > ExpHistoYmax ) dataExp = 0.; // outside the measured profile
     //G4cout << energyNominal << " " << ii << " ReadCorrectPosDirExpMCProfAir1D " << ibinExp1 << " dataExp= "<< dataExp << " = " << dataExp1 <<"+" << (dataExp2-dataExp1)/Expbinw<<"*("<<yval<<"-"<<(ExpYmin+(ibinExp1-1)*Expbinw) << G4endl; //GDEB
-    G4double data = 0.;
+    G4double data = 0.; // no measured particles: reject all
     if ( dataMC != 0 ) {
-      data = dataExp/dataMC;
+      data = std::max(0.,dataExp/dataMC);
+    } else if( dataExp > 0. ) {
+      data = 1./0.9; // no simulated particles: the ratio is unknown, accept all
     }
     dataVec.push_back(data);
     //G4cout << ii << " " << yval << " ReadCorrectPosDirExpMCProfAir1D CORR_FACTOR Y " << data << " : dataExp " << dataExp << " dataMC " << dataMC << G4endl; //GDEB
   }
 
-  GmPhysicsLinearVector* distExpMCY = new GmPhysicsLinearVector(MCYmin,MCYmax,MCNbin,false);
+  GmPhysicsLinearVector* distExpMCY = new GmPhysicsLinearVector(MCYmin,MCYmax,MCNbin-1,false); // MCNbin points = MCNbin-1 intervals
   distExpMCY->FillData(binVec,dataVec);
   theCorrectPosDirDistributionsY[energyNominal] = distExpMCY;  
     
 }
 
+
+//-----------------------------------------------------------------------
+void GmParticleSource::GetCorrectPosDirFrame( G4ThreeVector& centre, G4ThreeVector& axis, G4ThreeVector& dirX, G4ThreeVector& dirY ) const
+{
+  // beam along Z, centred at the Z axis. The RT plan sources use the centre and axis of each spot
+  centre = G4ThreeVector(0.,0.,0.);
+  axis = G4ThreeVector(0.,0.,1.);
+  dirX = G4ThreeVector(1.,0.,0.);
+  dirY = G4ThreeVector(0.,1.,0.);
+}
 
 //-----------------------------------------------------------------------
 G4bool GmParticleSource::CorrectPosDir()
@@ -740,31 +758,39 @@ G4bool GmParticleSource::CorrectPosDir()
   GmPhysicsLinearVector* posDirCorrDistY = itepd->second;
   //G4cout << " READ theCorrectPosDirDistributionsY " << " = " <<posDirCorrDistY << G4endl; //GDEB
   //G4cout << " READ theCorrectPosDirDistributionsY " << itepd->first << " " << itepd->second << " = " <<posDirCorrDistY << G4endl; //GDEB
-  // Extrapolate position to isocenter plane (at 0,0,0)
-  if( std::fabs(theDirection.z()) < 1.E-9 ) {
+  // Extrapolate position to the isocentre plane (it contains 0,0,0) and get the distance to the beam centre
+  G4ThreeVector centre, axis, dirX, dirY;
+  GetCorrectPosDirFrame( centre, axis, dirX, dirY );
+  G4double cosAxis = theDirection*axis;
+  if( std::fabs(cosAxis) < 1.E-9 ) {
     G4Exception("GmParticleSource::CorrectPosDir",
 		"",
 		FatalException,
-		"The particle is parallel to the plane Z=0: it cannot be projected to it to correct its position");
+		"The particle is parallel to the isocentre plane: it cannot be projected to it to correct its position");
   }
-  G4double distZ = -thePosition.z()/theDirection.z(); // distance along the direction until Z=0
-  G4double posX = thePosition.x() + theDirection.x()*distZ;
-  //    if( abs(posX) > posDirCorrDistX->GetMaxEnergy() ) return false; // assume histograms is symmetrical
-  G4double posY = thePosition.y() + theDirection.y()*distZ;
-  //    if( abs(posY) > posDirCorrDistY->GetMaxEnergy() ) return false; // assume histograms is symmetrical
+  G4ThreeVector posIso = thePosition + theDirection * ( ((centre-thePosition)*axis) / cosAxis ) - centre;
+  G4double posX = posIso*dirX;
+  G4double posY = posIso*dirY;
+  // If no particle is accepted the profiles do not correspond to this beam
+  if( ++theCorrectPosDirNTrials > 1000000 ) {
+    G4Exception("GmParticleSource::CorrectPosDir",
+		"",
+		FatalException,
+		("1000000 consecutive particles rejected, check that the profiles in profAir1D.lis correspond to the beam of energy "+energyNominal).c_str());
+  }
   G4double posR2 = sqrt(posX*posX+posY*posY);
-  if( abs(posR2) > posDirCorrDistX->GetMaxEnergy() ) return false; // assume histograms is symmetrical
+  if( posR2 > posDirCorrDistX->GetMaxEnergy() || posR2 > posDirCorrDistY->GetMaxEnergy() ) return false; // assume histograms is symmetrical
   //    G4cout << " POSXY " <<posX << " " <<posY << " POS " << thePosition << " DIR " << theDirection << G4endl; //GDEB
   G4bool bOutOfRange = false;
   G4double corrFactorX = posDirCorrDistX->GetValue(posR2*std::copysign(1.0, posX),bOutOfRange) * 0.9; // must be smaller than 1, if not
-  if( corrFactorX > 1. || corrFactorX == 0. ) {
+  if( corrFactorX > 1. ) {
 #ifndef GAMOS_NO_VERBOSE
     if( GenerVerb(debugVerb) ) G4cout << " corrFactorX TOO BIG, made 1 " << corrFactorX << " posX " << posX << G4endl;
 #endif
     corrFactorX = 1.; // do not count values with big abs(X), which have a big correction factor
   }
   G4double corrFactorY = posDirCorrDistY->GetValue(posR2*std::copysign(1.0, posY),bOutOfRange) * 0.9;
-  if( corrFactorY > 1. || corrFactorY == 0. ) {
+  if( corrFactorY > 1. ) {
 #ifndef GAMOS_NO_VERBOSE
     if( GenerVerb(debugVerb) ) G4cout << " corrFactorY TOO BIG, made 1 " << corrFactorY << " posY " << posY << G4endl;
 #endif
@@ -789,7 +815,8 @@ G4bool GmParticleSource::CorrectPosDir()
   }
   G4double randVal = CLHEP::RandFlat::shoot();
   //    G4cout << " RANDOMR2 " << randVal << " >? " << corrFactorR2 << G4endl; //GDEB
-  if( randVal > corrFactorR2 ) return false;
+  if( randVal >= corrFactorR2 ) return false;
+  theCorrectPosDirNTrials = 0;
   //    G4cout << " GmParticleSource::CorrectPosDir OK " << posX << " " << posY << G4endl; //GDEB
   
   return true;

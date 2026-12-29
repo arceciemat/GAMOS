@@ -162,6 +162,8 @@ protected:
   G4bool bBeamVolumesMoved;       // volumes associated to the beam have been moved at least once
   G4double theLastBeamVolAngleY;  // gantry and pitch angles for which they were moved
   G4double theLastBeamVolAngleZ;
+  virtual void GetCorrectPosDirFrame( G4ThreeVector& centre, G4ThreeVector& axis, G4ThreeVector& dirX, G4ThreeVector& dirY ) const;
+
   G4ThreeVector theBeamStartPos; // beam start point, set in MoveBeam
   G4RotationMatrix theBeamRotation; // gantry, pitch and limiting device rotations, set in MoveBeam
   G4ThreeVector theBeamDirectionDiv; // beam direction with divergence, before gantry rotations, set in MoveBeam
