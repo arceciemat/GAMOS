@@ -33,6 +33,9 @@ public:
   // CT image to be drawn in grey scale below the dose and nuclear medicine images (0 if none)
   DicomVImage* GetOverlayCTImage();
 
+  // image without data where the structure lines are drawn: with the voxels of the CT image, or covering all the structures if there is no CT
+  DicomVImage* BuildStructLinesImage( DicomVLineSet* lineSet );
+
 private:
     
   DicomVDrawer* theDrawer;
@@ -47,6 +50,7 @@ private:
   G4bool bDrawMateID1Fig;
   G4bool bDrawStructID1Fig;
   G4bool bDrawStruct1Fig;
+  G4bool bOnlyStructPlanes;
   G4bool bDrawIsodLines;
   G4bool bOverlayCT;
   std::vector<G4double> theIsodPerCents;

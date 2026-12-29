@@ -204,7 +204,9 @@ void DicomDrawerSVG::DrawImage2D( const G4String& hisName, const std::vector<G4d
   if( thePaletteMax != DBL_MAX ) zMax = thePaletteMax;
   if( zMax <= zMin ) zMax = zMin + 1.;
   //--- as ROOT COLZ: empty bins are not painted (unless minimum < 0), bins below minimum neither
-  G4bool bPaintZero = (zMin < 0.);
+  //--- image of structure lines: it has no data, only the lines are drawn
+  G4bool bOnlyLines = (image != 0 && image->GetModality() == DIM_RTStruct);
+  G4bool bPaintZero = (zMin < 0. && !bOnlyLines);
 
   const G4int nPalColors = GmSVGCanvas::GetPaletteNColors();
   if( !bgImage ) {
@@ -288,6 +290,7 @@ void DicomDrawerSVG::DrawImage2D( const G4String& hisName, const std::vector<G4d
 
   //--- palette axis, at the right of the frame
   GmSVGPad* pad = theFrame->GetPad();
+  if( !bOnlyLines ) {
   G4double labelPx = 0.035*std::min(pad->GetPixWidth(),pad->GetPixHeight());
   G4double palX1 = theFrame->fPixR + 0.01*canvasW;
   G4double palX2 = palX1 + 0.05*canvasW;
@@ -309,6 +312,7 @@ void DicomDrawerSVG::DrawImage2D( const G4String& hisName, const std::vector<G4d
     theCanvas->Line( palX2, py, palX2-0.3*(palX2-palX1), py, "#000000", 1. );
     theCanvas->Text( palX2 + 0.3*labelPx, py + 0.35*labelPx, GmSVGFrame::FormatLabel(ticks[it],step), labelPx, "#000000", "start" );
   }
+  } // !bOnlyLines
 
   if( bFigureTitle ) {
     G4double titlePx = 0.04*std::min(pad->GetPixWidth(),pad->GetPixHeight());
@@ -487,6 +491,10 @@ void DicomDrawerSVG::DrawXY( DicomVImage* image, std::vector<DicomVLineSet*> lin
 
   std::vector<G4double> values(imNVoxX*imNVoxY);
   for( size_t iz = 0; iz < imNVoxZ; iz++ ) {
+    if( bOnlyPlanesWithLines && !HasLinesInPlane( lineSets, DPOrientXY, imMinZ+iz*imWidthZ, imMinZ+(iz+1)*imWidthZ ) ) {
+      imgData += imNVoxX*imNVoxY;
+      continue;
+    }
     G4String zstr = CoordToString(imMinZ+(iz+0.5)*imWidthZ, image->GetMinZ(), image->GetMaxZ());
     std::string hisName2 = GmGenUtils::ReplaceChar(image->GetName()+"_XY"+extraFileName+"_"+zstr,'/',':');
     G4String hisName1 = hisName2;
@@ -600,7 +608,16 @@ void DicomDrawerSVG::DrawXZ( DicomVImage* image, std::vector<DicomVLineSet*> lin
   theImageFormat = CheckImageFormat(theParamMgr->GetStringValue("imageFormat","jpg"));
 
   std::vector<G4double> values(imNVoxX*imNVoxZ);
+  if( bOnlyPlanesWithLines && bRotateXY180 ) { // to look for the planes with lines, they must be rotated before
+    for( size_t ils = 0; ils < lineSets.size(); ils++ ) {
+      if( !lineSets[ils]->HasBeenRotatedXY180() ) {
+	lineSets[ils]->RotateXY180( 180.*CLHEP::deg, image->GetCentre() );
+	lineSets[ils]->SetHasBeenRotatedXY180( true );
+      }
+    }
+  }
   for( size_t iy = 0; iy < imNVoxY; iy++ ) {
+    if( bOnlyPlanesWithLines && !HasLinesInPlane( lineSets, DPOrientXZ, imMinY+iy*imWidthY, imMinY+(iy+1)*imWidthY ) ) continue;
     G4String ystr;
     if( bRotateXY180 ) {
       ystr = CoordToString(imMaxY-(iy+0.5)*imWidthY, imMinY, imMaxY);
@@ -694,7 +711,16 @@ void DicomDrawerSVG::DrawYZ( DicomVImage* image, std::vector<DicomVLineSet*> lin
   theImageFormat = CheckImageFormat(theParamMgr->GetStringValue("imageFormat","jpg"));
 
   std::vector<G4double> values(imNVoxY*imNVoxZ);
+  if( bOnlyPlanesWithLines && bRotateXY180 ) { // to look for the planes with lines, they must be rotated before
+    for( size_t ils = 0; ils < lineSets.size(); ils++ ) {
+      if( !lineSets[ils]->HasBeenRotatedXY180() ) {
+	lineSets[ils]->RotateXY180( 180.*CLHEP::deg, image->GetCentre() );
+	lineSets[ils]->SetHasBeenRotatedXY180( true );
+      }
+    }
+  }
   for( size_t ix = 0; ix < imNVoxX; ix++ ) {
+    if( bOnlyPlanesWithLines && !HasLinesInPlane( lineSets, DPOrientYZ, imMinX+ix*imWidthX, imMinX+(ix+1)*imWidthX ) ) continue;
     G4double* imgData = imgData0 + ix;
     // as in DicomDrawerROOT (where the bRotateXY180 test overrides the bReflectY one)
     G4String xstr = bRotateXY180 ? CoordToString(imMaxX-(ix+0.5)*imWidthX, imMinX, imMaxX)
@@ -804,7 +830,7 @@ void DicomDrawerSVG::DrawLines( DicomVLineSet* lineSet, G4double minPos, G4doubl
 	G4int ns4 = points.size()/4;
 	G4int ntxt = G4int(CLHEP::RandFlat::shoot()*ns4); // point where to draw the text
 	for( size_t ip = 1; ip < points.size(); ip++ ) {
-	  G4bool bDrawText = (ns4 == 0 && ip == 1);
+	  G4bool bDrawText = (ns4 == 0 && ip == 1 && (points.size() > 2 || orient == DPOrientXY)); // no text in horizontal edges of XZ/YZ
 	  if( ns4 != 0 ) bDrawText = bDrawText || (G4int(ip%ns4) == ntxt);
 	  DrawSegmentColorAndStyle( points[ip-1](ix), points[ip-1](iy), points[ip](ix), points[ip](iy),
 				    lines[il]->GetName(), bDrawText );
@@ -817,8 +843,7 @@ void DicomDrawerSVG::DrawLines( DicomVLineSet* lineSet, G4double minPos, G4doubl
 //-----------------------------------------------------------------------------
 void DicomDrawerSVG::DrawSegmentColorAndStyle( G4double x1, G4double y1, G4double x2, G4double y2, G4String name, G4bool bDrawText )
 {
-  static DicomLineDrawingOptions defaultOptions;
-  DicomLineDrawingOptions* ldo = &defaultOptions;
+  DicomLineDrawingOptions* ldo = &theDefaultLineOptions;
   vpsldo::const_iterator ite;
   for( ite = theLineDrawingOptions.begin(); ite != theLineDrawingOptions.end(); ite++ ) {
     if( GmGenUtils::AreWordsEquivalent( ite->first, name ) ) {
