@@ -142,6 +142,9 @@ protected:
   // bCorrectPosDir
   G4bool bCorrectPosDir;
   G4bool CorrectPosDir();
+  // centre of the beam at the isocentre plane, beam axis, and axes of the measured X and Y profiles
+  virtual void GetCorrectPosDirFrame( G4ThreeVector& centre, G4ThreeVector& axis, G4ThreeVector& dirX, G4ThreeVector& dirY ) const;
+  G4int theCorrectPosDirNTrials = 0;
   void ReadEnerDistF();
   std::map<G4String,G4String> theCorrectPosDirEnergyDistFiles;
   void ReadCorrectPosDirExpMCProfAir1D(G4String energyNominal);

@@ -266,6 +266,17 @@ RTBeamStateData RTVPlanSource::GetBeamStateForEvent( G4Event* evt, G4bool& bOK, 
 }
 
 //-----------------------------------------------------------------------
+void RTVPlanSource::GetCorrectPosDirFrame( G4ThreeVector& centre, G4ThreeVector& axis, G4ThreeVector& dirX, G4ThreeVector& dirY ) const
+{
+  // spot axis (with divergence and gantry rotations) and X, Y axes of the nozzle
+  axis = (theBeamRotation * theBeamDirectionDiv).unit();
+  centre = theBeamStartPos - (theBeamStartPos*axis)*axis; // point of the spot axis in the plane that contains the isocentre
+  dirX = theBeamRotation * G4ThreeVector(1.,0.,0.);
+  dirX = (dirX - (dirX*axis)*axis).unit();
+  dirY = dirX.cross(axis); // +Y for a beam along -Z
+}
+
+//---------------------------------------------------------------------
 void RTVPlanSource::TransformFromBeam( const G4ThreeVector& relPos, const G4ThreeVector& relDir, G4ThreeVector& pos, G4ThreeVector& dir ) const
 {
   //--- relPos, relDir: position (relative to the beam axis point of the phase space plane) and direction in the beam frame, in which an undeflected beam goes along -Z (IEC 61217)
