@@ -2,7 +2,7 @@
 (cd PETTutorial; bash runAllQA |& tee zzQA.PET ; cd - ) 
 (cd CCTutorial; bash runAllQA |& tee zzQA.CC ; cd - ) 
 (cd RTTutorial; bash runAllQA |& tee zzQA.RT ; cd - ) 
-(cd ShieldingTutorial; bash runAllQA |& tee zzQA.Shiel ; cd - ) 
+(cd RadioprotectionTutorial; bash runAllQA |& tee zzQA.Radioprot ; cd - ) 
 (cd GammaSpectrometryTutorial; bash runAllQA |& tee zzQA.Gamma ; cd - ) 
 (cd XRayTutorial; bash runAllQA |& tee zzQA.XRay ; cd - ) 
 (cd PTTutorial; bash runAllQA |& tee zzQA.PET ; cd - ) 

@@ -108,7 +108,7 @@ int main(int argc,char** argv)
 		  FatalErrorInArgument,
 		      "verbosity wrong");
 	}
-	verbstr = "ShieldingVerbosity " + verbstr;
+	verbstr = "RadioprotectionVerbosity " + verbstr;
 	GmRunManager* runManager = new GmRunManager();
 	runManager->SelectVerbosity(verbstr);
 	if( G4String(argv[ii+1]) == "info" ) {
@@ -859,7 +859,7 @@ void PrintHelp()
 	 << " -hXLog      Histogram X axis in logarithmic scale (1) or linear (0)" << G4endl
 	 << " -hYLog      Histogram Y axis in logarithmic scale (1) or linear (0)" << G4endl
 	 << " -bHistoLabel  Draw name of histogram from metadata file (1) or read name from fDrawingData file (0). Default = 1" << G4endl
-	 << " -verb       verbosity: sets the ShieldingVerbosity" << G4endl
+	 << " -verb       verbosity: sets the RadioprotectionVerbosity" << G4endl
 	 << " -indexValType  Type of treatment of dose index (get upper limit, lower limit or average " << G4endl
 	 << " -help       prints the set of arguments " << G4endl;
 #ifndef GAMOS_ROOT

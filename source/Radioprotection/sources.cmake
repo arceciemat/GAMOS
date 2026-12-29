@@ -1,0 +1,60 @@
+# - Radioprotection module build definition
+
+gamos_add_module(Radioprotection
+  PUBLIC_HEADERS
+    GmNoUseG4RadDecayTimePrimaryUA.hh
+    GmNoUseG4RadDecayTimeUA.hh
+    GmRadDecayGammaAngleCorrelationUA.hh
+    GmSetG4RadDecayTime0UA.hh
+    SHActivationFromFluxUA.hh
+    SHActivationUA.hh
+    SHDecayChainBuilder.hh
+    SHDecayChains.hh
+    SHGetHadronicChannelXSUA.hh
+    SHMetastableIsotMgr.hh
+    SHNthValueLayerUA.hh
+    SHPlotPHPDBSpectraUA.hh
+    SHPrintEMDataUA.hh
+    SHPrintPHPChannelThickYieldUA.hh
+    SHPrintPHPChannelXSUA.hh
+    SHRadDecayChain.hh
+    SHRadDecayChainSet.hh
+    SHRadDecayScorerFromFlux.hh
+    SHStudyDecayChannelsUA.hh
+    SHUtils.hh
+    RadioprotectionVerbosity.hh
+  SOURCES
+    GmNoUseG4RadDecayTimePrimaryUA.cc
+    GmNoUseG4RadDecayTimeUA.cc
+    GmRadDecayGammaAngleCorrelationUA.cc
+    GmSetG4RadDecayTime0UA.cc
+    SHActivationFromFluxUA.cc
+    SHActivationUA.cc
+    SHGetHadronicChannelXSUA.cc
+    SHMetastableIsotMgr.cc
+    SHNthValueLayerUA.cc
+    SHPlotPHPDBSpectraUA.cc
+    SHPrintEMDataUA.cc
+    SHPrintPHPChannelThickYieldUA.cc
+    SHPrintPHPChannelXSUA.cc
+    SHRadDecayChain.cc
+    SHRadDecayChainBuilder.cc
+    SHRadDecayChainSet.cc
+    SHRadDecayScorerFromFlux.cc
+    SHStudyDecayChannelsUA.cc
+    SHUtils.cc
+    RadioprotectionVerbosity.cc
+    plugin.cc
+)
+
+gamos_module_link_libraries(Radioprotection
+  PUBLIC
+    GamosCore_GamosAnalysis
+    GamosCore_GamosBase_Base
+    GamosCore_GamosGenerator
+    GamosCore_GamosGeometry
+    GamosCore_GamosUserActionMgr
+    GamosCore_GamosUtils
+    lcg_PluginManager
+    lcg_SealBase
+)
