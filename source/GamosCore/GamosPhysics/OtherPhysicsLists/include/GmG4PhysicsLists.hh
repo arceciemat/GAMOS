@@ -165,6 +165,68 @@ class G4QGSP_BIC_HPT : public  QGSP_BIC_HPT
 public:
   G4QGSP_BIC_HPT() {}
 };
+
+// variants of Shielding and lists with thermal neutron scattering (_HPT), built as in G4PhysListFactory
+#include "G4ThermalNeutrons.hh"
+class G4ShieldingLIQMD : public  Shielding
+{
+public:
+  G4ShieldingLIQMD() : Shielding(1,"HP","",true) {}
+};
+
+class G4ShieldingM : public  Shielding
+{
+public:
+  G4ShieldingM() : Shielding(1,"HP","M") {}
+};
+
+class G4FTFP_BERT_HPT : public  FTFP_BERT_HP
+{
+public:
+  G4FTFP_BERT_HPT() { RegisterPhysics( new G4ThermalNeutrons ); }
+};
+
+class G4FTFP_INCLXX_HPT : public  FTFP_INCLXX_HP
+{
+public:
+  G4FTFP_INCLXX_HPT() { RegisterPhysics( new G4ThermalNeutrons ); }
+};
+
+class G4QGSP_BERT_HPT : public  QGSP_BERT_HP
+{
+public:
+  G4QGSP_BERT_HPT() { RegisterPhysics( new G4ThermalNeutrons ); }
+};
+
+class G4QGSP_BIC_AllHPT : public  QGSP_BIC_AllHP
+{
+public:
+  G4QGSP_BIC_AllHPT() { RegisterPhysics( new G4ThermalNeutrons ); }
+};
+
+class G4QGSP_INCLXX_HPT : public  QGSP_INCLXX_HP
+{
+public:
+  G4QGSP_INCLXX_HPT() { RegisterPhysics( new G4ThermalNeutrons ); }
+};
+
+class G4Shielding_HPT : public  Shielding
+{
+public:
+  G4Shielding_HPT() : Shielding() { RegisterPhysics( new G4ThermalNeutrons ); }
+};
+
+class G4ShieldingLIQMD_HPT : public  Shielding
+{
+public:
+  G4ShieldingLIQMD_HPT() : Shielding(1,"HP","",true) { RegisterPhysics( new G4ThermalNeutrons ); }
+};
+
+class G4ShieldingM_HPT : public  Shielding
+{
+public:
+  G4ShieldingM_HPT() : Shielding(1,"HP","M") { RegisterPhysics( new G4ThermalNeutrons ); }
+};
 #endif
 
 
