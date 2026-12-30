@@ -1,4 +1,7 @@
 #include "DCMDrawDICOM.hh"
+#include <set>
+#include <cfloat>
+#include <cmath>
 
 #include "DICOM/DICOMBase/include/DicomVImage.hh"
 #include "DICOM/DICOMBase/include/DicomMgr.hh"
@@ -78,6 +81,7 @@ void DCMDrawDICOM::ProcessArguments(int argc,char** argv)
 		 || argvstr == "-bDrawMateID1Fig" 
 		 || argvstr == "-bDrawStructID1Fig" 
 		 || argvstr == "-bDrawStruct1Fig"
+		 || argvstr == "-bOnlyStructPlanes"
 		 || argvstr == "-bDrawIsodLines" 
 		 || argvstr == "-overSurrounding" 
 		 || argvstr == "-bOverlayCT"
@@ -192,6 +196,7 @@ void DCMDrawDICOM::ProcessArguments(int argc,char** argv)
   bDrawMateID1Fig = G4bool(theParamMgr->GetNumericValue("bDrawMateID1Fig",0));
   bDrawStructID1Fig = G4bool(theParamMgr->GetNumericValue("bDrawStructID1Fig",0));
   bDrawStruct1Fig = G4bool(theParamMgr->GetNumericValue("bDrawStruct1Fig",0));
+  bOnlyStructPlanes = G4bool(theParamMgr->GetNumericValue("bOnlyStructPlanes",1));
   bDrawIsodLines = G4bool(theParamMgr->GetNumericValue("bDrawIsodLines",0));
   bOverlayCT = G4bool(theParamMgr->GetNumericValue("bOverlayCT",1));
 
@@ -228,7 +233,7 @@ void DCMDrawDICOM::CheckArguments()
 {
   //----- CHECK CORRECT ARGUMENTS
   size_t nfct = theParamMgr->GetNofImageFiles("ANY");
-  if( nfct == 0 ) {
+  if( nfct == 0 && !(bDrawStruct1Fig && theParamMgr->GetNofImageFiles("fRTStruct") == 1) ) { // structure lines can be drawn without image
     DicomException("THERE MUST BE ONE IMAGE FILE");
   }
 
@@ -460,7 +465,8 @@ void DCMDrawDICOM::DrawImages()
   //----- DRAW IMAGES
   if( ! bDrawMateID1Fig && ! bDrawStructID1Fig ) {
     //--- if CT is overlaid below dose/NM images, do not also draw the CT images alone
-    G4bool bSkipCT = false;
+    //    neither if 1 figure per structure is drawn, as the CT is overlaid below the structure lines
+    G4bool bSkipCT = bDrawStruct1Fig;
     if( bOverlayCT ) {
       for( size_t ii = 0; ii < images.size(); ii ++ ) {
 	DIModality mod = images[ii]->GetModality();
@@ -590,8 +596,16 @@ void DCMDrawDICOM::DrawImages()
       DicomException("More than 1 polygon set when drawing 1 struct per file");
     }
     DicomVLineSet* lineSet = theVLineSets[0];
-    DicomVImageStr* structImg = dynamic_cast<DicomVImageStr*>(theDicomMgr->GetImages(DIM_G4dcmCT_StructID)[0]);
-    DicomVImage* blankImg = new DicomVImage(structImg,"StructIDLine",DIM_RTStruct);
+    DicomVImage* blankImg = BuildStructLinesImage( lineSet );
+    //--- lines in red, without text (the structure name is in the title), if not defined by -fDrawLines
+    std::vector<G4String> redLine;
+    redLine.push_back("StructLine");
+    redLine.push_back("1"); // draw only line
+    redLine.push_back("1"); // red
+    redLine.push_back("1"); // continuous
+    redLine.push_back("2"); // width
+    theDrawer->SetDefaultLineOptions( DicomLineDrawingOptions(redLine) );
+    theDrawer->SetOnlyPlanesWithLines( bOnlyStructPlanes );
     std::vector<DicomVLineList*> lineLists = lineSet->GetLineLists();
     for( size_t ii = 0; ii < lineLists.size(); ii++ ) {
       DicomVLineList* lineList = lineLists[ii];
@@ -606,9 +620,71 @@ void DCMDrawDICOM::DrawImages()
       DrawImage(blankImg,lnSetV,"."+lineList->GetName());
       //    delete pgSet;
     }
+    theDrawer->SetOnlyPlanesWithLines( false );
 
   }
 
+}
+
+//-------------------------------------------------------------------
+DicomVImage* DCMDrawDICOM::BuildStructLinesImage( DicomVLineSet* lineSet )
+{
+  DicomVImage* ctImage = GetOverlayCTImage();
+  if( ctImage != 0 ) return new DicomVImage(ctImage,"StructIDLine",DIM_RTStruct); // data are 0
+
+  //--- No CT: image covering the lines of all structures
+  G4ThreeVector posMin(DBL_MAX,DBL_MAX,DBL_MAX);
+  G4ThreeVector posMax(-DBL_MAX,-DBL_MAX,-DBL_MAX);
+  std::set<G4double> planes;
+  std::vector<DicomVLineList*> lineLists = lineSet->GetLineLists();
+  for( size_t ill = 0; ill < lineLists.size(); ill++ ) {
+    std::vector<DicomVLine*> lines = lineLists[ill]->GetLines();
+    for( size_t il = 0; il < lines.size(); il++ ) {
+      std::vector<G4ThreeVector> points = lines[il]->GetPoints();
+      if( points.size() < 2 ) continue; // structures of type POINT
+      planes.insert( points[0].z() );
+      for( size_t ip = 0; ip < points.size(); ip++ ) {
+	for( G4int ic = 0; ic < 3; ic++ ) {
+	  posMin[ic] = std::min(posMin[ic],points[ip][ic]);
+	  posMax[ic] = std::max(posMax[ic],points[ip][ic]);
+	}
+      }
+    }
+  }
+  if( planes.size() == 0 ) DicomException("No structure lines found while -bDrawStruct1Fig 1");
+
+  //--- Z voxels: centered at the planes of the structure lines
+  G4double width = DBL_MAX;
+  for( std::set<G4double>::const_iterator ite = planes.begin(); ite != planes.end(); ite++ ) {
+    std::set<G4double>::const_iterator ite2 = ite; ite2++;
+    if( ite2 != planes.end() && *ite2-*ite > 0.01*CLHEP::mm ) width = std::min(width,*ite2-*ite);
+  }
+  if( width == DBL_MAX ) width = 1.*CLHEP::mm;
+  size_t nVox[3];
+  nVox[2] = size_t(std::lround((posMax.z()-posMin.z())/width)) + 1;
+  posMin.setZ( posMin.z() - 0.5*width );
+  posMax.setZ( posMin.z() + nVox[2]*width );
+  //--- X and Y voxels: same width as Z, with a margin of 5% at each side
+  for( G4int ic = 0; ic < 2; ic++ ) {
+    G4double centre = 0.5*(posMin[ic]+posMax[ic]);
+    nVox[ic] = size_t(std::ceil(1.1*(posMax[ic]-posMin[ic])/width)) + 2;
+    posMin[ic] = centre - 0.5*nVox[ic]*width;
+    posMax[ic] = centre + 0.5*nVox[ic]*width;
+  }
+
+  DicomVImage* image = new DicomVImage("StructIDLine",DIM_RTStruct);
+  image->SetNoVoxelsX(nVox[0]);
+  image->SetNoVoxelsY(nVox[1]);
+  image->SetNoVoxelsZ(nVox[2]);
+  image->SetMinX(posMin.x());
+  image->SetMinY(posMin.y());
+  image->SetMinZ(posMin.z());
+  image->SetMaxX(posMax.x());
+  image->SetMaxY(posMax.y());
+  image->SetMaxZ(posMax.z());
+  image->SetData( new std::vector<G4double>(nVox[0]*nVox[1]*nVox[2],0.) );
+
+  return image;
 }
 
 //-------------------------------------------------------------------
@@ -643,7 +719,7 @@ void DCMDrawDICOM::DrawImage(DicomVImage* image, std::vector<DicomVLineSet*> lin
   DicomVImage* ctImage = 0;
   if( bOverlayCT ) {
     DIModality mod = image->GetModality();
-    if( image->IsDose() || mod == DIM_NM || mod == DIM_G4dcmNM || mod == DIM_Interfile ) {
+    if( image->IsDose() || mod == DIM_NM || mod == DIM_G4dcmNM || mod == DIM_Interfile || mod == DIM_RTStruct ) {
       ctImage = GetOverlayCTImage();
     }
   }
@@ -745,7 +821,8 @@ void DCMDrawDICOM::PrintHelp()
   G4cout << " -readerType READER_TYPE   type of reader (default = ROOT) " << G4endl
 	 << " -bDrawMateID1Fig 0/1   option to draw one figure per each material in CT images (default = 1)" << G4endl
 	 << " -bDrawStructID1Fig 0/1   option to draw figures with only structure IDs (from G4dcmCT), one figure per structure ID (default = 1)" << G4endl
-	 << " -bDrawStruct1Fig 0/1   option to draw figures with only structures polygons (from RTStruct), one figure per structure ID (default = 1)" << G4endl
+	 << " -bDrawStruct1Fig 0/1   option to draw figures with only structures polygons (from RTStruct), one figure per structure and plane (default = 0). If there is a CT image it is drawn below the lines in grey scale" << G4endl
+	 << " -bOnlyStructPlanes 0/1   with -bDrawStruct1Fig 1, draw only the planes crossed by the structure (default = 1), or all planes (0)" << G4endl
 	 << " -bDrawMateID 0/1   option to draw colors by material name in CT images, instead of material density (default = 1)" << G4endl
 	 << " -bDrawStructID 0/1   option to draw colors by structure ID in CT images, instead of material density (default = 1)" << G4endl
 	 << " -bDrawXY 0/1   option to draw XY plane slices with structures superimposed (default = 1)" << G4endl

@@ -3,6 +3,7 @@
 
 #include "DicomVOperator.hh"
 #include "DicomVLine.hh"
+#include "DicomLineDrawingOptions.hh"
 #include <vector>
 
 class DicomVImage;
@@ -51,6 +52,14 @@ public:
   DicomVImage* GetBackgroundImage() const {
     return theBackgroundImage;
   }
+  // draw only the planes crossed by some line (e.g. one figure per structure per plane, without empty figures)
+  void SetOnlyPlanesWithLines( G4bool bopl ) {
+    bOnlyPlanesWithLines = bopl;
+  }
+  // options of the lines that are not in the -fDrawLines file (default: black, with text)
+  void SetDefaultLineOptions( const DicomLineDrawingOptions& ldo ) {
+    theDefaultLineOptions = ldo;
+  }
 
 protected:
   // Struct lines are normally only available in XY planes: build the lines of the cross section of XY lines with the plane
@@ -58,6 +67,8 @@ protected:
   DicomVLineSet* BuildCrossSection( DicomVLineSet* xySet, DPOrientation orient, G4double pos, G4double defaultHalfThick );
   // coordinate string for file names, integer part zero-padded to the digits of the largest |coordinate| (so that files sort alphabetically)
   G4String CoordToString( G4double val, G4double minVal, G4double maxVal );
+  // true if any of the lines has a segment in the plane between minPos and maxPos
+  G4bool HasLinesInPlane( const std::vector<DicomVLineSet*>& lineSets, DPOrientation orient, G4double minPos, G4double maxPos );
   // common to all drawers (moved from DicomDrawerROOT)
   DicomPolygonSet* VoxelsInUseClosest( DicomPolygonSet* polySet, DicomVImage* image );
   virtual G4double GetValueSurrounding(size_t ix, size_t iy, size_t iz, G4double value, DicomVImage* image, std::vector<G4double>* imgDatap );
@@ -68,6 +79,8 @@ protected:
   G4double theOverSurrounding;
   G4bool bDrawHisto1;
   DicomVImage* theBackgroundImage;
+  G4bool bOnlyPlanesWithLines;
+  DicomLineDrawingOptions theDefaultLineOptions;
   
 };
 

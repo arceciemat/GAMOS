@@ -22,6 +22,7 @@ DicomVDrawer::DicomVDrawer()
 {
   bAverageSurroundingBig = false;
   theBackgroundImage = 0;
+  bOnlyPlanesWithLines = false;
 }
 
 //-----------------------------------------------------------------------------
@@ -286,19 +287,42 @@ namespace {
   G4bool IntervalsOverlap( const DDInterval& a, const DDInterval& b ) {
     return a.first < b.second && b.first < a.second;
   }
-  void FinishTrack( DicomXSTrack& tr, G4double halfThick, std::vector<std::vector<G4ThreeVector> >& outlines )
+  // side lines of a track, from its lower to its upper edge; the horizontal edges are added by AddEdges
+  void FinishTrack( DicomXSTrack& tr, G4double zTop, std::vector<std::vector<G4ThreeVector> >& outlines )
   {
-    // closed outline, extended half thickness beyond the first and last planes
-    std::vector<G4ThreeVector> out;
-    out.push_back( G4ThreeVector(tr.left.front().x(),0.,tr.zStart-halfThick) );
-    out.insert( out.end(), tr.left.begin(), tr.left.end() );
-    G4double zTop = tr.left.back().z()+halfThick;
-    out.push_back( G4ThreeVector(tr.left.back().x(),0.,zTop) );
-    out.push_back( G4ThreeVector(tr.right.back().x(),0.,zTop) );
-    out.insert( out.end(), tr.right.rbegin(), tr.right.rend() );
-    out.push_back( G4ThreeVector(tr.right.front().x(),0.,tr.zStart-halfThick) );
-    out.push_back( out.front() );
-    outlines.push_back(out);
+    std::vector<G4ThreeVector>* sides[2] = { &tr.left, &tr.right };
+    for( G4int is = 0; is < 2; is++ ) {
+      std::vector<G4ThreeVector> out;
+      out.push_back( G4ThreeVector(sides[is]->front().x(),0.,tr.zStart) );
+      out.insert( out.end(), sides[is]->begin(), sides[is]->end() );
+      out.push_back( G4ThreeVector(sides[is]->back().x(),0.,zTop) );
+      outlines.push_back(out);
+    }
+  }
+  G4bool IsInside( const std::vector<DDInterval>& ints, G4double val ) {
+    for( size_t ii = 0; ii < ints.size(); ii++ ) {
+      if( val > ints[ii].first && val < ints[ii].second ) return true;
+    }
+    return false;
+  }
+  // horizontal edges at z: only where one side is inside the structure and the other one is not
+  void AddEdges( const std::vector<DDInterval>& below, const std::vector<DDInterval>& above, G4double z,
+		 std::vector<std::vector<G4ThreeVector> >& outlines )
+  {
+    std::set<G4double> limits;
+    for( size_t ii = 0; ii < below.size(); ii++ ) { limits.insert(below[ii].first); limits.insert(below[ii].second); }
+    for( size_t ii = 0; ii < above.size(); ii++ ) { limits.insert(above[ii].first); limits.insert(above[ii].second); }
+    std::set<G4double>::const_iterator ite, ite2;
+    for( ite = limits.begin(); ite != limits.end(); ite++ ) {
+      ite2 = ite; ite2++;
+      if( ite2 == limits.end() ) break;
+      G4double mid = 0.5*(*ite+*ite2);
+      if( IsInside(below,mid) == IsInside(above,mid) ) continue;
+      std::vector<G4ThreeVector> out;
+      out.push_back( G4ThreeVector(*ite,0.,z) );
+      out.push_back( G4ThreeVector(*ite2,0.,z) );
+      outlines.push_back(out);
+    }
   }
 }
 
@@ -375,6 +399,11 @@ DicomVLineSet* DicomVDrawer::BuildCrossSection( DicomVLineSet* xySet, DPOrientat
 	  if( nov2 == 1 ) matchOfTrack[it] = iov;
 	}
       }
+      //--- the edges between the previous plane and this one are at half way, or if they are not connected, half thickness from each plane
+      G4bool bConnected = !bFirst && z-prevZ <= maxGap;
+      G4double zPrevTop = bConnected ? 0.5*(prevZ+z) : prevZ+halfThick;
+      G4double zBottom = bConnected ? zPrevTop : z-halfThick;
+      std::vector<DDInterval> endInts, startInts; // intervals that end below this plane / start at this plane
       std::vector<DicomXSTrack> newActive(intervals.size());
       std::vector<G4bool> bContinued(intervals.size(),false);
       for( size_t it = 0; it < active.size(); it++ ) {
@@ -383,20 +412,35 @@ DicomVLineSet* DicomVDrawer::BuildCrossSection( DicomVLineSet* xySet, DPOrientat
 	  newActive[ii] = active[it];
 	  bContinued[ii] = true;
 	} else {
-	  FinishTrack( active[it], halfThick, outlines );
+	  FinishTrack( active[it], zPrevTop, outlines );
+	  endInts.push_back( active[it].last );
 	}
       }
       for( size_t ii = 0; ii < intervals.size(); ii++ ) {
-	if( !bContinued[ii] ) newActive[ii].zStart = z;
+	if( !bContinued[ii] ) {
+	  newActive[ii].zStart = zBottom;
+	  startInts.push_back( intervals[ii] );
+	}
 	newActive[ii].left.push_back( G4ThreeVector(intervals[ii].first,0.,z) );
 	newActive[ii].right.push_back( G4ThreeVector(intervals[ii].second,0.,z) );
 	newActive[ii].last = intervals[ii];
+      }
+      if( bConnected ) {
+	AddEdges( endInts, startInts, zBottom, outlines );
+      } else {
+	AddEdges( endInts, std::vector<DDInterval>(), zPrevTop, outlines );
+	AddEdges( std::vector<DDInterval>(), startInts, zBottom, outlines );
       }
       active = newActive;
       prevZ = z;
       bFirst = false;
     }
-    for( size_t it = 0; it < active.size(); it++ ) FinishTrack( active[it], halfThick, outlines );
+    std::vector<DDInterval> lastInts;
+    for( size_t it = 0; it < active.size(); it++ ) {
+      FinishTrack( active[it], prevZ+halfThick, outlines );
+      lastInts.push_back( active[it].last );
+    }
+    AddEdges( lastInts, std::vector<DDInterval>(), prevZ+halfThick, outlines );
 
     // build lines
     DicomVLineList* newList = new DicomVLineList( lineLists[ill]->GetName(), lineLists[ill]->GetNumber(), orient );
@@ -418,4 +462,31 @@ DicomVLineSet* DicomVDrawer::BuildCrossSection( DicomVLineSet* xySet, DPOrientat
   }
 
   return newSet;
+}
+
+//-----------------------------------------------------------------------------
+G4bool DicomVDrawer::HasLinesInPlane( const std::vector<DicomVLineSet*>& lineSets, DPOrientation orient, G4double minPos, G4double maxPos )
+{
+  for( size_t ils = 0; ils < lineSets.size(); ils++ ) {
+    DicomVLineSet* lineSet = lineSets[ils];
+    DicomVLineSet* crossSet = 0;
+    if( orient != DPOrientXY && lineSet->GetOrientation() == DPOrientXY ) {
+      crossSet = BuildCrossSection( lineSet, orient, 0.5*(minPos+maxPos), 1.5 ); // as when drawing the lines
+      lineSet = crossSet;
+    }
+    G4bool bFound = false;
+    if( lineSet->GetOrientation() == orient ) {
+      std::vector<DicomVLineList*> lineLists = lineSet->GetLineLists();
+      for( size_t ill = 0; ill < lineLists.size() && !bFound; ill++ ) {
+	std::vector<DicomVLine*> lines = lineLists[ill]->GetLines();
+	for( size_t il = 0; il < lines.size() && !bFound; il++ ) {
+	  G4double planePos = lines[il]->GetPlanePosition();
+	  bFound = ( planePos >= minPos && planePos <= maxPos && lines[il]->GetPoints().size() > 1 );
+	}
+      }
+    }
+    delete crossSet;
+    if( bFound ) return true;
+  }
+  return false;
 }
